@@ -73,11 +73,11 @@ DEFAULT_YUH_SCORING: dict[str, float] = {
     "idp_blk_kick": 3.0,
 }
 
-IDP_POS = {"DL", "DE", "DT", "NT", "EDGE", "LB", "ILB", "OLB", "MLB", "DB", "CB", "S", "FS", "SS"}
+IDP_POS = {"DL", "DE", "DT", "NT", "EDGE", "LB", "ILB", "OLB", "MLB", "DB", "CB", "S", "FS", "SS", "SAF"}
 POS_GROUP_MAP = {
     "DE": "DL", "DT": "DL", "NT": "DL", "DL": "DL", "EDGE": "DL",
     "OLB": "LB", "ILB": "LB", "MLB": "LB", "LB": "LB",
-    "CB": "DB", "S": "DB", "FS": "DB", "SS": "DB", "DB": "DB",
+    "CB": "DB", "S": "DB", "FS": "DB", "SS": "DB", "SAF": "DB", "DB": "DB",
 }
 SUB_ROLES = ("EDGE", "IDL", "OBLB", "S", "CB")
 OFFSEASON_GAP_WEEKS = 4.0
@@ -121,7 +121,7 @@ def assign_sub_role(pos: Any, depth_pos: Any, fantasy_positions: list[str] | Non
         return "OBLB" if fpos == {"LB"} else "EDGE"
     if dp == "CB" or p == "CB":
         return "CB"
-    if dp in ("FS", "SS", "S") or p in ("FS", "SS", "S"):
+    if dp in ("FS", "SS", "S", "SAF") or p in ("FS", "SS", "S", "SAF"):
         return "S"
     if p == "DL":
         return "IDL" if dp == "DL" else "EDGE"
@@ -713,7 +713,8 @@ def compute_age_curves(cache_dir: pathlib.Path, hist_dir: pathlib.Path | None, w
             col("def_qb_hits"), col("def_sacks"), sk_yd,
             col("def_pass_defended"), col("def_interceptions"), int_yd,
             col("def_fumbles_forced"), col("def_fumble_recovery_opp"), fr_yd,
-            col("def_tds"), col("def_safety"), pd.Series(0.0, index=sdf.index), weights,
+            # fumble-return TDs; the current historical CSVs lack the column, so this adds 0 until they carry it.
+            col("def_tds") + col("fumble_recovery_tds"), col("def_safety"), pd.Series(0.0, index=sdf.index), weights,
         )
         part = pd.DataFrame({
             "season": yr,

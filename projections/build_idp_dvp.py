@@ -57,7 +57,7 @@ STATS_URL = ("https://github.com/nflverse/nflverse-data/releases/download/"
 GROUPS = {
     "DL": {"DE", "DT", "NT", "DL"},
     "LB": {"LB", "ILB", "OLB", "MLB"},
-    "DB": {"CB", "S", "FS", "SS", "DB"},
+    "DB": {"CB", "S", "FS", "SS", "SAF", "DB"},  # nflverse 2026 codes most safeties SAF
 }
 POS_TO_GROUP = {p: g for g, ps in GROUPS.items() for p in ps}
 
@@ -312,6 +312,8 @@ def self_check():
     # A blank or absent stat contributes nothing rather than raising.
     assert score_row({"def_tackles_solo": ""}, weights) == 0.0
     assert score_row({}, weights) == 0.0
+    assert POS_TO_GROUP.get("SAF") == "DB", "nflverse SAF safeties must pool as DB"
+    assert score_row({"def_tds": "0", "fumble_recovery_tds": "1"}, {"def_tds": 6.0}) == 6.0
 
     # Eleven defenders in ONE game is one game, not eleven. Getting this wrong
     # divides by the size of the front seven and makes every offense look stingy.

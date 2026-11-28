@@ -1295,9 +1295,10 @@
       RB: rb + flex * 0.40,
       WR: wr + flex * 0.50,
       TE: te + flex * 0.10,
-      LB: lb + idp_flex * 0.60,
-      DB: db + idp_flex * 0.18,
-      DL: dl + idp_flex * 0.22,
+      // Pre-ff5c82a split; the yuh-idp-xstats-v1 derived 0.60/0.18/0.22 is withdrawn.
+      LB: lb + idp_flex * 0.55,
+      DB: db + idp_flex * 0.30,
+      DL: dl + idp_flex * 0.15,
       // Only leagues that actually roster the slot get a target, so a dynasty
       // league keeps K and DST out of its asset views as before.
       K: k,

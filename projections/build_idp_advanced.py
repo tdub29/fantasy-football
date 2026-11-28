@@ -52,7 +52,7 @@ NFLVERSE_SOURCES = {
 POS_BUCKET = {
     "DE": "DL", "DT": "DL", "NT": "DL", "DL": "DL",
     "OLB": "LB", "ILB": "LB", "MLB": "LB", "LB": "LB",
-    "CB": "DB", "S": "DB", "FS": "DB", "SS": "DB", "DB": "DB",
+    "CB": "DB", "S": "DB", "FS": "DB", "SS": "DB", "SAF": "DB", "DB": "DB",
 }
 
 
@@ -662,6 +662,7 @@ def run_self_checks(rows, scoring, through_week=None, closed_max=None):
     assert bucket_pos("S") == "DB"
     assert bucket_pos("FS") == "DB"
     assert bucket_pos("SS") == "DB"
+    assert bucket_pos("SAF") == "DB"
     assert bucket_pos("QB") is None
     assert bucket_pos(None) is None
     print("  OK  position bucketing (DE/DT/NT->DL, OLB/ILB/MLB->LB, CB/S/FS/SS->DB, QB->None)")
