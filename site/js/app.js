@@ -13952,7 +13952,7 @@
     QB: 'QB model check: on past draft classes these odds forecast worse than draft slot alone (error 0.399 vs 0.363) and ran overconfident (calibration slope 0.71). Landing spot hurt most.',
     RB: 'RB model check: on past draft classes these odds forecast slightly worse than draft slot alone (error 0.472 vs 0.464); calibration slope 0.79. Production was the only family that helped.',
     WR: 'WR model check: on past draft classes these odds forecast slightly worse than draft slot alone (error 0.362 vs 0.351); calibration slope 0.90. Age was the only family that did not hurt.',
-    TE: 'TE model check: on past draft classes these odds tied draft slot alone (error 0.404 vs 0.404) and ran overconfident (calibration slope 0.73). Athleticism and landing spot helped.',
+    TE: 'TE model check: on past draft classes these odds tied draft slot alone (error 0.404 vs 0.404) and ran overconfident (calibration slope 0.73). It beat the historical TE hit rate in only 87.2% of draft-class resamples, under the 90% bar. Athleticism and landing spot helped.',
   };
   const PM_FAM = { capital:'draft slot', production:'production', athleticism:'athleticism/size', age:'age', landing:'landing spot' };
   const PM_FEAT = { aya_final:'final-year passing efficiency', comp_final:'completion %', rush_ypg_best:'rushing yards',
@@ -13966,11 +13966,13 @@
   function pmWhy(r) {
     const m = pmM6(r);
     if (!m) return r.y && pmChance(r) != null ? 'Pick-only, no profile data.' : null;
+    // Additive: the parts (Shapley split of log-odds contributions) sum to his chance minus a typical draftee's.
+    const fmt = (v) => `${v >= 0 ? '+' : ''}${v.toFixed(1)}`;
     const parts = ['capital', 'production', 'athleticism', 'age', 'landing'].filter(f => m[2][f] != null)
-      .map(f => `${PM_FAM[f]} ${m[2][f] >= 0 ? '+' : ''}${m[2][f]} pts`);
+      .map(f => `${PM_FAM[f]} ${fmt(m[2][f])}`);
     const miss = [...new Set(m[3].map(c => PM_FEAT[c] || c))];
-    return `Why: ${parts.join(', ')} (each vs an average draftee on that input).`
-      + (miss.length ? ` No data, set to average: ${miss.join(', ')}.` : '');
+    return `Why: a typical draftee is ${(100 * m[4]).toFixed(1)}%; ${parts.join(', ')} pts; total ${(100 * m[1]).toFixed(1)}%.`
+      + (miss.length ? ` No data, set to the training median: ${miss.join(', ')}.` : '');
   }
   const pmWindow = (p) => ((window.PROSPECT_MODEL.pos[p] || {}).target || '').replace(/^.* in NFL years /, '');
   // Draft classes in the score's reference pool (the drafted rows in prospect-model.js).

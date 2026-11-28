@@ -128,10 +128,30 @@ def run(freeze=False, say=print):
     return rec
 
 
+def shapley(base, contrib):
+    """Exact Shapley split of sigmoid(base + sum contrib) - sigmoid(base) over the families (log-odds
+    contributions), in percentage points; the parts sum to the total exactly."""
+    from itertools import combinations
+    from math import factorial
+    sig = lambda v: 1 / (1 + np.exp(-v))   # noqa: E731
+    fs, n = list(contrib), len(contrib)
+    out = {}
+    for f in fs:
+        rest, phi = [x for x in fs if x != f], 0.0
+        for k in range(n):
+            for S in combinations(rest, k):
+                s0 = base + sum(contrib[x] for x in S)
+                phi += factorial(k) * factorial(n - k - 1) / factorial(n) * (sig(s0 + contrib[f]) - sig(s0))
+        out[f] = 100 * phi
+    return out
+
+
 def write_freeze(t, fams_all, rec):
-    """Per-player served chance plus each family's effect in percentage points: his chance minus his
-    chance with that family set to the training average. Families with no data are listed, not hidden."""
-    gsis_map, _ = bpm.sleeper_maps()
+    """Per-player served chance and an additive breakdown: each family's log-odds contribution
+    (coefficient times his centred, scaled value) split into percentage points by exact Shapley, so the
+    parts sum to his chance minus the typical draftee's chance (all inputs at the training mean).
+    Inputs he lacks are listed; the model set them to the training median."""
+    gsis_map, espn_map = bpm.sleeper_maps()
     out = {}
     for pos in bpm.POS:
         fam = fams_all[pos]
@@ -146,15 +166,19 @@ def write_freeze(t, fams_all, rec):
         idx = {f: [cols.index(c) for c in v] for f, v in fam.items() if v}
         idx["capital"] = list(range(len(cols), Z.shape[1]))
         sig = lambda v: 1 / (1 + np.exp(-v))   # noqa: E731
+        b0 = float(lr.intercept_[0])
         for i, r in enumerate(serve.itertuples()):
-            slp = gsis_map.get(str(r.gsis_id))
+            # same id mapping as score_nfl (prospect-model.js): gsis first, then ESPN
+            slp = gsis_map.get(str(r.gsis_id)) or espn_map.get(str(r.espn_id))
             if not slp:
                 continue
             pr = sig(logit[i])
-            eff = {f: round(float(100 * (pr - sig(logit[i] - Z[i, j].sum()))), 1) for f, j in idx.items()}
+            sh = shapley(b0, {f: float(Z[i, j].sum()) for f, j in idx.items()})
+            assert abs(sum(sh.values()) - 100 * (pr - sig(b0))) < 1e-9, "breakdown does not sum"
+            eff = {f: round(v, 2) for f, v in sh.items()}
             # Every input he lacks is listed (the model set it to the training median), so the card can say so.
             miss = [cols[j] for j in range(len(cols)) if np.isnan(raw[i, j])]
-            out[slp] = [pos, round(float(pr), 4), eff, miss]
+            out[slp] = [pos, round(float(pr), 4), eff, miss, round(float(sig(b0)), 4)]
     src = FREEZE.read_text(encoding="utf-8")
     head, body = src.split("window.PROSPECT_CUT_MODEL=", 1)
     cm = json.loads(body.strip().rstrip(";"))

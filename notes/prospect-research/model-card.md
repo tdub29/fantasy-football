@@ -222,11 +222,14 @@ to K0, M4 and the base rate from `M4-oof.csv`. Lift = log loss without the famil
 **M6 forecast worse than draft slot alone at QB, RB and WR and tied it at TE**; QB and TE are
 overconfident (slopes 0.71 and 0.73, outside 0.75-1.25). The only families that helped were production at
 RB, athleticism and landing spot at TE, and age at WR (by 0.0003). It still beats the base rate at RB and
-WR in every resample, at QB in 90% and at TE in 87%. Served anyway, at all four positions, by owner
-decision: each drafted card shows that position's check in plain words and a per-player breakdown of how
-much each family moved his chance (his chance minus his chance with that family at the training average,
-in percentage points), and lists every input he lacks (set to the training median). A drafted player with
-no linked college record gets the K0 draft-slot chance, labelled "Pick-only, no profile data". Frozen per
+WR in every resample, at QB in 90% and at TE in 87.2% (under the 90% bar; TE cards say so). Served anyway, at
+all four positions, by owner decision: each drafted card shows that position's check in plain words and an
+additive per-player breakdown. Each family's log-odds contribution (coefficient times his centred, scaled
+value) is split into percentage points by exact Shapley, so the parts sum to his chance minus a typical
+draftee's (all inputs at the training mean); the freeze asserts the sum for every player. Every input he
+lacks is listed (the model set it to the training median). Players map to cards by the same ids as
+`prospect-model.js` (gsis, then ESPN); only the 53 draftees with no linked college record get the K0
+draft-slot chance, labelled "Pick-only, no profile data". Frozen per
 player in `site/data/prospect-cut-model.js` (`m6`); final fit on every mature class 2008+, so historical
 cards are in-sample. K0 tables stay in the file for that fallback. The monitor (`m4_monitor.py`) still scores the K0 hit
 line; M6 itself is not monitored yet.
