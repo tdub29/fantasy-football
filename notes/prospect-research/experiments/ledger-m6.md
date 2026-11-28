@@ -62,3 +62,29 @@ classes 2008-2013, rising to 80-100% from 2018), so missingness filled at the fo
 The composite athleticism score (86-92% coverage) added nothing material. Monitor now also scores M6;
 no newly closed class exists yet for either model.
 
+## M6c (spec locked 2026-11-28, before scoring; one run, no iteration; branch agent/m6b)
+
+`m6c_offset_ridge.py`. Structure fix for the M6/M6b overfit (slopes 0.49-0.73):
+- K0 log-odds as a fixed offset (K0 refit on each fold's training rows); the families only adjust it.
+- Families and hit lines as M6b. Each family standardized on the fold's training rows, missing set to 0 (no
+  adjustment), plus one 0/1 missing indicator per family. No median imputation.
+- Ridge lambda (intercept free) from {0.3, 1, 3, 10, 30, 100} by inner leave-one-class-out on each forward
+  fold's training classes only.
+- Scored against K0, M4, M6 and M6b on identical rows, with ablation and slopes.
+- Serve rule, per position: M6c log loss <= M6 log loss + 0.001 AND calibration slope in 0.75-1.25, then
+  M6c is wired in as the served model on this branch for review; otherwise M6 stays.
+
+### M6c result (2026-11-28, `M6c.json`)
+
+| Hit line | Log loss K0 / M4 / M6 / M6b / M6c | M6c beats K0 | beats M6 | beats base rate | M6c slope | Lift: production / athleticism / age / landing | Locked serve rule |
+|---|---|---|---|---|---|---|---|
+| QB12 | 0.3634 / 0.3772 / 0.3991 / 0.3867 / 0.3739 | 17% | 93% | 97% | 0.82 | -0.0132 / -0.0022 / +0.0027 / -0.0014 | pass |
+| RB24 | 0.4640 / 0.4538 / 0.4722 / 0.5653 / 0.4813 | 20% | 37% | 100% | 0.75 | -0.0090 / +0.0241 / -0.0050 / +0.0181 | fail (worse than M6) |
+| WR24 | 0.3510 / 0.3491 / 0.3617 / 0.4049 / 0.3534 | 43% | 77% | 100% | 0.87 | -0.0019 / -0.0006 / -0.0004 / -0.0020 | pass |
+| TE12 | 0.4035 / 0.3883 / 0.4039 / 0.4251 / 0.4044 | 37% | 50% | 88% | 0.77 | +0.0022 / +0.0022 / -0.0009 / +0.0008 | pass |
+
+Lambdas chosen per fold (inner LOCO): QB 3-100, RB 3-100, WR 10-100, TE 100. The offset structure cut the
+overfit (slopes 0.75-0.87, all in band) and M6c beats M6 at QB and WR and ties it at TE, but it still does not
+beat draft slot alone (K0) at any position. Per the locked rule M6c is wired in on agent/m6b for QB, WR and
+TE; RB keeps M6.
+
