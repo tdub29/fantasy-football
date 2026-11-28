@@ -239,8 +239,9 @@ lacks is listed (the model set it to the training median). Players map to cards 
 `prospect-model.js` (gsis, then ESPN); only the 53 draftees with no linked college record get the K0
 draft-slot chance, labelled "Pick-only, no profile data". Frozen per
 player in `site/data/prospect-cut-model.js` (`m6`); final fit on every mature class 2008+, so historical
-cards are in-sample. K0 tables stay in the file for that fallback. The monitor (`m4_monitor.py`) still scores the K0 hit
-line; M6 itself is not monitored yet.
+cards are in-sample. K0 tables stay in the file for that fallback. The monitor (`m4_monitor.py`) scores the K0 hit line
+and the served per-player models, M6 and (on this branch) M6c, on each newly closed class, mapping players by
+gsis then ESPN id as the cards do; a kill-rule trip flags the position, labels its cards and asks Trevor.
 
 Draftees with no linked college record (2026-11-25, `experiments/d2_nocfb_k0.py` and `.json`): K0 is
 fit only on linked draftees, so the frozen chance was scored on the unlinked ones, all closed classes
