@@ -10,7 +10,8 @@ Spec locked in ledger-m6.md (M6c section) before scoring. One run, no iteration.
 Families and hit lines as M6b. Scored against K0, M4 (M4-oof.csv), M6 and M6b (refit) on identical rows,
 with ablation (drop one family and its indicator; lambda re-chosen the same way).
 
-    python notes/prospect-research/experiments/m6c_offset_ridge.py   # writes M6c.json
+    python notes/prospect-research/experiments/m6c_offset_ridge.py            # writes M6c.json
+    python notes/prospect-research/experiments/m6c_offset_ridge.py --freeze-only   # served table from M6c.json, no rescoring
 """
 from __future__ import annotations
 
@@ -156,7 +157,73 @@ def run(say=print):
            "spec": {"offset": "K0 logit", "lambdas": LAMBDAS, "missing": "0 + per-family indicator",
                     "serve_rule": "M6c log loss <= M6 + 0.001 and slope in 0.75-1.25, per position"}, "results": res}
     (EXP / "M6c.json").write_text(json.dumps(rec, indent=1, default=float), encoding="utf-8")
+    return t, rec
+
+
+def write_freeze(t, rec):
+    """Served M6c table for positions that passed the locked rule: final fit on every mature class 2008+
+    (lambda by inner leave-one-class-out over all of them), per player chance, an additive Shapley
+    breakdown of log-odds contributions (draft slot = his K0 logit minus the training mean K0 logit),
+    the typical draftee's chance, and his missing inputs (set to 0 adjustment plus the family flag)."""
+    gsis_map, espn_map = bpm.sleeper_maps()
+    sig = lambda v: 1 / (1 + np.exp(-v))   # noqa: E731
+    out, lam_final = {}, {}
+    for key, r in rec["results"].items():
+        if not r["serve"]:
+            continue
+        pos = key[:2]
+        fam = r["families"]
+        tp = m6.population(t, pos)
+        y = tp.hit.to_numpy(float)
+        lam = choose_lambda(tp, y, fam)
+        lam_final[key] = lam
+        w = irls_off(design(tp, tp, fam), y, k0_logit(tp, y, tp), lam)
+        k0_mean = float(np.mean(k0_logit(tp, y, tp)))
+        serve = t[(t.pos == pos) & t.gsis_id.notna() & (t.draft_year >= bpm.SCORE_FROM)].reset_index(drop=True)
+        X = design(tp, serve, fam)
+        off = k0_logit(tp, y, serve)
+        spans, j = {}, 1
+        for f, cs in fam.items():
+            spans[f] = list(range(j, j + (1 if f == "athleticism" else len(cs)) + 1))
+            j = spans[f][-1] + 1
+        base = k0_mean + w[0]
+        for i, row in serve.iterrows():
+            slp = gsis_map.get(str(row.gsis_id)) or espn_map.get(str(row.espn_id))
+            if not slp:
+                continue
+            contrib = {"capital": float(off[i] - k0_mean), **{f: float(X[i, s] @ w[s]) for f, s in spans.items()}}
+            pr = sig(base + sum(contrib.values()))
+            sh = m6.shapley(base, contrib)
+            assert abs(sum(sh.values()) - 100 * (pr - sig(base))) < 1e-9, "breakdown does not sum"
+            miss = [c for f, cs in fam.items() for c in (cs if f != "athleticism" else [])
+                    if pd.isna(row[c])]
+            if "athleticism" in fam and np.isnan(m6b.athl_comp(tp, serve.iloc[[i]])[0]):
+                miss.append("athl_comp")
+            out[slp] = [pos, round(float(pr), 4), {f: round(v, 2) for f, v in sh.items()}, miss, round(float(sig(base)), 4)]
+    src = m6.FREEZE.read_text(encoding="utf-8")
+    head, body = src.split("window.PROSPECT_CUT_MODEL=", 1)
+    cm = json.loads(body.strip().rstrip(";"))
+    cm.pop("sha256", None)
+    cm["m6c"] = {"model": "M6c: K0 log-odds offset plus ridge family adjustment (missing = 0 plus indicator)",
+                 "scoring": "notes/prospect-research/experiments/M6c.json", "frozen_at_utc": rec["created_at_utc"],
+                 "scoring_script_sha256": rec["script_sha256"],
+                 "freeze_script_sha256": hashlib.sha256(pathlib.Path(__file__).read_bytes().replace(bytes([13, 10]), bytes([10]))).hexdigest(),
+                 "served": sorted(lam_final), "lambda": lam_final,
+                 "note": "served where the locked rule passed (log loss <= M6 + 0.001, slope 0.75-1.25)",
+                 "players": out}
+    cm["sha256"] = hashlib.sha256(json.dumps(cm, separators=(",", ":")).encode()).hexdigest()
+    m6.FREEZE.write_text(head + f"window.PROSPECT_CUT_MODEL={json.dumps(cm, separators=(',', ':'))};\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    run()
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--freeze-only", action="store_true")
+    if ap.parse_args().freeze_only:   # rebuild the population exactly as run() does, then freeze from M6c.json
+        warnings.filterwarnings("ignore")
+        bpm.SOURCE = "db"
+        _, _, _, t0, _ = bpm.prepare(say=lambda *a: None)
+        t0 = m6b.landing_b(m6b.combine(m6.landing(t0, bpm._CON), bpm._CON), bpm._CON)
+        write_freeze(t0, json.loads((EXP / "M6c.json").read_text(encoding="utf-8")))
+    else:
+        run()

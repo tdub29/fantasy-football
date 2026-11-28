@@ -197,6 +197,14 @@ never decisive by itself.
 
 ## M6: feature-family model, served by owner decision (2026-11-28)
 
+**Branch `agent/m6b` (for review, not on main): M6c replaces M6 at QB, WR and TE.** M6c keeps draft slot
+as a fixed K0 log-odds offset and fits only a ridge adjustment for the other families (lambda by inner
+leave-one-class-out, missing inputs set to no adjustment plus a per-family flag). It passed the locked serve
+rule (log loss no worse than M6 + 0.001, slope 0.75-1.25) at QB (0.3739 vs 0.3991, slope 0.82), WR (0.3534
+vs 0.3617, 0.87) and TE (0.4044 vs 0.4039, 0.77); RB failed (0.4813 vs 0.4722) and stays on M6. M6c still
+does not beat draft slot alone anywhere (`experiments/ledger-m6.md`, `M6c.json`). Served from
+`prospect-cut-model.js` `m6c` with the same additive breakdown; final lambda 100 at all three positions.
+
 Trevor's decision: the prospect score must visibly use several kinds of evidence at every position, and
 cards label the evidence rather than withhold. M6 is a regularized logistic (C 0.1, fold-local imputation
 and scaling) on five families: draft capital (the K0 spline in log pick), college production (QB

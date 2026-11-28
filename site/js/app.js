@@ -13948,19 +13948,27 @@
   // production, athleticism/size, age and landing spot. Served at every position by owner decision
   // (2026-11-28) whatever its score; PM_EVIDENCE states how it did on past classes (M6.json, forward folds).
   // A drafted player with no linked college record falls back to the draft-slot curve, labelled.
+  // QB, WR and TE are served by M6c (m6c.players): draft-slot odds plus a ridge adjustment for production,
+  // athleticism, age and landing spot; it passed the locked serve rule there (ledger-m6.md). RB stays on M6.
   const PM_EVIDENCE = {
-    QB: 'QB model check: on past draft classes these odds forecast worse than draft slot alone (error 0.399 vs 0.363) and ran overconfident (calibration slope 0.71). Landing spot hurt most.',
+    QB: 'QB model check: on past draft classes these odds were better than the previous feature model but still worse than draft slot alone (error 0.374 vs 0.363); calibration slope 0.82, inside the 0.75-1.25 band.',
     RB: 'RB model check: on past draft classes these odds forecast slightly worse than draft slot alone (error 0.472 vs 0.464); calibration slope 0.79. Production was the only family that helped.',
-    WR: 'WR model check: on past draft classes these odds forecast slightly worse than draft slot alone (error 0.362 vs 0.351); calibration slope 0.90. Age was the only family that did not hurt.',
-    TE: 'TE model check: on past draft classes these odds tied draft slot alone (error 0.404 vs 0.404) and ran overconfident (calibration slope 0.73). It beat the historical TE hit rate in only 87.2% of draft-class resamples, under the 90% bar. Athleticism and landing spot helped.',
+    WR: 'WR model check: on past draft classes these odds were close to draft slot alone but slightly worse (error 0.353 vs 0.351); calibration slope 0.87, inside the 0.75-1.25 band.',
+    TE: 'TE model check: on past draft classes these odds tied draft slot alone (error 0.404 vs 0.404); calibration slope 0.77, inside the band. They beat the historical TE hit rate in only 88% of draft-class resamples, under the 90% bar.',
   };
   const PM_FAM = { capital:'draft slot', production:'production', athleticism:'athleticism/size', age:'age', landing:'landing spot' };
   const PM_FEAT = { aya_final:'final-year passing efficiency', comp_final:'completion %', rush_ypg_best:'rushing yards',
     starts:'starts', scrim_ypg:'scrimmage yards', ryptpa_final:'yards per team pass', ryptpa_best:'yards per team pass',
     ryptpa_career:'yards per team pass', dom_best:'dominator', breakout_age:'breakout age', weight:'weight',
     speed_score:'speed score (no forty)', draft_age:'draft age', tm_pass_att_prev:'team pass volume',
-    tm_pos_ppr_prev:'team points at his position' };
-  const pmM6 = (r) => r && r.y && r.id ? (((window.PROSPECT_CUT_MODEL || {}).m6 || {}).players || {})[r.id] : null;
+    tm_pos_ppr_prev:'team points at his position', athl_comp:'combine measurements', vac_share:'vacated volume (contracts)',
+    inc_top:'incumbent share (contracts)', snap_vac:'vacated snaps', snap_inc:'incumbent snap share',
+    dc_starter_left:'depth-chart starter status' };
+  const pmM6 = (r) => {
+    if (!(r && r.y && r.id)) return null;
+    const cm = window.PROSPECT_CUT_MODEL || {};
+    return ((cm.m6c || {}).players || {})[r.id] || ((cm.m6 || {}).players || {})[r.id] || null;
+  };
   // The chance a card or table shows: M6 when he has a frozen M6 row, else the draft-slot curve.
   const pmChance = (r) => { const m = pmM6(r); return m ? m[1] : pmTopChance(r.p, pmHit(r.p), pmFitPick(r)); };
   function pmWhy(r) {
