@@ -242,6 +242,19 @@ player in `site/data/prospect-cut-model.js` (`m6`); final fit on every mature cl
 cards are in-sample. K0 tables stay in the file for that fallback. The monitor (`m4_monitor.py`) scores
 the probability each drafted card displayed, using its frozen M6 chance or the K0 fallback.
 
+Row-level evidence and subgroup slices (2026-11-28; closes review gaps "no row-level held-out predictions for
+M6" and "no M7 subgroup slices with n"): `m6_feature_families.py` writes `experiments/M6-oof.csv` (player id,
+name, class, fold = forward test class, pick, y, and K0, base rate, M4 and M6 probabilities on identical rows)
+and asserts each model's log loss recomputed from the CSV equals `M6.json`. Rerun on the source state of the
+served freeze, M6.json reproduces exactly. `m7_diagnose_fix.py --diagnose` writes `experiments/M7-diagnosis.json`:
+log loss and mean forecast by pick band (R1 1-32, R2 33-64, R3 65-100, day 3+), era (2013-2019, 2020+) and band x
+era with n and hits, calibration slope and calibration-in-the-large, per-fold coefficient signs and fold medians.
+Where M6 loses to K0 (log loss, n): QB every band, most in round 1, 0.822 vs 0.716 (28); RB round 2 0.636 vs 0.604 (28) and day 3
+0.417 vs 0.406 (153); WR every band; TE rounds 1-2 0.807 / 0.861 vs 0.753 / 0.810 (9 / 16). By era, M6 trails K0
+in 2013-2019 and 2020+ at every position except TE 2013-2019 (0.446 vs 0.452, n 91). Median imputation is not
+the cause (fold medians move about 2-4 points). Fixes are tested as research (`experiments/ledger-m7.md` on
+branch `agent/m6d`); M6 stays served.
+
 Draftees with no linked college record (2026-11-25, `experiments/d2_nocfb_k0.py` and `.json`): K0 is
 fit only on linked draftees, so the frozen chance was scored on the unlinked ones, all closed classes
 2008+. Pooled QB, RB and WR: 6 hits against 9.2 expected, n 80 (QB 1 vs 2.3, n 12; RB 3 vs 3.2, n 23;
