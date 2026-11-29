@@ -65,3 +65,32 @@ is listed in `M7.json`; row-level predictions in `M7-oof.csv`, checked against t
 Promotion rule, per position: F log loss < K0 log loss AND calibration slope in 0.75-1.25. A candidate that
 passes is served at that position with the same card copy rules and an additive breakdown; anything else stays
 research on a branch. If more than one passes at a position, the lowest log loss is served.
+
+## Result (2026-11-28, `M7.json`, `M7-oof.csv`; one run, scored after the lock commit 046560d)
+
+Forward log loss on M6-oof.csv's rows; win = share of draft-class bootstrap resamples where F beats K0.
+
+| Hit line | K0 / M4 / M6 | F1 (win, slope) | F2 (win, slope) | F3 (win, slope) | Promoted |
+|---|---|---|---|---|---|
+| QB12 (105 / 20) | 0.3634 / 0.3772 / 0.3991 | 0.3634 (48%, 0.90) | 0.3610 (57%, 0.90) | 0.3843 (28%, 0.79) | F2 |
+| RB24 (223 / 64) | 0.4640 / 0.4538 / 0.4722 | 0.4636 (49%, 0.83) | 0.4547 (84%, 0.88) | 0.4692 (34%, 0.74) | F2 |
+| WR24 (323 / 54) | 0.3510 / 0.3491 / 0.3617 | 0.3459 (73%, 0.86) | 0.3434 (78%, 0.89) | 0.3433 (83%, 0.85) | F3 |
+| TE12 (130 / 25) | 0.4035 / 0.3883 / 0.4039 | 0.4008 (99%, 0.80) | 0.4015 (99%, 0.80) | 0.4014 (82%, 0.79) | F1 |
+
+F1 at QB is an exact tie with K0 (0.3634; lambda drifts to 100), so it fails "lower". Every other F1/F2 passes;
+F3 fails at QB (worse) and RB (slope 0.74). Served per the locked tie rule (lowest log loss): QB F2, RB F2, WR F3,
+TE F1. Versus M4 they win in QB 88%, RB 47%, WR 80%, TE 34% of resamples, so at RB and TE they do not beat M4.
+
+Slices (log loss, n), K0 vs served candidate:
+- QB: round 2 0.684 vs 0.608 (7) carries most of the gain; round 1 0.716 vs 0.708 (28); day 3 0.213 vs 0.223 (55);
+  2013-2019 0.325 vs 0.320 (75); 2020+ 0.458 vs 0.463 (30, worse). Fragile: 57% bootstrap, 5 of 10 classes.
+- RB: round 3 0.725 vs 0.654 (28), day 3 0.406 vs 0.402 (153), round 2 0.604 vs 0.622 (28, worse); 2020+ 0.432 vs
+  0.431 (77).
+- WR: round 1 0.716 vs 0.686 (45), round 3 0.521 vs 0.465 (43), round 2 0.624 vs 0.649 (53, worse); 2020+ 0.323 vs
+  0.321 (123).
+- TE: gains are small in every band; 2020+ 0.289 vs 0.281 (39). Forecast 24% vs 19% observed; beats the fold
+  base rate in 89.2% of resamples (bar 90%).
+
+Final fits (`m7_freeze.py`, lambda by inner leave-one-class-out on all mature classes): QB F2 0.3, RB F2 10,
+WR F3 30, TE F1 3; 905 drafted players 2014+. Serving is wired on this branch for independent review; it is not
+on main until that review passes. M6b, M6c and the non-served F configurations stay research.
