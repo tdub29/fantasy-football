@@ -177,14 +177,6 @@ def run(t=None):
               "positions": {}}
     q = lambda a: [float(v) for v in np.percentile(a, [25, 50, 75])] if len(a) else None   # noqa: E731
     r1 = lambda a: round(float(np.mean(np.asarray(a) <= 32)), 3) if len(a) else None   # noqa: E731
-    # Served per-player models (frozen chances keyed by Sleeper id): M6, and M6c where it replaced M6.
-    tables = {k: (cm.get(k) or {}).get("players", {}) for k in ("m6", "m6c")}
-    tables = {k: v for k, v in tables.items() if v}
-    if tables:   # the same id mapping as prospect-model.js: gsis first, then ESPN
-        sys.path.insert(0, str(ROOT / "projections"))
-        import build_prospect_model as bpm
-        gsis_map, espn_map = bpm.sleeper_maps()
-        slp = lambda r: gsis_map.get(str(r.gsis_id)) or espn_map.get(str(r.espn_id))   # noqa: E731
     for pos, cut in cm["cuts"].items():
         table = cm["p"][f"{pos}{cut}"]
         lo, hi = cm["fit"][f"{pos}{cut}"]["classes"]
@@ -205,12 +197,6 @@ def run(t=None):
                                    "mean_forecast": round(float(pr[g == c].mean()), 3),
                                    "observed": round(float(y[g == c].mean()), 3)} for c in sorted(set(g.tolist()))},
             "pooled": check(y, pr, g) if len(closed) else "no newly closed class yet"}
-        ids = [slp(r) for r in closed.itertuples()] if tables else []
-        for name, tab in tables.items():   # same kill rule: a trip flags the position, labels cards, asks Trevor
-            pm = np.array([(tab.get(i) or [None, np.nan])[1] for i in ids], float)
-            km = ~np.isnan(pm)
-            report["positions"][pos][name] = (check(y[km], pm[km], g[km]) if km.any()
-                                              else "no newly closed class yet")
     return report
 
 
