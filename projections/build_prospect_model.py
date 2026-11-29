@@ -807,7 +807,7 @@ def logit(p):
 
 # ----------------------------------------------------------------------------- build
 
-def prepare(say=print):
+def prepare(say=print, *, include_unlinked=False):
     """Load everything and return the linked, featured, labelled draft table."""
     ps = load_college()
     rosters, recruits = load_rosters(), load_recruits()
@@ -865,7 +865,8 @@ def prepare(say=print):
     # Train on the same age estimator college players are scored with (no DOB), so a real birth
     # date never gives the model a sharper age than it will see at prediction time.
     feats = career_features(linked.assign(dob=pd.NaT), ps, age0)
-    t = linked.merge(feats, on="sid", how="left")
+    outcome_population = d if include_unlinked else linked
+    t = outcome_population.merge(feats, on="sid", how="left")
     t = attach_outcomes(t, nfl_outcomes(stats, season_positions()))
     # Display only: the breakout age the card and the production grades show, on his nflverse
     # birth date where there is one.
