@@ -14378,7 +14378,7 @@
         'Hit odds start from draft slot and adjust for the college profile (production, size/speed, age, recruiting, conference); each card shows how much each part added. Players with no college record use draft slot only.',
         'Top-6 QB/TE and top-12 RB/WR odds are not shown: that cutoff is not one the model was validated on, and at QB and WR its odds were miscalibrated on past classes.',
         PM_NO_PREDRAFT,
-        'On past draft classes these odds did not beat draft slot alone at any position; each card shows its position\'s check.',
+        'On past draft classes these odds beat draft slot alone at RB, WR and TE, and only marginally at QB (57% of resamples); each card shows its position\'s check.',
         'Offense only (no QB breakout age).',
       ].map(s => h('li', null, s)))));
 
