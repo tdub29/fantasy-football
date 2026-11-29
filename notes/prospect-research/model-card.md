@@ -239,9 +239,8 @@ lacks is listed (the model set it to the training median). Players map to cards 
 `prospect-model.js` (gsis, then ESPN); only the 53 draftees with no linked college record get the K0
 draft-slot chance, labelled "Pick-only, no profile data". Frozen per
 player in `site/data/prospect-cut-model.js` (`m6`); final fit on every mature class 2008+, so historical
-cards are in-sample. K0 tables stay in the file for that fallback. The monitor (`m4_monitor.py`) scores the K0 hit line
-and the served per-player models, M6 and (on this branch) M6c, on each newly closed class, mapping players by
-gsis then ESPN id as the cards do; a kill-rule trip flags the position, labels its cards and asks Trevor.
+cards are in-sample. K0 tables stay in the file for that fallback. The monitor (`m4_monitor.py`) scores
+the probability each drafted card displayed, using its frozen M6 chance or the K0 fallback.
 
 Draftees with no linked college record (2026-11-25, `experiments/d2_nocfb_k0.py` and `.json`): K0 is
 fit only on linked draftees, so the frozen chance was scored on the unlinked ones, all closed classes
@@ -271,17 +270,20 @@ What is not shown, and why:
 Rule 6 (independent review): passed 2026-11-24, `experiments/review-m4-2026-11-24.md`; the reviewer
 reproduced `M4.json` results, the source hash and `M4-oof.csv` byte for byte. The round 5 review (FF 988ed06) FAILED on the QB and WR withdrawals, and round 7 (FF 7fcf9ab) FAILED the WR withdrawal as a judgment labelled a locked rule; the fixes above (QB restored, then WR restored with a reported regime warning) await re-review.
 
-Owner: ops. Monitor: `python notes/prospect-research/experiments/m4_monitor.py` compares served picks
-with fit-era picks (quartiles, round-1 share, picks outside the table) and reports per-class and pooled
-calibration on each newly closed class (first: the 2024 RB/WR class after the 2026 NFL season). It
-takes picks and labels from the full drafted population in the prospect DB, the same rows
-`m4_cut_model.py` scores, not from `prospect-model.js`, which drops draftees with no Sleeper id (46 of
-708 closed 2014+ hit-line rows in the 2026-11-24 build, 47 in the 2026-11-17 one, all misses, so it would inflate the observed hit rate); its self-check
-asserts that its closed rows match `M4-oof.csv` row for row. Kill
-condition, matching charter rule 5: on a position's pooled newly closed classes with at least 10 hits, observed hits outside the 95% interval of the summed forecast, or a calibration slope whose 95% class-bootstrap interval lies entirely outside 0.75-1.25 (a point slope outside the band alone does not trip it), flags that position: its cards are labelled
-and Trevor is asked. Only Trevor withholds a score; a refit still has to pass the charter rules. The two tests run at 95% each so a calibrated position trips about 10%
-of the time in all; the monitor's self-check asserts at most 10% false kills on simulated calibrated
-classes (1 x 30, 2 x 40, 5 x 60 players). The monitor exits 1 when the rule trips. A refit is a new version through the script, ledger, card and registry.
+Owner: ops. Run `python notes/prospect-research/experiments/m4_monitor.py` after each regular-season
+outcome refresh. The first new labels are the 2024 RB and WR classes once the 2026 season closes.
+The monitor joins displayed draft cards to prospect DB labels by Sleeper ID, position, class and pick.
+Score the archived forecast and card snapshots before replacing them. It resolves IDs through
+GSIS first, then ESPN. It includes the draft-slot fallback cards even
+when a player has no college profile. Separate draft-slot diagnostics retain the original linked
+research cohort and its `M4-oof.csv` population check.
+
+Charter rule 5 flags a position with at least 10 hits if observed hits fall outside the 95% interval
+of the summed forecasts or the 95% class-bootstrap interval for the slope lies wholly outside
+0.75 to 1.25. The slope interval is unavailable with fewer than three closed classes. Exit 1 flags
+a position for ops to label and escalate to Trevor. Exit 2 indicates that one or more mature cards
+could not be scored. Ops resolves those IDs or labels before judging the position. Only Trevor
+withholds a score. A refit needs a new version in the script, ledger, card and registry.
 
 Limits this cannot fix:
 - **No pre-draft number.** Until a population B model on this target passes the charter, college

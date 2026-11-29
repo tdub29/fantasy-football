@@ -107,3 +107,34 @@ Scope: the fixes for pipeline findings F1-F4 and L1-L5 (run at FF 17942e4, regis
 - The e66a5951 diff touches only those two items (1 file added, 1 registry line changed), so nothing else moved.
 
 With the FF code PASS at f85c176, the Gemini model fixes pass review.
+
+## Re-review 2026-11-28 (4): FF e984f08, harness agent/gemini-model-fixes 9a25e1be
+
+### Verdict: PASS
+
+Scope: the fixes for the second pipeline FAIL (wpmukb8k2: IDP_FLEX split still live, SAF dropped from DVP, plus S1-S8). I did not review the prospect commits in this range (f58e133, 68c2376, 8674a0a, 6c5856e). The e984f08 app.js hunks after line 13940 belong to them.
+
+- **IDP_FLEX split matches what ff5c82a replaced.** `git show ff5c82a^:site/js/app.js:1287-1289` has LB 0.55, DB 0.30, DL 0.15. ff5c82a changed these to 0.60/0.18/0.22. e984f08 `app.js:1299-1301` is back to 0.55/0.30/0.15, so the vorLevels, isStartable and surplus/shortage paths no longer carry the model split. `node --check` passes.
+- **SAF pooled as DB with no double counting.** Pooling only adds rows that were dropped before, so overlap is the only risk. I checked nflverse `stats_player_week` REG for 2023-2026:
+  - no (player_id, week) appears twice, in the DB group or anywhere else;
+  - each player-week carries one position code;
+  - SAF was 983 of 2,499 DB-group rows in 2026, and 0 in 2023.
+  - Games are still counted as distinct (team, week) pairs, so pooling changes the numerator only.
+  - The NO DB jump (30.43 to 45.30 ppg) is these previously missing safeties.
+  - `build_idp_advanced.py:55` and `build_idp_xstats.py` (IDP_POS, POS_GROUP_MAP, sub-role S) map SAF the same way.
+  - I reran `build_idp_dvp.py --cache` from the e984f08 source in an isolated folder. The self-check passed (including the new SAF and fumble-TD asserts), and every value in the rebuilt `idp-dvp.js` equals the committed file.
+- **No other model-derived constant is live.**
+  - The only numeric constant ff5c82a changed in app.js was the IDP_FLEX split.
+  - Every threshold PR #15 added to app.js is gone at e984f08: the 1.25, 1.6, 0.5, 0.6 and 0.7 tones, the 56.5% expected-lost rate, the 0.80% average and "YOY r=0.40". The ~0.73/1k ball-carrier rate left in the defender tip is an observed league average.
+  - The xstats readers left outside `build_idp_xstats.py` are `score_defense.py`, which keeps xstats out of the site file, and `build_all.py`, which only lists `idp-xstats.js`.
+  - `defense-projections.json` still holds xstats lines and `"default": "xstats"`, but it is not shipped. Its only other reader, `build_categories.py:36-41`, takes `blend` alone for QB/RB/WR/TE.
+  - `build_idp_xstats.py:716` now adds `fumble_recovery_tds`. It is a no-op until the historical CSVs carry that column, and the comment says so.
+- **Registry matches the code (9a25e1be).**
+  - Row 194 records the IDP_FLEX revert.
+  - Both `Gates passed: Gate 0..12` lines are labelled HISTORICAL and superseded by Status.
+  - The freeze line notes that the self-check now fails Dynasty Top-20 by 0.38 because of the f85c176 label fix alone.
+  - The fumble-fault card leakage line now reads NOT CLEAN for selection (M=3000 and p0 were chosen on 2020-2025).
+- **Minor, not blocking:**
+  - Row 194 says the revert landed in "the FF fix after `3e189fd`". Cite `e984f08`.
+  - The row 194 manifest hash `83d08269...` (pipeline S4) is still unlabeled and truncated. It is the hash of the CRLF working copy on local master. The committed blob's LF SHA-256 is `3f387a2736bd9674...`, and the content is identical. Replace it with the LF hash, labelled like its neighbours.
+  - Pipeline S2 is still open and predates these fixes: `idp-xstats.js` ytd*gp and `idp-advanced.js` pts disagree by more than 1 point for about 360 players. It is not a TD issue.

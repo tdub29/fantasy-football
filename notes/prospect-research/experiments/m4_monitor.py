@@ -1,7 +1,7 @@
-"""Monitor for the served prospect chances (registry m4-prospect-score, frozen K0 hit line).
+"""Monitor for the served prospect chances (registry m4-prospect-score).
 
-Reads the frozen table (site/data/prospect-cut-model.js) and the full drafted population from the
-prospect DB (bpm.prepare, the rows m4_cut_model.py scores), then reports, per position:
+Reads the frozen chances and drafted cards plus outcomes from the prospect DB. For each position
+it reports calibration of the displayed chances and these separate draft-slot diagnostics:
   inputs       served picks (drafted classes after the fit) against the fit-era picks in the same file:
                n, quartiles, round-1 share, and picks outside the table (above 262)
   calibration  per newly closed class (drafted after the fit, outcome window now closed): n, hits, mean
@@ -9,10 +9,10 @@ prospect DB (bpm.prepare, the rows m4_cut_model.py scores), then reports, per po
                of the summed forecast
 Kill rule (model card, charter rule 5): on the pooled newly closed classes of a position, with at least
 10 hits, observed hits outside the 95% interval of the summed forecast, or a calibration slope whose
-95% class-bootstrap interval lies entirely outside 0.75-1.25, flags that position: its cards are labelled
-and Trevor is asked. Only Trevor withholds a score.
+95% class-bootstrap interval lies entirely outside 0.75-1.25, flags that position for ops to review.
+Only Trevor withholds a score.
 A point slope outside the band alone does not: at n=30 it trips on about half of calibrated classes.
-Exit 1 when any position trips it, else 0.
+Exit 1 when a served position trips it, or 2 when a mature displayed player cannot be scored.
 
     python notes/prospect-research/experiments/m4_monitor.py            # report as JSON
     python notes/prospect-research/experiments/m4_monitor.py --self-check
@@ -20,6 +20,7 @@ Exit 1 when any position trips it, else 0.
 from __future__ import annotations
 
 import argparse
+from collections import defaultdict
 import json
 import pathlib
 import sys
@@ -67,10 +68,11 @@ def slope(y, p):
 
 
 def slope_interval(y, p, g, n=BOOT, seed=7):
-    """95% bootstrap interval of the slope, resampling whole draft classes (players when fewer than 3
-    classes). Resamples with an undefined slope are dropped."""
+    """Resample whole draft classes. With fewer than three, report only the point slope."""
     units = np.unique(g)
-    idx = [np.flatnonzero(g == u) for u in units] if len(units) >= 3 else [np.array([i]) for i in range(len(y))]
+    if len(units) < 3:
+        return None
+    idx = [np.flatnonzero(g == u) for u in units]
     rng = np.random.default_rng(seed)
     vals = []
     for _ in range(n):
@@ -100,23 +102,78 @@ def check(y, p, g=None):
 
 
 def population():
-    """The full drafted population m4_cut_model.py scores (bpm.prepare on the DB): every linked
-    QB/RB/WR/TE draftee 2008+, with or without a Sleeper id. prospect-model.js drops rows with no
-    Sleeper id, and those are almost all misses, so it cannot supply labels."""
+    """Get eligible draft picks and resolved labels, including picks without college data."""
     import warnings
     warnings.filterwarnings("ignore")
     sys.path.insert(0, str(ROOT / "projections"))
     import build_prospect_model as bpm
     bpm.SOURCE = "db"
-    _, _, _, t, _ = bpm.prepare(say=lambda *a: None)
-    return t[t.gsis_id.notna()]
+    _, _, _, t, _ = bpm.prepare(say=lambda *a: None, include_unlinked=True)
+    return t
+
+
+def served_report(cm, cards, t, gsis_map, espn_map, last_class):
+    """Join displayed cards to independent labels. Use the same odds as pmChance on main."""
+    outcomes = defaultdict(list)
+    fields = ["gsis_id", "espn_id", "pos", "draft_year", "pick", "hit", "best_rank"]
+    for row in t[fields].itertuples(index=False):
+        sid = gsis_map.get(str(row.gsis_id)) or espn_map.get(str(row.espn_id))
+        if sid is not None:
+            outcomes[sid, row.pos, row.draft_year, row.pick].append((row.hit, row.best_rank))
+
+    m6 = (cm.get("m6") or {}).get("players", {})
+    result = {}
+    for pos, cut in cm["cuts"].items():
+        key = f"{pos}{cut}"
+        hi = cm["fit"][key]["classes"][1]
+        y, p, classes, missing = [], [], [], []
+        counts = {"m6": 0, "k0": 0}
+        for sid, card in cards.items():
+            if card["p"] != pos or not card.get("pk") or not hi < card["y"] <= last_class[pos]:
+                continue
+            matches = outcomes.get((sid, pos, card["y"], card["pk"]), [])
+            if len(matches) != 1 or np.isnan(matches[0][0]):
+                missing.append(sid)
+                continue
+            m = m6.get(sid)
+            score = m[1] if m is not None else chance(cm["p"][key], card["pk"])
+            if not np.isfinite(score) or not 0 <= score <= 1:
+                missing.append(sid)
+                continue
+            counts["m6" if m is not None else "k0"] += 1
+            y.append(bool(matches[0][1] <= cut))
+            p.append(score)
+            classes.append(card["y"])
+        result[pos] = {
+            "status": "incomplete" if missing else "scored" if y else "no_closed_class",
+            "due": len(y) + len(missing),
+            "counts": counts,
+            "unscored_ids": sorted(missing),
+            "pooled": check(y, p, classes) if y and not missing else None,
+        }
+    return result
+
+
+def exit_status(report):
+    served = [position["served"] for position in report["positions"].values()]
+    if any(row["status"] == "incomplete" for row in served):
+        return 2
+    return int(any(row["pooled"] is not None and row["pooled"]["kill"] for row in served))
 
 
 def run(t=None):
+    if str(ROOT / "projections") not in sys.path:
+        sys.path.insert(0, str(ROOT / "projections"))
+    import build_prospect_model as bpm
+
     cm = load_js(ROOT / "site" / "data" / "prospect-cut-model.js")
+    cards = load_js(ROOT / "site" / "data" / "prospect-model.js")["nfl"]
     t = population() if t is None else t
+    served_checks = served_report(cm, cards, t, *bpm.sleeper_maps(), bpm.LAST_CLASS)
+    t = t[t.player_id.notna() & t.gsis_id.notna()]
     report = {"frozen_at_utc": cm["frozen_at_utc"], "frozen_sha256": cm["sha256"],
-              "population": "drafted, linked college career, from the prospect DB (same rows as m4_cut_model.py)",
+              "m6_frozen_at_utc": (cm.get("m6") or {}).get("frozen_at_utc"),
+              "population": "served cards; separate K0 diagnostics for the linked research cohort",
               "positions": {}}
     q = lambda a: [float(v) for v in np.percentile(a, [25, 50, 75])] if len(a) else None   # noqa: E731
     r1 = lambda a: round(float(np.mean(np.asarray(a) <= 32)), 3) if len(a) else None   # noqa: E731
@@ -140,7 +197,7 @@ def run(t=None):
         pr = np.array([chance(table, pk) for pk in closed.pick], float)
         g = closed.draft_year.to_numpy(int)
         report["positions"][pos] = {
-            "cut": cut, "fit_classes": [lo, hi],
+            "cut": cut, "fit_classes": [lo, hi], "served": served_checks[pos],
             "inputs": {"fit_era": {"n": len(fit_pk), "pick_q25_q50_q75": q(fit_pk), "r1_share": r1(fit_pk)},
                        "served": {"n": len(served), "pick_q25_q50_q75": q(served), "r1_share": r1(served),
                                   "outside_table": int((served > len(table)).sum())}},
@@ -164,9 +221,10 @@ def population_check():
     cm = load_js(ROOT / "site" / "data" / "prospect-cut-model.js")
     oof = pd.read_csv(pathlib.Path(__file__).with_name("M4-oof.csv"))
     t = population()
+    linked = t[t.player_id.notna() & t.gsis_id.notna()]
     for pos, cut in cm["cuts"].items():
         lo, hi = cm["fit"][f"{pos}{cut}"]["classes"]
-        mine = t[(t.pos == pos) & t.draft_year.between(lo, hi) & t.hit.notna()]
+        mine = linked[(linked.pos == pos) & linked.draft_year.between(lo, hi) & linked.hit.notna()]
         ref = oof[(oof.pos == pos) & (oof.cut == cut)]
         assert len(mine) == len(ref) == cm["fit"][f"{pos}{cut}"]["n"], (pos, len(mine), len(ref))
         assert sorted(mine.gsis_id) == sorted(ref.gsis_id), f"{pos}: monitor rows differ from M4-oof.csv"
@@ -206,4 +264,4 @@ if __name__ == "__main__":
         sys.exit(0)
     rep = run()
     print(json.dumps(rep, indent=1))
-    sys.exit(1 if any(isinstance(v["pooled"], dict) and v["pooled"]["kill"] for v in rep["positions"].values()) else 0)
+    sys.exit(exit_status(rep))
