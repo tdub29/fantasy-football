@@ -77,7 +77,7 @@ Forward log loss on M6-oof.csv's rows; win = share of draft-class bootstrap resa
 | WR24 (323 / 54) | 0.3510 / 0.3491 / 0.3617 | 0.3459 (73%, 0.86) | 0.3434 (78%, 0.89) | 0.3433 (83%, 0.85) | F3 |
 | TE12 (130 / 25) | 0.4035 / 0.3883 / 0.4039 | 0.4008 (99%, 0.80) | 0.4015 (99%, 0.80) | 0.4014 (82%, 0.79) | F1 |
 
-F1 at QB is an exact tie with K0 (0.3634; lambda drifts to 100), so it fails "lower". Every other F1/F2 passes;
+F1 at QB ties K0 to four decimals and is not lower, so it fails. Every other F1/F2 passes;
 F3 fails at QB (worse) and RB (slope 0.74). Served per the locked tie rule (lowest log loss): QB F2, RB F2, WR F3,
 TE F1. Versus M4 they win in QB 88%, RB 47%, WR 80%, TE 34% of resamples, so at RB and TE they do not beat M4.
 
@@ -88,7 +88,7 @@ Slices (log loss, n), K0 vs served candidate:
   0.431 (77).
 - WR: round 1 0.716 vs 0.686 (45), round 3 0.521 vs 0.465 (43), round 2 0.624 vs 0.649 (53, worse); 2020+ 0.323 vs
   0.321 (123).
-- TE: gains are small in every band; 2020+ 0.289 vs 0.281 (39). Forecast 24% vs 19% observed; beats the fold
+- TE: gains are small (round 1 0.753 vs 0.752, round 2 0.810 vs 0.800, round 3 0.578 vs 0.582 worse); 2020+ 0.289 vs 0.281 (39). Forecast 24% vs 19% observed; beats the fold
   base rate in 89.2% of resamples (bar 90%).
 
 Final fits (`m7_freeze.py`, lambda by inner leave-one-class-out on all mature classes): QB F2 0.3, RB F2 10,
