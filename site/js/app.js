@@ -4431,7 +4431,7 @@
             h('th', null, 'Owner'),
             ...(kickerOnly ? [
               sortHdr('weekly-sleeper', 'Sleeper pts', { right:true, title:'Sleeper weekly kicker projection.' }),
-              sortHdr('kicker-exp', 'K Ref', { right:true, title:`Wk ${currentWeek} market reference (<0.5 pts = tie)` }),
+              sortHdr('kicker-exp', 'K Proj', { right:true, title:`Wk ${currentWeek} kicker projection (<0.5 pts = tie)` }),
               sortHdr('kicker-floor', 'Floor', { right:true, title:'P20 outcome' }),
               sortHdr('kicker-ceil', 'Ceil', { right:true, title:'P90 outcome' }),
               sortHdr('kicker-pGe15', '15+', { right:true, title:'Chance of 15+ pts' }),
@@ -7689,7 +7689,7 @@
     function draw() {
       host.innerHTML = '';
       host.appendChild(kickerBoard(league) || h('div', {class:'empty'},
-        'Kicker reference unavailable for this week/scoring.'));
+        'Kicker projection unavailable for this week/scoring.'));
     }
     draw();
   }
