@@ -13944,35 +13944,41 @@
   const pmFitPick = (r) => r.y ? r.pk : undefined;
   const pmHit = (p) => (PM_CUTS[p] || [])[1];
   const PM_NO_PREDRAFT = 'No validated pre-draft model: chances and the prospect score appear once he is drafted.';
-  // Drafted players are scored by M6 (prospect-cut-model.js m6.players, frozen per player): draft slot plus
-  // production, athleticism/size, age and landing spot. Served at every position by owner decision
-  // (2026-11-28) whatever its score; PM_EVIDENCE states how it did on past classes (M6.json, forward folds).
-  // A drafted player with no linked college record falls back to the draft-slot curve, labelled.
+  // Drafted players are scored by M7 where it passed the locked promotion rule (ledger-m7.md; prospect-cut-model.js
+  // m7.players, frozen per player): draft-slot odds plus a ridge adjustment for the college profile (QB and RB:
+  // the talent score, weighted more from round 3 on; WR: production, age and recruiting inputs; TE: the talent
+  // score). M6 (m6.players) remains the fallback row; PM_EVIDENCE states how M7 did on past classes (M7.json,
+  // forward folds). A drafted player with no linked college record falls back to the draft-slot curve, labelled.
   const PM_EVIDENCE = {
-    QB: 'QB model check: on past draft classes these odds forecast worse than draft slot alone (error 0.399 vs 0.363) and ran overconfident (calibration slope 0.71). Landing spot hurt most.',
-    RB: 'RB model check: on past draft classes these odds forecast slightly worse than draft slot alone (error 0.472 vs 0.464); calibration slope 0.79. Production was the only family that helped.',
-    WR: 'WR model check: on past draft classes these odds forecast slightly worse than draft slot alone (error 0.362 vs 0.351); calibration slope 0.90. Age was the only family that did not hurt.',
-    TE: 'TE model check: on past draft classes these odds tied draft slot alone (error 0.404 vs 0.404) and ran overconfident (calibration slope 0.73). It beat the historical TE hit rate in only 87.2% of draft-class resamples, under the 90% bar. Athleticism and landing spot helped.',
+    QB: 'QB model check: on past draft classes these odds forecast slightly better than draft slot alone (error 0.361 vs 0.363), but in only 57% of draft-class resamples, so the edge is unproven: most of it came from 7 second-round passers, and the 2020+ classes went the other way. Calibration slope 0.90.',
+    RB: 'RB model check: on past draft classes these odds beat draft slot alone (error 0.455 vs 0.464) in 84% of draft-class resamples; calibration slope 0.88. Most of the gain came from round 3 on, where the college profile counts more.',
+    WR: 'WR model check: on past draft classes these odds beat draft slot alone (error 0.343 vs 0.351) in 83% of draft-class resamples; calibration slope 0.85.',
+    TE: 'TE model check: on past draft classes these odds beat draft slot alone narrowly (error 0.401 vs 0.404) in 99% of draft-class resamples; calibration slope 0.80. Both ran high for tight ends (24% forecast vs 19% hit), and they beat the historical TE hit rate in only 89% of resamples, under the 90% bar.',
   };
-  const PM_FAM = { capital:'draft slot', production:'production', athleticism:'athleticism/size', age:'age', landing:'landing spot' };
+  const PM_FAM = { capital:'draft slot', profile:'college profile', production:'production', athleticism:'athleticism/size',
+    age:'age', recruiting:'recruiting', conference:'conference', landing:'landing spot' };
   const PM_FEAT = { aya_final:'final-year passing efficiency', comp_final:'completion %', rush_ypg_best:'rushing yards',
     starts:'starts', scrim_ypg:'scrimmage yards', ryptpa_final:'yards per team pass', ryptpa_best:'yards per team pass',
     ryptpa_career:'yards per team pass', dom_best:'dominator', breakout_age:'breakout age', weight:'weight',
     speed_score:'speed score (no forty)', draft_age:'draft age', tm_pass_att_prev:'team pass volume',
-    tm_pos_ppr_prev:'team points at his position' };
-  const pmM6 = (r) => r && r.y && r.id ? (((window.PROSPECT_CUT_MODEL || {}).m6 || {}).players || {})[r.id] : null;
-  // The chance a card or table shows: M6 when he has a frozen M6 row, else the draft-slot curve.
+    tm_pos_ppr_prev:'team points at his position', stars:'recruiting stars', power:'conference', early:'early declare' };
+  const pmM6 = (r) => {
+    if (!(r && r.y && r.id)) return null;
+    const cm = window.PROSPECT_CUT_MODEL || {};
+    return ((cm.m7 || {}).players || {})[r.id] || ((cm.m6 || {}).players || {})[r.id] || null;
+  };
+  // The chance a card or table shows: his frozen M7 (else M6) row, else the draft-slot curve.
   const pmChance = (r) => { const m = pmM6(r); return m ? m[1] : pmTopChance(r.p, pmHit(r.p), pmFitPick(r)); };
   function pmWhy(r) {
     const m = pmM6(r);
     if (!m) return r.y && pmChance(r) != null ? 'Pick-only, no profile data.' : null;
     // Additive: the parts (Shapley split of log-odds contributions) sum to his chance minus a typical draftee's.
     const fmt = (v) => `${v >= 0 ? '+' : ''}${v.toFixed(1)}`;
-    const parts = ['capital', 'production', 'athleticism', 'age', 'landing'].filter(f => m[2][f] != null)
+    const parts = Object.keys(PM_FAM).filter(f => m[2][f] != null)
       .map(f => `${PM_FAM[f]} ${fmt(m[2][f])}`);
     const miss = [...new Set(m[3].map(c => PM_FEAT[c] || c))];
     return `Why: a typical draftee is ${(100 * m[4]).toFixed(1)}%; ${parts.join(', ')} pts; total ${(100 * m[1]).toFixed(1)}%.`
-      + (miss.length ? ` No data, set to the training median: ${miss.join(', ')}.` : '');
+      + (miss.length ? ` No data, filled in by the model: ${miss.join(', ')}.` : '');
   }
   const pmWindow = (p) => ((window.PROSPECT_MODEL.pos[p] || {}).target || '').replace(/^.* in NFL years /, '');
   // Draft classes in the score's reference pool (the drafted rows in prospect-model.js).
@@ -14364,12 +14370,12 @@
     main.appendChild(pageHeader({
       eyebrow:'PROSPECT MODEL',
       title: hist ? 'Prospects' : 'College prospects',
-      sub: 'Drafted players: 0-100 prospect score & early-career hit odds from draft slot, production, athleticism, age and landing spot. College players: profile only.',
+      sub: 'Drafted players: 0-100 prospect score & early-career hit odds from draft slot and the college profile (production, size/speed, age, recruiting, conference). College players: profile only.',
     }));
     main.appendChild(h('details', { class:'source-note' }, h('summary', null, 'How the score works'),
       h('ul', { class:'source-note-list' }, ...[
         `Percentile of hit-line odds vs drafted peers, ${pmPoolYears()} classes (QB/TE: top-12 yrs 1-4; RB/WR: top-24 yrs 1-3, 8+ G).`,
-        'Hit odds combine draft slot, college production, athleticism/size, age and landing spot; each card shows how much each added. Players with no college record use draft slot only.',
+        'Hit odds start from draft slot and adjust for the college profile (production, size/speed, age, recruiting, conference); each card shows how much each part added. Players with no college record use draft slot only.',
         'Top-6 QB/TE and top-12 RB/WR odds are not shown: that cutoff is not one the model was validated on, and at QB and WR its odds were miscalibrated on past classes.',
         PM_NO_PREDRAFT,
         'On past draft classes these odds did not beat draft slot alone at any position; each card shows its position\'s check.',

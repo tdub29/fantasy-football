@@ -121,13 +121,13 @@ def served_report(cm, cards, t, gsis_map, espn_map, last_class):
         if sid is not None:
             outcomes[sid, row.pos, row.draft_year, row.pick].append((row.hit, row.best_rank))
 
-    m6 = (cm.get("m6") or {}).get("players", {})
+    m6 = {**(cm.get("m6") or {}).get("players", {}), **(cm.get("m7") or {}).get("players", {})}   # M7 wins, as pmM6
     result = {}
     for pos, cut in cm["cuts"].items():
         key = f"{pos}{cut}"
         hi = cm["fit"][key]["classes"][1]
         y, p, classes, missing = [], [], [], []
-        counts = {"m6": 0, "k0": 0}
+        counts = {"model": 0, "k0": 0}   # model = his frozen M7 (else M6) row
         for sid, card in cards.items():
             if card["p"] != pos or not card.get("pk") or not hi < card["y"] <= last_class[pos]:
                 continue
@@ -140,7 +140,7 @@ def served_report(cm, cards, t, gsis_map, espn_map, last_class):
             if not np.isfinite(score) or not 0 <= score <= 1:
                 missing.append(sid)
                 continue
-            counts["m6" if m is not None else "k0"] += 1
+            counts["model" if m is not None else "k0"] += 1
             y.append(bool(matches[0][1] <= cut))
             p.append(score)
             classes.append(card["y"])
@@ -173,6 +173,7 @@ def run(t=None):
     t = t[t.player_id.notna() & t.gsis_id.notna()]
     report = {"frozen_at_utc": cm["frozen_at_utc"], "frozen_sha256": cm["sha256"],
               "m6_frozen_at_utc": (cm.get("m6") or {}).get("frozen_at_utc"),
+              "m7_frozen_at_utc": (cm.get("m7") or {}).get("frozen_at_utc"),
               "population": "served cards; separate K0 diagnostics for the linked research cohort",
               "positions": {}}
     q = lambda a: [float(v) for v in np.percentile(a, [25, 50, 75])] if len(a) else None   # noqa: E731

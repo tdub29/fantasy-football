@@ -255,6 +255,32 @@ in 2013-2019 and 2020+ at every position except TE 2013-2019 (0.446 vs 0.452, n 
 the cause (fold medians move about 2-4 points). Fixes are tested as research (`experiments/ledger-m7.md` on
 branch `agent/m6d`); M6 stays served.
 
+## M7: K0 offset plus college-profile adjustment (branch `agent/m6d`, pending review; 2026-11-28)
+
+Diagnosis and fixes in `experiments/ledger-m7.md` (fixes locked in commit 046560d before scoring). Each
+candidate keeps draft slot as a fixed K0 log-odds offset and adds a ridge adjustment, lambda by inner
+leave-one-class-out on training classes only: F1 = M4's talent score; F2 = F1 plus talent score x round 3 on;
+F3 = the talent model's own inputs with missing indicators. Locked promotion rule per position: log loss below
+K0 and calibration slope 0.75-1.25; lowest log loss served. Forward folds, M6-oof.csv rows (`M7.json`,
+`M7-oof.csv`):
+
+| Hit line | Served | Log loss K0 / served | Beats K0 | Slope | Profile inputs |
+|---|---|---|---|---|---|
+| QB12 | F2 | 0.3634 / 0.3610 | 57% | 0.90 | rush_ypg_best, comp_final, draft_age, power (one talent score) |
+| RB24 | F2 | 0.4640 / 0.4547 | 84% | 0.88 | ryptpa_final, scrim_ypg, weight, speed_score, stars (one talent score) |
+| WR24 | F3 | 0.3510 / 0.3433 | 83% | 0.85 | ryptpa_career, early, stars (separately) |
+| TE12 | F1 | 0.4035 / 0.4008 | 99% | 0.80 | ryptpa_best, speed_score, power (one talent score) |
+
+QB's edge is fragile (57% of resamples, most of it from 7 second-round passers, worse on 2020+ classes); TE
+forecasts run high (24% vs 19% observed) and beat the fold base rate in 89.2% of resamples, under the 90% bar.
+At RB and TE the served model does not beat M4 (47% and 34% of resamples). Landing spot is not used by any
+served M7 model. Cards state each position's check; the breakdown is additive (exact Shapley over draft slot
+and the profile terms, grouped by family for WR), asserted per player in `experiments/m7_freeze.py`, which also
+asserts its chances equal the scoring code path. Frozen as `m7` in `site/data/prospect-cut-model.js` (905
+drafted players 2014+; final fit on every mature class 2008+, so historical cards are in-sample); `m6` stays
+as the fallback row. The monitor scores the chance each card shows (M7, else M6, else K0). No untouched
+confirmation window has been scored.
+
 Draftees with no linked college record (2026-11-25, `experiments/d2_nocfb_k0.py` and `.json`): K0 is
 fit only on linked draftees, so the frozen chance was scored on the unlinked ones, all closed classes
 2008+. Pooled QB, RB and WR: 6 hits against 9.2 expected, n 80 (QB 1 vs 2.3, n 12; RB 3 vs 3.2, n 23;
