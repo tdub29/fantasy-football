@@ -10,7 +10,7 @@ Spec locked in ledger-m6.md (M6c section) before scoring. One run, no iteration.
 Families and hit lines as M6b. Scored against K0, M4 (M4-oof.csv), M6 and M6b (refit) on identical rows,
 with ablation (drop one family and its indicator; lambda re-chosen the same way).
 
-    python notes/prospect-research/experiments/m6c_offset_ridge.py            # writes M6c.json
+    python notes/prospect-research/experiments/m6c_offset_ridge.py            # writes M6c.json and M6c-oof.csv
     python notes/prospect-research/experiments/m6c_offset_ridge.py --freeze-only   # served table from M6c.json, no rescoring
 """
 from __future__ import annotations
@@ -110,7 +110,7 @@ def run(say=print):
     con = bpm._CON
     t = m6b.landing_b(m6b.combine(m6.landing(t, con), con), con)
     oof = pd.read_csv(EXP / "M4-oof.csv")
-    res = {}
+    res, frames = {}, []
     for pos in bpm.POS:
         win, cut = bpm.TARGET[pos][1], bpm.TARGET[pos][0]
         tp = m6.population(t, pos)
@@ -144,6 +144,8 @@ def run(say=print):
         sl = r["vs_K0"]["cand"]["slope"]
         r["serve"] = bool(ll["M6c"] <= ll["M6"] + 0.001 and 0.75 <= sl <= 1.25)   # locked rule
         res[f"{pos}{cut}"] = r
+        frames.append(m6.oof_frame(tp, ref, cut, k, {"K0": K0, "BASE": BASE, "M4": M4, "M6": m(p["M6"]),
+                                                     "M6b": m(p["M6b"]), "M6c": C}))
         a = r["ablation"]
         say(f"{pos}{cut} n={r['n']} " + " ".join(f"{kk} {v:.4f}" for kk, v in ll.items())
             + f" slope {sl:.2f} beatsK0 {r['vs_K0']['boot']['p']:.0%} beatsM6 {r['vs_M6']['boot']['p']:.0%} "
@@ -157,6 +159,7 @@ def run(say=print):
            "spec": {"offset": "K0 logit", "lambdas": LAMBDAS, "missing": "0 + per-family indicator",
                     "serve_rule": "M6c log loss <= M6 + 0.001 and slope in 0.75-1.25, per position"}, "results": res}
     (EXP / "M6c.json").write_text(json.dumps(rec, indent=1, default=float), encoding="utf-8")
+    m6.write_oof("M6c", frames, rec, lambda r: r["logloss"])
     return t, rec
 
 

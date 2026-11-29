@@ -20,7 +20,7 @@ as M6 (C 0.1 logistic, K0 capital spline, production and age families unchanged)
                the draft season. Contract coverage as for vac_share; missing when it is unknown.
 K0, BASE and M4 come from M4-oof.csv; M6 is refit here on the same folds.
 
-    python notes/prospect-research/experiments/m6b_landing_athleticism.py   # writes M6b.json
+    python notes/prospect-research/experiments/m6b_landing_athleticism.py   # writes M6b.json and M6b-oof.csv
 """
 from __future__ import annotations
 
@@ -179,7 +179,7 @@ def run(say=print):
     con = bpm._CON
     t = landing_b(combine(m6.landing(t, con), con), con)
     oof = pd.read_csv(EXP / "M4-oof.csv")
-    res = {}
+    res, frames = {}, []
     for pos in bpm.POS:
         win, cut = bpm.TARGET[pos][1], bpm.TARGET[pos][0]
         tp = m6.population(t, pos)
@@ -211,6 +211,7 @@ def run(say=print):
              "vs_M4": pe.score(tp, M4, B, "fwd"), "vs_M6": pe.score(tp, M6, B, "fwd"),
              "ablation": {kk: bpm.ll(y[k], m(v)[k]) for kk, v in p.items() if kk.startswith("M6b")}}
         res[f"{pos}{cut}"] = r
+        frames.append(m6.oof_frame(tp, ref, cut, k, {"K0": K0, "BASE": BASE, "M4": M4, "M6": M6, "M6b": B}))
         a = r["ablation"]
         say(f"{pos}{cut} n={r['n']} K0 {bpm.ll(y[k], K0[k]):.4f} M4 {bpm.ll(y[k], M4[k]):.4f} M6 {bpm.ll(y[k], M6[k]):.4f} "
             f"M6b {a['M6b']:.4f} slope {r['vs_K0']['cand']['slope']:.2f} beatsK0 {r['vs_K0']['boot']['p']:.0%} "
@@ -222,6 +223,8 @@ def run(say=print):
            "script_sha256": hashlib.sha256(pathlib.Path(__file__).read_bytes().replace(bytes([13, 10]), bytes([10]))).hexdigest(),
            "spec": {"C": pe.C, "metrics": METRICS, "volume": VOL, "tuning": "none"}, "results": res}
     (EXP / "M6b.json").write_text(json.dumps(rec, indent=1, default=float), encoding="utf-8")
+    m6.write_oof("M6b", frames, rec, lambda r: {"K0": r["vs_K0"]["base"]["logloss"], "M6b": r["vs_K0"]["cand"]["logloss"],
+                                                "M4": r["vs_M4"]["base"]["logloss"], "M6": r["vs_M6"]["base"]["logloss"]})
 
 
 if __name__ == "__main__":

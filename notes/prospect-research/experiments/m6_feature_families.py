@@ -13,6 +13,7 @@ Spec fixed before any score was read (ledger-m6.md, 2026-11-28); nothing is tune
                  the draft; the team is known at T, the moment after the pick)
 Folds, rows, bootstrap and calibration come from prospect_experiments.py; K0, BASE and M4 are read
 from M4-oof.csv on identical rows (hit line only). Ablation: M6 refit without each family.
+Row-level held-out predictions (K0, BASE, M4, M6 on the scored rows) go to M6-oof.csv, checked against M6.json.
 
     python notes/prospect-research/experiments/m6_feature_families.py            # M6.json
     python notes/prospect-research/experiments/m6_feature_families.py --freeze   # + per-player served table
@@ -64,6 +65,31 @@ def families(tp, pos):
     return out
 
 
+def oof_frame(tp, ref, cut, k, preds):
+    """Row-level held-out predictions on the scored rows; fold = the forward test class."""
+    g = tp.draft_year.to_numpy(int)
+    d = pd.DataFrame({"pos": tp.pos.to_numpy(), "cut": cut, "class": g, "fold": g, "gsis_id": tp.gsis_id.to_numpy(),
+                      "name": ref.name.to_numpy(), "pick": tp.pick.to_numpy(int), "y": tp.hit.to_numpy(float)})
+    for m, v in preds.items():
+        d[f"p_{m}"] = v
+    return d[k]
+
+
+def write_oof(rid, frames, rec, lls):
+    """Write <rid>-oof.csv, read it back and assert each model's log loss equals the JSON value.
+    lls(result) -> {model: log loss as recorded in the JSON}."""
+    path = EXP / f"{rid}-oof.csv"
+    pd.concat(frames).to_csv(path, index=False, float_format="%.17g", lineterminator=chr(10))
+    back = pd.read_csv(path)
+    for key, r in rec["results"].items():
+        d = back[back.pos == key[:2]]
+        assert len(d) == r["n"], f"{rid} {key}: CSV rows {len(d)} != JSON n {r['n']}"
+        for m, v in lls(r).items():
+            got = bpm.ll(d.y.to_numpy(float), d[f"p_{m}"].to_numpy(float))
+            assert abs(got - v) < 1e-12, f"{rid} {key} {m}: CSV log loss {got} != JSON {v}"
+    return path
+
+
 def predictor(tp, y, cols, win):
     g = tp.draft_year.to_numpy(int)
     X = tp[cols + ["log_pick"]].to_numpy(float)
@@ -88,7 +114,7 @@ def run(freeze=False, say=print):
     _, _, _, t, _ = bpm.prepare(say=lambda *a: None)
     t = landing(t, bpm._CON)
     oof = pd.read_csv(EXP / "M4-oof.csv")
-    res, fams_all = {}, {}
+    res, fams_all, frames = {}, {}, []
     for pos in bpm.POS:
         win, cut = bpm.TARGET[pos][1], bpm.TARGET[pos][0]
         tp = population(t, pos)
@@ -112,6 +138,7 @@ def run(freeze=False, say=print):
              "vs_M4": pe.score(tp, M4, M6, "fwd"),
              "ablation": {kk: bpm.ll(y[k], m(v)[k]) for kk, v in p.items()}}
         res[f"{pos}{cut}"] = r
+        frames.append(oof_frame(tp, ref, cut, k, {"K0": K0, "BASE": BASE, "M4": M4, "M6": M6}))
         say(f"{pos}{cut} n={r['n']} K0 {r['vs_K0']['base']['logloss']:.4f} M4 {r['vs_M4']['base']['logloss']:.4f} "
             f"M6 {r['vs_K0']['cand']['logloss']:.4f} slope {r['vs_K0']['cand']['slope']:.2f} "
             f"beatsK0 {r['vs_K0']['boot']['p']:.0%} beatsBASE {r['vs_BASE']['boot']['p']:.0%} | "
@@ -123,6 +150,8 @@ def run(freeze=False, say=print):
            "spec": {"C": pe.C, "capital": "K0 spline in log pick", "families": FAMILIES, "min_cover": MIN_COVER,
                     "tuning": "none"}, "results": res}
     (EXP / "M6.json").write_text(json.dumps(rec, indent=1, default=float), encoding="utf-8")
+    write_oof("M6", frames, rec, lambda r: {"K0": r["vs_K0"]["base"]["logloss"], "M6": r["vs_K0"]["cand"]["logloss"],
+                                            "BASE": r["vs_BASE"]["base"]["logloss"], "M4": r["vs_M4"]["base"]["logloss"]})
     if freeze:
         write_freeze(t, fams_all, rec)
     return rec

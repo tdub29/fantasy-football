@@ -1,10 +1,10 @@
 {
  "id": "M6",
- "created_at_utc": "2026-11-28T22:55:07+00:00",
- "git_head": "e984f0800c71fec680783329573792997bc36f4d",
+ "created_at_utc": "2026-11-29T05:17:14+00:00",
+ "git_head": "d039aa40f3c8216cc454f141699296c5ae1b5d12",
  "charter": "notes/prospect-research/validation-charter-v2.md",
  "sources_sha256": "577774dcb35dff785a442df44666f58686b3495c35c1d2b26bb784cd7834ddc1",
- "script_sha256": "b9aa96b0fd855c47d439509256569be926849d780f05680238922f999348bb9a",
+ "script_sha256": "a0cfc63704fff03e6c2c6d457ac959cafe03de8ca19345cbb421e8b0a2304814",
  "spec": {
   "C": 0.1,
   "capital": "K0 spline in log pick",
