@@ -604,27 +604,27 @@ Each class is scored by a fit on the classes whose outcome window had closed by 
 | Pos | Target | n / hits | Model | AUC | Brier | Log loss | r vs best PPG |
 |---|---|---|---|---|---|---|---|
 | QB | top-12, yrs 1-4 | 30 / 8 | draft only, spline (baseline) | 0.824 | 0.1384 | 0.4582 | 0.64 |
-| QB | top-12, yrs 1-4 | 30 / 8 | talent (no capital) | 0.795 | 0.1632 | 0.4943 | 0.59 |
-| QB | top-12, yrs 1-4 | 30 / 8 | talent + capital | 0.841 | 0.1364 | 0.4430 | 0.67 |
-| QB | top-12, yrs 1-4 | 30 / 8 | monotone LightGBM (challenger) | 0.920 | 0.1127 | 0.3491 | 0.75 |
+| QB | top-12, yrs 1-4 | 30 / 8 | talent (no capital) | 0.767 | 0.1681 | 0.5022 | 0.62 |
+| QB | top-12, yrs 1-4 | 30 / 8 | talent + capital | 0.830 | 0.1406 | 0.4571 | 0.66 |
+| QB | top-12, yrs 1-4 | 30 / 8 | monotone LightGBM (challenger) | 0.889 | 0.1164 | 0.3626 | 0.74 |
 | QB | top-12, yrs 1-4 | 30 / 8 | draft only, linear (old baseline) | 0.824 | 0.1388 | 0.4384 | 0.65 |
 | QB | | | base rate, walk-forward (no model) | 0.500 | 0.2056 | 0.6117 | |
 | RB | top-24, yrs 1-3 | 77 / 20 | draft only, spline (baseline) | 0.801 | 0.1354 | 0.4316 | 0.66 |
-| RB | top-24, yrs 1-3 | 77 / 20 | talent (no capital) | 0.739 | 0.1623 | 0.4935 | 0.58 |
-| RB | top-24, yrs 1-3 | 77 / 20 | talent + capital | 0.816 | 0.1365 | 0.4331 | 0.69 |
-| RB | top-24, yrs 1-3 | 77 / 20 | monotone LightGBM (challenger) | 0.814 | 0.1477 | 0.4541 | 0.68 |
+| RB | top-24, yrs 1-3 | 77 / 20 | talent (no capital) | 0.732 | 0.1628 | 0.4952 | 0.58 |
+| RB | top-24, yrs 1-3 | 77 / 20 | talent + capital | 0.813 | 0.1369 | 0.4343 | 0.69 |
+| RB | top-24, yrs 1-3 | 77 / 20 | monotone LightGBM (challenger) | 0.819 | 0.1462 | 0.4513 | 0.69 |
 | RB | top-24, yrs 1-3 | 77 / 20 | draft only, linear (old baseline) | 0.799 | 0.1347 | 0.4294 | 0.66 |
 | RB | | | base rate, walk-forward (no model) | 0.500 | 0.1937 | 0.5763 | |
 | WR | top-24, yrs 1-3 | 123 / 22 | draft only, spline (baseline) | 0.882 | 0.0996 | 0.3227 | 0.63 |
-| WR | top-24, yrs 1-3 | 123 / 22 | talent (no capital) | 0.745 | 0.1321 | 0.4206 | 0.43 |
-| WR | top-24, yrs 1-3 | 123 / 22 | talent + capital | 0.856 | 0.1064 | 0.3396 | 0.63 |
-| WR | top-24, yrs 1-3 | 123 / 22 | monotone LightGBM (challenger) | 0.836 | 0.1191 | 0.3762 | 0.56 |
+| WR | top-24, yrs 1-3 | 123 / 22 | talent (no capital) | 0.745 | 0.1317 | 0.4196 | 0.44 |
+| WR | top-24, yrs 1-3 | 123 / 22 | talent + capital | 0.856 | 0.1062 | 0.3392 | 0.63 |
+| WR | top-24, yrs 1-3 | 123 / 22 | monotone LightGBM (challenger) | 0.835 | 0.1196 | 0.3765 | 0.57 |
 | WR | top-24, yrs 1-3 | 123 / 22 | draft only, linear (old baseline) | 0.882 | 0.0961 | 0.3198 | 0.65 |
 | WR | | | base rate, walk-forward (no model) | 0.500 | 0.1475 | 0.4720 | |
 | TE | top-12, yrs 1-4 | 39 / 6 | draft only, spline (baseline) | 0.904 | 0.0820 | 0.2895 | 0.54 |
-| TE | top-12, yrs 1-4 | 39 / 6 | talent (no capital) | 0.793 | 0.1090 | 0.3676 | 0.64 |
-| TE | top-12, yrs 1-4 | 39 / 6 | talent + capital | 0.904 | 0.0790 | 0.2813 | 0.63 |
-| TE | top-12, yrs 1-4 | 39 / 6 | monotone LightGBM (challenger) | 0.884 | 0.0914 | 0.3007 | 0.58 |
+| TE | top-12, yrs 1-4 | 39 / 6 | talent (no capital) | 0.798 | 0.1064 | 0.3591 | 0.60 |
+| TE | top-12, yrs 1-4 | 39 / 6 | talent + capital | 0.914 | 0.0781 | 0.2786 | 0.62 |
+| TE | top-12, yrs 1-4 | 39 / 6 | monotone LightGBM (challenger) | 0.894 | 0.0921 | 0.3009 | 0.57 |
 | TE | top-12, yrs 1-4 | 39 / 6 | draft only, linear (old baseline) | 0.899 | 0.0807 | 0.2869 | 0.52 |
 | TE | | | base rate, walk-forward (no model) | 0.500 | 0.1323 | 0.4362 | |
 
@@ -633,27 +633,27 @@ Each class is scored by a fit on the classes whose outcome window had closed by 
 | Pos | Target | n / hits | Model | AUC | Brier | Log loss | r vs best PPG |
 |---|---|---|---|---|---|---|---|
 | QB | top-12, yrs 1-4 | 128 / 24 | draft only, spline (baseline) | 0.828 | 0.1174 | 0.3745 | 0.73 |
-| QB | top-12, yrs 1-4 | 128 / 24 | talent (no capital) | 0.657 | 0.1436 | 0.4580 | 0.41 |
-| QB | top-12, yrs 1-4 | 128 / 24 | talent + capital | 0.814 | 0.1238 | 0.3916 | 0.71 |
-| QB | top-12, yrs 1-4 | 128 / 24 | monotone LightGBM (challenger) | 0.803 | 0.1258 | 0.4077 | 0.68 |
+| QB | top-12, yrs 1-4 | 128 / 24 | talent (no capital) | 0.641 | 0.1472 | 0.4672 | 0.36 |
+| QB | top-12, yrs 1-4 | 128 / 24 | talent + capital | 0.804 | 0.1230 | 0.3913 | 0.71 |
+| QB | top-12, yrs 1-4 | 128 / 24 | monotone LightGBM (challenger) | 0.801 | 0.1249 | 0.4080 | 0.68 |
 | QB | top-12, yrs 1-4 | 128 / 24 | draft only, linear (old baseline) | 0.823 | 0.1182 | 0.3799 | 0.72 |
 | QB | | | base rate (no model) | 0.500 | 0.1523 | 0.4826 | |
 | RB | top-24, yrs 1-3 | 242 / 70 | draft only, spline (baseline) | 0.823 | 0.1393 | 0.4400 | 0.65 |
-| RB | top-24, yrs 1-3 | 242 / 70 | talent (no capital) | 0.777 | 0.1625 | 0.4921 | 0.52 |
-| RB | top-24, yrs 1-3 | 242 / 70 | talent + capital | 0.841 | 0.1336 | 0.4215 | 0.67 |
-| RB | top-24, yrs 1-3 | 242 / 70 | monotone LightGBM (challenger) | 0.826 | 0.1355 | 0.4407 | 0.63 |
+| RB | top-24, yrs 1-3 | 242 / 70 | talent (no capital) | 0.788 | 0.1590 | 0.4842 | 0.53 |
+| RB | top-24, yrs 1-3 | 242 / 70 | talent + capital | 0.842 | 0.1329 | 0.4194 | 0.67 |
+| RB | top-24, yrs 1-3 | 242 / 70 | monotone LightGBM (challenger) | 0.821 | 0.1361 | 0.4442 | 0.63 |
 | RB | top-24, yrs 1-3 | 242 / 70 | draft only, linear (old baseline) | 0.825 | 0.1395 | 0.4391 | 0.65 |
 | RB | | | base rate (no model) | 0.500 | 0.2056 | 0.6015 | |
 | WR | top-24, yrs 1-3 | 339 / 52 | draft only, spline (baseline) | 0.803 | 0.1140 | 0.3586 | 0.56 |
-| WR | top-24, yrs 1-3 | 339 / 52 | talent (no capital) | 0.778 | 0.1085 | 0.3584 | 0.45 |
-| WR | top-24, yrs 1-3 | 339 / 52 | talent + capital | 0.830 | 0.1044 | 0.3321 | 0.59 |
-| WR | top-24, yrs 1-3 | 339 / 52 | monotone LightGBM (challenger) | 0.836 | 0.1035 | 0.3320 | 0.60 |
+| WR | top-24, yrs 1-3 | 339 / 52 | talent (no capital) | 0.779 | 0.1085 | 0.3581 | 0.45 |
+| WR | top-24, yrs 1-3 | 339 / 52 | talent + capital | 0.830 | 0.1044 | 0.3319 | 0.59 |
+| WR | top-24, yrs 1-3 | 339 / 52 | monotone LightGBM (challenger) | 0.837 | 0.1036 | 0.3323 | 0.60 |
 | WR | top-24, yrs 1-3 | 339 / 52 | draft only, linear (old baseline) | 0.806 | 0.1176 | 0.3721 | 0.55 |
 | WR | | | base rate (no model) | 0.500 | 0.1299 | 0.4285 | |
 | TE | top-12, yrs 1-4 | 164 / 35 | draft only, spline (baseline) | 0.789 | 0.1362 | 0.4297 | 0.60 |
-| TE | top-12, yrs 1-4 | 164 / 35 | talent (no capital) | 0.728 | 0.1547 | 0.4750 | 0.35 |
-| TE | top-12, yrs 1-4 | 164 / 35 | talent + capital | 0.791 | 0.1362 | 0.4288 | 0.59 |
-| TE | top-12, yrs 1-4 | 164 / 35 | monotone LightGBM (challenger) | 0.769 | 0.1389 | 0.4498 | 0.54 |
+| TE | top-12, yrs 1-4 | 164 / 35 | talent (no capital) | 0.744 | 0.1516 | 0.4677 | 0.38 |
+| TE | top-12, yrs 1-4 | 164 / 35 | talent + capital | 0.795 | 0.1346 | 0.4256 | 0.60 |
+| TE | top-12, yrs 1-4 | 164 / 35 | monotone LightGBM (challenger) | 0.771 | 0.1356 | 0.4446 | 0.54 |
 | TE | top-12, yrs 1-4 | 164 / 35 | draft only, linear (old baseline) | 0.791 | 0.1357 | 0.4329 | 0.58 |
 | TE | | | base rate (no model) | 0.500 | 0.1679 | 0.5184 | |
 
@@ -663,42 +663,42 @@ Train only on classes whose whole outcome window had been played by the held-out
 
 | Pos | n | draft only, spline | talent + capital | LightGBM | draft only, linear | draft AUC | full AUC | Shipped hit model |
 |---|---|---|---|---|---|---|---|---|
-| QB | 75 | 0.3255 | 0.3363 | 0.3463 | 0.3281 | 0.857 | 0.860 | **draft only** |
-| RB | 146 | 0.4810 | 0.4658 | 0.4613 | 0.4796 | 0.797 | 0.814 | **draft only** |
-| WR | 200 | 0.3684 | 0.3465 | 0.3463 | 0.3806 | 0.811 | 0.820 | **draft only** |
-| TE | 91 | 0.4524 | 0.4521 | 0.4609 | 0.4572 | 0.811 | 0.816 | **draft only** |
+| QB | 75 | 0.3255 | 0.3331 | 0.3465 | 0.3281 | 0.857 | 0.856 | **draft only** |
+| RB | 146 | 0.4810 | 0.4648 | 0.4520 | 0.4796 | 0.797 | 0.816 | **draft only** |
+| WR | 200 | 0.3684 | 0.3466 | 0.3437 | 0.3806 | 0.811 | 0.821 | **draft only** |
+| TE | 91 | 0.4524 | 0.4446 | 0.4657 | 0.4572 | 0.811 | 0.821 | **draft only** |
 
 Log loss columns. Ship rule: a model replaces the spline draft-only baseline only if it has lower log loss in ALL THREE runs (development leave-one-class-out, embargoed forward, holdout) AND wins in at least 80% of draft-class bootstrap resamples of the development leave-one-class-out predictions.
 
 ### Verdict per position
 
-- **QB**: talent + capital vs the spline baseline, log loss gain +0.0152 on the holdout (AUC 0.824 to 0.841), -0.0171 development leave-one-class-out, -0.0108 embargoed forward. Class bootstrap: positive in 12% of resamples (90% interval -0.0427 to +0.0058). Fails: development, forward, bootstrap under 80%. The hit probability ships from the draft-only model; the talent score still shows, as a profile, not a forecast.
-  - LightGBM challenger: 0.3491 holdout, 0.4077 development, 0.3463 forward (not promoted).
-- **RB**: talent + capital vs the spline baseline, log loss gain -0.0014 on the holdout (AUC 0.801 to 0.816), +0.0185 development leave-one-class-out, +0.0153 embargoed forward. Class bootstrap: positive in 97% of resamples (90% interval +0.0028 to +0.0353). Fails: holdout. The hit probability ships from the draft-only model; the talent score still shows, as a profile, not a forecast.
-  - LightGBM challenger: 0.4541 holdout, 0.4407 development, 0.4613 forward (not promoted).
-- **WR**: talent + capital vs the spline baseline, log loss gain -0.0169 on the holdout (AUC 0.882 to 0.856), +0.0266 development leave-one-class-out, +0.0219 embargoed forward. Class bootstrap: positive in 99% of resamples (90% interval +0.0082 to +0.0454). Fails: holdout. The hit probability ships from the draft-only model; the talent score still shows, as a profile, not a forecast.
-  - LightGBM challenger: 0.3762 holdout, 0.3320 development, 0.3463 forward (not promoted).
-- **TE**: talent + capital vs the spline baseline, log loss gain +0.0081 on the holdout (AUC 0.904 to 0.904), +0.0009 development leave-one-class-out, +0.0003 embargoed forward. Class bootstrap: positive in 54% of resamples (90% interval -0.0133 to +0.0139). Fails: bootstrap under 80%. The hit probability ships from the draft-only model; the talent score still shows, as a profile, not a forecast.
-  - LightGBM challenger: 0.3007 holdout, 0.4498 development, 0.4609 forward (not promoted).
+- **QB**: talent + capital vs the spline baseline, log loss gain +0.0010 on the holdout (AUC 0.824 to 0.830), -0.0169 development leave-one-class-out, -0.0076 embargoed forward. Class bootstrap: positive in 11% of resamples (90% interval -0.0426 to +0.0046). Fails: development, forward, bootstrap under 80%. The hit probability ships from the draft-only model; the talent score still shows, as a profile, not a forecast.
+  - LightGBM challenger: 0.3626 holdout, 0.4080 development, 0.3465 forward (not promoted).
+- **RB**: talent + capital vs the spline baseline, log loss gain -0.0027 on the holdout (AUC 0.801 to 0.813), +0.0206 development leave-one-class-out, +0.0162 embargoed forward. Class bootstrap: positive in 98% of resamples (90% interval +0.0046 to +0.0377). Fails: holdout. The hit probability ships from the draft-only model; the talent score still shows, as a profile, not a forecast.
+  - LightGBM challenger: 0.4513 holdout, 0.4442 development, 0.4520 forward (not promoted).
+- **WR**: talent + capital vs the spline baseline, log loss gain -0.0165 on the holdout (AUC 0.882 to 0.856), +0.0268 development leave-one-class-out, +0.0218 embargoed forward. Class bootstrap: positive in 99% of resamples (90% interval +0.0081 to +0.0456). Fails: holdout. The hit probability ships from the draft-only model; the talent score still shows, as a profile, not a forecast.
+  - LightGBM challenger: 0.3765 holdout, 0.3323 development, 0.3437 forward (not promoted).
+- **TE**: talent + capital vs the spline baseline, log loss gain +0.0108 on the holdout (AUC 0.904 to 0.914), +0.0041 development leave-one-class-out, +0.0078 embargoed forward. Class bootstrap: positive in 68% of resamples (90% interval -0.0116 to +0.0180). Fails: bootstrap under 80%. The hit probability ships from the draft-only model; the talent score still shows, as a profile, not a forecast.
+  - LightGBM challenger: 0.3009 holdout, 0.4446 development, 0.4657 forward (not promoted).
 
 ### Low-volume check (asserted on every build)
 
-Talent score of a two-season career on a team throwing 16 passes a game (just over the 15 floor, so the shares count), at the best YPTPA and dominator a drafted player at the position posted on a normal passing team, every other feature at the median: RB 71.2, WR 88.7, TE 84.7. The build fails at 90 (top decile).
+Talent score of a two-season career on a team throwing 16 passes a game (just over the 15 floor, so the shares count), at the best YPTPA and dominator a drafted player at the position posted on a normal passing team, every other feature at the median: RB 70.5, WR 88.7, TE 84.2. The build fails at 90 (top decile).
 
 ### Coefficients (final fit on every training class)
 
 - QB draft only (spline in log pick, curvature penalized at C=0.1), hit chance by pick: 1 78%, 10 42%, 32 24%, 64 15%, 100 11%, 150 7%, 250 4%
-- QB talent (C=0.1, standardized): `draft_age` -0.427, `comp_final` +0.424, `rush_ypg_best` +0.394, `power` +0.257
-- QB full (C=0.1, standardized) + spline in log pick: `rush_ypg_best` +0.330, `comp_final` +0.177, `power` +0.145, `draft_age` -0.116
+- QB talent (C=0.1, standardized): `draft_age` -0.431, `comp_final` +0.425, `rush_ypg_best` +0.385, `power` +0.131
+- QB full (C=0.1, standardized) + spline in log pick: `rush_ypg_best` +0.319, `comp_final` +0.176, `draft_age` -0.122, `power` -0.009
 - RB draft only (spline in log pick, curvature penalized at C=0.1), hit chance by pick: 1 100%, 10 96%, 32 76%, 64 47%, 100 27%, 150 14%, 250 6%
-- RB talent (C=0.1, standardized): `scrim_ypg` +0.626, `ryptpa_final` +0.435, `speed_score` +0.385, `stars` +0.362, `weight` +0.228
-- RB full (C=0.1, standardized) + spline in log pick: `ryptpa_final` +0.381, `scrim_ypg` +0.231, `weight` +0.132, `stars` +0.101, `speed_score` +0.067
+- RB talent (C=0.1, standardized): `scrim_ypg` +0.674, `ryptpa_final` +0.426, `speed_score` +0.380, `stars` +0.372, `weight` +0.231
+- RB full (C=0.1, standardized) + spline in log pick: `ryptpa_final` +0.375, `scrim_ypg` +0.266, `weight` +0.137, `stars` +0.108, `speed_score` +0.067
 - WR draft only (spline in log pick, curvature penalized at C=0.1), hit chance by pick: 1 92%, 10 60%, 32 35%, 64 20%, 100 12%, 150 6%, 250 1%
-- WR talent (C=0.1, standardized): `ryptpa_career` +0.668, `early` +0.443, `stars` +0.304
-- WR full (C=0.1, standardized) + spline in log pick: `early` +0.357, `ryptpa_career` +0.338, `stars` +0.120
+- WR talent (C=0.1, standardized): `ryptpa_career` +0.672, `early` +0.443, `stars` +0.304
+- WR full (C=0.1, standardized) + spline in log pick: `early` +0.357, `ryptpa_career` +0.343, `stars` +0.120
 - TE draft only (spline in log pick, curvature penalized at C=0.1), hit chance by pick: 1 100%, 10 91%, 32 62%, 64 35%, 100 20%, 150 10%, 250 2%
-- TE talent (C=0.1, standardized): `ryptpa_best` +0.628, `speed_score` +0.357, `power` +0.203
-- TE full (C=0.1, standardized) + spline in log pick: `ryptpa_best` +0.325, `speed_score` +0.165, `power` +0.061
+- TE talent (C=0.1, standardized): `ryptpa_best` +0.649, `speed_score` +0.347, `power` +0.313
+- TE full (C=0.1, standardized) + spline in log pick: `ryptpa_best` +0.348, `power` +0.172, `speed_score` +0.164
 
 ### Calibration by decile of the shipped hit model (out of sample: development leave-one-class-out plus holdout walk-forward)
 
@@ -719,8 +719,8 @@ Each decile holds about a tenth of the position's sample (n per cell = n / 10).
 
 | Pos | Blue Chip (>= 90) | Plus Starter (>= 70) | Contributor (>= 45) | Project (>= 20) | Long Shot (>= 0) |
 |---|---|---|---|---|---|
-| QB | 56% (n=16) | 31% (n=32) | 10% (n=39) | 10% (n=40) | 16% (n=31) |
-| RB | 75% (n=32) | 44% (n=64) | 25% (n=80) | 16% (n=80) | 8% (n=63) |
+| QB | 44% (n=16) | 31% (n=32) | 18% (n=39) | 10% (n=40) | 13% (n=31) |
+| RB | 75% (n=32) | 48% (n=64) | 21% (n=80) | 16% (n=80) | 8% (n=63) |
 | WR | 51% (n=47) | 27% (n=92) | 13% (n=116) | 5% (n=115) | 4% (n=92) |
-| TE | 43% (n=21) | 35% (n=40) | 24% (n=51) | 4% (n=51) | 10% (n=40) |
+| TE | 48% (n=21) | 30% (n=40) | 25% (n=51) | 8% (n=51) | 5% (n=40) |
 <!-- METRICS:END -->

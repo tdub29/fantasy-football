@@ -1,7 +1,7 @@
 {
  "source": "nflverse game lines (actual Vegas spread+total) + environment fallback for unposted weeks",
  "definition": "off_sos = avg opponent implied points allowed (higher=easier to score). def_sos = avg opponent implied points scored (lower=easier for your defense/IDP).",
- "lines_through_week": 11,
+ "lines_through_week": 13,
  "posted_weeks": [
   1,
   2,
@@ -13,7 +13,9 @@
   8,
   9,
   10,
-  11
+  11,
+  12,
+  13
  ],
  "teams": {
   "DAL": {
@@ -22,9 +24,9 @@
    "games": 17,
    "off_sos": 23.05,
    "def_sos": 23.41,
-   "actual_pf": 26.84,
-   "actual_pa": 24.02,
-   "posted_games": 11,
+   "actual_pf": 26.67,
+   "actual_pa": 24.13,
+   "posted_games": 13,
    "schedule": [
     {
      "week": 1,
@@ -118,17 +120,17 @@
      "week": 12,
      "opp": "PHI",
      "home": true,
-     "posted": false,
-     "implied_pf": 23.9,
-     "implied_pa": 23.77
+     "posted": true,
+     "implied_pf": 29.0,
+     "implied_pa": 20.5
     },
     {
      "week": 13,
      "opp": "SEA",
      "home": false,
-     "posted": false,
-     "implied_pf": 22.77,
-     "implied_pa": 25.2
+     "posted": true,
+     "implied_pf": 22.5,
+     "implied_pa": 29.0
     },
     {
      "week": 15,
@@ -172,9 +174,9 @@
    "games": 17,
    "off_sos": 22.98,
    "def_sos": 22.08,
-   "actual_pf": 26.02,
-   "actual_pa": 21.98,
-   "posted_games": 10,
+   "actual_pf": 26.19,
+   "actual_pa": 21.31,
+   "posted_games": 12,
    "schedule": [
     {
      "week": 1,
@@ -260,17 +262,17 @@
      "week": 12,
      "opp": "NO",
      "home": true,
-     "posted": false,
-     "implied_pf": 25.16,
-     "implied_pa": 21.8
+     "posted": true,
+     "implied_pf": 28.5,
+     "implied_pa": 19.0
     },
     {
      "week": 13,
      "opp": "CLE",
      "home": false,
-     "posted": false,
-     "implied_pf": 23.77,
-     "implied_pa": 21.44
+     "posted": true,
+     "implied_pf": 25.5,
+     "implied_pa": 17.0
     },
     {
      "week": 14,
@@ -322,9 +324,9 @@
    "games": 17,
    "off_sos": 22.96,
    "def_sos": 23.28,
-   "actual_pf": 26.18,
-   "actual_pa": 20.98,
-   "posted_games": 10,
+   "actual_pf": 25.48,
+   "actual_pa": 21.06,
+   "posted_games": 12,
    "schedule": [
     {
      "week": 1,
@@ -410,17 +412,17 @@
      "week": 12,
      "opp": "GB",
      "home": true,
-     "posted": false,
-     "implied_pf": 24.8,
-     "implied_pa": 22.97
+     "posted": true,
+     "implied_pf": 23.0,
+     "implied_pa": 20.5
     },
     {
      "week": 13,
      "opp": "KC",
      "home": true,
-     "posted": false,
-     "implied_pf": 24.34,
-     "implied_pa": 22.52
+     "posted": true,
+     "implied_pf": 21.0,
+     "implied_pa": 22.5
     },
     {
      "week": 14,
@@ -472,9 +474,9 @@
    "games": 17,
    "off_sos": 23.35,
    "def_sos": 22.31,
-   "actual_pf": 27.35,
-   "actual_pa": 23.65,
-   "posted_games": 10,
+   "actual_pf": 27.42,
+   "actual_pa": 24.08,
+   "posted_games": 12,
    "schedule": [
     {
      "week": 1,
@@ -560,17 +562,17 @@
      "week": 12,
      "opp": "CHI",
      "home": true,
-     "posted": false,
-     "implied_pf": 25.03,
-     "implied_pa": 23.03
+     "posted": true,
+     "implied_pf": 27.5,
+     "implied_pa": 29.0
     },
     {
      "week": 13,
      "opp": "ATL",
      "home": false,
-     "posted": false,
-     "implied_pf": 24.66,
-     "implied_pa": 22.34
+     "posted": true,
+     "implied_pf": 28.0,
+     "implied_pa": 23.5
     },
     {
      "week": 14,
@@ -622,9 +624,9 @@
    "games": 17,
    "off_sos": 22.45,
    "def_sos": 22.66,
-   "actual_pf": 27.93,
-   "actual_pa": 22.62,
-   "posted_games": 10,
+   "actual_pf": 27.54,
+   "actual_pa": 22.0,
+   "posted_games": 12,
    "schedule": [
     {
      "week": 1,
@@ -710,17 +712,17 @@
      "week": 12,
      "opp": "KC",
      "home": true,
-     "posted": false,
-     "implied_pf": 24.12,
-     "implied_pa": 22.8
+     "posted": true,
+     "implied_pf": 24.75,
+     "implied_pa": 21.75
     },
     {
      "week": 13,
      "opp": "NE",
      "home": false,
-     "posted": false,
-     "implied_pf": 23.25,
-     "implied_pa": 23.66
+     "posted": true,
+     "implied_pf": 26.5,
+     "implied_pa": 16.0
     },
     {
      "week": 14,
@@ -772,9 +774,9 @@
    "games": 17,
    "off_sos": 22.98,
    "def_sos": 22.62,
-   "actual_pf": 23.3,
-   "actual_pa": 22.02,
-   "posted_games": 11,
+   "actual_pf": 23.06,
+   "actual_pa": 22.44,
+   "posted_games": 12,
    "schedule": [
     {
      "week": 1,
@@ -868,9 +870,9 @@
      "week": 12,
      "opp": "HOU",
      "home": false,
-     "posted": false,
-     "implied_pf": 22.81,
-     "implied_pa": 22.89
+     "posted": true,
+     "implied_pf": 20.5,
+     "implied_pa": 27.0
     },
     {
      "week": 14,
@@ -922,9 +924,9 @@
    "games": 17,
    "off_sos": 23.12,
    "def_sos": 22.76,
-   "actual_pf": 26.57,
-   "actual_pa": 22.32,
-   "posted_games": 10,
+   "actual_pf": 25.92,
+   "actual_pa": 22.0,
+   "posted_games": 12,
    "schedule": [
     {
      "week": 1,
@@ -1010,17 +1012,17 @@
      "week": 12,
      "opp": "SEA",
      "home": true,
-     "posted": false,
-     "implied_pf": 23.48,
-     "implied_pa": 23.11
+     "posted": true,
+     "implied_pf": 19.5,
+     "implied_pa": 21.0
     },
     {
      "week": 13,
      "opp": "NYG",
      "home": false,
-     "posted": false,
-     "implied_pf": 24.06,
-     "implied_pa": 22.71
+     "posted": true,
+     "implied_pf": 25.75,
+     "implied_pa": 19.75
     },
     {
      "week": 14,
@@ -1072,9 +1074,9 @@
    "games": 17,
    "off_sos": 22.94,
    "def_sos": 23.26,
-   "actual_pf": 23.45,
-   "actual_pa": 22.8,
-   "posted_games": 10,
+   "actual_pf": 23.42,
+   "actual_pa": 22.54,
+   "posted_games": 12,
    "schedule": [
     {
      "week": 1,
@@ -1160,17 +1162,17 @@
      "week": 12,
      "opp": "LAR",
      "home": false,
-     "posted": false,
-     "implied_pf": 22.97,
-     "implied_pa": 24.8
+     "posted": true,
+     "implied_pf": 20.5,
+     "implied_pa": 23.0
     },
     {
      "week": 13,
      "opp": "NO",
      "home": false,
-     "posted": false,
-     "implied_pf": 23.64,
-     "implied_pa": 22.3
+     "posted": true,
+     "implied_pf": 26.0,
+     "implied_pa": 19.5
     },
     {
      "week": 14,
@@ -1222,9 +1224,9 @@
    "games": 17,
    "off_sos": 22.69,
    "def_sos": 23.13,
-   "actual_pf": 24.9,
-   "actual_pa": 22.25,
-   "posted_games": 10,
+   "actual_pf": 25.38,
+   "actual_pa": 22.75,
+   "posted_games": 12,
    "schedule": [
     {
      "week": 1,
@@ -1310,17 +1312,17 @@
      "week": 12,
      "opp": "DET",
      "home": false,
-     "posted": false,
-     "implied_pf": 23.03,
-     "implied_pa": 25.03
+     "posted": true,
+     "implied_pf": 29.0,
+     "implied_pa": 27.5
     },
     {
      "week": 13,
      "opp": "JAX",
      "home": true,
-     "posted": false,
-     "implied_pf": 24.21,
-     "implied_pa": 22.62
+     "posted": true,
+     "implied_pf": 26.5,
+     "implied_pa": 23.0
     },
     {
      "week": 14,
@@ -1372,9 +1374,9 @@
    "games": 17,
    "off_sos": 23.15,
    "def_sos": 23.42,
-   "actual_pf": 21.27,
-   "actual_pa": 24.32,
-   "posted_games": 10,
+   "actual_pf": 21.96,
+   "actual_pa": 23.54,
+   "posted_games": 12,
    "schedule": [
     {
      "week": 1,
@@ -1460,17 +1462,17 @@
      "week": 12,
      "opp": "ARI",
      "home": false,
-     "posted": false,
-     "implied_pf": 24.69,
-     "implied_pa": 22.2
+     "posted": true,
+     "implied_pf": 23.75,
+     "implied_pa": 17.75
     },
     {
      "week": 13,
      "opp": "TEN",
      "home": false,
-     "posted": false,
-     "implied_pf": 23.26,
-     "implied_pa": 23.24
+     "posted": true,
+     "implied_pf": 27.0,
+     "implied_pa": 21.5
     },
     {
      "week": 14,
@@ -1522,9 +1524,9 @@
    "games": 17,
    "off_sos": 22.84,
    "def_sos": 22.71,
-   "actual_pf": 20.84,
-   "actual_pa": 23.48,
-   "posted_games": 11,
+   "actual_pf": 20.65,
+   "actual_pa": 23.44,
+   "posted_games": 12,
    "schedule": [
     {
      "week": 1,
@@ -1618,9 +1620,9 @@
      "week": 12,
      "opp": "NYG",
      "home": true,
-     "posted": false,
-     "implied_pf": 24.17,
-     "implied_pa": 22.76
+     "posted": true,
+     "implied_pf": 18.5,
+     "implied_pa": 23.0
     },
     {
      "week": 14,
@@ -1672,9 +1674,9 @@
    "games": 17,
    "off_sos": 23.07,
    "def_sos": 23.17,
-   "actual_pf": 23.68,
-   "actual_pa": 18.82,
-   "posted_games": 10,
+   "actual_pf": 23.9,
+   "actual_pa": 19.19,
+   "posted_games": 12,
    "schedule": [
     {
      "week": 1,
@@ -1760,17 +1762,17 @@
      "week": 12,
      "opp": "SF",
      "home": false,
-     "posted": false,
-     "implied_pf": 23.11,
-     "implied_pa": 23.48
+     "posted": true,
+     "implied_pf": 21.0,
+     "implied_pa": 19.5
     },
     {
      "week": 13,
      "opp": "DAL",
      "home": true,
-     "posted": false,
-     "implied_pf": 25.2,
-     "implied_pa": 22.77
+     "posted": true,
+     "implied_pf": 29.0,
+     "implied_pa": 22.5
     },
     {
      "week": 14,
@@ -1822,9 +1824,9 @@
    "games": 17,
    "off_sos": 22.92,
    "def_sos": 23.11,
-   "actual_pf": 21.07,
-   "actual_pa": 23.23,
-   "posted_games": 10,
+   "actual_pf": 21.48,
+   "actual_pa": 22.44,
+   "posted_games": 12,
    "schedule": [
     {
      "week": 1,
@@ -1910,17 +1912,17 @@
      "week": 12,
      "opp": "CAR",
      "home": true,
-     "posted": false,
-     "implied_pf": 23.78,
-     "implied_pa": 21.6
+     "posted": true,
+     "implied_pf": 23.5,
+     "implied_pa": 20.0
     },
     {
      "week": 13,
      "opp": "LAC",
      "home": true,
-     "posted": false,
-     "implied_pf": 22.96,
-     "implied_pa": 23.12
+     "posted": true,
+     "implied_pf": 23.5,
+     "implied_pa": 17.0
     },
     {
      "week": 14,
@@ -1972,9 +1974,9 @@
    "games": 17,
    "off_sos": 22.82,
    "def_sos": 23.02,
-   "actual_pf": 24.82,
-   "actual_pa": 19.68,
-   "posted_games": 10,
+   "actual_pf": 25.15,
+   "actual_pa": 20.02,
+   "posted_games": 12,
    "schedule": [
     {
      "week": 1,
@@ -2060,17 +2062,17 @@
      "week": 12,
      "opp": "TEN",
      "home": true,
-     "posted": false,
-     "implied_pf": 24.2,
-     "implied_pa": 21.27
+     "posted": true,
+     "implied_pf": 30.5,
+     "implied_pa": 17.0
     },
     {
      "week": 13,
      "opp": "CHI",
      "home": false,
-     "posted": false,
-     "implied_pf": 22.62,
-     "implied_pa": 24.21
+     "posted": true,
+     "implied_pf": 23.0,
+     "implied_pa": 26.5
     },
     {
      "week": 14,
@@ -2122,9 +2124,9 @@
    "games": 17,
    "off_sos": 22.64,
    "def_sos": 22.6,
-   "actual_pf": 23.2,
-   "actual_pa": 22.5,
-   "posted_games": 10,
+   "actual_pf": 22.31,
+   "actual_pa": 22.35,
+   "posted_games": 12,
    "schedule": [
     {
      "week": 1,
@@ -2210,17 +2212,17 @@
      "week": 12,
      "opp": "LAC",
      "home": false,
-     "posted": false,
-     "implied_pf": 22.17,
-     "implied_pa": 23.09
+     "posted": true,
+     "implied_pf": 19.75,
+     "implied_pa": 16.75
     },
     {
      "week": 13,
      "opp": "BUF",
      "home": true,
-     "posted": false,
-     "implied_pf": 23.66,
-     "implied_pa": 23.25
+     "posted": true,
+     "implied_pf": 16.0,
+     "implied_pa": 26.5
     },
     {
      "week": 14,
@@ -2272,9 +2274,9 @@
    "games": 17,
    "off_sos": 22.86,
    "def_sos": 22.56,
-   "actual_pf": 24.93,
-   "actual_pa": 19.62,
-   "posted_games": 10,
+   "actual_pf": 24.46,
+   "actual_pa": 20.17,
+   "posted_games": 12,
    "schedule": [
     {
      "week": 1,
@@ -2360,17 +2362,17 @@
      "week": 12,
      "opp": "BUF",
      "home": false,
-     "posted": false,
-     "implied_pf": 22.8,
-     "implied_pa": 24.12
+     "posted": true,
+     "implied_pf": 21.75,
+     "implied_pa": 24.75
     },
     {
      "week": 13,
      "opp": "LAR",
      "home": false,
-     "posted": false,
-     "implied_pf": 22.52,
-     "implied_pa": 24.34
+     "posted": true,
+     "implied_pf": 22.5,
+     "implied_pa": 21.0
     },
     {
      "week": 14,
@@ -2422,9 +2424,9 @@
    "games": 17,
    "off_sos": 22.48,
    "def_sos": 22.68,
-   "actual_pf": 20.57,
-   "actual_pa": 23.07,
-   "posted_games": 10,
+   "actual_pf": 19.96,
+   "actual_pa": 22.83,
+   "posted_games": 12,
    "schedule": [
     {
      "week": 1,
@@ -2510,17 +2512,17 @@
      "week": 12,
      "opp": "NE",
      "home": true,
-     "posted": false,
-     "implied_pf": 23.09,
-     "implied_pa": 22.17
+     "posted": true,
+     "implied_pf": 16.75,
+     "implied_pa": 19.75
     },
     {
      "week": 13,
      "opp": "TB",
      "home": false,
-     "posted": false,
-     "implied_pf": 23.12,
-     "implied_pa": 22.96
+     "posted": true,
+     "implied_pf": 17.0,
+     "implied_pa": 23.5
     },
     {
      "week": 14,
@@ -2572,9 +2574,9 @@
    "games": 17,
    "off_sos": 23.49,
    "def_sos": 23.18,
-   "actual_pf": 19.73,
-   "actual_pa": 21.27,
-   "posted_games": 10,
+   "actual_pf": 19.9,
+   "actual_pa": 21.6,
+   "posted_games": 12,
    "schedule": [
     {
      "week": 1,
@@ -2660,17 +2662,17 @@
      "week": 12,
      "opp": "DAL",
      "home": false,
-     "posted": false,
-     "implied_pf": 23.77,
-     "implied_pa": 23.9
+     "posted": true,
+     "implied_pf": 20.5,
+     "implied_pa": 29.0
     },
     {
      "week": 13,
      "opp": "ARI",
      "home": false,
-     "posted": false,
-     "implied_pf": 24.98,
-     "implied_pa": 20.31
+     "posted": true,
+     "implied_pf": 21.0,
+     "implied_pa": 17.5
     },
     {
      "week": 14,
@@ -2722,9 +2724,9 @@
    "games": 17,
    "off_sos": 23.17,
    "def_sos": 23.39,
-   "actual_pf": 20.25,
-   "actual_pa": 22.85,
-   "posted_games": 10,
+   "actual_pf": 20.44,
+   "actual_pa": 22.73,
+   "posted_games": 12,
    "schedule": [
     {
      "week": 1,
@@ -2810,17 +2812,17 @@
      "week": 12,
      "opp": "IND",
      "home": false,
-     "posted": false,
-     "implied_pf": 22.76,
-     "implied_pa": 24.17
+     "posted": true,
+     "implied_pf": 23.0,
+     "implied_pa": 18.5
     },
     {
      "week": 13,
      "opp": "SF",
      "home": true,
-     "posted": false,
-     "implied_pf": 22.71,
-     "implied_pa": 24.06
+     "posted": true,
+     "implied_pf": 19.75,
+     "implied_pa": 25.75
     },
     {
      "week": 14,
@@ -2872,9 +2874,9 @@
    "games": 17,
    "off_sos": 23.15,
    "def_sos": 23.36,
-   "actual_pf": 22.07,
-   "actual_pa": 21.57,
-   "posted_games": 10,
+   "actual_pf": 22.4,
+   "actual_pa": 20.98,
+   "posted_games": 12,
    "schedule": [
     {
      "week": 1,
@@ -2960,17 +2962,17 @@
      "week": 12,
      "opp": "ATL",
      "home": true,
-     "posted": false,
-     "implied_pf": 23.88,
-     "implied_pa": 21.36
+     "posted": true,
+     "implied_pf": 24.0,
+     "implied_pa": 17.5
     },
     {
      "week": 13,
      "opp": "CAR",
      "home": true,
-     "posted": false,
-     "implied_pf": 23.38,
-     "implied_pa": 21.12
+     "posted": true,
+     "implied_pf": 24.0,
+     "implied_pa": 18.5
     },
     {
      "week": 14,
@@ -3022,9 +3024,9 @@
    "games": 17,
    "off_sos": 23.33,
    "def_sos": 22.37,
-   "actual_pf": 22.05,
-   "actual_pa": 23.85,
-   "posted_games": 10,
+   "actual_pf": 21.58,
+   "actual_pa": 24.42,
+   "posted_games": 12,
    "schedule": [
     {
      "week": 1,
@@ -3110,17 +3112,17 @@
      "week": 12,
      "opp": "CIN",
      "home": false,
-     "posted": false,
-     "implied_pf": 21.8,
-     "implied_pa": 25.16
+     "posted": true,
+     "implied_pf": 19.0,
+     "implied_pa": 28.5
     },
     {
      "week": 13,
      "opp": "GB",
      "home": true,
-     "posted": false,
-     "implied_pf": 22.3,
-     "implied_pa": 23.64
+     "posted": true,
+     "implied_pf": 19.5,
+     "implied_pa": 26.0
     },
     {
      "week": 14,
@@ -3172,9 +3174,9 @@
    "games": 17,
    "off_sos": 22.85,
    "def_sos": 23.16,
-   "actual_pf": 21.95,
-   "actual_pa": 24.35,
-   "posted_games": 10,
+   "actual_pf": 21.71,
+   "actual_pa": 24.62,
+   "posted_games": 12,
    "schedule": [
     {
      "week": 1,
@@ -3260,17 +3262,17 @@
      "week": 12,
      "opp": "MIN",
      "home": false,
-     "posted": false,
-     "implied_pf": 21.36,
-     "implied_pa": 23.88
+     "posted": true,
+     "implied_pf": 17.5,
+     "implied_pa": 24.0
     },
     {
      "week": 13,
      "opp": "DET",
      "home": true,
-     "posted": false,
-     "implied_pf": 22.34,
-     "implied_pa": 24.66
+     "posted": true,
+     "implied_pf": 23.5,
+     "implied_pa": 28.0
     },
     {
      "week": 14,
@@ -3322,9 +3324,9 @@
    "games": 17,
    "off_sos": 23.14,
    "def_sos": 23.32,
-   "actual_pf": 23.35,
-   "actual_pa": 19.35,
-   "posted_games": 10,
+   "actual_pf": 23.56,
+   "actual_pa": 19.44,
+   "posted_games": 12,
    "schedule": [
     {
      "week": 1,
@@ -3410,17 +3412,17 @@
      "week": 12,
      "opp": "BAL",
      "home": true,
-     "posted": false,
-     "implied_pf": 22.89,
-     "implied_pa": 22.81
+     "posted": true,
+     "implied_pf": 27.0,
+     "implied_pa": 20.5
     },
     {
      "week": 13,
      "opp": "PIT",
      "home": false,
-     "posted": false,
-     "implied_pf": 21.88,
-     "implied_pa": 21.56
+     "posted": true,
+     "implied_pf": 22.25,
+     "implied_pa": 19.25
     },
     {
      "week": 14,
@@ -3472,9 +3474,9 @@
    "games": 17,
    "off_sos": 22.95,
    "def_sos": 22.93,
-   "actual_pf": 17.68,
-   "actual_pa": 24.23,
-   "posted_games": 10,
+   "actual_pf": 17.94,
+   "actual_pa": 24.98,
+   "posted_games": 12,
    "schedule": [
     {
      "week": 1,
@@ -3560,17 +3562,17 @@
      "week": 12,
      "opp": "JAX",
      "home": false,
-     "posted": false,
-     "implied_pf": 21.27,
-     "implied_pa": 24.2
+     "posted": true,
+     "implied_pf": 17.0,
+     "implied_pa": 30.5
     },
     {
      "week": 13,
      "opp": "WAS",
      "home": true,
-     "posted": false,
-     "implied_pf": 23.24,
-     "implied_pa": 23.26
+     "posted": true,
+     "implied_pf": 21.5,
+     "implied_pa": 27.0
     },
     {
      "week": 14,
@@ -3622,9 +3624,9 @@
    "games": 17,
    "off_sos": 22.7,
    "def_sos": 22.45,
-   "actual_pf": 22.6,
-   "actual_pa": 20.9,
-   "posted_games": 10,
+   "actual_pf": 22.71,
+   "actual_pa": 19.62,
+   "posted_games": 12,
    "schedule": [
     {
      "week": 1,
@@ -3710,17 +3712,17 @@
      "week": 12,
      "opp": "PIT",
      "home": false,
-     "posted": false,
-     "implied_pf": 21.7,
-     "implied_pa": 21.56
+     "posted": true,
+     "implied_pf": 20.5,
+     "implied_pa": 16.0
     },
     {
      "week": 13,
      "opp": "MIA",
      "home": true,
-     "posted": false,
-     "implied_pf": 24.14,
-     "implied_pa": 19.36
+     "posted": true,
+     "implied_pf": 26.0,
+     "implied_pa": 10.5
     },
     {
      "week": 14,
@@ -3772,9 +3774,9 @@
    "games": 17,
    "off_sos": 22.62,
    "def_sos": 23.14,
-   "actual_pf": 22.57,
-   "actual_pa": 22.88,
-   "posted_games": 10,
+   "actual_pf": 22.02,
+   "actual_pa": 23.02,
+   "posted_games": 12,
    "schedule": [
     {
      "week": 1,
@@ -3860,17 +3862,17 @@
      "week": 12,
      "opp": "TB",
      "home": false,
-     "posted": false,
-     "implied_pf": 21.6,
-     "implied_pa": 23.78
+     "posted": true,
+     "implied_pf": 20.0,
+     "implied_pa": 23.5
     },
     {
      "week": 13,
      "opp": "MIN",
      "home": false,
-     "posted": false,
-     "implied_pf": 21.12,
-     "implied_pa": 23.38
+     "posted": true,
+     "implied_pf": 18.5,
+     "implied_pa": 24.0
     },
     {
      "week": 14,
@@ -3922,9 +3924,9 @@
    "games": 17,
    "off_sos": 22.66,
    "def_sos": 22.83,
-   "actual_pf": 21.35,
-   "actual_pa": 19.95,
-   "posted_games": 10,
+   "actual_pf": 20.73,
+   "actual_pa": 20.19,
+   "posted_games": 12,
    "schedule": [
     {
      "week": 1,
@@ -4010,17 +4012,17 @@
      "week": 12,
      "opp": "DEN",
      "home": true,
-     "posted": false,
-     "implied_pf": 21.56,
-     "implied_pa": 21.7
+     "posted": true,
+     "implied_pf": 16.0,
+     "implied_pa": 20.5
     },
     {
      "week": 13,
      "opp": "HOU",
      "home": true,
-     "posted": false,
-     "implied_pf": 21.56,
-     "implied_pa": 21.88
+     "posted": true,
+     "implied_pf": 19.25,
+     "implied_pa": 22.25
     },
     {
      "week": 14,
@@ -4072,9 +4074,9 @@
    "games": 17,
    "off_sos": 22.44,
    "def_sos": 23.74,
-   "actual_pf": 19.48,
-   "actual_pa": 26.66,
-   "posted_games": 11,
+   "actual_pf": 19.19,
+   "actual_pa": 26.0,
+   "posted_games": 13,
    "schedule": [
     {
      "week": 1,
@@ -4168,17 +4170,17 @@
      "week": 12,
      "opp": "WAS",
      "home": true,
-     "posted": false,
-     "implied_pf": 22.2,
-     "implied_pa": 24.69
+     "posted": true,
+     "implied_pf": 17.75,
+     "implied_pa": 23.75
     },
     {
      "week": 13,
      "opp": "PHI",
      "home": true,
-     "posted": false,
-     "implied_pf": 20.31,
-     "implied_pa": 24.98
+     "posted": true,
+     "implied_pf": 17.5,
+     "implied_pa": 21.0
     },
     {
      "week": 15,
@@ -4222,9 +4224,9 @@
    "games": 17,
    "off_sos": 22.49,
    "def_sos": 23.45,
-   "actual_pf": 17.38,
-   "actual_pa": 25.43,
-   "posted_games": 10,
+   "actual_pf": 16.73,
+   "actual_pa": 25.27,
+   "posted_games": 12,
    "schedule": [
     {
      "week": 1,
@@ -4310,17 +4312,17 @@
      "week": 12,
      "opp": "NYJ",
      "home": true,
-     "posted": false,
-     "implied_pf": 21.72,
-     "implied_pa": 21.22
+     "posted": true,
+     "implied_pf": 16.5,
+     "implied_pa": 23.0
     },
     {
      "week": 13,
      "opp": "DEN",
      "home": false,
-     "posted": false,
-     "implied_pf": 19.36,
-     "implied_pa": 24.14
+     "posted": true,
+     "implied_pf": 10.5,
+     "implied_pa": 26.0
     },
     {
      "week": 14,
@@ -4372,9 +4374,9 @@
    "games": 17,
    "off_sos": 22.44,
    "def_sos": 22.57,
-   "actual_pf": 20.66,
-   "actual_pa": 25.11,
-   "posted_games": 11,
+   "actual_pf": 20.23,
+   "actual_pa": 24.85,
+   "posted_games": 12,
    "schedule": [
     {
      "week": 1,
@@ -4468,9 +4470,9 @@
      "week": 12,
      "opp": "CLE",
      "home": false,
-     "posted": false,
-     "implied_pf": 20.34,
-     "implied_pa": 21.8
+     "posted": true,
+     "implied_pf": 15.5,
+     "implied_pa": 22.0
     },
     {
      "week": 14,
@@ -4522,9 +4524,9 @@
    "games": 17,
    "off_sos": 22.88,
    "def_sos": 22.53,
-   "actual_pf": 20.57,
-   "actual_pa": 23.66,
-   "posted_games": 11,
+   "actual_pf": 20.77,
+   "actual_pa": 23.06,
+   "posted_games": 12,
    "schedule": [
     {
      "week": 1,
@@ -4618,9 +4620,9 @@
      "week": 12,
      "opp": "MIA",
      "home": false,
-     "posted": false,
-     "implied_pf": 21.22,
-     "implied_pa": 21.72
+     "posted": true,
+     "implied_pf": 23.0,
+     "implied_pa": 16.5
     },
     {
      "week": 14,
@@ -4672,9 +4674,9 @@
    "games": 17,
    "off_sos": 23.06,
    "def_sos": 22.53,
-   "actual_pf": 18.02,
-   "actual_pa": 21.88,
-   "posted_games": 10,
+   "actual_pf": 18.27,
+   "actual_pa": 21.65,
+   "posted_games": 12,
    "schedule": [
     {
      "week": 1,
@@ -4760,17 +4762,17 @@
      "week": 12,
      "opp": "LV",
      "home": true,
-     "posted": false,
-     "implied_pf": 21.8,
-     "implied_pa": 20.34
+     "posted": true,
+     "implied_pf": 22.0,
+     "implied_pa": 15.5
     },
     {
      "week": 13,
      "opp": "CIN",
      "home": true,
-     "posted": false,
-     "implied_pf": 21.44,
-     "implied_pa": 23.77
+     "posted": true,
+     "implied_pf": 17.0,
+     "implied_pa": 25.5
     },
     {
      "week": 14,

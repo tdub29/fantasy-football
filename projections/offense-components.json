@@ -72,7 +72,7 @@
     "pass_2pt": 1.0
    },
    "pp_stats": {
-    "pass_yd": 2861.44,
+    "pass_yd": 2990.2,
     "pass_td": 13.0,
     "pass_int": 8.0,
     "rush_yd": 94.0,
@@ -164,14 +164,16 @@
     "pass_2pt": 1.0
    },
    "pp_stats": {
-    "pass_yd": 3775.99,
-    "rush_yd": 423.38,
-    "pass_td": 27.02,
-    "rush_td": 3.6,
-    "pass_int": 11.0
+    "pass_yd": 225.5,
+    "rush_yd": 25.5,
+    "pass_td": 29.0,
+    "pass_int": 11.0,
+    "rush_td": 4.0
    },
    "pp_borrowed": [
-    "pass_int"
+    "pass_td",
+    "pass_int",
+    "rush_td"
    ]
   },
   {
@@ -227,7 +229,7 @@
    },
    "pp_stats": {
     "pass_td": 24.11,
-    "pass_yd": 4037.14,
+    "pass_yd": 4142.26,
     "pass_int": 3.0,
     "rush_yd": 6.0
    },
@@ -933,8 +935,18 @@
     "fum_lost": 3.0,
     "pass_2pt": 1.0
    },
-   "pp_stats": null,
-   "pp_borrowed": []
+   "pp_stats": {
+    "pass_yd": 3675.5,
+    "pass_td": 23.6,
+    "pass_int": 12.0,
+    "rush_yd": 157.0,
+    "rush_td": 2.0
+   },
+   "pp_borrowed": [
+    "pass_int",
+    "rush_yd",
+    "rush_td"
+   ]
   },
   {
    "sleeper_id": "4972",
@@ -1018,7 +1030,7 @@
   {
    "sleeper_id": "5870",
    "name": "Daniel Jones",
-   "team": "IND",
+   "team": null,
    "pos": "QB",
    "sleeper_stats": {
     "pass_yd": 3286.0,
@@ -1099,7 +1111,7 @@
     "pass_2pt": 2.0
    },
    "pp_stats": {
-    "pass_yd": 3880.69,
+    "pass_yd": 3959.87,
     "rush_yd": 8.5,
     "pass_td": 32.82,
     "pass_int": 10.0,
@@ -1125,14 +1137,15 @@
     "pass_2pt": 1.0
    },
    "pp_stats": {
-    "pass_yd": 3675.31,
-    "rush_yd": 300.5,
-    "pass_td": 26.1,
-    "rush_td": 2.67,
-    "pass_int": 10.0
+    "pass_yd": 224.5,
+    "rush_yd": 23.5,
+    "pass_td": 1.5,
+    "pass_int": 10.0,
+    "rush_td": 3.0
    },
    "pp_borrowed": [
-    "pass_int"
+    "pass_int",
+    "rush_td"
    ]
   },
   {
@@ -1326,14 +1339,15 @@
     "pass_2pt": 2.0
    },
    "pp_stats": {
-    "pass_yd": 3750.5,
+    "pass_yd": 238.5,
     "rush_yd": 14.5,
-    "pass_td": 27.67,
-    "rush_td": 3.67,
-    "pass_int": 13.0
+    "pass_td": 2,
+    "pass_int": 13.0,
+    "rush_td": 3.0
    },
    "pp_borrowed": [
-    "pass_int"
+    "pass_int",
+    "rush_td"
    ]
   },
   {
@@ -1421,7 +1435,7 @@
   {
    "sleeper_id": "96",
    "name": "Aaron Rodgers",
-   "team": "PIT",
+   "team": null,
    "pos": "QB",
    "sleeper_stats": {
     "pass_yd": 2700.0,
@@ -1432,8 +1446,8 @@
     "pass_2pt": 1.0
    },
    "pp_stats": {
-    "pass_yd": 3075.85,
-    "pass_td": 21.28,
+    "pass_yd": 206.5,
+    "pass_td": 1,
     "rush_yd": 0.5,
     "pass_int": 7.0
    },
@@ -2009,7 +2023,7 @@
   {
    "sleeper_id": "12457",
    "name": "Jaydon Blue",
-   "team": null,
+   "team": "PHI",
    "pos": "RB",
    "sleeper_stats": {
     "rush_yd": 289.0,
@@ -2187,13 +2201,14 @@
     "fum_lost": 1.0
    },
    "pp_stats": {
-    "rush_yd": 739.64,
+    "rush_yd": 48.5,
     "rec_yd": 8.5,
-    "rush_td": 5.48,
+    "rush_td": 6.0,
     "rec": 32.0,
     "rec_td": 1.0
    },
    "pp_borrowed": [
+    "rush_td",
     "rec",
     "rec_td"
    ]
@@ -2372,14 +2387,13 @@
     "fum_lost": 1.0
    },
    "pp_stats": {
-    "rush_yd": 53.5,
+    "rush_yd": 607.09,
     "rec_yd": 2.5,
-    "rush_td": 5.0,
+    "rush_td": 6.95,
     "rec": 19.0,
     "rec_td": 1.0
    },
    "pp_borrowed": [
-    "rush_td",
     "rec",
     "rec_td"
    ]
@@ -2662,7 +2676,7 @@
     "fum_lost": 1.0
    },
    "pp_stats": {
-    "rush_td": 7.43,
+    "rush_td": 6.63,
     "rush_yd": 304.0,
     "rec": 10.0,
     "rec_yd": 75.0,
@@ -2934,7 +2948,7 @@
    "pp_stats": {
     "rush_yd": 16.5,
     "rec_yd": 12.5,
-    "rush_td": 5.1,
+    "rush_td": 4.0,
     "rec": 20.0,
     "rec_td": 1.0
    },
@@ -3015,7 +3029,7 @@
     "rush_yd": 477.87,
     "rec_yd": 15.5,
     "rec": 2.5,
-    "rush_td": 3.97,
+    "rush_td": 4.54,
     "rec_td": 1.0
    },
    "pp_borrowed": [
@@ -3051,7 +3065,7 @@
   {
    "sleeper_id": "4718",
    "name": "Dare Ogunbowale",
-   "team": "HOU",
+   "team": null,
    "pos": "RB",
    "sleeper_stats": {
     "rush_yd": 24.0,
@@ -3206,7 +3220,7 @@
   {
    "sleeper_id": "6659",
    "name": "Craig Reynolds",
-   "team": "WAS",
+   "team": null,
    "pos": "RB",
    "sleeper_stats": {
     "rush_yd": 8.0,
@@ -3254,13 +3268,14 @@
     "rec_td": 1.0
    },
    "pp_stats": {
-    "rush_yd": 675.5,
+    "rush_yd": 57.5,
     "rec_yd": 3.5,
-    "rush_td": 5.32,
+    "rush_td": 6.0,
     "rec": 26.0,
     "rec_td": 1.0
    },
    "pp_borrowed": [
+    "rush_td",
     "rec",
     "rec_td"
    ]
@@ -3561,9 +3576,9 @@
     "fum_lost": 1.0
    },
    "pp_stats": {
-    "rush_yd": 812.13,
+    "rush_yd": 34.5,
     "rec_yd": 7.5,
-    "rush_td": 4.76,
+    "rush_td": 3.96,
     "rec": 9.0
    },
    "pp_borrowed": [
@@ -3672,10 +3687,10 @@
     "fum_lost": 1.0
    },
    "pp_stats": {
-    "rush_yd": 945.76,
-    "rec_yd": 299.5,
+    "rush_yd": 80.5,
+    "rec_yd": 20.5,
     "rec": 3,
-    "rush_td": 7.56,
+    "rush_td": 0.5,
     "rec_td": 2.0
    },
    "pp_borrowed": [
@@ -4328,7 +4343,7 @@
   {
    "sleeper_id": "11320",
    "name": "Nikko Remigio",
-   "team": null,
+   "team": "HOU",
    "pos": "WR",
    "sleeper_stats": {
     "rush_yd": 6.0
@@ -4517,7 +4532,7 @@
     "rec_td": 3.0
    },
    "pp_stats": {
-    "rec_yd": 728.98,
+    "rec_yd": 34.5,
     "rush_yd": 10.0,
     "rec": 35.0,
     "rec_td": 3.0
@@ -5289,7 +5304,7 @@
   {
    "sleeper_id": "12699",
    "name": "LaJohntay Wester",
-   "team": "BAL",
+   "team": null,
    "pos": "WR",
    "sleeper_stats": {
     "rush_yd": 6.0,
@@ -5454,16 +5469,8 @@
     "rec_yd": 567.0,
     "rec_td": 4.0
    },
-   "pp_stats": {
-    "rec_yd": 421.46,
-    "rec_td": 3.33,
-    "rush_yd": 14.0,
-    "rec": 45.0
-   },
-   "pp_borrowed": [
-    "rush_yd",
-    "rec"
-   ]
+   "pp_stats": null,
+   "pp_borrowed": []
   },
   {
    "sleeper_id": "13279",
@@ -5794,13 +5801,14 @@
     "rec_td": 3.0
    },
    "pp_stats": {
-    "rec_yd": 490.54,
+    "rec_yd": 30.5,
     "rec": 2.5,
-    "rec_td": 3.67,
-    "rush_yd": 13.0
+    "rush_yd": 13.0,
+    "rec_td": 3.0
    },
    "pp_borrowed": [
-    "rush_yd"
+    "rush_yd",
+    "rec_td"
    ]
   },
   {
@@ -5818,7 +5826,7 @@
   },
   {
    "sleeper_id": "13356",
-   "name": "Trebor Pena",
+   "name": "Trebor Peña",
    "team": "JAX",
    "pos": "WR",
    "sleeper_stats": {
@@ -6029,7 +6037,7 @@
    },
    "pp_stats": {
     "rec_yd": 5.5,
-    "rec_td": 1.6,
+    "rec_td": 0.5,
     "rec": 10.0
    },
    "pp_borrowed": [
@@ -6048,13 +6056,12 @@
     "rec_2pt": 1.0
    },
    "pp_stats": {
-    "rec_yd": 45.5,
-    "rec": 63.0,
-    "rec_td": 8.0
+    "rec_yd": 771.94,
+    "rec_td": 9.34,
+    "rec": 63.0
    },
    "pp_borrowed": [
-    "rec",
-    "rec_td"
+    "rec"
    ]
   },
   {
@@ -6544,7 +6551,7 @@
   {
    "sleeper_id": "5848",
    "name": "Marquise Brown",
-   "team": "PHI",
+   "team": null,
    "pos": "WR",
    "sleeper_stats": {
     "rec": 25.0,
@@ -6566,16 +6573,8 @@
     "rec_td": 5.0,
     "rec_2pt": 1.0
    },
-   "pp_stats": {
-    "rec_yd": 1095.45,
-    "rec_td": 7.3,
-    "rush_yd": 5.0,
-    "rec": 54.0
-   },
-   "pp_borrowed": [
-    "rush_yd",
-    "rec"
-   ]
+   "pp_stats": null,
+   "pp_borrowed": []
   },
   {
    "sleeper_id": "5872",
@@ -6689,7 +6688,7 @@
   {
    "sleeper_id": "6154",
    "name": "David Sills V",
-   "team": null,
+   "team": "TB",
    "pos": "WR",
    "sleeper_stats": {
     "rush_yd": 6.0,
@@ -6815,19 +6814,20 @@
     "rec_2pt": 1.0
    },
    "pp_stats": {
-    "rec_yd": 878.51,
+    "rec_yd": 55.5,
     "rec": 4,
-    "rec_td": 7.85,
-    "rush_yd": 6.0
+    "rush_yd": 6.0,
+    "rec_td": 7.0
    },
    "pp_borrowed": [
-    "rush_yd"
+    "rush_yd",
+    "rec_td"
    ]
   },
   {
    "sleeper_id": "6803",
    "name": "Brandon Aiyuk",
-   "team": "SF",
+   "team": "WAS",
    "pos": "WR",
    "sleeper_stats": {
     "rush_yd": 3.0,
@@ -6886,7 +6886,7 @@
   {
    "sleeper_id": "6920",
    "name": "Isaiah Hodgins",
-   "team": "PIT",
+   "team": null,
    "pos": "WR",
    "sleeper_stats": {
     "rec": 4.0,
@@ -6898,7 +6898,7 @@
   {
    "sleeper_id": "6957",
    "name": "James Proche II",
-   "team": "ARI",
+   "team": null,
    "pos": "WR",
    "sleeper_stats": {
     "rush_yd": 6.0
@@ -7029,8 +7029,8 @@
    },
    "pp_stats": {
     "rec_yd": 1237.86,
-    "rush_yd": 12.5,
     "rec_td": 9.71,
+    "rush_yd": 12.5,
     "rec": 106.0
    },
    "pp_borrowed": [
@@ -7149,7 +7149,7 @@
   {
    "sleeper_id": "7612",
    "name": "Dee Eskridge",
-   "team": null,
+   "team": "MIN",
    "pos": "WR",
    "sleeper_stats": {
     "rush_yd": 6.0,
@@ -7273,14 +7273,15 @@
     "rec_td": 4.0
    },
    "pp_stats": {
-    "rec_yd": 697.29,
-    "rec_td": 3.67,
+    "rec_yd": 37.5,
     "rush_yd": 16.0,
-    "rec": 71.0
+    "rec": 71.0,
+    "rec_td": 4.0
    },
    "pp_borrowed": [
     "rush_yd",
-    "rec"
+    "rec",
+    "rec_td"
    ]
   },
   {
@@ -7511,8 +7512,8 @@
   },
   {
    "sleeper_id": "8200",
-   "name": "Kevin Austin",
-   "team": null,
+   "name": "Kevin Austin Jr.",
+   "team": "NO",
    "pos": "WR",
    "sleeper_stats": {
     "rush_yd": 1.0,
@@ -7597,7 +7598,7 @@
     "rec_td": 2.0
    },
    "pp_stats": {
-    "rec_yd": 599.5,
+    "rec_yd": 30.5,
     "rec": 2.5,
     "rush_yd": 8.0,
     "rec_td": 2.0
@@ -7620,13 +7621,14 @@
     "rec_2pt": 1.0
    },
    "pp_stats": {
-    "rec_yd": 824.5,
+    "rec_yd": 59.5,
     "rec": 4.5,
-    "rec_td": 4.7,
-    "rush_yd": 58.0
+    "rush_yd": 58.0,
+    "rec_td": 7.0
    },
    "pp_borrowed": [
-    "rush_yd"
+    "rush_yd",
+    "rec_td"
    ]
   },
   {
@@ -7643,7 +7645,7 @@
     "rec_2pt": 1.0
    },
    "pp_stats": {
-    "rec_yd": 1305.3,
+    "rec_yd": 1209.06,
     "rec": 6.5,
     "rec_td": 8.45,
     "rush_yd": 33.0
@@ -7666,14 +7668,13 @@
     "rec_2pt": 1.0
    },
    "pp_stats": {
-    "rec_yd": 84.5,
+    "rec_yd": 1324.5,
     "rec": 7,
-    "rush_yd": 0.5,
-    "rec_td": 10.0
+    "rush_yd": 74.5,
+    "rec_td": 8.74,
+    "rush_td": 0.69
    },
-   "pp_borrowed": [
-    "rec_td"
-   ]
+   "pp_borrowed": []
   },
   {
    "sleeper_id": "9494",
@@ -7723,7 +7724,7 @@
     "rec_td": 2.0
    },
    "pp_stats": {
-    "rec_yd": 34.5,
+    "rec_yd": 755.38,
     "rec": 3,
     "rush_yd": 34.0,
     "rec_td": 2.0
@@ -7758,7 +7759,7 @@
     "rec_td": 4.0
    },
    "pp_stats": {
-    "rec_yd": 499.5,
+    "rec_yd": 35.5,
     "rec": 3,
     "rec_td": 4.0
    },
@@ -7799,14 +7800,15 @@
     "rec_td": 5.0
    },
    "pp_stats": {
-    "rec_yd": 647.52,
-    "rec_td": 4.56,
+    "rec_yd": 39.5,
     "rush_yd": 22.0,
-    "rec": 60.0
+    "rec": 60.0,
+    "rec_td": 5.0
    },
    "pp_borrowed": [
     "rush_yd",
-    "rec"
+    "rec",
+    "rec_td"
    ]
   },
   {
@@ -8100,16 +8102,8 @@
     "fum_lost": 1.0,
     "rec_2pt": 1.0
    },
-   "pp_stats": {
-    "rec_yd": 941.46,
-    "rec_td": 6.4,
-    "rush_yd": 16.0,
-    "rec": 92.0
-   },
-   "pp_borrowed": [
-    "rush_yd",
-    "rec"
-   ]
+   "pp_stats": null,
+   "pp_borrowed": []
   },
   {
    "sleeper_id": "11606",
@@ -9162,7 +9156,7 @@
   {
    "sleeper_id": "6850",
    "name": "Harrison Bryant",
-   "team": null,
+   "team": "IND",
    "pos": "TE",
    "sleeper_stats": {
     "rec": 2.0,
@@ -9222,12 +9216,13 @@
     "rec_td": 4.0
    },
    "pp_stats": {
-    "rec_yd": 578.65,
-    "rec_td": 3.67,
-    "rec": 56.0
+    "rec_yd": 38.5,
+    "rec": 56.0,
+    "rec_td": 4.0
    },
    "pp_borrowed": [
-    "rec"
+    "rec",
+    "rec_td"
    ]
   },
   {
@@ -9419,7 +9414,7 @@
   {
    "sleeper_id": "7946",
    "name": "Jack Stoll",
-   "team": "SF",
+   "team": "LAR",
    "pos": "TE",
    "sleeper_stats": {
     "rec": 4.0,
@@ -9452,12 +9447,13 @@
     "fum_lost": 1.0
    },
    "pp_stats": {
-    "rec_yd": 523.09,
-    "rec_td": 4.89,
-    "rec": 70.0
+    "rec_yd": 26.5,
+    "rec": 70.0,
+    "rec_td": 5.0
    },
    "pp_borrowed": [
-    "rec"
+    "rec",
+    "rec_td"
    ]
   },
   {

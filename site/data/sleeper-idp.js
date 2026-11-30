@@ -13,7 +13,7 @@
       "id": "sleeper-idp-2026",
       "title": "Sleeper IDP Usage Rankings (2026)",
       "url": "https://sleeper.com/research",
-      "publishedAt": "2026-11-24",
+      "publishedAt": "2026-11-29",
       "format": "idp",
       "defaultEnabled": true,
       "players": [
@@ -758,7 +758,7 @@
           "name": "Boye Mafe",
           "pos": "DL",
           "team": "CIN",
-          "age": 27,
+          "age": 28,
           "category": "foundational",
           "tier": "C",
           "ktcValue": 984,

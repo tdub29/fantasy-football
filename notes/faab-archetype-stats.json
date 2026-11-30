@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-17 22:40",
+ "generated": "2026-11-29 21:40",
  "dims": {
   "situation": {
    "dynasty": {
@@ -17,30 +17,30 @@
      "zero_share": 54.5
     },
     "breakout game": {
-     "n": 29,
+     "n": 33,
      "min": 1,
      "q1": 6.0,
      "median": 16,
      "q3": 30.0,
      "iqr": 24.0,
      "max": 114,
-     "mean": 23.0,
-     "zero_claims": 31,
-     "all_claims": 60,
-     "zero_share": 51.7
+     "mean": 23.5,
+     "zero_claims": 33,
+     "all_claims": 66,
+     "zero_share": 50.0
     },
     "starter long-term injury": {
-     "n": 98,
+     "n": 101,
      "min": 1,
      "q1": 7.0,
-     "median": 15.5,
-     "q3": 30.8,
-     "iqr": 23.8,
+     "median": 15,
+     "q3": 30.0,
+     "iqr": 23.0,
      "max": 150,
-     "mean": 24.6,
+     "mean": 24.1,
      "zero_claims": 44,
-     "all_claims": 142,
-     "zero_share": 31.0
+     "all_claims": 145,
+     "zero_share": 30.3
     },
     "one-week stream / roster filler": {
      "n": 12,
@@ -108,17 +108,30 @@
      "zero_share": 49.2
     },
     "entrenched NFL starter, unrostered": {
-     "n": 125,
+     "n": 130,
      "min": 1,
      "q1": 5.0,
-     "median": 10,
-     "q3": 16.0,
-     "iqr": 11.0,
+     "median": 10.0,
+     "q3": 17.0,
+     "iqr": 12.0,
      "max": 114,
-     "mean": 13.8,
-     "zero_claims": 78,
-     "all_claims": 203,
-     "zero_share": 38.4
+     "mean": 14.3,
+     "zero_claims": 79,
+     "all_claims": 209,
+     "zero_share": 37.8
+    },
+    "starter short-term injury": {
+     "n": 62,
+     "min": 1,
+     "q1": 3.0,
+     "median": 9.5,
+     "q3": 23.8,
+     "iqr": 20.8,
+     "max": 70,
+     "mean": 15.5,
+     "zero_claims": 31,
+     "all_claims": 93,
+     "zero_share": 33.3
     },
     "no NFL snaps that season": {
      "n": 1,
@@ -133,19 +146,6 @@
      "all_claims": 2,
      "zero_share": 50.0
     },
-    "starter short-term injury": {
-     "n": 63,
-     "min": 1,
-     "q1": 3.0,
-     "median": 9,
-     "q3": 21.5,
-     "iqr": 18.5,
-     "max": 61,
-     "mean": 14.4,
-     "zero_claims": 30,
-     "all_claims": 93,
-     "zero_share": 32.3
-    },
     "preseason claim": {
      "n": 56,
      "min": 1,
@@ -158,19 +158,6 @@
      "zero_claims": 47,
      "all_claims": 103,
      "zero_share": 45.6
-    },
-    "usage takeover, no big box score": {
-     "n": 29,
-     "min": 1,
-     "q1": 2.0,
-     "median": 7,
-     "q3": 15.0,
-     "iqr": 13.0,
-     "max": 102,
-     "mean": 14.2,
-     "zero_claims": 19,
-     "all_claims": 48,
-     "zero_share": 39.6
     },
     "rookie ramping into a role": {
      "n": 5,
@@ -224,6 +211,19 @@
      "all_claims": 34,
      "zero_share": 58.8
     },
+    "usage takeover, no big box score": {
+     "n": 27,
+     "min": 1,
+     "q1": 2.0,
+     "median": 5,
+     "q3": 11.0,
+     "iqr": 9.0,
+     "max": 102,
+     "mean": 12.8,
+     "zero_claims": 20,
+     "all_claims": 47,
+     "zero_share": 42.6
+    },
     "injured or unavailable stash": {
      "n": 1,
      "min": 2,
@@ -233,37 +233,37 @@
      "iqr": 0,
      "max": 2,
      "mean": 2,
-     "zero_claims": 3,
-     "all_claims": 4,
-     "zero_share": 75.0
+     "zero_claims": 4,
+     "all_claims": 5,
+     "zero_share": 80.0
     }
    },
    "redraft": {
     "starter long-term injury": {
-     "n": 17,
+     "n": 18,
      "min": 5,
      "q1": 7.0,
-     "median": 15,
-     "q3": 27.0,
-     "iqr": 20.0,
+     "median": 15.0,
+     "q3": 25.2,
+     "iqr": 18.2,
      "max": 84,
-     "mean": 22.7,
+     "mean": 21.7,
      "zero_claims": 1,
-     "all_claims": 18,
-     "zero_share": 5.6
+     "all_claims": 19,
+     "zero_share": 5.3
     },
     "starter short-term injury": {
-     "n": 12,
+     "n": 11,
      "min": 1,
-     "q1": 4.5,
-     "median": 11.0,
-     "q3": 16.2,
-     "iqr": 11.8,
+     "q1": 5.5,
+     "median": 12,
+     "q3": 17.5,
+     "iqr": 12.0,
      "max": 50,
-     "mean": 13.2,
+     "mean": 14,
      "zero_claims": 1,
-     "all_claims": 13,
-     "zero_share": 7.7
+     "all_claims": 12,
+     "zero_share": 8.3
     },
     "rotational piece, no role change": {
      "n": 2,
@@ -277,19 +277,6 @@
      "zero_claims": 2,
      "all_claims": 4,
      "zero_share": 50.0
-    },
-    "entrenched NFL starter, unrostered": {
-     "n": 41,
-     "min": 1,
-     "q1": 3.0,
-     "median": 8,
-     "q3": 20.0,
-     "iqr": 17.0,
-     "max": 60,
-     "mean": 11.9,
-     "zero_claims": 14,
-     "all_claims": 55,
-     "zero_share": 25.5
     },
     "breakout game": {
      "n": 19,
@@ -330,18 +317,31 @@
      "all_claims": 13,
      "zero_share": 23.1
     },
-    "usage takeover, no big box score": {
-     "n": 6,
+    "entrenched NFL starter, unrostered": {
+     "n": 42,
      "min": 1,
-     "q1": 4.2,
-     "median": 5.5,
-     "q3": 9.8,
-     "iqr": 5.5,
+     "q1": 3.0,
+     "median": 7.0,
+     "q3": 20.0,
+     "iqr": 17.0,
+     "max": 60,
+     "mean": 11.7,
+     "zero_claims": 15,
+     "all_claims": 57,
+     "zero_share": 26.3
+    },
+    "usage takeover, no big box score": {
+     "n": 7,
+     "min": 1,
+     "q1": 4.5,
+     "median": 6,
+     "q3": 12.0,
+     "iqr": 7.5,
      "max": 20,
-     "mean": 7.8,
+     "mean": 8.6,
      "zero_claims": 2,
-     "all_claims": 8,
-     "zero_share": 25.0
+     "all_claims": 9,
+     "zero_share": 22.2
     },
     "starter left the team (cut or traded)": {
      "n": 2,
@@ -370,16 +370,16 @@
      "zero_share": 0.0
     },
     "one-week stream / roster filler": {
-     "n": 5,
-     "min": 2,
-     "q1": 3.0,
-     "median": 3,
-     "q3": 18.0,
-     "iqr": 15.0,
+     "n": 6,
+     "min": 1,
+     "q1": 2.2,
+     "median": 3.0,
+     "q3": 14.2,
+     "iqr": 12.0,
      "max": 22,
-     "mean": 9.6,
+     "mean": 8.2,
      "zero_claims": 0,
-     "all_claims": 5,
+     "all_claims": 6,
      "zero_share": 0.0
     },
     "kicker or team defense": {
@@ -391,9 +391,9 @@
      "iqr": 2.0,
      "max": 21,
      "mean": 3.8,
-     "zero_claims": 25,
-     "all_claims": 54,
-     "zero_share": 46.3
+     "zero_claims": 28,
+     "all_claims": 57,
+     "zero_share": 49.1
     },
     "returning starter from own absence": {
      "n": 2,
@@ -421,48 +421,61 @@
      "iqr": 27.0,
      "max": 150,
      "mean": 22.6,
-     "zero_claims": 119,
-     "all_claims": 321,
-     "zero_share": 37.1
+     "zero_claims": 121,
+     "all_claims": 323,
+     "zero_share": 37.5
     },
     "QB": {
-     "n": 81,
+     "n": 85,
      "min": 1,
      "q1": 5.0,
      "median": 11,
      "q3": 20.0,
      "iqr": 15.0,
      "max": 106,
-     "mean": 15.3,
-     "zero_claims": 65,
-     "all_claims": 146,
-     "zero_share": 44.5
+     "mean": 15.9,
+     "zero_claims": 67,
+     "all_claims": 152,
+     "zero_share": 44.1
+    },
+    "IDP": {
+     "n": 9,
+     "min": 1,
+     "q1": 2.0,
+     "median": 11,
+     "q3": 20.0,
+     "iqr": 18.0,
+     "max": 35,
+     "mean": 12.7,
+     "zero_claims": 24,
+     "all_claims": 33,
+     "zero_share": 72.7
     },
     "WR": {
-     "n": 199,
+     "n": 202,
      "min": 1,
      "q1": 4.0,
-     "median": 10,
+     "median": 10.0,
      "q3": 23.0,
      "iqr": 19.0,
      "max": 175,
-     "mean": 19.0,
+     "mean": 19.1,
      "zero_claims": 138,
-     "all_claims": 337,
-     "zero_share": 40.9
+     "all_claims": 340,
+     "zero_share": 40.6
     },
     "TE": {
-     "n": 103,
+     "n": 104,
      "min": 1,
      "q1": 4.0,
-     "median": 9,
-     "q3": 18.0,
-     "iqr": 14.0,
+     "median": 9.5,
+     "q3": 19.2,
+     "iqr": 15.2,
      "max": 200,
-     "mean": 17.2,
-     "zero_claims": 74,
-     "all_claims": 177,
-     "zero_share": 41.8
+     "mean": 17.3,
+     "zero_claims": 75,
+     "all_claims": 179,
+     "zero_share": 41.9
     },
     "DEF": {
      "n": 23,
@@ -476,19 +489,6 @@
      "zero_claims": 0,
      "all_claims": 23,
      "zero_share": 0.0
-    },
-    "IDP": {
-     "n": 8,
-     "min": 1,
-     "q1": 1.8,
-     "median": 7.0,
-     "q3": 16.2,
-     "iqr": 14.5,
-     "max": 26,
-     "mean": 9.9,
-     "zero_claims": 23,
-     "all_claims": 31,
-     "zero_share": 74.2
     },
     "K": {
      "n": 31,
@@ -506,17 +506,17 @@
    },
    "redraft": {
     "RB": {
-     "n": 42,
+     "n": 44,
      "min": 1,
-     "q1": 5.0,
+     "q1": 4.8,
      "median": 10.0,
-     "q3": 21.5,
-     "iqr": 16.5,
+     "q3": 20.5,
+     "iqr": 15.8,
      "max": 84,
-     "mean": 16.9,
+     "mean": 16.4,
      "zero_claims": 4,
-     "all_claims": 46,
-     "zero_share": 8.7
+     "all_claims": 48,
+     "zero_share": 8.3
     },
     "WR": {
      "n": 52,
@@ -527,22 +527,22 @@
      "iqr": 13.5,
      "max": 60,
      "mean": 11.6,
-     "zero_claims": 10,
-     "all_claims": 62,
-     "zero_share": 16.1
+     "zero_claims": 11,
+     "all_claims": 63,
+     "zero_share": 17.5
     },
     "TE": {
-     "n": 18,
+     "n": 19,
      "min": 1,
      "q1": 3.0,
-     "median": 7.0,
-     "q3": 11.5,
-     "iqr": 8.5,
+     "median": 7,
+     "q3": 11.0,
+     "iqr": 8.0,
      "max": 20,
-     "mean": 7.7,
+     "mean": 7.6,
      "zero_claims": 3,
-     "all_claims": 21,
-     "zero_share": 14.3
+     "all_claims": 22,
+     "zero_share": 13.6
     },
     "QB": {
      "n": 9,
@@ -566,9 +566,9 @@
      "iqr": 3.0,
      "max": 21,
      "mean": 4.1,
-     "zero_claims": 13,
-     "all_claims": 34,
-     "zero_share": 38.2
+     "zero_claims": 16,
+     "all_claims": 37,
+     "zero_share": 43.2
     },
     "K": {
      "n": 8,
@@ -588,56 +588,56 @@
   "experience": {
    "dynasty": {
     "NFL year 1 (rookie)": {
-     "n": 135,
+     "n": 136,
      "min": 1,
      "q1": 3.0,
-     "median": 12,
-     "q3": 28.0,
-     "iqr": 25.0,
+     "median": 12.5,
+     "q3": 28.5,
+     "iqr": 25.5,
      "max": 175,
-     "mean": 21.8,
+     "mean": 22.1,
      "zero_claims": 86,
-     "all_claims": 221,
-     "zero_share": 38.9
+     "all_claims": 222,
+     "zero_share": 38.7
     },
     "NFL years 2-3": {
-     "n": 146,
-     "min": 1,
-     "q1": 4.2,
-     "median": 11.0,
-     "q3": 25.0,
-     "iqr": 20.8,
-     "max": 125,
-     "mean": 19.8,
-     "zero_claims": 118,
-     "all_claims": 264,
-     "zero_share": 44.7
-    },
-    "NFL years 8+": {
-     "n": 116,
+     "n": 148,
      "min": 1,
      "q1": 4.8,
-     "median": 10.0,
-     "q3": 16.2,
-     "iqr": 11.5,
+     "median": 11.0,
+     "q3": 25.5,
+     "iqr": 20.8,
+     "max": 125,
+     "mean": 19.9,
+     "zero_claims": 120,
+     "all_claims": 268,
+     "zero_share": 44.8
+    },
+    "NFL years 8+": {
+     "n": 119,
+     "min": 1,
+     "q1": 5.0,
+     "median": 10,
+     "q3": 17.0,
+     "iqr": 12.0,
      "max": 200,
-     "mean": 18.1,
-     "zero_claims": 96,
-     "all_claims": 212,
-     "zero_share": 45.3
+     "mean": 18.3,
+     "zero_claims": 99,
+     "all_claims": 218,
+     "zero_share": 45.4
     },
     "NFL years 4-7": {
-     "n": 227,
+     "n": 230,
      "min": 1,
      "q1": 3.0,
-     "median": 9,
+     "median": 9.0,
      "q3": 20.0,
      "iqr": 17.0,
      "max": 150,
-     "mean": 16.6,
-     "zero_claims": 136,
-     "all_claims": 363,
-     "zero_share": 37.5
+     "mean": 16.7,
+     "zero_claims": 137,
+     "all_claims": 367,
+     "zero_share": 37.3
     },
     "n/a (team defense)": {
      "n": 23,
@@ -655,30 +655,17 @@
    },
    "redraft": {
     "NFL years 2-3": {
-     "n": 33,
+     "n": 34,
      "min": 2,
      "q1": 5.0,
-     "median": 11,
+     "median": 11.5,
      "q3": 20.0,
      "iqr": 15.0,
      "max": 84,
-     "mean": 16.4,
+     "mean": 16.3,
      "zero_claims": 10,
-     "all_claims": 43,
-     "zero_share": 23.3
-    },
-    "NFL years 4-7": {
-     "n": 41,
-     "min": 1,
-     "q1": 3.0,
-     "median": 7,
-     "q3": 15.0,
-     "iqr": 12.0,
-     "max": 35,
-     "mean": 9.5,
-     "zero_claims": 12,
-     "all_claims": 53,
-     "zero_share": 22.6
+     "all_claims": 44,
+     "zero_share": 22.7
     },
     "NFL years 8+": {
      "n": 27,
@@ -692,6 +679,19 @@
      "zero_claims": 13,
      "all_claims": 40,
      "zero_share": 32.5
+    },
+    "NFL years 4-7": {
+     "n": 43,
+     "min": 1,
+     "q1": 3.0,
+     "median": 6,
+     "q3": 15.0,
+     "iqr": 12.0,
+     "max": 35,
+     "mean": 9.2,
+     "zero_claims": 13,
+     "all_claims": 56,
+     "zero_share": 23.2
     },
     "NFL year 1 (rookie)": {
      "n": 28,
@@ -715,70 +715,70 @@
      "iqr": 3.0,
      "max": 21,
      "mean": 4.1,
-     "zero_claims": 13,
-     "all_claims": 34,
-     "zero_share": 38.2
+     "zero_claims": 16,
+     "all_claims": 37,
+     "zero_share": 43.2
     }
    }
   },
   "production": {
    "dynasty": {
     "upside play": {
-     "n": 100,
+     "n": 99,
      "min": 1,
-     "q1": 5.0,
-     "median": 11.0,
-     "q3": 24.2,
-     "iqr": 19.2,
+     "q1": 4.5,
+     "median": 11,
+     "q3": 25.0,
+     "iqr": 20.5,
      "max": 200,
-     "mean": 20.5,
-     "zero_claims": 63,
+     "mean": 21.3,
+     "zero_claims": 64,
      "all_claims": 163,
-     "zero_share": 38.7
+     "zero_share": 39.3
     },
     "floor play": {
-     "n": 79,
+     "n": 83,
      "min": 1,
      "q1": 5.0,
      "median": 11,
-     "q3": 26.0,
-     "iqr": 21.0,
+     "q3": 24.5,
+     "iqr": 19.5,
      "max": 143,
-     "mean": 20.6,
-     "zero_claims": 39,
-     "all_claims": 118,
-     "zero_share": 33.1
+     "mean": 20.2,
+     "zero_claims": 40,
+     "all_claims": 123,
+     "zero_share": 32.5
     },
     "low output, neither profile": {
-     "n": 342,
+     "n": 350,
      "min": 1,
      "q1": 3.0,
      "median": 10.0,
      "q3": 22.0,
      "iqr": 19.0,
      "max": 175,
-     "mean": 19.2,
-     "zero_claims": 243,
-     "all_claims": 585,
-     "zero_share": 41.5
+     "mean": 19.1,
+     "zero_claims": 254,
+     "all_claims": 604,
+     "zero_share": 42.1
     },
     "unknown (under 3 games after pickup)": {
-     "n": 126,
+     "n": 124,
      "min": 1,
      "q1": 2.0,
-     "median": 8.0,
-     "q3": 21.5,
-     "iqr": 19.5,
+     "median": 8.5,
+     "q3": 24.2,
+     "iqr": 22.2,
      "max": 100,
-     "mean": 15.6,
-     "zero_claims": 91,
-     "all_claims": 217,
-     "zero_share": 41.9
+     "mean": 16.1,
+     "zero_claims": 84,
+     "all_claims": 208,
+     "zero_share": 40.4
     }
    },
    "redraft": {
     "low output, neither profile": {
-     "n": 60,
+     "n": 64,
      "min": 1,
      "q1": 3.0,
      "median": 8.0,
@@ -787,47 +787,47 @@
      "max": 60,
      "mean": 11.5,
      "zero_claims": 16,
-     "all_claims": 76,
-     "zero_share": 21.1
+     "all_claims": 80,
+     "zero_share": 20.0
     },
     "unknown (under 3 games after pickup)": {
-     "n": 17,
-     "min": 3,
+     "n": 12,
+     "min": 1,
      "q1": 5.0,
-     "median": 8,
-     "q3": 15.0,
-     "iqr": 10.0,
+     "median": 8.0,
+     "q3": 13.5,
+     "iqr": 8.5,
      "max": 35,
-     "mean": 10.8,
-     "zero_claims": 3,
-     "all_claims": 20,
-     "zero_share": 15.0
+     "mean": 11.2,
+     "zero_claims": 7,
+     "all_claims": 19,
+     "zero_share": 36.8
     },
     "floor play": {
-     "n": 30,
+     "n": 32,
      "min": 1,
      "q1": 2.0,
-     "median": 5.5,
-     "q3": 17.5,
-     "iqr": 15.5,
+     "median": 5.0,
+     "q3": 16.5,
+     "iqr": 14.5,
      "max": 84,
-     "mean": 12.7,
-     "zero_claims": 9,
-     "all_claims": 39,
-     "zero_share": 23.1
+     "mean": 11.8,
+     "zero_claims": 11,
+     "all_claims": 43,
+     "zero_share": 25.6
     },
     "upside play": {
-     "n": 43,
+     "n": 45,
      "min": 1,
      "q1": 2.0,
      "median": 4,
-     "q3": 9.0,
-     "iqr": 7.0,
+     "q3": 12.0,
+     "iqr": 10.0,
      "max": 80,
-     "mean": 8.7,
-     "zero_claims": 22,
+     "mean": 9.0,
+     "zero_claims": 20,
      "all_claims": 65,
-     "zero_share": 33.8
+     "zero_share": 30.8
     }
    }
   },
@@ -885,19 +885,6 @@
      "all_claims": 8,
      "zero_share": 0.0
     },
-    "NFL years 4-7 | entrenched NFL starter, unrostered | TE | upside play": {
-     "n": 9,
-     "min": 1,
-     "q1": 7.0,
-     "median": 17,
-     "q3": 25.0,
-     "iqr": 18.0,
-     "max": 69,
-     "mean": 20.3,
-     "zero_claims": 7,
-     "all_claims": 16,
-     "zero_share": 43.8
-    },
     "NFL years 2-3 | healthy handcuff / backup stash | RB | low output, neither profile": {
      "n": 10,
      "min": 1,
@@ -907,8 +894,21 @@
      "iqr": 29.8,
      "max": 52,
      "mean": 22.8,
-     "zero_claims": 10,
-     "all_claims": 20,
+     "zero_claims": 12,
+     "all_claims": 22,
+     "zero_share": 54.5
+    },
+    "NFL years 4-7 | entrenched NFL starter, unrostered | TE | upside play": {
+     "n": 8,
+     "min": 1,
+     "q1": 5.8,
+     "median": 10.5,
+     "q3": 27.2,
+     "iqr": 21.5,
+     "max": 69,
+     "mean": 19.9,
+     "zero_claims": 8,
+     "all_claims": 16,
      "zero_share": 50.0
     },
     "NFL years 4-7 | entrenched NFL starter, unrostered | WR | low output, neither profile": {
@@ -923,6 +923,19 @@
      "zero_claims": 6,
      "all_claims": 17,
      "zero_share": 35.3
+    },
+    "NFL years 8+ | entrenched NFL starter, unrostered | QB | unknown (under 3 games after pickup)": {
+     "n": 8,
+     "min": 2,
+     "q1": 5.0,
+     "median": 10.0,
+     "q3": 31.0,
+     "iqr": 26.0,
+     "max": 37,
+     "mean": 16.6,
+     "zero_claims": 1,
+     "all_claims": 9,
+     "zero_share": 11.1
     },
     "NFL years 8+ | entrenched NFL starter, unrostered | WR | low output, neither profile": {
      "n": 11,
@@ -992,28 +1005,28 @@
    },
    "redraft": {
     "n/a (team defense) | kicker or team defense | DEF | upside play": {
-     "n": 10,
+     "n": 11,
      "min": 1,
-     "q1": 1.2,
-     "median": 2.0,
+     "q1": 1.5,
+     "median": 2,
      "q3": 3.5,
-     "iqr": 2.2,
+     "iqr": 2.0,
      "max": 21,
-     "mean": 4.2,
+     "mean": 4.1,
      "zero_claims": 7,
-     "all_claims": 17,
-     "zero_share": 41.2
+     "all_claims": 18,
+     "zero_share": 38.9
     }
    }
   }
  },
  "counts": {
   "dynasty": {
-   "claims_with_bid": 1582,
-   "completed": 1083,
-   "failed": 499,
-   "completed_zero_dollar": 436,
-   "completed_priced": 647,
+   "claims_with_bid": 1603,
+   "completed": 1098,
+   "failed": 505,
+   "completed_zero_dollar": 442,
+   "completed_priced": 656,
    "zero_share_pct": 40.3,
    "leagues": [
     "Password is taco",
@@ -1029,12 +1042,12 @@
    ]
   },
   "redraft": {
-   "claims_with_bid": 307,
-   "completed": 200,
-   "failed": 107,
-   "completed_zero_dollar": 50,
-   "completed_priced": 150,
-   "zero_share_pct": 25.0,
+   "claims_with_bid": 315,
+   "completed": 207,
+   "failed": 108,
+   "completed_zero_dollar": 54,
+   "completed_priced": 153,
+   "zero_share_pct": 26.1,
    "leagues": [
     "Phi Kap Fantasy"
    ],
@@ -1050,17 +1063,17 @@
    "experience_unknown_pct": 0.0,
    "experience_na_team_defense_pct": 2.2,
    "position_unknown_pct": 0.0,
-   "production_unknown_pct": 20.0,
+   "production_unknown_pct": 18.7,
    "situation_unresolved_pct": 0.0,
-   "any_dimension_unknown_pct": 20.0
+   "any_dimension_unknown_pct": 18.7
   },
   "redraft": {
    "experience_unknown_pct": 0.0,
-   "experience_na_team_defense_pct": 18.2,
+   "experience_na_team_defense_pct": 18.7,
    "position_unknown_pct": 0.0,
-   "production_unknown_pct": 12.1,
+   "production_unknown_pct": 8.6,
    "situation_unresolved_pct": 0.0,
-   "any_dimension_unknown_pct": 12.1
+   "any_dimension_unknown_pct": 8.6
   }
  },
  "excluded": {
