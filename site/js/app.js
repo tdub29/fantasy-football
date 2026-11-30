@@ -966,10 +966,12 @@
         get(`https://api.sleeper.app/v1/league/${id}/matchups/${week}`).catch(() => []),
       ]);
       // A matchup is a pair; anything else has no single opponent (build_site_data).
-      const sides = {}, opp = {};
+      const sides = {}, opp = {}, now = {};
       for (const m of matchups || []) if (m.matchup_id != null) (sides[m.matchup_id] = sides[m.matchup_id] || []).push(m.roster_id);
+      // The week in progress, for the title sim: who started and what each has scored.
+      for (const m of matchups || []) if (m.roster_id != null) now[m.roster_id] = { starters: m.starters || [], pts: m.players_points || {} };
       for (const s of Object.values(sides)) if (s.length === 2) { opp[s[0]] = s[1]; opp[s[1]] = s[0]; }
-      leagues[id] = { opp, rosters: (rosters || []).map(r => ({ id: r.roster_id, players: r.players || [], starters: r.starters || [],
+      leagues[id] = { opp, now, rosters: (rosters || []).map(r => ({ id: r.roster_id, players: r.players || [], starters: r.starters || [],
         taxi: r.taxi || [], reserve: r.reserve || [], s: r.settings || {} })) };
     }));
     await Promise.all(Array.from({ length: 19 - week }, (_, i) => week + i).map(async w => {
@@ -984,7 +986,22 @@
         }
       }
     }));
-    return { at: now, season, week, leagues, lines, meta };
+    // Game clocks (ESPN, CORS open). A failed read keeps the build's clocks for this week.
+    const board = await get(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week=${week}&dates=${season}`).catch(() => null);
+    return { at: now, season, week, leagues, lines, meta, games: board ? espnGames(board) : null };
+  }
+  // {team: [state, period, clockSeconds, completed]} in Sleeper abbreviations; the same
+  // shape build_site_data.py `nfl_games` bakes. `gameLeft` reads it.
+  function espnGames(board) {
+    const out = {};
+    for (const e of board.events || []) {
+      const st = e.status || {}, t = st.type || {};
+      for (const c of e.competitions?.[0]?.competitors || []) {
+        const ab = c.team?.abbreviation;
+        if (ab) out[ab === 'WSH' ? 'WAS' : ab] = [t.state, st.period || 0, st.clock || 0, !!t.completed];
+      }
+    }
+    return out;
   }
 
   // Writes a pull over the baked globals. Only weeks from the live week on are
@@ -1021,6 +1038,11 @@
     for (const lg of leagues) {
       const L = live.leagues[lg.id];
       if (!L) continue;
+      // A failed read keeps the build's half for this week: clocks without scores would
+      // lock every kicked-off player at zero.
+      const same = Number(lg.live_week?.week) === live.week ? lg.live_week : null;
+      lg.live_week = { week: live.week, games: live.games || same?.games || {},
+        rosters: Object.keys(L.now || {}).length ? L.now : same?.rosters || {} };
       lg.week = live.week;
       for (const r of lg.rosters || []) {
         const x = L.rosters.find(y => y.id === r.roster_id), s = x?.s;
@@ -15803,6 +15825,18 @@
   // offense only, so on every basis they read their weekly lines' per-game rate,
   // with no age curve. Without them every K and DEF slot sat empty for every
   // team, and trading a kicker never moved anyone's title odds.
+  // Share of an NFL game still to play, from a `live_week.games` row
+  // [state, period, clockSeconds, completed]: 1 before kickoff, 0 once final.
+  // Overtime counts as done; its few minutes are noise next to four quarters.
+  function gameLeft(g) {
+    if (!g) return 1;
+    const [state, period, clock, done] = g;
+    if (done) return 0;
+    if (state !== 'in') return 1;
+    if (period > 4) return 0;
+    return Math.min(1, Math.max(0, ((4 - period) * 900 + (Number(clock) || 0)) / 3600));
+  }
+
   function simPool(roster, lg, src, extraIds, yearsOut = 0, rookies = null) {
     const map = projMap('offense'), dmap = lg.is_idp ? projMap('defense') : null, wk = rosPointsByPid(lg), lines = yearsOut ? null : wk, ros = src === 'ros' ? lines : null;
     const takes = new Set([...SLOT_TAKES.SUPER_FLEX, ...seasonSlots(lg).flatMap(s => SLOT_TAKES[s.pos])]);
@@ -15855,7 +15889,7 @@
         weekly: weekly?.get(pid) || null,
         startOut: weekly?.has(pid) ? 0 : startOut,
         questionable: yearsOut ? false : st === 'Questionable',
-        mult: 1, bye: 0, outUntil: 0, v: mean, key: 0, e: 0, got: 0, mv: 0, stamp: 0,
+        mult: 1, bye: 0, outUntil: 0, v: mean, key: 0, e: 0, got: 0, mv: 0, stamp: 0, live: null,
       });
     }
     for (const r of (rookies || [])) {
@@ -15866,7 +15900,7 @@
         sd: mean * (SIM.cv[r.pos] != null ? SIM.cv[r.pos] : 0.55),
         hazard: injuryHazard(r.pos, 22 + Math.max(0, yearsOut - 1)),
         startOut: 0, questionable: false,
-        mult: 1, bye: 0, outUntil: 0, v: mean, key: 0, e: 0, got: 0, mv: 0, stamp: 0,
+        mult: 1, bye: 0, outUntil: 0, v: mean, key: 0, e: 0, got: 0, mv: 0, stamp: 0, live: null,
       });
     }
     // The order every simulated week's lineup is set in.
@@ -15901,9 +15935,15 @@
   // the same draw he would have had starting), best legal lineup in hindsight.
   // `teamKey` keys the fantasy team's own week shock.
   let simWeekStamp = 0;   // marks this call's starters for the Max PF pass
-  function simWeek(pool, slots, week, sim, teamKey, firstWeek = 1, max = null) {
+  // `lk` is the team's week in progress (championshipRun). In that week a player whose
+  // game has kicked off skips availability and the lineup fill; locked starters score
+  // their actual points plus the unplayed share of their projection, and only that
+  // unplayed share carries noise and the team shock.
+  function simWeek(pool, slots, week, sim, teamKey, firstWeek = 1, max = null, lk = null) {
     const avail = [], at = 8 * week + 8;   // this week's draw slots
+    const lw = lk && week === lk.week ? lk : null, sl = lw ? lw.open : slots;
     for (const a of pool) {
+      if (lw && a.live) continue;
       if (a.weekly && a.weekly[week - 1] == null) continue;
       if (week === a.bye) continue;
       if (week <= a.outUntil) continue;
@@ -15916,7 +15956,8 @@
       // `avail` inherits the pool's descending projection order, hence presorted.
       avail.push(a);
     }
-    const lineup = slots.length ? fillLineup(avail, slots, true) : avail.slice(0, 9);
+    const lineup = sl.length || lw ? fillLineup(avail, sl, true) : avail.slice(0, 9);
+    if (lw) for (const a of lw.locked) lineup.push(a);
 
     // Stack links. Each QB in this lineup shares his passing game with his team's
     // best same-team receiver, at the measured correlation. Deliberately one
@@ -15937,27 +15978,43 @@
       if (best) (linked = linked || new Map()).set(best, s);
     }
 
-    let total = 0;
+    let total = 0, fixed = lw ? lw.fixed : 0;
     for (const s of lineup) {
       const qb = linked && linked.get(s);
       const c = qb ? SIM.stackCorr[s.pos] : 0;
       const noise = qb ? c * qb.e + Math.sqrt(1 - c * c) * s.e : s.e;
+      if (lw && s.live) {
+        // Played points are fixed; the rest of the game is the projection's share with
+        // that share's noise (sd grows with the square root of the time left).
+        const f = s.live.left, rest = Math.max(0, f * s.v + noise * s.sd * s.mult * Math.sqrt(f));
+        s.got = s.live.pts + rest;
+        fixed += s.live.pts; total += rest;
+        continue;
+      }
       s.got = Math.max(0, s.v + noise * s.sd * s.mult);
       total += s.got;
     }
     // Correlated fantasy-team week shock: game scripts, weather, blowouts.
     const shock = Math.max(0, 1 + simNormal(teamKey, sim, at + 5) * SIM.teamShockCv);
+    const score = fixed + total * shock;
     if (max) {
       const stamp = ++simWeekStamp;
       for (const s of lineup) s.stamp = stamp;
-      for (const a of avail) a.mv = a.stamp === stamp ? a.got : Math.max(0, a.v + simNormal(a.key, sim, at + 3) * a.sd * a.mult);
-      avail.sort((a, b) => b.mv - a.mv);
+      const all = lw ? avail.concat(lw.locked, lw.bench) : avail;
+      for (const a of all) {
+        if (a.stamp === stamp) { a.mv = a.got; continue; }
+        const d = simNormal(a.key, sim, at + 3) * a.sd * a.mult;
+        a.mv = lw && a.live ? a.live.pts + Math.max(0, a.live.left * a.v + d * Math.sqrt(a.live.left)) : Math.max(0, a.v + d);
+      }
+      all.sort((a, b) => b.mv - a.mv);
       // ponytail: greedy fill (best score first, dedicated slot before flex) is
       // optimal for QB/RB/WR/TE/K/DEF plus FLEX/SUPER_FLEX; exotic slot mixes may undershoot.
-      const best = (slots.length ? fillLineup(avail, slots, true) : avail.slice(0, 9)).reduce((t, a) => t + a.mv, 0);
-      max.pts = Math.max(total, best) * shock;
+      // shortcut: mid-week the hindsight lineup's played points also take the team shock;
+      // only The League's Max PF 1.01 race reads it, upgrade if that race turns on a point.
+      const best = (slots.length ? fillLineup(all, slots, true) : all.slice(0, 9)).reduce((t, a) => t + a.mv, 0);
+      max.pts = Math.max(score, best * shock);
     }
-    return total * shock;
+    return score;
   }
 
   // Fallback schedule: each week pair the teams up at random. championshipOdds
@@ -16300,7 +16357,7 @@
       const base = { ...r, players: keep, taxi: [], reserve: [] };
       return simPool(base, lg, src, wi?.add, yearsOut, extraPoints.get(r.roster_id));
     });
-    const stat = rosters.map(() => ({ playoff: 0, bye: 0, final: 0, title: 0, first: 0, wins: 0, ties: 0, pts: 0, maxPf: 0 }));
+    const stat = rosters.map(() => ({ playoff: 0, bye: 0, final: 0, title: 0, first: 0, wins: 0, ties: 0, pts: 0, maxPf: 0, wk: 0 }));
     const rnd = mulberry32(seed);   // the fallback random schedule only
     // Origin-keyed rookies retain the same individual draws when traded.
     pools.forEach(pool => { for (const a of pool) a.key = simKey(seed, a.pid); });
@@ -16317,6 +16374,48 @@
     const games = rosters.reduce((s, r) => s + (r.wins || 0) + (r.losses || 0) + (r.ties || 0), 0);
     const played = weeksIn && games === n * weeksIn * (median ? 2 : 1) ? weeksIn : 0;
     const first = played + 1;
+    // The week in progress (lg.live_week, from the build or the live pull). A player whose
+    // NFL game has kicked off is locked: actual points so far plus his projection for the
+    // part still to play. A locked starter keeps his Sleeper slot, a locked bench body
+    // cannot come in, and the open slots fill from everyone else as in any week. Before
+    // kickoff nothing locks, so a mid-week run and a between-weeks run are one path.
+    // shortcut: a what-if trade takes effect after this week (Sleeper keeps a locked
+    // player's points with the roster that started him); a dropped locked starter keeps
+    // only his played points. Upgrade if a mid-week trade question turns on it.
+    // No scores on file (a failed matchups read) means no lock: clocks alone would score
+    // every kicked-off player at zero.
+    const lw = !yearsOut && lg.status === 'in_season' && lg.live_week && Number(lg.live_week.week) === first
+      && Object.keys(lg.live_week.rosters || {}).length ? lg.live_week : null;
+    const live = rosters.map(() => null);
+    if (lw) {
+      const P = window.PLAYERS || {}, ptsOf = new Map();
+      for (const x of Object.values(lw.rosters || {})) for (const [pid, v] of Object.entries(x.pts || {})) ptsOf.set(String(pid), Number(v) || 0);
+      const left = pid => gameLeft(lw.games?.[P[pid]?.team || pid]);
+      const startPos = (lg.roster_positions || []).filter(x => x !== 'BN' && x !== 'IR' && x !== 'TAXI')
+        .map(x => ({ DST: 'DEF', IDP: 'IDP_FLEX' }[x] || x));
+      rosters.forEach((r, i) => {
+        for (const a of pools[i]) {
+          const f = left(a.pid);
+          if (f >= 1) continue;
+          // No line this week, or ruled out: nothing more to come from him.
+          const gone = (a.weekly && a.weekly[first - 1] == null) || OUT_INJURY.has(P[a.pid]?.injury_status);
+          a.live = { pts: ptsOf.get(a.pid) || 0, left: gone ? 0 : f };
+        }
+        const open = slots.slice(), locked = [];
+        let fixed = 0;
+        (lw.rosters?.[r.roster_id]?.starters || []).forEach((pid, k) => {
+          pid = String(pid);
+          if (!pid || pid === '0' || left(pid) >= 1) return;
+          const j = open.findIndex(x => x.pos === startPos[k]);
+          if (j < 0) return;   // a slot the sim does not model
+          open.splice(j, 1);
+          const a = pools[i].find(x => x.pid === pid);
+          if (a) locked.push(a); else fixed += ptsOf.get(pid) || 0;
+        });
+        const bench = pools[i].filter(a => a.live && !locked.includes(a));
+        if (locked.length || bench.length || fixed) live[i] = { week: first, open: open.length === slots.length ? slots : open, locked, bench, fixed };
+      });
+    }
     // Max PF = accrued Max PF plus every remaining week's hindsight-best lineup.
     // The projections behind those lineups run under real scoring (2026 W4: 121 a
     // week projected against 154 actual in The League), so the simulated weeks are
@@ -16351,12 +16450,13 @@
       const against = rosters.map(r => played ? (r.fpts_against || 0) : 0);
       for (const pool of pools) rollSeason(pool, s, played);
       for (let w = first; w <= cfg.regularWeeks; w++) {
-        const scores = pools.map((p, i) => simWeek(p, slots, w, s, teamKeys[i], first, hasMaxPf ? mx[i] : null));
+        const scores = pools.map((p, i) => simWeek(p, slots, w, s, teamKeys[i], first, hasMaxPf ? mx[i] : null, live[i]));
         for (let i = 0; i < n; i++) { pts[i] += scores[i]; if (hasMaxPf) maxFut[i] += mx[i].pts; }
         for (const [a, b] of (pairsByWeek[w] || randomPairing(n, rnd))) {
           against[a] += scores[b]; against[b] += scores[a];
           if (scores[a] > scores[b]) wins[a]++; else if (scores[b] > scores[a]) wins[b]++;
           else { wins[a] += 0.5; wins[b] += 0.5; ties[a]++; ties[b]++; }
+          if (w === first) { const d = scores[a] > scores[b] ? 1 : scores[a] < scores[b] ? 0 : 0.5; stat[a].wk += d; stat[b].wk += 1 - d; }
         }
         // Median leagues also play the field: top half of the week scores a win.
         if (median) {
@@ -16397,7 +16497,7 @@
         const winners = [];
         for (let i = 0; i < playIn.length / 2; i++) {
           const a = playIn[i], b = playIn[playIn.length - 1 - i];
-          winners.push(simWeek(pools[a], slots, week, s, teamKeys[a]) >= simWeek(pools[b], slots, week, s, teamKeys[b]) ? a : b);
+          winners.push(simWeek(pools[a], slots, week, s, teamKeys[a], 1, null, live[a]) >= simWeek(pools[b], slots, week, s, teamKeys[b], 1, null, live[b]) ? a : b);
         }
         alive = alive.slice(0, byes).concat(winners);
         week++;
@@ -16407,7 +16507,7 @@
         const next = [];
         for (let i = 0; i < alive.length / 2; i++) {
           const a = alive[i], b = alive[alive.length - 1 - i];
-          next.push(simWeek(pools[a], slots, week, s, teamKeys[a]) >= simWeek(pools[b], slots, week, s, teamKeys[b]) ? a : b);
+          next.push(simWeek(pools[a], slots, week, s, teamKeys[a], 1, null, live[a]) >= simWeek(pools[b], slots, week, s, teamKeys[b], 1, null, live[b]) ? a : b);
         }
         if (alive.length === 2) for (const t of alive) stat[t].final++;
         alive = next; week++;
@@ -16429,10 +16529,12 @@
       final: stat[i].final / sims, title: stat[i].title / sims, first: rookie ? stat[i].first / sims : null,
       expWins: stat[i].wins / sims, expTies: stat[i].ties / sims, expPts: stat[i].pts / sims,
       expMaxPf: hasMaxPf ? maxPf(i, stat[i].maxPf / sims) : null,
+      // Head-to-head win chance in the week being played (or next up), blended mid-week.
+      weekWin: !yearsOut && pairsByWeek[first] ? stat[i].wk / sims : null,
     })).sort((a, b) => b.title - a.title);
     // What the run assumed, for the standings forecast's honesty checks. An array
     // property, so every existing caller that maps/sorts the rows is unaffected.
-    res.meta = { sims, src, played, first, rookie, maxPfScale, regularWeeks: cfg.regularWeeks, median, teams: cfg.teams,
+    res.meta = { sims, src, played, first, rookie, liveWeek: lw ? first : null, maxPfScale, regularWeeks: cfg.regularWeeks, median, teams: cfg.teams,
       byes: (1 << Math.ceil(Math.log2(cfg.teams))) - cfg.teams,
       scheduledWeeks: pairsByWeek.filter(Boolean).length };
     return res;

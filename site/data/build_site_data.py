@@ -20,18 +20,20 @@ def fetch_json(url, timeout=15):
         return json.load(r)
 
 def current_nfl_week():
-    """Sleeper's own idea of the live week. The What to Look For board needs the
-    week to ask who each roster is playing; guessing it from the calendar drifts
-    every bye and every Thursday flip."""
+    """Sleeper's own idea of the live week and its season. The What to Look For board
+    needs the week to ask who each roster is playing; guessing it from the calendar
+    drifts every bye and every Thursday flip."""
     try:
         state = fetch_json("https://api.sleeper.app/v1/state/nfl")
-        return int(state.get("week") or state.get("display_week") or 1)
+        return int(state.get("week") or state.get("display_week") or 1), str(state.get("season") or SEASON)
     except Exception as e:
         print(f"  nfl state fetch failed ({e}), defaulting to week 1")
-        return 1
+        return 1, SEASON
 
 def sleeper_matchups(league_id, week):
-    """Return (opponents_by_roster, starters_by_roster) for this week.
+    """Return (opponents_by_roster, starters_by_roster, points_by_roster) for this week.
+    points_by_roster is Sleeper's live players_points, scored under the league's rules,
+    so the title sim can lock in what has already been played mid-week.
     Sleeper's /rosters endpoint can lag behind /matchups/{week} for active starters,
     so callers should prefer starters_by_roster when present. Empty when the league
     has no matchups posted yet (offseason, or a week Sleeper has not built)."""
@@ -39,15 +41,17 @@ def sleeper_matchups(league_id, week):
         rows = fetch_json(f"https://api.sleeper.app/v1/league/{league_id}/matchups/{week}")
     except Exception as e:
         print(f"  matchups fetch failed for {league_id}: {e}")
-        return {}, {}
+        return {}, {}, {}
     by_matchup = {}
-    starters = {}
+    starters, points = {}, {}
     for row in rows or []:
         rid = row.get("roster_id")
         if rid is None:
             continue
         if row.get("starters"):
             starters[rid] = list(row["starters"])
+        if row.get("players_points"):
+            points[rid] = {str(k): v for k, v in row["players_points"].items() if isinstance(v, (int, float))}
         mid = row.get("matchup_id")
         if mid is not None:
             by_matchup.setdefault(mid, []).append(rid)
@@ -58,9 +62,33 @@ def sleeper_matchups(league_id, week):
         # picking one arbitrarily.
         if len(sides) == 2:
             opponents[sides[0]], opponents[sides[1]] = sides[1], sides[0]
-    return opponents, starters
+    return opponents, starters, points
 
-NFL_WEEK = current_nfl_week()
+NFL_WEEK, NFL_SEASON = current_nfl_week()
+
+def nfl_games(week):
+    """Each NFL team's game state this week from ESPN's public scoreboard, raw:
+    {team: [state, period, clock_seconds, completed]}. app.js `gameLeft` turns it into
+    the fraction of the game still to play. Sleeper abbreviations (ESPN says WSH).
+    Empty on failure: every game then reads as not started, which is the old model."""
+    try:
+        d = fetch_json("https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard"
+                       f"?seasontype=2&week={week}&dates={NFL_SEASON}")
+    except Exception as e:
+        print(f"  scoreboard fetch failed ({e}); live week reads as unplayed")
+        return {}
+    out = {}
+    for e in d.get("events") or []:
+        st = e.get("status") or {}
+        row = [(st.get("type") or {}).get("state"), st.get("period") or 0,
+               st.get("clock") or 0, bool((st.get("type") or {}).get("completed"))]
+        for c in (e.get("competitions") or [{}])[0].get("competitors") or []:
+            ab = (c.get("team") or {}).get("abbreviation")
+            if ab:
+                out[{"WSH": "WAS"}.get(ab, ab)] = row
+    return out
+
+NFL_GAMES = nfl_games(NFL_WEEK)
 
 # (folder name, sleeper league id, buy-in in dollars). The buy-in is what the
 # What to Look For board weights by: a player on the line in The League is worth
@@ -340,7 +368,7 @@ for name, lid, buy_in in LEAGUES:
     picks    = json.loads((folder / "traded_picks.json").read_text())
 
     user_by_id = {u["user_id"]: u for u in users}
-    opponents, week_starters = sleeper_matchups(lid, NFL_WEEK)
+    opponents, week_starters, week_points = sleeper_matchups(lid, NFL_WEEK)
 
     out_rosters = []
     for r in sorted(rosters, key=lambda x: x.get("roster_id", 0)):
@@ -437,6 +465,14 @@ for name, lid, buy_in in LEAGUES:
         "waiver_type": settings.get("waiver_type"),
         "waiver_budget": settings.get("waiver_budget"),
         "rosters": out_rosters,
+        # The week in progress: who started, what each player has scored so far, and
+        # each NFL game's clock. championshipRun blends these into the current week,
+        # so a mid-week run and a between-weeks run are the same run.
+        # No scores (a failed matchups read) means no live week: clocks alone would lock
+        # every kicked-off player at zero.
+        "live_week": {"week": NFL_WEEK, "games": NFL_GAMES,
+                      "rosters": {str(rid): {"starters": week_starters.get(rid) or [], "pts": week_points.get(rid) or {}}
+                                  for rid in {r["roster_id"] for r in out_rosters}}} if week_points else None,
         "users": [{"user_id": u["user_id"], "display_name": u.get("display_name"), "team_name": (u.get("metadata") or {}).get("team_name")} for u in users],
         "drafts": [{"draft_id": d["draft_id"], "type": d.get("type"), "status": d.get("status"), "season": d.get("season"), "start_time": d.get("start_time"), "draft_order": d.get("draft_order", {}), "settings": d.get("settings", {})} for d in drafts],
         "traded_picks": picks,

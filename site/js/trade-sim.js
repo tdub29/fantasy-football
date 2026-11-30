@@ -59,7 +59,8 @@ const H = new Function('window',
      return (window.__TEST_PICKS && window.__TEST_PICKS[rosterId]) || [];
    }
    ${cut('function isDynastyLeague(lg)', '  // The league whose format defines VOR replacement')}
-   ${cut('  let _rosPts = null;', '  // Replacement level on the SAME rest-of-season basis')}
+   function rosSettings() { return {}; }
+   ${cut('  function rosCacheKey(lg) {', '  // Replacement level on the SAME rest-of-season basis')}
    ${cut('function offenseStarterCount', '  // Starting-lineup strength')}
    ${cut('function projUnitData()', 'function buildWhatIfTray')}
    return { championshipOdds, titleEquity, CURRENT_SEASON, offenseStartingSlots };`
