@@ -8,7 +8,9 @@
    baked rankings; live Sleeper data returns when back online.
 
    Bump the -vN suffix after a real change to force-refresh installed clients. */
-const CACHE = "fantasyhub-shell-v29";
+// The origin is shared with other apps, so only this prefix is ours to delete.
+const PREFIX = "fantasyhub-shell-";
+const CACHE = `${PREFIX}v30`;
 
 self.addEventListener("install", () => self.skipWaiting());
 
@@ -16,7 +18,7 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith(PREFIX) && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });
