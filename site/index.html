@@ -86,7 +86,7 @@
     // PWA: register the app-shell service worker (additive; safe to fail; no-op on file://).
     if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       window.addEventListener("load", function () {
-    navigator.serviceWorker.register("sw.js?v=24", { updateViaCache: "none" }).catch(function () {});
+    navigator.serviceWorker.register("sw.js?v=25", { updateViaCache: "none" }).catch(function () {});
       });
     }
   </script>
