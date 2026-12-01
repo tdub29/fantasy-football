@@ -3519,6 +3519,8 @@
     standings.appendChild(h('div', { class:'standings-table-wrap' }, h('table', { class:'standings-table' },
       h('thead', null, h('tr', null, h('th', null, '#'), h('th', { class:'team' }, 'Team'), lgDynasty ? h('th', { class:'standings-chart-head', title:'Selected chart metric, now through five years out' }, 'Trend') : null, ...tableCols.map(([label, , sortKey]) => makeSortTh(label, sortKey)))),
       tableBody)));
+    const scenTable = playoffScenarioTable(lg, forecast);
+    if (scenTable) standings.appendChild(scenTable);
     computed.forEach((row, i) => {
       const r = row.r, s = row.s, st = row.st;
       const isMe = r.is_me;
@@ -15457,7 +15459,7 @@
   // Title odds cost a few seconds of Monte Carlo, so they're computed on demand
   // and cached against the exact inputs that produced them. The key includes the
   // what-if set: change the hypothetical, get a fresh number, not a stale one.
-  const ODDS_CACHE = new Map(), ODDS_STORE = 'ff-odds-v1:';
+  const ODDS_CACHE = new Map(), ODDS_STORE = 'ff-odds-v2:';
   // The base run (no what-if) also persists across reloads: 4000 sims with Max PF cost about
   // 10 s of main thread a league, and the dashboard ran five on every load. The sim is seeded,
   // so the answer only moves when an input does. The print hashes every input that can change
@@ -16357,6 +16359,7 @@
       const base = { ...r, players: keep, taxi: [], reserve: [] };
       return simPool(base, lg, src, wi?.add, yearsOut, extraPoints.get(r.roster_id));
     });
+    const scen = rosters.map(() => new Map());
     const stat = rosters.map(() => ({ playoff: 0, bye: 0, final: 0, title: 0, first: 0, wins: 0, ties: 0, pts: 0, maxPf: 0, wk: 0 }));
     const rnd = mulberry32(seed);   // the fallback random schedule only
     // Origin-keyed rookies retain the same individual draws when traded.
@@ -16448,6 +16451,7 @@
       const pts = rosters.map(r => played ? (r.fpts || 0) : 0);
       const maxFut = rosters.map(() => 0);
       const against = rosters.map(r => played ? (r.fpts_against || 0) : 0);
+      const startWins = wins.slice();
       for (const pool of pools) rollSeason(pool, s, played);
       for (let w = first; w <= cfg.regularWeeks; w++) {
         const scores = pools.map((p, i) => simWeek(p, slots, w, s, teamKeys[i], first, hasMaxPf ? mx[i] : null, live[i]));
@@ -16479,6 +16483,12 @@
       const field = seeded.slice(0, cfg.teams);
       for (let i = 0; i < n; i++) { stat[i].wins += wins[i]; stat[i].ties += ties[i]; stat[i].pts += pts[i]; if (hasMaxPf) stat[i].maxPf += maxFut[i]; }
       for (const i of field) stat[i].playoff++;
+      // Playoff odds by results still to come, for the standings' scenario table.
+      for (let i = 0; i < n; i++) {
+        const k = Math.floor(wins[i] - startWins[i]), b = scen[i].get(k) || scen[i].set(k, { n: 0, playoff: 0, bye: 0 }).get(k);
+        b.n++; const at = field.indexOf(i);
+        if (at >= 0) { b.playoff++; if (at < (1 << Math.ceil(Math.log2(cfg.teams))) - cfg.teams) b.bye++; }
+      }
       // 1.01 goes to a non-playoff team (playoff order is not overridden).
       const out = seeded.slice(cfg.teams);
       if (rookie === 'lottery') out.reverse().forEach((i, k) => { stat[i].first += LOTTERY_WEIGHTS[k]; });
@@ -16531,6 +16541,7 @@
       expMaxPf: hasMaxPf ? maxPf(i, stat[i].maxPf / sims) : null,
       // Head-to-head win chance in the week being played (or next up), blended mid-week.
       weekWin: !yearsOut && pairsByWeek[first] ? stat[i].wk / sims : null,
+      scenarios: [...scen[i]].sort((a, b) => b[0] - a[0]).map(([gain, b]) => ({ gain, p: b.n / sims, playoff: b.playoff / b.n, bye: b.bye / b.n })),
     })).sort((a, b) => b.title - a.title);
     // What the run assumed, for the standings forecast's honesty checks. An array
     // property, so every existing caller that maps/sorts the rows is unaffected.
@@ -16570,7 +16581,7 @@
       const ties = o.expTies;
       rows.set(o.rosterId, { expW: o.expWins - ties / 2,
         expL: fw.regularWeeks * fw.perWeek - o.expWins - ties / 2, expT: ties,
-        playoff: o.playoff, bye: meta.byes ? o.bye : null, title: o.title, first: o.first, maxPf: o.expMaxPf,
+        playoff: o.playoff, bye: meta.byes ? o.bye : null, title: o.title, first: o.first, maxPf: o.expMaxPf, scenarios: o.scenarios || null,
         // Simulated points per remaining week: expPts carries the accrued PF once weeks are played.
         ppw: fw.remaining.length ? (o.expPts - (meta.played ? o.roster.fpts || 0 : 0)) / fw.remaining.length : null });
     }
@@ -16590,6 +16601,33 @@
     const tp = (lg.traded_picks || []).find(p => String(p.season) === next && p.round === 1 && p.roster_id === r.roster_id && p.owner_id !== r.roster_id);
     const holder = tp && (lg.rosters.find(x => x.roster_id === tp.owner_id)?.team_name || `Roster ${tp.owner_id}`);
     return `${base}${why}${holder ? ` This team's ${next} R1 belongs to ${holder}.` : ''}`;
+  }
+  // "See playoff scenarios": playoff odds by how many of the remaining results each team
+  // wins, read off the same sims as the Playoff column. Late season only (week 13 on),
+  // when the outcomes left are few enough to read.
+  function playoffScenarioTable(lg, forecast) {
+    if (!forecast?.ok || !(Number(lg.week) >= 13) || !forecast.remaining?.length) return null;
+    const rows = lg.rosters.map(r => ({ r, f: forecast.rows.get(r.roster_id) })).filter(x => x.f?.scenarios?.length);
+    if (rows.length !== lg.rosters.length) return null;
+    const games = forecast.remaining.length * forecast.perWeek;
+    const gains = []; for (let g = games; g >= 0; g--) gains.push(g);
+    const head = g => g === games ? 'Win out' : g === 0 ? 'Lose out' : `${g}-${games - g}`;
+    const cell = (f, g) => {
+      const b = f.scenarios.find(x => x.gain === g);
+      if (!b || b.p < 0.002) return h('td', { class:'tnum', title:'Not a simulated outcome' }, '-');
+      const bye = forecast.byes ? ` (bye ${forecastPct(b.bye)})` : '';
+      return h('td', { class:'tnum', title:`${forecastPct(b.p)} of sims end here` }, forecastPct(b.playoff) + bye);
+    };
+    rows.sort((a, b) => b.f.playoff - a.f.playoff);
+    return h('details', { class:'pm-owned-drop playoff-scenarios' },
+      h('summary', { class:'pm-owned-summary' }, h('span', { class:'pm-owned-title' }, 'See playoff scenarios')),
+      h('p', { class:'source-note' }, `Playoff odds by record over the ${games} remaining results${forecast.byes ? ', with bye odds in brackets' : ''}. Ties and points tiebreaks come from the same simulation as the Playoff column.`),
+      h('div', { class:'standings-table-wrap' }, h('table', { class:'standings-table' },
+        h('thead', null, h('tr', null, h('th', { class:'team' }, 'Team'), h('th', null, 'W-L'), ...gains.map(g => h('th', { class:'right' }, head(g))))),
+        h('tbody', null, ...rows.map(({ r, f }) => h('tr', { class: r.is_me ? 'you' : '' },
+          h('td', { class:'team' }, r.team_name),
+          h('td', { class:'tnum' }, `${r.wins ?? 0}-${r.losses ?? 0}${r.ties ? `-${r.ties}` : ''}`),
+          ...gains.map(g => cell(f, g))))))));
   }
   function forecastPct(p) {
     if (!Number.isFinite(p)) return 'Unavailable';
