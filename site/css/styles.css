@@ -7023,6 +7023,11 @@ table.data.prm-table .name-cell > * { display: block; max-width: 100%; overflow:
 }
 .source-note > summary { cursor: pointer; font-weight: 700; color: var(--fg-0); min-height: 24px; }
 .source-note > p { margin: 8px 0 0; }
+/* Playoff scenario write-up: team cards stack in the panel, paths as short bullets. */
+.playoff-writeup .source-note { margin: 0 0 8px; }
+.playoff-writeup .source-note > p:first-child { margin-top: 0; }
+.playoff-writeup .source-note > p { margin-top: 4px; }
+.playoff-writeup ul { margin: 2px 0 0; padding-left: 18px; }
 /* SOS grid: rank and BYE labels were 9px at 85% opacity, under 4.5:1 and below a readable size. */
 .sos-cell-note { font-size: 0.75rem; font-weight: 600; color: var(--fg-0); }
 td.sos-out { background-color: color-mix(in srgb, var(--fg-3) 14%, transparent); }

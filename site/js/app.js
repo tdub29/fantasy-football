@@ -16602,6 +16602,310 @@
     const holder = tp && (lg.rosters.find(x => x.roster_id === tp.owner_id)?.team_name || `Roster ${tp.owner_id}`);
     return `${base}${why}${holder ? ` This team's ${next} R1 belongs to ${holder}.` : ''}`;
   }
+  // Exact playoff paths over the remaining schedule, for the scenario write-up. Every
+  // head-to-head result is enumerated. Median wins are a per-week capacity (n/2 a week,
+  // one per team); with equal weekly totals Gale-Ryser reduces to "each team 0..K and
+  // K*n/2 in all", so a subset's median wins are feasible when the teams outside it can
+  // absorb the rest. Equal records go to points, which are unknown, so they count both ways.
+  // Only teams whose final record can meet x's are enumerated; the rest sit fixed above or below.
+  function playoffScenarioMath(lg, sched, remaining, median) {
+    const rs = lg.rosters || [], n = rs.length, K = remaining.length;
+    const rule = k => lg[k] ?? lg.settings?.[k];
+    const P = rule('playoff_teams'), D = rule('divisions') > 1 ? rule('divisions') : 0;
+    if (!K || K > 3 || !(P > 0) || P >= n || n % 2) return null;
+    const B = (1 << Math.ceil(Math.log2(P))) - P, T = K * (median ? 2 : 1), cap = n / 2;
+    const idx = new Map(rs.map((r, i) => [String(r.roster_id), i]));
+    const W = rs.map(r => (r.wins || 0) + (r.ties || 0) / 2), name = i => String(rs[i].team_name || `Roster ${rs[i].roster_id}`).trim();
+    const games = [];
+    for (const w of remaining) {
+      for (const [a, b] of Object.entries(sched?.weeks?.[w] || {})) {
+        const i = idx.get(String(a)), j = idx.get(String(b));
+        if (i != null && j != null && i < j) games.push([w, i, j]);
+      }
+    }
+    if (games.length !== K * cap) return null;
+    const oppOf = (t, w) => { const g = games.find(([gw, i, j]) => gw === w && (i === t || j === t)); return g[1] === t ? g[2] : g[1]; };
+    // Seed slot of x under final wins F with x last (worst) or first (best) among equal
+    // records, by counting rather than sorting: heads first, then the wildcard pool.
+    const divOf = rs.map(r => r.division);
+    const seed = (F, x, worst) => {
+      const fx = F[x], ahead = j => j !== x && (worst ? F[j] >= fx : F[j] > fx);
+      if (!D) { let c = 0; for (let j = 0; j < n; j++) if (ahead(j)) c++; return { at: c, head: false }; }
+      const c = new Array(D + 1).fill(0);
+      for (let j = 0; j < n; j++) if (ahead(j)) c[divOf[j]]++;
+      let heads = 0, pool = 0;
+      for (const k of c) if (k) { heads++; pool += k - 1; }
+      return c[divOf[x]] ? { at: D + pool, head: false } : { at: heads, head: true };
+    };
+    // Outcomes live on a grid: one digit (base T+1) per team in S holding its remaining wins.
+    const analyze = x => {
+      const S = [x, ...rs.map((_, j) => j).filter(j => j !== x && W[j] <= W[x] + T && W[j] + T >= W[x])];
+      const m = S.length, base = T + 1, size = base ** m, pw = S.map((_, k) => base ** k), at = new Map(S.map((t, k) => [t, k]));
+      // Capacity binds only when S holds more than n/2 teams; otherwise the median total is not tracked.
+      const track = median && m > cap, SM = track ? m * K + 1 : 1, lo = K * (m - cap), hi = K * cap;
+      if (size * SM > 4e6) throw new Error('too many outcomes');
+      let cur = new Uint8Array(size); cur[0] = 1;
+      for (const [, i, j] of games) {
+        const a = at.get(i), b = at.get(j);
+        if (a == null && b == null) continue;
+        const nx = new Uint8Array(size), da = a == null ? 0 : pw[a], db = b == null ? 0 : pw[b];
+        for (let v = 0; v < size; v++) if (cur[v]) { nx[v + da] = 1; nx[v + db] = 1; }
+        cur = nx;
+      }
+      if (median) {
+        let st = new Uint8Array(size * SM);
+        for (let v = 0; v < size; v++) if (cur[v]) st[v * SM] = 1;
+        for (let k = 0; k < m; k++) {
+          const step = pw[k] * SM + (track ? 1 : 0), nx = new Uint8Array(size * SM);
+          for (let key = 0; key < st.length; key++) if (st[key]) for (let d = 0; d <= K; d++) nx[key + d * step] = 1;
+          st = nx;
+        }
+        cur = new Uint8Array(size);
+        for (let key = 0; key < st.length; key++) if (st[key]) {
+          const s = key % SM;
+          if (!track || (s >= lo && s <= hi)) cur[(key - s) / SM] = 1;
+        }
+      }
+      const pts = [], F = W.slice();
+      for (let v = 0; v < size; v++) if (cur[v]) {
+        const g = S.map((_, k) => Math.floor(v / pw[k]) % base);
+        S.forEach((t, k) => { F[t] = W[t] + g[k]; });
+        const w = seed(F, x, true), b = seed(F, x, false);
+        // p: how bad the point is for x (own losses, rivals' wins), so "in" is a down-set.
+        pts.push({ p: [T - g[0], ...g.slice(1)], in: w.at < P, can: b.at < P, out: b.at >= P, bye: w.at < B, div: w.head });
+      }
+      return { S, pts };
+    };
+    // Fewest boxes covering the wanted points where good holds, for a set monotone in p (dir 1:
+    // box is p <= u; dir -1: box is p >= u, flipped to c -> T - c so both are down-sets).
+    // Greedy: take the weakest uncovered good point and grow each bound while no bad point
+    // falls inside, checked in O(1) on a prefix-OR grid of bad points. null = no condition.
+    const boxes = (pts, good, dir, want = good) => {
+      const dims = pts[0].p.length, base = T + 1, size = base ** dims, pw = Array.from({ length: dims }, (_, d) => base ** d);
+      const lim = Array(dims).fill(0), keep = [], badAt = new Uint8Array(size);
+      const enc = u => u.reduce((s, c, d) => s + c * pw[d], 0);
+      for (const o of pts) {
+        const v = o.p.map(c => dir > 0 ? c : T - c);
+        v.forEach((c, d) => { if (c > lim[d]) lim[d] = c; });
+        if (!good(o)) badAt[enc(v)] = 1; else if (want(o)) keep.push(v);
+      }
+      for (let d = 0; d < dims; d++) {
+        const st = pw[d], blk = st * base;
+        for (let b0 = 0; b0 < size; b0 += blk) for (let i = b0 + st; i < b0 + blk; i++) badAt[i] |= badAt[i - st];
+      }
+      const inside = (v, u) => v.every((c, d) => c <= u[d]);
+      keep.forEach(v => { v.s = v.reduce((s, c) => s + c, 0); });
+      keep.sort((a, b) => b.s - a.s);
+      let out = [];
+      for (const v of keep) {
+        if (out.some(u => inside(v, u))) continue;
+        const u = v.slice();
+        // Rivals loosen first, so a path reads as the team's own record when that is enough.
+        for (let e = 1; e <= dims; e++) for (const d = e % dims; u[d] < lim[d];) {
+          u[d]++;
+          if (badAt[enc(u)]) { u[d]--; break; }
+        }
+        out.push(u);
+      }
+      out = out.filter((u, i) => !out.some((o, j) => j !== i && inside(u, o) && (!inside(o, u) || j < i)));
+      return out.map(u => u.map((c, d) => c >= lim[d] ? null : dir > 0 ? c : T - c));
+    };
+    const words = ['', '', 'both', 'all three', 'all four', 'all five', 'all six'];
+    // A record condition over the remaining results; t undefined means the team itself (x).
+    const rec = (t, x, g, better) => {
+      const who = t == null ? '' : `${name(t)} `;
+      if (T === 1) return `${who}${g >= 1 ? 'beats' : 'loses to'} ${name(oppOf(t ?? x, remaining[0]))}`;
+      if (better && g >= T) return `${who}wins ${words[T]}`;
+      if (!better && g <= 0) return `${who}loses ${words[T]}`;
+      return `${who}${better ? 'goes' : 'finishes'} ${g}-${T - g} or ${better ? 'better' : 'worse'}`;
+    };
+    // A record range over the remaining results; null min or max is open on that side.
+    const span = (t, x, lo, hi) => {
+      if (lo == null) return rec(t, x, hi, false);
+      if (hi == null) return rec(t, x, lo, true);
+      const who = t == null ? '' : `${name(t)} `;
+      if (lo !== hi) return `${who}goes ${lo}-${T - lo} to ${hi}-${T - hi}`;
+      if (T === 1) return rec(t, x, lo, true);
+      return lo === T ? `${who}wins ${words[T]}` : lo === 0 ? `${who}loses ${words[T]}` : `${who}goes exactly ${lo}-${T - lo}`;
+    };
+    // A box to plain conditions: own record first, then each rival that matters.
+    // Each condition keeps its numbers (id, ge or le, wins over the remaining results) beside its text.
+    const say = (x, S, u, inSet) => u.map((c, k) => {
+      if (c == null) return null;
+      const t = S[k], wins = k === 0 ? T - c : c, ge = k === 0 ? inSet : !inSet;
+      return { id: rs[t].roster_id, ge, wins, text: rec(k === 0 ? null : t, x, wins, ge) };
+    }).filter(Boolean);
+    let res;
+    try { res = rs.map((_, x) => analyze(x)); } catch (e) { return null; }
+    const all = (x, f) => res[x].pts.every(f);
+    const status = rs.map((_, x) => ({
+      x, in: all(x, o => o.in), out: all(x, o => o.out),
+      bye: B > 0 && all(x, o => o.bye), div: D > 0 && all(x, o => o.div),
+    }));
+    const subsets = (items, max) => items.reduce((acc, it) => acc.concat(acc.filter(a => a.length < max).map(a => [...a, it])), [[]]).slice(1);
+    const relText = (x, t, rel) => rel === 'gt' ? `finishes with a better record than ${name(t)}`
+      : rel === 'eq' ? `ties ${name(t)}'s record` : `${name(t)} finishes with a better record`;
+    const bubble = status.filter(s => !s.in && !s.out).map(({ x }) => {
+      const { S, pts } = res[x], r = rs[x], dims = S.length;
+      // Final wins per point, for the relative conditions (own record against a rival's).
+      for (const o of pts) o.f = o.p.map((c, k) => W[S[k]] + (k ? c : T - c));
+      const meets = (o, rel) => rel.every(([k, op]) => op === 'gt' ? o.f[0] > o.f[k] : op === 'eq' ? o.f[0] === o.f[k] : o.f[k] > o.f[0]);
+      const rivals = S.map((_, k) => k).slice(1);
+      // One section: record-band boxes alone, or relative conditions picked greedily by
+      // coverage with bands for whatever they leave. The shorter list wins; ties go to bands.
+      const section = (target, valid, shapes, bandOf, extra = () => ({})) => {
+        const want = pts.filter(target);
+        if (!want.length) return [];
+        const band = bandOf(new Set(want));
+        if (pts.length * shapes.length > 3e6) return band;
+        const rels = shapes.map(rel => ({ rel, hit: pts.filter(o => meets(o, rel)) }))
+          .filter(c => c.hit.length && c.hit.every(valid));
+        const left = new Set(want), chosen = [];
+        for (;;) {
+          let best = null, gain = 0;
+          for (const c of rels) {
+            const g = c.hit.reduce((n, o) => n + left.has(o), 0);
+            if (g > gain || (g === gain && best && c.rel.length < best.rel.length)) { best = c; gain = g; }
+          }
+          if (!gain) break;
+          chosen.push(best); best.hit.forEach(o => left.delete(o));
+        }
+        const rest = left.size ? bandOf(left) : [];
+        if (chosen.length + rest.length >= band.length) return band;
+        return [...chosen.map(c => ({ rel: c.rel, conds: c.rel.map(([k, op]) => ({ id: rs[S[k]].roster_id, rel: op, text: relText(x, S[k], op) })), ...extra(c) })), ...rest];
+      };
+      const oneSided = (valid, dir) => set => boxes(pts, valid, dir, o => set.has(o)).map(u => ({ u, conds: say(x, S, u, dir > 0) }));
+      // In only through points is not monotone (a better result can make it a clinch), so its
+      // bands are two-sided: each coordinate gets a range [lo, hi], grown while no world inside
+      // falls outside the set. Box counts come from a prefix-sum grid by inclusion-exclusion.
+      const spans = valid => set => {
+        const base = T + 1, size = base ** dims, pw = S.map((_, k) => base ** k), cnt = new Int32Array(size);
+        const min = Array(dims).fill(T), max = Array(dims).fill(0), keep = [];
+        for (const o of pts) {
+          o.p.forEach((c, d) => { if (c < min[d]) min[d] = c; if (c > max[d]) max[d] = c; });
+          if (!valid(o)) cnt[o.p.reduce((a, c, d) => a + c * pw[d], 0)]++; else if (set.has(o)) keep.push(o.p);
+        }
+        for (let d = 0; d < dims; d++) {
+          const st = pw[d], blk = st * base;
+          for (let b0 = 0; b0 < size; b0 += blk) for (let i = b0 + st; i < b0 + blk; i++) cnt[i] += cnt[i - st];
+        }
+        const badIn = (lo, hi) => {
+          let sum = 0;
+          for (let m = 0; m < 1 << dims; m++) {
+            let at = 0, sign = 1, skip = false;
+            for (let d = 0; d < dims && !skip; d++) {
+              if (m >> d & 1) { if (!lo[d]) skip = true; else { at += (lo[d] - 1) * pw[d]; sign = -sign; } } else at += hi[d] * pw[d];
+            }
+            if (!skip) sum += sign * cnt[at];
+          }
+          return sum > 0;
+        };
+        const inside = (v, b) => v.every((c, d) => c >= b.lo[d] && c <= b.hi[d]);
+        let out = [];
+        for (const v of keep) {
+          if (out.some(b => inside(v, b))) continue;
+          const lo = v.slice(), hi = v.slice();
+          for (let e = 1; e <= dims; e++) {
+            const d = e % dims;
+            while (hi[d] < max[d]) { hi[d]++; if (badIn(lo, hi)) { hi[d]--; break; } }
+            while (lo[d] > min[d]) { lo[d]--; if (badIn(lo, hi)) { lo[d]++; break; } }
+          }
+          out.push({ lo, hi });
+        }
+        out = out.filter((b, i) => !out.some((o, j) => j !== i && b.lo.every((c, d) => c >= o.lo[d] && b.hi[d] <= o.hi[d])
+          && (!o.lo.every((c, d) => c >= b.lo[d] && o.hi[d] <= b.hi[d]) || j < i)));
+        return out.map(b => ({ u: [b.hi[0]], conds: b.lo.map((l, d) => {
+          const h = b.hi[d], loFree = l <= min[d], hiFree = h >= max[d];
+          if (loFree && hiFree) return null;
+          // Own coordinate counts losses; flip to wins.
+          const gMin = d ? (loFree ? null : l) : (hiFree ? null : T - h), gMax = d ? (hiFree ? null : h) : (loFree ? null : T - l);
+          return { id: rs[S[d]].roster_id, min: gMin, max: gMax, text: span(d ? S[d] : null, x, gMin, gMax) };
+        }).filter(Boolean) }));
+      };
+      const byOwn = (a, b) => (a.u?.[0] ?? T + 1) - (b.u?.[0] ?? T + 1);
+      const clinchU = boxes(pts, o => o.in, 1).filter(u => u.slice(1).every(c => c == null));
+      const clinched = o => clinchU.some(u => u[0] == null || o.p[0] <= u[0]);
+      // The one rival an "in" path leaves out, named when it can win out and the path still holds.
+      const evenIf = c => {
+        const left = rivals.filter(k => !c.rel.some(([j]) => j === k)), who = left.filter(k => c.hit.some(o => o.p[k] === T));
+        return left.length === 1 && who.length ? { note: `holds even if ${name(S[who[0]])} ${T === 1 ? 'wins' : `wins ${words[T]}`}` } : {};
+      };
+      // Equal records (every world here is in only through points): PF decides, and every team
+      // that can finish level with x in those worlds is named with its current PF.
+      const decide = c => {
+        const eq = c.rel.find(([, op]) => op === 'eq')[0], level = [eq, ...rivals.filter(k => k !== eq && c.hit.some(o => o.f[k] === o.f[0]))], pf = t => Number(rs[t].fpts || 0).toFixed(2);
+        return { note: `PF decides among teams level on record; current PF ${[x, ...level.map(k => S[k])].map(t => `${name(t)} ${pf(t)}`).join(', ')}` };
+      };
+      const inIf = section(o => o.in && !clinched(o), o => o.in, subsets(rivals.map(k => [k, 'gt']), 3), oneSided(o => o.in, 1), evenIf)
+        .filter(p => !p.u || p.u.slice(1).some(c => c != null)).sort(byOwn);
+      const tieShapes = rivals.flatMap(k => [[[k, 'eq']], ...subsets(rivals.filter(j => j !== k).map(j => [j, 'gt']), 2).map(s => [[k, 'eq'], ...s])]);
+      const onPoints = o => o.can && !o.in;
+      const tie = section(onPoints, onPoints, tieShapes, spans(onPoints), decide).sort(byOwn)
+        .map(p => p.rel ? p : { ...p, note: 'needs the points tiebreaker' });
+      const elim = section(o => o.out, o => o.out, subsets(rivals.map(k => [k, 'lt']), 3), oneSided(o => o.out, -1));
+      // Exact status by the team's own remaining record, best first, for the compact table.
+      const byRecord = Array.from({ length: T + 1 }, (_, i) => {
+        const at = pts.filter(o => o.p[0] === i);
+        return at.every(o => o.in) ? 'In' : at.every(o => o.out) ? 'Out' : at.some(o => o.in) ? 'Help' : 'Points';
+      });
+      const clinch = clinchU.map(u => ({ conds: say(x, S, u, true) }));
+      const strip = p => ({ conds: p.conds, ...(p.note ? { note: p.note } : {}) });
+      return {
+        id: r.roster_id, name: name(x), pf: r.fpts,
+        record: `${r.wins || 0}-${r.losses || 0}${r.ties ? `-${r.ties}` : ''}`,
+        plays: remaining.map(w => ({ week: w, opp: name(oppOf(x, w)) })),
+        clinch, inIf: inIf.map(strip), tie: tie.map(strip), elim: elim.map(strip), byRecord,
+        compact: [clinch, inIf, tie, elim].some(a => a.length > 5),
+      };
+    });
+    const bub = new Set(bubble.map(b => idx.get(String(b.id))));
+    return {
+      P, B, D, median, T, open: P - status.filter(s => s.in).length,
+      clinched: status.filter(s => s.in).map(s => ({ id: rs[s.x].roster_id, name: name(s.x), bye: s.bye, div: s.div ? rs[s.x].division : null })),
+      eliminated: status.filter(s => s.out).map(s => name(s.x)),
+      bubble,
+      weeks: remaining.map(w => ({ week: w, games: games.filter(([gw, i, j]) => gw === w && (bub.has(i) || bub.has(j))).map(([, i, j]) => [name(i), name(j)]) })),
+    };
+  }
+  // The exact write-up above the odds table: who is in, what is open, then each bubble team's paths.
+  function playoffScenarioWriteup(lg, forecast) {
+    const sched = window.FANTASY_SCHEDULE?.leagues?.[String(lg.id)];
+    const res = forecast.remaining.length <= 3 ? playoffScenarioMath(lg, sched, forecast.remaining, forecast.median) : null;
+    if (!res) return null;
+    const names = a => a.length ? a.join(', ') : 'none';
+    const tag = c => [c.div ? `Division ${c.div}` : '', c.bye ? 'bye' : ''].filter(Boolean).join(', ');
+    const joined = p => [...(p.conds.length ? p.conds.flatMap((c, i) => i ? [h('strong', null, ' and '), c.text] : [c.text]) : ['any other results']), p.note ? ` (${p.note})` : ''];
+    const group = (label, paths) => paths.length
+      ? [h('p', null, h('strong', null, label)), h('ul', null, ...paths.map((p, i) => h('li', null, i ? h('strong', null, 'or ') : null, ...joined(p))))]
+      : h('p', null, h('strong', null, `${label} `), 'none');
+    const odds = id => forecast.rows?.get(id)?.playoff;
+    // Exact status by own remaining record. It adds what the odds table cannot: a sure In or
+    // Out per record, and teams whose paths are too many to list read from it instead.
+    const T = res.T, recHead = g => g === T ? 'Win out' : g === 0 ? 'Lose out' : `${g}-${T - g}`;
+    const recTable = !!res.bubble.length && h('div', { class:'standings-table-wrap' }, h('table', { class:'standings-table' },
+      h('thead', null, h('tr', null, h('th', { class:'team' }, 'Team'), h('th', null, 'Plays'), ...res.bubble[0].byRecord.map((_, i) => h('th', null, recHead(T - i))))),
+      h('tbody', null, ...res.bubble.map(b => h('tr', null, h('td', { class:'team' }, b.name),
+        h('td', null, b.plays.map(p => p.opp).join(', ') + (res.median ? ', median' : '')),
+        ...b.byRecord.map(s => h('td', null, s)))))));
+    return h('div', { class:'pm-owned-body playoff-writeup' },
+      h('div', { class:'source-note' },
+        h('p', null, h('strong', null, 'Clinched: '), names(res.clinched.map(c => tag(c) ? `${c.name} (${tag(c)})` : c.name))),
+        h('p', null, h('strong', null, 'Open: '), `${res.open} of ${res.P} berths, ${res.bubble.length} teams alive.`),
+        h('p', null, h('strong', null, 'Eliminated: '), names(res.eliminated)),
+        h('p', null, h('strong', null, 'Games that matter'), res.median ? ' (every team also plays the median):' : ':'),
+        h('ul', null, ...res.weeks.map(w => h('li', null, `Week ${w.week}: `, names(w.games.map(([a, b]) => `${a} vs ${b}`)))))),
+      ...res.bubble.map(b => h('div', { class:'source-note' },
+        h('p', null, h('strong', null, `${b.name} (${b.record})`)),
+        h('p', null, h('strong', null, 'Plays: '), b.plays.map(p => `${p.opp} (Wk ${p.week})`).join(', '), res.median ? ', plus the median' : ''),
+        h('p', null, `Simulated playoff odds ${forecastPct(odds(b.id))}; the paths below are exact.`),
+        b.compact ? h('p', null, 'Too many paths to list; see its row in the table below.') : [
+          group('Clinches with', b.clinch),
+          group('In if', b.inIf),
+          group('Points tiebreaker', b.tie),
+          group('Eliminated if', b.elim)].flat())),
+      recTable && h('p', { class:'source-note' }, 'By own remaining record: In and Out hold whatever else happens, Help needs other results, Points needs the points tiebreaker.'),
+      recTable);
+  }
   // "See playoff scenarios": playoff odds by how many of the remaining results each team
   // wins, read off the same sims as the Playoff column. Late season only (week 13 on),
   // when the outcomes left are few enough to read.
@@ -16619,7 +16923,16 @@
       return h('td', { class:'tnum', title:`${forecastPct(b.p)} of sims end here` }, forecastPct(b.playoff) + bye);
     };
     rows.sort((a, b) => b.f.playoff - a.f.playoff);
-    return h('details', { class:'pm-owned-drop playoff-scenarios' },
+    // The exact write-up is built on first open, so a closed panel costs nothing.
+    let built = false;
+    const onToggle = e => {
+      const d = e.currentTarget;
+      if (!d.open || built) return;
+      built = true;
+      const w = playoffScenarioWriteup(lg, forecast);
+      if (w) d.insertBefore(w, d.querySelector('summary').nextSibling);
+    };
+    return h('details', { class:'pm-owned-drop playoff-scenarios', ontoggle: onToggle },
       h('summary', { class:'pm-owned-summary' }, h('span', { class:'pm-owned-title' }, 'See playoff scenarios')),
       h('p', { class:'source-note' }, `Playoff odds by record over the ${games} remaining results${forecast.byes ? ', with bye odds in brackets' : ''}. Ties and points tiebreaks come from the same simulation as the Playoff column.`),
       h('div', { class:'standings-table-wrap' }, h('table', { class:'standings-table' },
