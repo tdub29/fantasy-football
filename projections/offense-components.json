@@ -72,7 +72,7 @@
     "pass_2pt": 1.0
    },
    "pp_stats": {
-    "pass_yd": 2990.2,
+    "pass_yd": 2971.39,
     "pass_td": 13.0,
     "pass_int": 8.0,
     "rush_yd": 94.0,
@@ -1083,7 +1083,7 @@
   {
    "sleeper_id": "6768",
    "name": "Tua Tagovailoa",
-   "team": "ATL",
+   "team": null,
    "pos": "QB",
    "sleeper_stats": {
     "pass_yd": 1499.0,
@@ -1635,7 +1635,7 @@
   {
    "sleeper_id": "11439",
    "name": "Jaleel McLaughlin",
-   "team": "CLE",
+   "team": null,
    "pos": "RB",
    "sleeper_stats": {
     "rush_yd": 40.0,
@@ -6478,7 +6478,7 @@
   {
    "sleeper_id": "5086",
    "name": "Marquez Valdes-Scantling",
-   "team": "PIT",
+   "team": null,
    "pos": "WR",
    "sleeper_stats": {
     "rush_yd": 6.0,
@@ -6921,7 +6921,7 @@
   {
    "sleeper_id": "7039",
    "name": "Cody White",
-   "team": "LV",
+   "team": null,
    "pos": "WR",
    "sleeper_stats": {
     "rec": 4.0,

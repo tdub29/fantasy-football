@@ -1,6 +1,6 @@
 {
  "scoring": "yuH IDP, per-source best-est completion + yuh-idp-xstats-v1",
- "count": 920,
+ "count": 918,
  "sources": [
   "xstats",
   "blend",
@@ -17162,35 +17162,6 @@
    }
   },
   {
-   "id": "3156",
-   "name": "Joey Bosa",
-   "pos": "LB",
-   "team": null,
-   "xstats": 94.3,
-   "clay": null,
-   "sleeper": null,
-   "blend": null,
-   "stats": {
-    "xstats": {
-     "solo": 21.08,
-     "ast": 15.3,
-     "sack": 7.09,
-     "tfl": 8.5,
-     "int": 0.17,
-     "ff": 1.48,
-     "pass_def": 2.04,
-     "qb_hit": 17.34,
-     "fum_rec": 0.41,
-     "sack_yd": 46.75,
-     "int_ret_yd": 2.21,
-     "fum_ret_yd": 1.19,
-     "def_td": 0.05,
-     "safe": 0.03,
-     "blk_kick": 0.05
-    }
-   }
-  },
-  {
    "id": "12140",
    "name": "Omar Speights",
    "pos": "LB",
@@ -22975,35 +22946,6 @@
    }
   },
   {
-   "id": "6120",
-   "name": "Christian Wilkins",
-   "pos": "DL",
-   "team": null,
-   "xstats": 81.4,
-   "clay": null,
-   "sleeper": null,
-   "blend": null,
-   "stats": {
-    "xstats": {
-     "solo": 19.21,
-     "ast": 22.44,
-     "sack": 6.0,
-     "tfl": 5.95,
-     "int": 0.07,
-     "ff": 0.44,
-     "pass_def": 1.53,
-     "qb_hit": 14.62,
-     "fum_rec": 0.44,
-     "sack_yd": 39.44,
-     "int_ret_yd": 0.85,
-     "fum_ret_yd": 1.19,
-     "def_td": 0.03,
-     "safe": 0.01,
-     "blk_kick": 0.09
-    }
-   }
-  },
-  {
    "id": "13492",
    "name": "Dani Dennis-Sutton",
    "pos": "DL",
@@ -25393,7 +25335,7 @@
    "id": "8510",
    "name": "Russ Yeast",
    "pos": "DB",
-   "team": "CIN",
+   "team": null,
    "xstats": 75.7,
    "clay": null,
    "sleeper": null,
@@ -26769,77 +26711,6 @@
      "sack_yd": 0.0,
      "solo": 31.0,
      "tfl": 1.0
-    }
-   }
-  },
-  {
-   "id": "10874",
-   "name": "Bryan Bresee",
-   "pos": "IDL",
-   "team": "NO",
-   "xstats": 72.6,
-   "clay": 69.1,
-   "sleeper": 62.9,
-   "blend": 66.0,
-   "stats": {
-    "xstats": {
-     "solo": 15.64,
-     "ast": 19.38,
-     "sack": 5.01,
-     "tfl": 5.78,
-     "int": 0.05,
-     "ff": 0.49,
-     "pass_def": 2.38,
-     "qb_hit": 12.07,
-     "fum_rec": 0.34,
-     "sack_yd": 32.98,
-     "int_ret_yd": 0.68,
-     "fum_ret_yd": 0.85,
-     "def_td": 0.03,
-     "safe": 0.01,
-     "blk_kick": 0.23
-    },
-    "clay": {
-     "solo": 22,
-     "ast": 23,
-     "sack": 3.5,
-     "tfl": 7,
-     "int": 0,
-     "ff": 0.9,
-     "pass_def": 1.2,
-     "qb_hit": 7.0,
-     "fum_rec": 0.7,
-     "sack_yd": 22.8,
-     "int_ret_yd": 0,
-     "fum_ret_yd": 4.2
-    },
-    "sleeper": {
-     "solo": 17.0,
-     "ast": 12.0,
-     "sack": 4.5,
-     "tfl": 6.9,
-     "int": 0,
-     "ff": 1.0,
-     "pass_def": 0.8,
-     "qb_hit": 9.0,
-     "fum_rec": 0.6,
-     "sack_yd": 29.2,
-     "int_ret_yd": 0,
-     "fum_ret_yd": 3.6
-    },
-    "blend": {
-     "ast": 17.5,
-     "ff": 0.9,
-     "fum_rec": 0.6,
-     "fum_ret_yd": 3.9,
-     "int": 0.0,
-     "int_ret_yd": 0.0,
-     "pass_def": 1.0,
-     "qb_hit": 8.0,
-     "sack": 4.0,
-     "sack_yd": 26.0,
-     "solo": 19.5,
-     "tfl": 7.0
     }
    }
   },
@@ -30336,6 +30207,60 @@
      "def_td": 0.1,
      "safe": 0.0,
      "blk_kick": 0.01
+    }
+   }
+  },
+  {
+   "id": "10874",
+   "name": "Bryan Bresee",
+   "pos": "IDL",
+   "team": "NO",
+   "xstats": null,
+   "clay": 69.1,
+   "sleeper": 62.9,
+   "blend": 66.0,
+   "stats": {
+    "clay": {
+     "solo": 22,
+     "ast": 23,
+     "sack": 3.5,
+     "tfl": 7,
+     "int": 0,
+     "ff": 0.9,
+     "pass_def": 1.2,
+     "qb_hit": 7.0,
+     "fum_rec": 0.7,
+     "sack_yd": 22.8,
+     "int_ret_yd": 0,
+     "fum_ret_yd": 4.2
+    },
+    "sleeper": {
+     "solo": 17.0,
+     "ast": 12.0,
+     "sack": 4.5,
+     "tfl": 6.9,
+     "int": 0,
+     "ff": 1.0,
+     "pass_def": 0.8,
+     "qb_hit": 9.0,
+     "fum_rec": 0.6,
+     "sack_yd": 29.2,
+     "int_ret_yd": 0,
+     "fum_ret_yd": 3.6
+    },
+    "blend": {
+     "ast": 17.5,
+     "ff": 0.9,
+     "fum_rec": 0.6,
+     "fum_ret_yd": 3.9,
+     "int": 0.0,
+     "int_ret_yd": 0.0,
+     "pass_def": 1.0,
+     "qb_hit": 8.0,
+     "sack": 4.0,
+     "sack_yd": 26.0,
+     "solo": 19.5,
+     "tfl": 7.0
     }
    }
   },
@@ -43969,7 +43894,7 @@
    "id": "13181",
    "name": "Payton Page",
    "pos": "DL",
-   "team": null,
+   "team": "NYJ",
    "xstats": 30.1,
    "clay": null,
    "sleeper": null,
