@@ -4,7 +4,7 @@
   {
    "sleeper_id": "10217",
    "name": "Clayton Tune",
-   "team": null,
+   "team": "BUF",
    "pos": "QB",
    "sleeper_stats": {
     "pass_yd": 195.0,
@@ -164,16 +164,14 @@
     "pass_2pt": 1.0
    },
    "pp_stats": {
-    "pass_yd": 225.5,
-    "rush_yd": 25.5,
-    "pass_td": 29.0,
-    "pass_int": 11.0,
-    "rush_td": 4.0
+    "pass_yd": 3775.99,
+    "rush_yd": 423.38,
+    "pass_td": 27.02,
+    "rush_td": 3.6,
+    "pass_int": 11.0
    },
    "pp_borrowed": [
-    "pass_td",
-    "pass_int",
-    "rush_td"
+    "pass_int"
    ]
   },
   {
@@ -779,13 +777,14 @@
     "fum_lost": 2.0
    },
    "pp_stats": {
-    "pass_yd": 1476.61,
+    "pass_yd": 175.5,
     "rush_yd": 22.5,
-    "pass_td": 11.11,
+    "pass_td": 8.0,
     "pass_int": 6.0,
     "rush_td": 2.0
    },
    "pp_borrowed": [
+    "pass_td",
     "pass_int",
     "rush_td"
    ]
@@ -1030,7 +1029,7 @@
   {
    "sleeper_id": "5870",
    "name": "Daniel Jones",
-   "team": null,
+   "team": "ATL",
    "pos": "QB",
    "sleeper_stats": {
     "pass_yd": 3286.0,
@@ -1137,15 +1136,14 @@
     "pass_2pt": 1.0
    },
    "pp_stats": {
-    "pass_yd": 224.5,
-    "rush_yd": 23.5,
-    "pass_td": 1.5,
-    "pass_int": 10.0,
-    "rush_td": 3.0
+    "pass_yd": 3675.31,
+    "rush_yd": 300.5,
+    "pass_td": 26.1,
+    "rush_td": 2.67,
+    "pass_int": 10.0
    },
    "pp_borrowed": [
-    "pass_int",
-    "rush_td"
+    "pass_int"
    ]
   },
   {
@@ -1339,15 +1337,14 @@
     "pass_2pt": 2.0
    },
    "pp_stats": {
-    "pass_yd": 238.5,
+    "pass_yd": 3750.5,
     "rush_yd": 14.5,
-    "pass_td": 2,
-    "pass_int": 13.0,
-    "rush_td": 3.0
+    "pass_td": 27.67,
+    "rush_td": 3.67,
+    "pass_int": 13.0
    },
    "pp_borrowed": [
-    "pass_int",
-    "rush_td"
+    "pass_int"
    ]
   },
   {
@@ -1446,8 +1443,8 @@
     "pass_2pt": 1.0
    },
    "pp_stats": {
-    "pass_yd": 206.5,
-    "pass_td": 1,
+    "pass_yd": 3075.85,
+    "pass_td": 21.28,
     "rush_yd": 0.5,
     "pass_int": 7.0
    },
@@ -1635,7 +1632,7 @@
   {
    "sleeper_id": "11439",
    "name": "Jaleel McLaughlin",
-   "team": null,
+   "team": "LAC",
    "pos": "RB",
    "sleeper_stats": {
     "rush_yd": 40.0,
@@ -2177,12 +2174,11 @@
    "pp_stats": {
     "rush_yd": 27.5,
     "rec_yd": 19.5,
-    "rush_td": 3.0,
+    "rush_td": 4.35,
     "rec": 37.0,
     "rec_td": 2.0
    },
    "pp_borrowed": [
-    "rush_td",
     "rec",
     "rec_td"
    ]
@@ -2201,14 +2197,13 @@
     "fum_lost": 1.0
    },
    "pp_stats": {
-    "rush_yd": 48.5,
+    "rush_yd": 739.64,
     "rec_yd": 8.5,
-    "rush_td": 6.0,
+    "rush_td": 5.48,
     "rec": 32.0,
     "rec_td": 1.0
    },
    "pp_borrowed": [
-    "rush_td",
     "rec",
     "rec_td"
    ]
@@ -2349,13 +2344,14 @@
     "fum_lost": 1.0
    },
    "pp_stats": {
-    "rush_yd": 697.01,
+    "rush_yd": 36.5,
     "rec_yd": 7.5,
     "rec": 1.5,
-    "rush_td": 5.4,
+    "rush_td": 5.0,
     "rec_td": 1.0
    },
    "pp_borrowed": [
+    "rush_td",
     "rec_td"
    ]
   },
@@ -2542,14 +2538,13 @@
     "fum_lost": 1.0
    },
    "pp_stats": {
-    "rush_yd": 37.5,
+    "rush_yd": 773.92,
     "rec_yd": 16.5,
-    "rush_td": 5.0,
+    "rush_td": 5.84,
     "rec": 47.0,
     "rec_td": 2.0
    },
    "pp_borrowed": [
-    "rush_td",
     "rec",
     "rec_td"
    ]
@@ -3112,8 +3107,16 @@
     "fum_lost": 1.0,
     "rush_2pt": 1.0
    },
-   "pp_stats": null,
-   "pp_borrowed": []
+   "pp_stats": {
+    "rush_yd": 977.48,
+    "rec_yd": 270.54,
+    "rush_td": 11.24,
+    "rec_td": 0.69,
+    "rec": 23.0
+   },
+   "pp_borrowed": [
+    "rec"
+   ]
   },
   {
    "sleeper_id": "5892",
@@ -3268,14 +3271,13 @@
     "rec_td": 1.0
    },
    "pp_stats": {
-    "rush_yd": 57.5,
+    "rush_yd": 675.5,
     "rec_yd": 3.5,
-    "rush_td": 6.0,
+    "rush_td": 5.32,
     "rec": 26.0,
     "rec_td": 1.0
    },
    "pp_borrowed": [
-    "rush_td",
     "rec",
     "rec_td"
    ]
@@ -3553,7 +3555,7 @@
   {
    "sleeper_id": "8129",
    "name": "Dameon Pierce",
-   "team": null,
+   "team": "CHI",
    "pos": "RB",
    "sleeper_stats": {
     "rush_yd": 27.0,
@@ -3687,10 +3689,10 @@
     "fum_lost": 1.0
    },
    "pp_stats": {
-    "rush_yd": 80.5,
-    "rec_yd": 20.5,
+    "rush_yd": 945.76,
+    "rec_yd": 299.5,
     "rec": 3,
-    "rush_td": 0.5,
+    "rush_td": 7.56,
     "rec_td": 2.0
    },
    "pp_borrowed": [
@@ -5469,8 +5471,16 @@
     "rec_yd": 567.0,
     "rec_td": 4.0
    },
-   "pp_stats": null,
-   "pp_borrowed": []
+   "pp_stats": {
+    "rec_yd": 421.46,
+    "rec_td": 3.33,
+    "rush_yd": 14.0,
+    "rec": 45.0
+   },
+   "pp_borrowed": [
+    "rush_yd",
+    "rec"
+   ]
   },
   {
    "sleeper_id": "13279",
@@ -5801,14 +5811,13 @@
     "rec_td": 3.0
    },
    "pp_stats": {
-    "rec_yd": 30.5,
+    "rec_yd": 490.54,
     "rec": 2.5,
-    "rush_yd": 13.0,
-    "rec_td": 3.0
+    "rec_td": 3.67,
+    "rush_yd": 13.0
    },
    "pp_borrowed": [
-    "rush_yd",
-    "rec_td"
+    "rush_yd"
    ]
   },
   {
@@ -6814,14 +6823,13 @@
     "rec_2pt": 1.0
    },
    "pp_stats": {
-    "rec_yd": 55.5,
+    "rec_yd": 878.51,
     "rec": 4,
-    "rush_yd": 6.0,
-    "rec_td": 7.0
+    "rec_td": 7.85,
+    "rush_yd": 6.0
    },
    "pp_borrowed": [
-    "rush_yd",
-    "rec_td"
+    "rush_yd"
    ]
   },
   {
@@ -6886,7 +6894,7 @@
   {
    "sleeper_id": "6920",
    "name": "Isaiah Hodgins",
-   "team": null,
+   "team": "PIT",
    "pos": "WR",
    "sleeper_stats": {
     "rec": 4.0,
@@ -6921,7 +6929,7 @@
   {
    "sleeper_id": "7039",
    "name": "Cody White",
-   "team": null,
+   "team": "MIN",
    "pos": "WR",
    "sleeper_stats": {
     "rec": 4.0,
@@ -7252,13 +7260,12 @@
     "rec_td": 5.0
    },
    "pp_stats": {
-    "rec_yd": 39.5,
-    "rec": 57.0,
-    "rec_td": 5.0
+    "rec_yd": 625.5,
+    "rec_td": 4.78,
+    "rec": 57.0
    },
    "pp_borrowed": [
-    "rec",
-    "rec_td"
+    "rec"
    ]
   },
   {
@@ -7621,14 +7628,13 @@
     "rec_2pt": 1.0
    },
    "pp_stats": {
-    "rec_yd": 59.5,
+    "rec_yd": 824.5,
     "rec": 4.5,
-    "rush_yd": 58.0,
-    "rec_td": 7.0
+    "rec_td": 4.7,
+    "rush_yd": 58.0
    },
    "pp_borrowed": [
-    "rush_yd",
-    "rec_td"
+    "rush_yd"
    ]
   },
   {
@@ -7668,13 +7674,14 @@
     "rec_2pt": 1.0
    },
    "pp_stats": {
-    "rec_yd": 1324.5,
+    "rec_yd": 84.5,
     "rec": 7,
-    "rush_yd": 74.5,
-    "rec_td": 8.74,
-    "rush_td": 0.69
+    "rush_yd": 0.5,
+    "rec_td": 10.0
    },
-   "pp_borrowed": []
+   "pp_borrowed": [
+    "rec_td"
+   ]
   },
   {
    "sleeper_id": "9494",
@@ -7759,7 +7766,7 @@
     "rec_td": 4.0
    },
    "pp_stats": {
-    "rec_yd": 35.5,
+    "rec_yd": 499.5,
     "rec": 3,
     "rec_td": 4.0
    },
@@ -7800,15 +7807,14 @@
     "rec_td": 5.0
    },
    "pp_stats": {
-    "rec_yd": 39.5,
+    "rec_yd": 647.52,
+    "rec_td": 4.56,
     "rush_yd": 22.0,
-    "rec": 60.0,
-    "rec_td": 5.0
+    "rec": 60.0
    },
    "pp_borrowed": [
     "rush_yd",
-    "rec",
-    "rec_td"
+    "rec"
    ]
   },
   {
@@ -8102,8 +8108,16 @@
     "fum_lost": 1.0,
     "rec_2pt": 1.0
    },
-   "pp_stats": null,
-   "pp_borrowed": []
+   "pp_stats": {
+    "rec_yd": 941.46,
+    "rec_td": 6.4,
+    "rush_yd": 16.0,
+    "rec": 92.0
+   },
+   "pp_borrowed": [
+    "rush_yd",
+    "rec"
+   ]
   },
   {
    "sleeper_id": "11606",
@@ -9216,13 +9230,12 @@
     "rec_td": 4.0
    },
    "pp_stats": {
-    "rec_yd": 38.5,
-    "rec": 56.0,
-    "rec_td": 4.0
+    "rec_yd": 578.65,
+    "rec_td": 3.67,
+    "rec": 56.0
    },
    "pp_borrowed": [
-    "rec",
-    "rec_td"
+    "rec"
    ]
   },
   {
@@ -9447,13 +9460,12 @@
     "fum_lost": 1.0
    },
    "pp_stats": {
-    "rec_yd": 26.5,
-    "rec": 70.0,
-    "rec_td": 5.0
+    "rec_yd": 523.09,
+    "rec_td": 4.89,
+    "rec": 70.0
    },
    "pp_borrowed": [
-    "rec",
-    "rec_td"
+    "rec"
    ]
   },
   {

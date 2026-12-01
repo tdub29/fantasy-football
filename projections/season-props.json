@@ -1,7 +1,7 @@
 {
  "season": "2026",
- "fetched": "2026-11-30T20:23:51",
- "count": 2008,
+ "fetched": "2026-12-01T08:00:27",
+ "count": 2046,
  "rows": [
   {
    "player": "Chris Olave + Chase Brown + David Montgomery",
@@ -16785,33 +16785,9 @@
     "book": "theScore Bet"
    },
    "best_under": {
-    "odds": -108,
+    "odds": -117,
     "line": 4599.5,
     "book": "Polymarket"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Jordan Love",
-   "team": "GB",
-   "pos": "QB",
-   "stat_type": "Pass Yards",
-   "stat_key": "pass_yd",
-   "line": 3471.68,
-   "posted_line": 3525.5,
-   "fair_prob_over": 0.4783,
-   "devig_method": "normal",
-   "consensus_over_odds": 100,
-   "consensus_under_odds": -120,
-   "best_over": {
-    "odds": -105,
-    "line": 3499.5,
-    "book": "theScore Bet"
-   },
-   "best_under": {
-    "odds": 144,
-    "line": 4499.5,
-    "book": "Kalshi"
    },
    "source": "bettingpros"
   },
@@ -16840,26 +16816,50 @@
    "source": "bettingpros"
   },
   {
-   "player": "Patrick Mahomes II",
-   "team": "KC",
+   "player": "Jordan Love",
+   "team": "GB",
    "pos": "QB",
    "stat_type": "Pass Yards",
    "stat_key": "pass_yd",
-   "line": 3662.9,
-   "posted_line": 3649.5,
-   "fair_prob_over": 0.5052,
+   "line": 3471.68,
+   "posted_line": 3525.5,
+   "fair_prob_over": 0.4783,
    "devig_method": "normal",
-   "consensus_over_odds": -115,
-   "consensus_under_odds": -110,
+   "consensus_over_odds": 100,
+   "consensus_under_odds": -120,
    "best_over": {
-    "odds": -130,
+    "odds": -105,
     "line": 3499.5,
     "book": "theScore Bet"
    },
    "best_under": {
-    "odds": -104,
-    "line": 4250.5,
-    "book": "Polymarket US"
+    "odds": 144,
+    "line": 4499.5,
+    "book": "Kalshi"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Brock Purdy",
+   "team": "SF",
+   "pos": "QB",
+   "stat_type": "Pass Yards",
+   "stat_key": "pass_yd",
+   "line": 3750.5,
+   "posted_line": 3750.5,
+   "fair_prob_over": 0.5,
+   "devig_method": "normal",
+   "consensus_over_odds": -112,
+   "consensus_under_odds": -112,
+   "best_over": {
+    "odds": -118,
+    "line": 3724.5,
+    "book": "PrizePicks"
+   },
+   "best_under": {
+    "odds": -355,
+    "line": 4299.5,
+    "book": "Polymarket"
    },
    "source": "bettingpros"
   },
@@ -16881,9 +16881,33 @@
     "book": "PrizePicks"
    },
    "best_under": {
-    "odds": -113,
+    "odds": -104,
     "line": 4274.5,
     "book": "Polymarket"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Patrick Mahomes II",
+   "team": "KC",
+   "pos": "QB",
+   "stat_type": "Pass Yards",
+   "stat_key": "pass_yd",
+   "line": 3662.9,
+   "posted_line": 3649.5,
+   "fair_prob_over": 0.5052,
+   "devig_method": "normal",
+   "consensus_over_odds": -115,
+   "consensus_under_odds": -110,
+   "best_over": {
+    "odds": -130,
+    "line": 3499.5,
+    "book": "theScore Bet"
+   },
+   "best_under": {
+    "odds": -113,
+    "line": 4250.5,
+    "book": "Polymarket US"
    },
    "source": "bettingpros"
   },
@@ -16912,26 +16936,26 @@
    "source": "bettingpros"
   },
   {
-   "player": "Josh Allen",
-   "team": "BUF",
+   "player": "Drake Maye",
+   "team": "NE",
    "pos": "QB",
    "stat_type": "Pass Yards",
    "stat_key": "pass_yd",
-   "line": 3638.88,
-   "posted_line": 3600.5,
-   "fair_prob_over": 0.5152,
+   "line": 3775.99,
+   "posted_line": 3750.5,
+   "fair_prob_over": 0.5097,
    "devig_method": "normal",
-   "consensus_over_odds": -117,
-   "consensus_under_odds": -103,
+   "consensus_over_odds": -115,
+   "consensus_under_odds": -106,
    "best_over": {
-    "odds": -140,
-    "line": 3499.5,
-    "book": "theScore Bet"
+    "odds": 1718,
+    "line": 3299.5,
+    "book": "Polymarket"
    },
    "best_under": {
-    "odds": -178,
-    "line": 4000.5,
-    "book": "Polymarket US"
+    "odds": 100,
+    "line": 3799.5,
+    "book": "DraftKings"
    },
    "source": "bettingpros"
   },
@@ -16984,26 +17008,98 @@
    "source": "bettingpros"
   },
   {
-   "player": "Sam Darnold",
-   "team": "SEA",
+   "player": "Bryce Young",
+   "team": "CAR",
    "pos": "QB",
    "stat_type": "Pass Yards",
    "stat_key": "pass_yd",
-   "line": 3675.5,
-   "posted_line": 3675.5,
+   "line": 2875.5,
+   "posted_line": 2875.5,
    "fair_prob_over": 0.5,
    "devig_method": "normal",
-   "consensus_over_odds": -115,
-   "consensus_under_odds": -115,
+   "consensus_over_odds": -112,
+   "consensus_under_odds": -112,
    "best_over": {
-    "odds": 567,
-    "line": 3449.5,
-    "book": "Polymarket"
+    "odds": -110,
+    "line": 2874.5,
+    "book": "DraftKings"
    },
    "best_under": {
-    "odds": -120,
-    "line": 3700.5,
-    "book": "BetMGM"
+    "odds": -108,
+    "line": 3999.5,
+    "book": "Kalshi"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Josh Allen",
+   "team": "BUF",
+   "pos": "QB",
+   "stat_type": "Pass Yards",
+   "stat_key": "pass_yd",
+   "line": 3638.88,
+   "posted_line": 3600.5,
+   "fair_prob_over": 0.5152,
+   "devig_method": "normal",
+   "consensus_over_odds": -117,
+   "consensus_under_odds": -103,
+   "best_over": {
+    "odds": -140,
+    "line": 3499.5,
+    "book": "theScore Bet"
+   },
+   "best_under": {
+    "odds": -178,
+    "line": 4000.5,
+    "book": "Polymarket US"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Aaron Rodgers",
+   "team": "FA",
+   "pos": "QB",
+   "stat_type": "Pass Yards",
+   "stat_key": "pass_yd",
+   "line": 3075.85,
+   "posted_line": 3050.5,
+   "fair_prob_over": 0.5118,
+   "devig_method": "normal",
+   "consensus_over_odds": -116,
+   "consensus_under_odds": -105,
+   "best_over": {
+    "odds": 117,
+    "line": 2999.5,
+    "book": "Kalshi"
+   },
+   "best_under": {
+    "odds": -4900,
+    "line": 3500.5,
+    "book": "Polymarket US"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Justin Herbert",
+   "team": "LAC",
+   "pos": "QB",
+   "stat_type": "Pass Yards",
+   "stat_key": "pass_yd",
+   "line": 3675.31,
+   "posted_line": 3650.5,
+   "fair_prob_over": 0.5097,
+   "devig_method": "normal",
+   "consensus_over_odds": -115,
+   "consensus_under_odds": -106,
+   "best_over": {
+    "odds": -233,
+    "line": 2999.5,
+    "book": "Kalshi"
+   },
+   "best_under": {
+    "odds": -105,
+    "line": 3650.5,
+    "book": "DraftKings"
    },
    "source": "bettingpros"
   },
@@ -17032,6 +17128,30 @@
    "source": "bettingpros"
   },
   {
+   "player": "Sam Darnold",
+   "team": "SEA",
+   "pos": "QB",
+   "stat_type": "Pass Yards",
+   "stat_key": "pass_yd",
+   "line": 3675.5,
+   "posted_line": 3675.5,
+   "fair_prob_over": 0.5,
+   "devig_method": "normal",
+   "consensus_over_odds": -115,
+   "consensus_under_odds": -115,
+   "best_over": {
+    "odds": 567,
+    "line": 3449.5,
+    "book": "Polymarket"
+   },
+   "best_under": {
+    "odds": -120,
+    "line": 3700.5,
+    "book": "BetMGM"
+   },
+   "source": "bettingpros"
+  },
+  {
    "player": "Tyler Shough",
    "team": "NO",
    "pos": "QB",
@@ -17049,7 +17169,7 @@
     "book": "BetMGM"
    },
    "best_under": {
-    "odds": 113,
+    "odds": 122,
     "line": 3649.5,
     "book": "Polymarket"
    },
@@ -17080,26 +17200,26 @@
    "source": "bettingpros"
   },
   {
-   "player": "Bryce Young",
-   "team": "CAR",
+   "player": "Geno Smith",
+   "team": "NYJ",
    "pos": "QB",
    "stat_type": "Pass Yards",
    "stat_key": "pass_yd",
-   "line": 2875.5,
-   "posted_line": 2875.5,
+   "line": 2600.5,
+   "posted_line": 2600.5,
    "fair_prob_over": 0.5,
    "devig_method": "normal",
-   "consensus_over_odds": -112,
-   "consensus_under_odds": -112,
+   "consensus_over_odds": -115,
+   "consensus_under_odds": -115,
    "best_over": {
-    "odds": -110,
-    "line": 2874.5,
-    "book": "DraftKings"
+    "odds": -115,
+    "line": 2600.5,
+    "book": "Caesars"
    },
    "best_under": {
-    "odds": 488,
-    "line": 3574.5,
-    "book": "Polymarket"
+    "odds": 113,
+    "line": 3499.5,
+    "book": "Kalshi"
    },
    "source": "bettingpros"
   },
@@ -17148,30 +17268,6 @@
     "odds": -110,
     "line": 3499.5,
     "book": "DraftKings"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Geno Smith",
-   "team": "NYJ",
-   "pos": "QB",
-   "stat_type": "Pass Yards",
-   "stat_key": "pass_yd",
-   "line": 2600.5,
-   "posted_line": 2600.5,
-   "fair_prob_over": 0.5,
-   "devig_method": "normal",
-   "consensus_over_odds": -115,
-   "consensus_under_odds": -115,
-   "best_over": {
-    "odds": -115,
-    "line": 2600.5,
-    "book": "Caesars"
-   },
-   "best_under": {
-    "odds": -104,
-    "line": 3499.5,
-    "book": "Kalshi"
    },
    "source": "bettingpros"
   },
@@ -17236,14 +17332,14 @@
    "consensus_over_odds": -110,
    "consensus_under_odds": -110,
    "best_over": {
-    "odds": 253,
+    "odds": -525,
     "line": 2999.5,
-    "book": "Polymarket"
+    "book": "Kalshi"
    },
    "best_under": {
-    "odds": -115,
-    "line": 3225.5,
-    "book": "BetMGM"
+    "odds": -335,
+    "line": 3249.5,
+    "book": "Polymarket"
    },
    "source": "bettingpros"
   },
@@ -17344,6 +17440,30 @@
    "source": "bettingpros"
   },
   {
+   "player": "Jonathan Taylor",
+   "team": "IND",
+   "pos": "RB",
+   "stat_type": "Rush Yards",
+   "stat_key": "rush_yd",
+   "line": 1195.38,
+   "posted_line": 1250.5,
+   "fair_prob_over": 0.4538,
+   "devig_method": "normal",
+   "consensus_over_odds": 125,
+   "consensus_under_odds": -115,
+   "best_over": {
+    "odds": -3233,
+    "line": 999.5,
+    "book": "Kalshi"
+   },
+   "best_under": {
+    "odds": -614,
+    "line": 1750.5,
+    "book": "Polymarket US"
+   },
+   "source": "bettingpros"
+  },
+  {
    "player": "James Cook III",
    "team": "BUF",
    "pos": "RB",
@@ -17362,6 +17482,30 @@
    },
    "best_under": {
     "odds": -156,
+    "line": 1750.5,
+    "book": "Polymarket US"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Bijan Robinson",
+   "team": "ATL",
+   "pos": "RB",
+   "stat_type": "Rush Yards",
+   "stat_key": "rush_yd",
+   "line": 1154.13,
+   "posted_line": 1150.5,
+   "fair_prob_over": 0.5033,
+   "devig_method": "normal",
+   "consensus_over_odds": -110,
+   "consensus_under_odds": -107,
+   "best_over": {
+    "odds": -115,
+    "line": 1150.5,
+    "book": "Caesars"
+   },
+   "best_under": {
+    "odds": -335,
     "line": 1750.5,
     "book": "Polymarket US"
    },
@@ -17392,30 +17536,6 @@
    "source": "bettingpros"
   },
   {
-   "player": "Jonathan Taylor",
-   "team": "IND",
-   "pos": "RB",
-   "stat_type": "Rush Yards",
-   "stat_key": "rush_yd",
-   "line": 1195.38,
-   "posted_line": 1250.5,
-   "fair_prob_over": 0.4538,
-   "devig_method": "normal",
-   "consensus_over_odds": 125,
-   "consensus_under_odds": -115,
-   "best_over": {
-    "odds": -3233,
-    "line": 999.5,
-    "book": "Kalshi"
-   },
-   "best_under": {
-    "odds": -1900,
-    "line": 1649.5,
-    "book": "Polymarket"
-   },
-   "source": "bettingpros"
-  },
-  {
    "player": "CeeDee Lamb",
    "team": "DAL",
    "pos": "WR",
@@ -17436,54 +17556,6 @@
     "odds": -104,
     "line": 1600.5,
     "book": "Polymarket US"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Bijan Robinson",
-   "team": "ATL",
-   "pos": "RB",
-   "stat_type": "Rush Yards",
-   "stat_key": "rush_yd",
-   "line": 1154.13,
-   "posted_line": 1150.5,
-   "fair_prob_over": 0.5033,
-   "devig_method": "normal",
-   "consensus_over_odds": -110,
-   "consensus_under_odds": -107,
-   "best_over": {
-    "odds": -115,
-    "line": 1150.5,
-    "book": "Caesars"
-   },
-   "best_under": {
-    "odds": -122,
-    "line": 1574.5,
-    "book": "Polymarket"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Drake London",
-   "team": "ATL",
-   "pos": "WR",
-   "stat_type": "Receiving Yards",
-   "stat_key": "rec_yd",
-   "line": 1095.45,
-   "posted_line": 1100.5,
-   "fair_prob_over": 0.4948,
-   "devig_method": "normal",
-   "consensus_over_odds": -110,
-   "consensus_under_odds": -115,
-   "best_over": {
-    "odds": -105,
-    "line": 1099.5,
-    "book": "DraftKings"
-   },
-   "best_under": {
-    "odds": -3746,
-    "line": 1549.5,
-    "book": "Polymarket"
    },
    "source": "bettingpros"
   },
@@ -17512,6 +17584,30 @@
    "source": "bettingpros"
   },
   {
+   "player": "Kenneth Walker III",
+   "team": "KC",
+   "pos": "RB",
+   "stat_type": "Rush Yards",
+   "stat_key": "rush_yd",
+   "line": 945.76,
+   "posted_line": 950.5,
+   "fair_prob_over": 0.4948,
+   "devig_method": "normal",
+   "consensus_over_odds": -110,
+   "consensus_under_odds": -115,
+   "best_over": {
+    "odds": -115,
+    "line": 925.5,
+    "book": "Hard Rock"
+   },
+   "best_under": {
+    "odds": -144,
+    "line": 1499.5,
+    "book": "Kalshi"
+   },
+   "source": "bettingpros"
+  },
+  {
    "player": "Amon-Ra St. Brown",
    "team": "DET",
    "pos": "WR",
@@ -17532,30 +17628,6 @@
     "odds": -270,
     "line": 1499.5,
     "book": "Kalshi"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Puka Nacua",
-   "team": "LAR",
-   "pos": "WR",
-   "stat_type": "Receiving Yards",
-   "stat_key": "rec_yd",
-   "line": 1324.5,
-   "posted_line": 1324.5,
-   "fair_prob_over": 0.5,
-   "devig_method": "normal",
-   "consensus_over_odds": -110,
-   "consensus_under_odds": -110,
-   "best_over": {
-    "odds": -194,
-    "line": 1124.5,
-    "book": "Polymarket"
-   },
-   "best_under": {
-    "odds": -120,
-    "line": 1350.5,
-    "book": "BetMGM"
    },
    "source": "bettingpros"
   },
@@ -17584,30 +17656,6 @@
    "source": "bettingpros"
   },
   {
-   "player": "Deshaun Watson",
-   "team": "CLE",
-   "pos": "QB",
-   "stat_type": "Pass Yards",
-   "stat_key": "pass_yd",
-   "line": 1476.61,
-   "posted_line": 1499.5,
-   "fair_prob_over": 0.4783,
-   "devig_method": "normal",
-   "consensus_over_odds": 100,
-   "consensus_under_odds": -120,
-   "best_over": {
-    "odds": 100,
-    "line": 1499.5,
-    "book": "DraftKings"
-   },
-   "best_under": {
-    "odds": -120,
-    "line": 1499.5,
-    "book": "DraftKings"
-   },
-   "source": "bettingpros"
-  },
-  {
    "player": "Tetairoa McMillan",
    "team": "CAR",
    "pos": "WR",
@@ -17626,6 +17674,30 @@
    },
    "best_under": {
     "odds": -1329,
+    "line": 1349.5,
+    "book": "Polymarket"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Drake London",
+   "team": "ATL",
+   "pos": "WR",
+   "stat_type": "Receiving Yards",
+   "stat_key": "rec_yd",
+   "line": 1095.45,
+   "posted_line": 1100.5,
+   "fair_prob_over": 0.4948,
+   "devig_method": "normal",
+   "consensus_over_odds": -110,
+   "consensus_under_odds": -115,
+   "best_over": {
+    "odds": -105,
+    "line": 1099.5,
+    "book": "DraftKings"
+   },
+   "best_under": {
+    "odds": -113,
     "line": 1349.5,
     "book": "Polymarket"
    },
@@ -17656,6 +17728,30 @@
    "source": "bettingpros"
   },
   {
+   "player": "Tee Higgins",
+   "team": "CIN",
+   "pos": "WR",
+   "stat_type": "Receiving Yards",
+   "stat_key": "rec_yd",
+   "line": 878.51,
+   "posted_line": 874.5,
+   "fair_prob_over": 0.5052,
+   "devig_method": "normal",
+   "consensus_over_odds": -115,
+   "consensus_under_odds": -110,
+   "best_over": {
+    "odds": -120,
+    "line": 850.5,
+    "book": "Hard Rock"
+   },
+   "best_under": {
+    "odds": -900,
+    "line": 1274.5,
+    "book": "Polymarket"
+   },
+   "source": "bettingpros"
+  },
+  {
    "player": "Derrick Henry",
    "team": "BAL",
    "pos": "RB",
@@ -17680,30 +17776,6 @@
    "source": "bettingpros"
   },
   {
-   "player": "Javonte Williams",
-   "team": "DAL",
-   "pos": "RB",
-   "stat_type": "Rush Yards",
-   "stat_key": "rush_yd",
-   "line": 930.81,
-   "posted_line": 950.5,
-   "fair_prob_over": 0.4783,
-   "devig_method": "normal",
-   "consensus_over_odds": 100,
-   "consensus_under_odds": -120,
-   "best_over": {
-    "odds": -120,
-    "line": 900.5,
-    "book": "Caesars"
-   },
-   "best_under": {
-    "odds": -335,
-    "line": 1250.5,
-    "book": "Polymarket US"
-   },
-   "source": "bettingpros"
-  },
-  {
    "player": "Saquon Barkley",
    "team": "PHI",
    "pos": "RB",
@@ -17724,6 +17796,30 @@
     "odds": -118,
     "line": 1249.5,
     "book": "PrizePicks"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Javonte Williams",
+   "team": "DAL",
+   "pos": "RB",
+   "stat_type": "Rush Yards",
+   "stat_key": "rush_yd",
+   "line": 930.81,
+   "posted_line": 950.5,
+   "fair_prob_over": 0.4783,
+   "devig_method": "normal",
+   "consensus_over_odds": 100,
+   "consensus_under_odds": -120,
+   "best_over": {
+    "odds": -120,
+    "line": 900.5,
+    "book": "Caesars"
+   },
+   "best_under": {
+    "odds": -335,
+    "line": 1250.5,
+    "book": "Polymarket US"
    },
    "source": "bettingpros"
   },
@@ -17800,25 +17896,25 @@
    "source": "bettingpros"
   },
   {
-   "player": "Tony Pollard",
-   "team": "TEN",
-   "pos": "RB",
-   "stat_type": "Rush Yards",
-   "stat_key": "rush_yd",
-   "line": 775.5,
-   "posted_line": 775.5,
-   "fair_prob_over": 0.5,
+   "player": "Zay Flowers",
+   "team": "BAL",
+   "pos": "WR",
+   "stat_type": "Receiving Yards",
+   "stat_key": "rec_yd",
+   "line": 990.58,
+   "posted_line": 1000.5,
+   "fair_prob_over": 0.4887,
    "devig_method": "normal",
-   "consensus_over_odds": -112,
+   "consensus_over_odds": -102,
    "consensus_under_odds": -112,
    "best_over": {
-    "odds": -525,
-    "line": 749.5,
-    "book": "Kalshi"
+    "odds": -110,
+    "line": 975.5,
+    "book": "Hard Rock"
    },
    "best_under": {
-    "odds": -300,
-    "line": 1199.5,
+    "odds": -133,
+    "line": 1174.5,
     "book": "Polymarket"
    },
    "source": "bettingpros"
@@ -17848,6 +17944,30 @@
    "source": "bettingpros"
   },
   {
+   "player": "Tony Pollard",
+   "team": "TEN",
+   "pos": "RB",
+   "stat_type": "Rush Yards",
+   "stat_key": "rush_yd",
+   "line": 775.5,
+   "posted_line": 775.5,
+   "fair_prob_over": 0.5,
+   "devig_method": "normal",
+   "consensus_over_odds": -112,
+   "consensus_under_odds": -112,
+   "best_over": {
+    "odds": -525,
+    "line": 749.5,
+    "book": "Kalshi"
+   },
+   "best_under": {
+    "odds": -355,
+    "line": 1199.5,
+    "book": "Polymarket"
+   },
+   "source": "bettingpros"
+  },
+  {
    "player": "Christian Watson",
    "team": "GB",
    "pos": "WR",
@@ -17872,48 +17992,24 @@
    "source": "bettingpros"
   },
   {
-   "player": "Christian McCaffrey",
-   "team": "SF",
-   "pos": "RB",
-   "stat_type": "Rush Yards",
-   "stat_key": "rush_yd",
-   "line": 916.58,
-   "posted_line": 925.5,
-   "fair_prob_over": 0.4899,
-   "devig_method": "normal",
-   "consensus_over_odds": -110,
-   "consensus_under_odds": -120,
-   "best_over": {
-    "odds": -115,
-    "line": 900.5,
-    "book": "Caesars"
-   },
-   "best_under": {
-    "odds": -2028,
-    "line": 1174.5,
-    "book": "Polymarket"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Zay Flowers",
-   "team": "BAL",
+   "player": "Carnell Tate",
+   "team": "TEN",
    "pos": "WR",
    "stat_type": "Receiving Yards",
    "stat_key": "rec_yd",
-   "line": 990.58,
-   "posted_line": 1000.5,
-   "fair_prob_over": 0.4887,
+   "line": 770.23,
+   "posted_line": 775.5,
+   "fair_prob_over": 0.4923,
    "devig_method": "normal",
-   "consensus_over_odds": -102,
+   "consensus_over_odds": -105,
    "consensus_under_odds": -112,
    "best_over": {
-    "odds": -110,
-    "line": 975.5,
-    "book": "Hard Rock"
+    "odds": 110,
+    "line": 749.5,
+    "book": "theScore Bet"
    },
    "best_under": {
-    "odds": -133,
+    "odds": -1150,
     "line": 1174.5,
     "book": "Polymarket"
    },
@@ -18004,14 +18100,38 @@
    "consensus_over_odds": -110,
    "consensus_under_odds": -115,
    "best_over": {
-    "odds": -245,
-    "line": 800.5,
-    "book": "Polymarket US"
+    "odds": 1438,
+    "line": 874.5,
+    "book": "Polymarket"
    },
    "best_under": {
     "odds": -115,
     "line": 1150.5,
     "book": "Caesars"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Brock Bowers",
+   "team": "LV",
+   "pos": "TE",
+   "stat_type": "Receiving Yards",
+   "stat_key": "rec_yd",
+   "line": 941.46,
+   "posted_line": 950.5,
+   "fair_prob_over": 0.4892,
+   "devig_method": "normal",
+   "consensus_over_odds": -105,
+   "consensus_under_odds": -115,
+   "best_over": {
+    "odds": -110,
+    "line": 849.5,
+    "book": "DraftKings"
+   },
+   "best_under": {
+    "odds": -150,
+    "line": 1099.5,
+    "book": "Polymarket"
    },
    "source": "bettingpros"
   },
@@ -18112,26 +18232,50 @@
    "source": "bettingpros"
   },
   {
-   "player": "KC Concepcion Jr.",
-   "team": "CLE",
+   "player": "Khalil Shakir",
+   "team": "BUF",
    "pos": "WR",
    "stat_type": "Receiving Yards",
    "stat_key": "rec_yd",
-   "line": 600.5,
-   "posted_line": 600.5,
+   "line": 625.5,
+   "posted_line": 625.5,
    "fair_prob_over": 0.5,
    "devig_method": "normal",
    "consensus_over_odds": -112,
    "consensus_under_odds": -112,
    "best_over": {
     "odds": -110,
-    "line": 599.5,
+    "line": 624.5,
     "book": "DraftKings"
    },
    "best_under": {
-    "odds": -900,
-    "line": 1024.5,
+    "odds": -2400,
+    "line": 1049.5,
     "book": "Polymarket"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Jeremiyah Love",
+   "team": "ARI",
+   "pos": "RB",
+   "stat_type": "Rush Yards",
+   "stat_key": "rush_yd",
+   "line": 773.92,
+   "posted_line": 775.5,
+   "fair_prob_over": 0.4979,
+   "devig_method": "normal",
+   "consensus_over_odds": -110,
+   "consensus_under_odds": -112,
+   "best_over": {
+    "odds": 203,
+    "line": 500.5,
+    "book": "Polymarket US"
+   },
+   "best_under": {
+    "odds": -233,
+    "line": 999.5,
+    "book": "Kalshi"
    },
    "source": "bettingpros"
   },
@@ -18156,6 +18300,126 @@
     "odds": -4900,
     "line": 999.5,
     "book": "Kalshi"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "J.K. Dobbins",
+   "team": "DEN",
+   "pos": "RB",
+   "stat_type": "Rush Yards",
+   "stat_key": "rush_yd",
+   "line": 675.5,
+   "posted_line": 675.5,
+   "fair_prob_over": 0.5,
+   "devig_method": "normal",
+   "consensus_over_odds": -112,
+   "consensus_under_odds": -112,
+   "best_over": {
+    "odds": -110,
+    "line": 674.5,
+    "book": "DraftKings"
+   },
+   "best_under": {
+    "odds": -118,
+    "line": 999.5,
+    "book": "PrizePicks"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "KC Concepcion Jr.",
+   "team": "CLE",
+   "pos": "WR",
+   "stat_type": "Receiving Yards",
+   "stat_key": "rec_yd",
+   "line": 600.5,
+   "posted_line": 600.5,
+   "fair_prob_over": 0.5,
+   "devig_method": "normal",
+   "consensus_over_odds": -112,
+   "consensus_under_odds": -112,
+   "best_over": {
+    "odds": -110,
+    "line": 599.5,
+    "book": "DraftKings"
+   },
+   "best_under": {
+    "odds": -809,
+    "line": 1024.5,
+    "book": "Polymarket"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Cam Skattebo",
+   "team": "NYG",
+   "pos": "RB",
+   "stat_type": "Rush Yards",
+   "stat_key": "rush_yd",
+   "line": 799.5,
+   "posted_line": 799.5,
+   "fair_prob_over": 0.5,
+   "devig_method": "normal",
+   "consensus_over_odds": -110,
+   "consensus_under_odds": -110,
+   "best_over": {
+    "odds": -115,
+    "line": 750.5,
+    "book": "Caesars"
+   },
+   "best_under": {
+    "odds": -525,
+    "line": 1024.5,
+    "book": "Polymarket"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Garrett Wilson",
+   "team": "NYJ",
+   "pos": "WR",
+   "stat_type": "Receiving Yards",
+   "stat_key": "rec_yd",
+   "line": 983.79,
+   "posted_line": 975.5,
+   "fair_prob_over": 0.5097,
+   "devig_method": "normal",
+   "consensus_over_odds": -115,
+   "consensus_under_odds": -106,
+   "best_over": {
+    "odds": -115,
+    "line": 975.5,
+    "book": "Caesars"
+   },
+   "best_under": {
+    "odds": -133,
+    "line": 1000.5,
+    "book": "Polymarket US"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Josh Jacobs",
+   "team": "GB",
+   "pos": "RB",
+   "stat_type": "Rush Yards",
+   "stat_key": "rush_yd",
+   "line": 977.48,
+   "posted_line": 975.5,
+   "fair_prob_over": 0.5021,
+   "devig_method": "normal",
+   "consensus_over_odds": -112,
+   "consensus_under_odds": -110,
+   "best_over": {
+    "odds": -110,
+    "line": 975.5,
+    "book": "BetRivers"
+   },
+   "best_under": {
+    "odds": -118,
+    "line": 1000.5,
+    "book": "PrizePicks"
    },
    "source": "bettingpros"
   },
@@ -18201,9 +18465,33 @@
     "book": "Kalshi"
    },
    "best_under": {
-    "odds": -3233,
+    "odds": -2400,
     "line": 1024.5,
     "book": "Polymarket"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Parker Washington",
+   "team": "JAC",
+   "pos": "WR",
+   "stat_type": "Receiving Yards",
+   "stat_key": "rec_yd",
+   "line": 824.5,
+   "posted_line": 824.5,
+   "fair_prob_over": 0.5,
+   "devig_method": "normal",
+   "consensus_over_odds": -110,
+   "consensus_under_odds": -110,
+   "best_over": {
+    "odds": -125,
+    "line": 800.5,
+    "book": "Hard Rock"
+   },
+   "best_under": {
+    "odds": -270,
+    "line": 999.5,
+    "book": "Kalshi"
    },
    "source": "bettingpros"
   },
@@ -18220,9 +18508,9 @@
    "consensus_over_odds": -108,
    "consensus_under_odds": -112,
    "best_over": {
-    "odds": 133,
-    "line": 500.5,
-    "book": "Polymarket US"
+    "odds": -163,
+    "line": 349.5,
+    "book": "Polymarket"
    },
    "best_under": {
     "odds": -4900,
@@ -18232,25 +18520,49 @@
    "source": "bettingpros"
   },
   {
-   "player": "Mike Evans",
-   "team": "SF",
+   "player": "David Montgomery",
+   "team": "HOU",
+   "pos": "RB",
+   "stat_type": "Rush Yards",
+   "stat_key": "rush_yd",
+   "line": 823.82,
+   "posted_line": 825.5,
+   "fair_prob_over": 0.4979,
+   "devig_method": "normal",
+   "consensus_over_odds": -110,
+   "consensus_under_odds": -112,
+   "best_over": {
+    "odds": -270,
+    "line": 424.5,
+    "book": "Polymarket"
+   },
+   "best_under": {
+    "odds": -9900,
+    "line": 999.5,
+    "book": "Kalshi"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Tre Tucker",
+   "team": "LV",
    "pos": "WR",
    "stat_type": "Receiving Yards",
    "stat_key": "rec_yd",
-   "line": 802.04,
-   "posted_line": 800.5,
-   "fair_prob_over": 0.5022,
+   "line": 585.46,
+   "posted_line": 574.5,
+   "fair_prob_over": 0.5217,
    "devig_method": "normal",
-   "consensus_over_odds": -110,
-   "consensus_under_odds": -108,
+   "consensus_over_odds": -120,
+   "consensus_under_odds": 100,
    "best_over": {
-    "odds": -170,
-    "line": 749.5,
-    "book": "theScore Bet"
+    "odds": -115,
+    "line": 550.5,
+    "book": "Caesars"
    },
    "best_under": {
-    "odds": -1329,
-    "line": 1024.5,
+    "odds": -270,
+    "line": 974.5,
     "book": "Polymarket"
    },
    "source": "bettingpros"
@@ -18273,57 +18585,33 @@
     "book": "DraftKings"
    },
    "best_under": {
-    "odds": 122,
+    "odds": -108,
     "line": 1024.5,
     "book": "Polymarket"
    },
    "source": "bettingpros"
   },
   {
-   "player": "David Montgomery",
-   "team": "HOU",
-   "pos": "RB",
-   "stat_type": "Rush Yards",
-   "stat_key": "rush_yd",
-   "line": 823.82,
-   "posted_line": 825.5,
-   "fair_prob_over": 0.4979,
-   "devig_method": "normal",
-   "consensus_over_odds": -110,
-   "consensus_under_odds": -112,
-   "best_over": {
-    "odds": 456,
-    "line": 624.5,
-    "book": "Polymarket"
-   },
-   "best_under": {
-    "odds": -9900,
-    "line": 999.5,
-    "book": "Kalshi"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Michael Pittman Jr.",
-   "team": "PIT",
-   "pos": "WR",
+   "player": "Isaiah Likely",
+   "team": "NYG",
+   "pos": "TE",
    "stat_type": "Receiving Yards",
    "stat_key": "rec_yd",
-   "line": 725.5,
-   "posted_line": 725.5,
+   "line": 624.5,
+   "posted_line": 624.5,
    "fair_prob_over": 0.5,
    "devig_method": "normal",
    "consensus_over_odds": -110,
    "consensus_under_odds": -110,
    "best_over": {
-    "odds": -115,
-    "line": 725.5,
-    "book": "Caesars"
+    "odds": -110,
+    "line": 624.5,
+    "book": "DraftKings"
    },
    "best_under": {
-    "odds": -3233,
-    "line": 974.5,
-    "book": "Polymarket"
+    "odds": -400,
+    "line": 999.5,
+    "book": "Kalshi"
    },
    "source": "bettingpros"
   },
@@ -18340,37 +18628,13 @@
    "consensus_over_odds": -115,
    "consensus_under_odds": -110,
    "best_over": {
-    "odds": 733,
-    "line": 774.5,
-    "book": "Polymarket"
-   },
-   "best_under": {
-    "odds": -900,
-    "line": 1000.5,
-    "book": "Polymarket US"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Alec Pierce",
-   "team": "IND",
-   "pos": "WR",
-   "stat_type": "Receiving Yards",
-   "stat_key": "rec_yd",
-   "line": 896.37,
-   "posted_line": 900.5,
-   "fair_prob_over": 0.4948,
-   "devig_method": "normal",
-   "consensus_over_odds": -110,
-   "consensus_under_odds": -115,
-   "best_over": {
-    "odds": 156,
+    "odds": 127,
     "line": 749.5,
     "book": "Kalshi"
    },
    "best_under": {
-    "odds": -120,
-    "line": 950.5,
+    "odds": 100,
+    "line": 975.5,
     "book": "PartyCasino"
    },
    "source": "bettingpros"
@@ -18400,26 +18664,98 @@
    "source": "bettingpros"
   },
   {
-   "player": "Travis Kelce",
-   "team": "KC",
-   "pos": "TE",
+   "player": "Alec Pierce",
+   "team": "IND",
+   "pos": "WR",
    "stat_type": "Receiving Yards",
    "stat_key": "rec_yd",
-   "line": 675.5,
-   "posted_line": 675.5,
+   "line": 896.37,
+   "posted_line": 900.5,
+   "fair_prob_over": 0.4948,
+   "devig_method": "normal",
+   "consensus_over_odds": -110,
+   "consensus_under_odds": -115,
+   "best_over": {
+    "odds": 156,
+    "line": 749.5,
+    "book": "Kalshi"
+   },
+   "best_under": {
+    "odds": -120,
+    "line": 950.5,
+    "book": "PartyCasino"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Michael Pittman Jr.",
+   "team": "PIT",
+   "pos": "WR",
+   "stat_type": "Receiving Yards",
+   "stat_key": "rec_yd",
+   "line": 725.5,
+   "posted_line": 725.5,
    "fair_prob_over": 0.5,
    "devig_method": "normal",
    "consensus_over_odds": -110,
    "consensus_under_odds": -110,
    "best_over": {
+    "odds": -115,
+    "line": 725.5,
+    "book": "Caesars"
+   },
+   "best_under": {
+    "odds": -3233,
+    "line": 974.5,
+    "book": "Polymarket"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Kyren Williams",
+   "team": "LAR",
+   "pos": "RB",
+   "stat_type": "Rush Yards",
+   "stat_key": "rush_yd",
+   "line": 945.76,
+   "posted_line": 950.5,
+   "fair_prob_over": 0.4948,
+   "devig_method": "normal",
+   "consensus_over_odds": -110,
+   "consensus_under_odds": -115,
+   "best_over": {
     "odds": -110,
-    "line": 674.5,
+    "line": 949.5,
     "book": "DraftKings"
    },
    "best_under": {
-    "odds": -285,
+    "odds": -203,
     "line": 1000.5,
     "book": "Polymarket US"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "D'Andre Swift",
+   "team": "CHI",
+   "pos": "RB",
+   "stat_type": "Rush Yards",
+   "stat_key": "rush_yd",
+   "line": 824.5,
+   "posted_line": 824.5,
+   "fair_prob_over": 0.5,
+   "devig_method": "normal",
+   "consensus_over_odds": -110,
+   "consensus_under_odds": -110,
+   "best_over": {
+    "odds": -118,
+    "line": 799.5,
+    "book": "PrizePicks"
+   },
+   "best_under": {
+    "odds": 144,
+    "line": 999.5,
+    "book": "Polymarket"
    },
    "source": "bettingpros"
   },
@@ -18448,50 +18784,50 @@
    "source": "bettingpros"
   },
   {
-   "player": "D'Andre Swift",
-   "team": "CHI",
+   "player": "Travis Etienne Jr.",
+   "team": "NO",
    "pos": "RB",
    "stat_type": "Rush Yards",
    "stat_key": "rush_yd",
-   "line": 824.5,
-   "posted_line": 824.5,
+   "line": 825.5,
+   "posted_line": 825.5,
    "fair_prob_over": 0.5,
    "devig_method": "normal",
-   "consensus_over_odds": -110,
-   "consensus_under_odds": -110,
+   "consensus_over_odds": -112,
+   "consensus_under_odds": -112,
    "best_over": {
-    "odds": -118,
-    "line": 799.5,
-    "book": "PrizePicks"
+    "odds": 128,
+    "line": 774.5,
+    "book": "Polymarket"
    },
    "best_under": {
-    "odds": 117,
+    "odds": -9900,
     "line": 999.5,
-    "book": "Polymarket"
+    "book": "Kalshi"
    },
    "source": "bettingpros"
   },
   {
-   "player": "Isaiah Likely",
-   "team": "NYG",
+   "player": "Travis Kelce",
+   "team": "KC",
    "pos": "TE",
    "stat_type": "Receiving Yards",
    "stat_key": "rec_yd",
-   "line": 624.5,
-   "posted_line": 624.5,
+   "line": 675.5,
+   "posted_line": 675.5,
    "fair_prob_over": 0.5,
    "devig_method": "normal",
    "consensus_over_odds": -110,
    "consensus_under_odds": -110,
    "best_over": {
     "odds": -110,
-    "line": 624.5,
+    "line": 674.5,
     "book": "DraftKings"
    },
    "best_under": {
-    "odds": -400,
-    "line": 999.5,
-    "book": "Kalshi"
+    "odds": -285,
+    "line": 1000.5,
+    "book": "Polymarket US"
    },
    "source": "bettingpros"
   },
@@ -18544,102 +18880,6 @@
    "source": "bettingpros"
   },
   {
-   "player": "Travis Etienne Jr.",
-   "team": "NO",
-   "pos": "RB",
-   "stat_type": "Rush Yards",
-   "stat_key": "rush_yd",
-   "line": 825.5,
-   "posted_line": 825.5,
-   "fair_prob_over": 0.5,
-   "devig_method": "normal",
-   "consensus_over_odds": -112,
-   "consensus_under_odds": -112,
-   "best_over": {
-    "odds": 128,
-    "line": 774.5,
-    "book": "Polymarket"
-   },
-   "best_under": {
-    "odds": -9900,
-    "line": 999.5,
-    "book": "Kalshi"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Carnell Tate",
-   "team": "TEN",
-   "pos": "WR",
-   "stat_type": "Receiving Yards",
-   "stat_key": "rec_yd",
-   "line": 770.23,
-   "posted_line": 775.5,
-   "fair_prob_over": 0.4923,
-   "devig_method": "normal",
-   "consensus_over_odds": -105,
-   "consensus_under_odds": -112,
-   "best_over": {
-    "odds": 110,
-    "line": 749.5,
-    "book": "theScore Bet"
-   },
-   "best_under": {
-    "odds": -156,
-    "line": 999.5,
-    "book": "Kalshi"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Kyren Williams",
-   "team": "LAR",
-   "pos": "RB",
-   "stat_type": "Rush Yards",
-   "stat_key": "rush_yd",
-   "line": 945.76,
-   "posted_line": 950.5,
-   "fair_prob_over": 0.4948,
-   "devig_method": "normal",
-   "consensus_over_odds": -110,
-   "consensus_under_odds": -115,
-   "best_over": {
-    "odds": -110,
-    "line": 949.5,
-    "book": "DraftKings"
-   },
-   "best_under": {
-    "odds": -138,
-    "line": 1000.5,
-    "book": "Polymarket US"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Trey McBride",
-   "team": "ARI",
-   "pos": "TE",
-   "stat_type": "Receiving Yards",
-   "stat_key": "rec_yd",
-   "line": 954.86,
-   "posted_line": 950.5,
-   "fair_prob_over": 0.5052,
-   "devig_method": "normal",
-   "consensus_over_odds": -115,
-   "consensus_under_odds": -110,
-   "best_over": {
-    "odds": 4445,
-    "line": 599.5,
-    "book": "Polymarket"
-   },
-   "best_under": {
-    "odds": 213,
-    "line": 1000.5,
-    "book": "Polymarket US"
-   },
-   "source": "bettingpros"
-  },
-  {
    "player": "Jameson Williams",
    "team": "DET",
    "pos": "WR",
@@ -18660,54 +18900,6 @@
     "odds": -150,
     "line": 999.5,
     "book": "Kalshi"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Tre Tucker",
-   "team": "LV",
-   "pos": "WR",
-   "stat_type": "Receiving Yards",
-   "stat_key": "rec_yd",
-   "line": 585.46,
-   "posted_line": 574.5,
-   "fair_prob_over": 0.5217,
-   "devig_method": "normal",
-   "consensus_over_odds": -120,
-   "consensus_under_odds": 100,
-   "best_over": {
-    "odds": -115,
-    "line": 550.5,
-    "book": "Caesars"
-   },
-   "best_under": {
-    "odds": -270,
-    "line": 974.5,
-    "book": "Polymarket"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Garrett Wilson",
-   "team": "NYJ",
-   "pos": "WR",
-   "stat_type": "Receiving Yards",
-   "stat_key": "rec_yd",
-   "line": 983.79,
-   "posted_line": 975.5,
-   "fair_prob_over": 0.5097,
-   "devig_method": "normal",
-   "consensus_over_odds": -115,
-   "consensus_under_odds": -106,
-   "best_over": {
-    "odds": -115,
-    "line": 975.5,
-    "book": "Caesars"
-   },
-   "best_under": {
-    "odds": -133,
-    "line": 1000.5,
-    "book": "Polymarket US"
    },
    "source": "bettingpros"
   },
@@ -18736,24 +18928,48 @@
    "source": "bettingpros"
   },
   {
-   "player": "Cam Skattebo",
-   "team": "NYG",
+   "player": "Christian McCaffrey",
+   "team": "SF",
    "pos": "RB",
    "stat_type": "Rush Yards",
    "stat_key": "rush_yd",
-   "line": 799.5,
-   "posted_line": 799.5,
-   "fair_prob_over": 0.5,
+   "line": 916.58,
+   "posted_line": 925.5,
+   "fair_prob_over": 0.4899,
    "devig_method": "normal",
    "consensus_over_odds": -110,
-   "consensus_under_odds": -110,
+   "consensus_under_odds": -120,
    "best_over": {
     "odds": -115,
-    "line": 750.5,
+    "line": 900.5,
     "book": "Caesars"
    },
    "best_under": {
-    "odds": -376,
+    "odds": -163,
+    "line": 1000.5,
+    "book": "Polymarket US"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Trey McBride",
+   "team": "ARI",
+   "pos": "TE",
+   "stat_type": "Receiving Yards",
+   "stat_key": "rec_yd",
+   "line": 954.86,
+   "posted_line": 950.5,
+   "fair_prob_over": 0.5052,
+   "devig_method": "normal",
+   "consensus_over_odds": -115,
+   "consensus_under_odds": -110,
+   "best_over": {
+    "odds": 4445,
+    "line": 599.5,
+    "book": "Polymarket"
+   },
+   "best_under": {
+    "odds": 213,
     "line": 1000.5,
     "book": "Polymarket US"
    },
@@ -18808,26 +19024,26 @@
    "source": "bettingpros"
   },
   {
-   "player": "Ladd McConkey",
-   "team": "LAC",
-   "pos": "WR",
+   "player": "Jake Ferguson",
+   "team": "DAL",
+   "pos": "TE",
    "stat_type": "Receiving Yards",
    "stat_key": "rec_yd",
-   "line": 904.63,
-   "posted_line": 900.5,
-   "fair_prob_over": 0.5052,
+   "line": 523.09,
+   "posted_line": 525.5,
+   "fair_prob_over": 0.4948,
    "devig_method": "normal",
-   "consensus_over_odds": -115,
-   "consensus_under_odds": -110,
+   "consensus_over_odds": -110,
+   "consensus_under_odds": -115,
    "best_over": {
-    "odds": -525,
-    "line": 749.5,
-    "book": "Kalshi"
+    "odds": -110,
+    "line": 524.5,
+    "book": "DraftKings"
    },
    "best_under": {
-    "odds": -110,
-    "line": 949.5,
-    "book": "DraftKings"
+    "odds": -3233,
+    "line": 924.5,
+    "book": "Polymarket"
    },
    "source": "bettingpros"
   },
@@ -18856,6 +19072,30 @@
    "source": "bettingpros"
   },
   {
+   "player": "Ladd McConkey",
+   "team": "LAC",
+   "pos": "WR",
+   "stat_type": "Receiving Yards",
+   "stat_key": "rec_yd",
+   "line": 904.63,
+   "posted_line": 900.5,
+   "fair_prob_over": 0.5052,
+   "devig_method": "normal",
+   "consensus_over_odds": -115,
+   "consensus_under_odds": -110,
+   "best_over": {
+    "odds": -525,
+    "line": 749.5,
+    "book": "Kalshi"
+   },
+   "best_under": {
+    "odds": -110,
+    "line": 949.5,
+    "book": "DraftKings"
+   },
+   "source": "bettingpros"
+  },
+  {
    "player": "Emeka Egbuka",
    "team": "TB",
    "pos": "WR",
@@ -18876,30 +19116,6 @@
     "odds": -110,
     "line": 924.5,
     "book": "DraftKings"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "George Kittle",
-   "team": "SF",
-   "pos": "TE",
-   "stat_type": "Receiving Yards",
-   "stat_key": "rec_yd",
-   "line": 703.71,
-   "posted_line": 700.5,
-   "fair_prob_over": 0.5052,
-   "devig_method": "normal",
-   "consensus_over_odds": -115,
-   "consensus_under_odds": -110,
-   "best_over": {
-    "odds": -110,
-    "line": 699.5,
-    "book": "DraftKings"
-   },
-   "best_under": {
-    "odds": 163,
-    "line": 924.5,
-    "book": "Polymarket"
    },
    "source": "bettingpros"
   },
@@ -18952,6 +19168,78 @@
    "source": "bettingpros"
   },
   {
+   "player": "George Kittle",
+   "team": "SF",
+   "pos": "TE",
+   "stat_type": "Receiving Yards",
+   "stat_key": "rec_yd",
+   "line": 703.71,
+   "posted_line": 700.5,
+   "fair_prob_over": 0.5052,
+   "devig_method": "normal",
+   "consensus_over_odds": -115,
+   "consensus_under_odds": -110,
+   "best_over": {
+    "odds": -110,
+    "line": 699.5,
+    "book": "DraftKings"
+   },
+   "best_under": {
+    "odds": 163,
+    "line": 924.5,
+    "book": "Polymarket"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Bhayshul Tuten",
+   "team": "JAC",
+   "pos": "RB",
+   "stat_type": "Rush Yards",
+   "stat_key": "rush_yd",
+   "line": 739.64,
+   "posted_line": 750.5,
+   "fair_prob_over": 0.4848,
+   "devig_method": "normal",
+   "consensus_over_odds": -103,
+   "consensus_under_odds": -117,
+   "best_over": {
+    "odds": -115,
+    "line": 724.5,
+    "book": "DraftKings"
+   },
+   "best_under": {
+    "odds": -426,
+    "line": 899.5,
+    "book": "Polymarket"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Denzel Boston",
+   "team": "CLE",
+   "pos": "WR",
+   "stat_type": "Receiving Yards",
+   "stat_key": "rec_yd",
+   "line": 490.54,
+   "posted_line": 500.5,
+   "fair_prob_over": 0.4773,
+   "devig_method": "normal",
+   "consensus_over_odds": 100,
+   "consensus_under_odds": -121,
+   "best_over": {
+    "odds": -110,
+    "line": 499.5,
+    "book": "DraftKings"
+   },
+   "best_under": {
+    "odds": -212,
+    "line": 874.5,
+    "book": "Polymarket"
+   },
+   "source": "bettingpros"
+  },
+  {
    "player": "Kyle Monangai",
    "team": "CHI",
    "pos": "RB",
@@ -19000,30 +19288,6 @@
    "source": "bettingpros"
   },
   {
-   "player": "Khalil Shakir",
-   "team": "BUF",
-   "pos": "WR",
-   "stat_type": "Receiving Yards",
-   "stat_key": "rec_yd",
-   "line": 625.5,
-   "posted_line": 625.5,
-   "fair_prob_over": 0.5,
-   "devig_method": "normal",
-   "consensus_over_odds": -112,
-   "consensus_under_odds": -112,
-   "best_over": {
-    "odds": -110,
-    "line": 624.5,
-    "book": "DraftKings"
-   },
-   "best_under": {
-    "odds": -253,
-    "line": 849.5,
-    "book": "Polymarket"
-   },
-   "source": "bettingpros"
-  },
-  {
    "player": "Marvin Harrison Jr.",
    "team": "HOU",
    "pos": "WR",
@@ -19036,9 +19300,9 @@
    "consensus_over_odds": -110,
    "consensus_under_odds": -115,
    "best_over": {
-    "odds": 1090,
-    "line": 424.5,
-    "book": "Polymarket"
+    "odds": -104,
+    "line": 400.5,
+    "book": "Polymarket US"
    },
    "best_under": {
     "odds": -110,
@@ -19048,26 +19312,26 @@
    "source": "bettingpros"
   },
   {
-   "player": "DK Metcalf",
-   "team": "PIT",
-   "pos": "WR",
+   "player": "Colston Loveland",
+   "team": "CHI",
+   "pos": "TE",
    "stat_type": "Receiving Yards",
    "stat_key": "rec_yd",
-   "line": 800.5,
-   "posted_line": 800.5,
+   "line": 825.5,
+   "posted_line": 825.5,
    "fair_prob_over": 0.5,
    "devig_method": "normal",
-   "consensus_over_odds": -112,
-   "consensus_under_odds": -112,
+   "consensus_over_odds": -110,
+   "consensus_under_odds": -110,
    "best_over": {
-    "odds": -145,
-    "line": 749.5,
-    "book": "theScore Bet"
+    "odds": 257,
+    "line": 599.5,
+    "book": "Polymarket"
    },
    "best_under": {
     "odds": -110,
-    "line": 824.5,
-    "book": "DraftKings"
+    "line": 825.5,
+    "book": "BetMGM"
    },
    "source": "bettingpros"
   },
@@ -19096,26 +19360,26 @@
    "source": "bettingpros"
   },
   {
-   "player": "Colston Loveland",
-   "team": "CHI",
-   "pos": "TE",
+   "player": "DK Metcalf",
+   "team": "PIT",
+   "pos": "WR",
    "stat_type": "Receiving Yards",
    "stat_key": "rec_yd",
-   "line": 825.5,
-   "posted_line": 825.5,
+   "line": 800.5,
+   "posted_line": 800.5,
    "fair_prob_over": 0.5,
    "devig_method": "normal",
-   "consensus_over_odds": -110,
-   "consensus_under_odds": -110,
+   "consensus_over_odds": -112,
+   "consensus_under_odds": -112,
    "best_over": {
-    "odds": 257,
-    "line": 599.5,
-    "book": "Polymarket"
+    "odds": -145,
+    "line": 749.5,
+    "book": "theScore Bet"
    },
    "best_under": {
     "odds": -110,
-    "line": 825.5,
-    "book": "BetMGM"
+    "line": 824.5,
+    "book": "DraftKings"
    },
    "source": "bettingpros"
   },
@@ -19168,24 +19432,48 @@
    "source": "bettingpros"
   },
   {
-   "player": "TreVeyon Henderson",
+   "player": "Mike Evans",
+   "team": "SF",
+   "pos": "WR",
+   "stat_type": "Receiving Yards",
+   "stat_key": "rec_yd",
+   "line": 802.04,
+   "posted_line": 800.5,
+   "fair_prob_over": 0.5022,
+   "devig_method": "normal",
+   "consensus_over_odds": -110,
+   "consensus_under_odds": -108,
+   "best_over": {
+    "odds": -170,
+    "line": 749.5,
+    "book": "theScore Bet"
+   },
+   "best_under": {
+    "odds": 233,
+    "line": 824.5,
+    "book": "Polymarket"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Drake Maye",
    "team": "NE",
-   "pos": "RB",
+   "pos": "QB",
    "stat_type": "Rush Yards",
    "stat_key": "rush_yd",
-   "line": 697.01,
-   "posted_line": 700.5,
+   "line": 423.38,
+   "posted_line": 425.5,
    "fair_prob_over": 0.4948,
    "devig_method": "normal",
    "consensus_over_odds": -110,
    "consensus_under_odds": -115,
    "best_over": {
-    "odds": 456,
-    "line": 299.5,
-    "book": "Polymarket"
+    "odds": -115,
+    "line": 400.5,
+    "book": "BetMGM"
    },
    "best_under": {
-    "odds": -2400,
+    "odds": -669,
     "line": 749.5,
     "book": "Kalshi"
    },
@@ -19216,24 +19504,24 @@
    "source": "bettingpros"
   },
   {
-   "player": "Jonathon Brooks",
-   "team": "CAR",
-   "pos": "RB",
-   "stat_type": "Rush Yards",
-   "stat_key": "rush_yd",
-   "line": 575.5,
-   "posted_line": 575.5,
-   "fair_prob_over": 0.5,
+   "player": "Omar Cooper Jr.",
+   "team": "NYJ",
+   "pos": "WR",
+   "stat_type": "Receiving Yards",
+   "stat_key": "rec_yd",
+   "line": 421.46,
+   "posted_line": 425.5,
+   "fair_prob_over": 0.4892,
    "devig_method": "normal",
-   "consensus_over_odds": -118,
-   "consensus_under_odds": -118,
+   "consensus_over_odds": -105,
+   "consensus_under_odds": -115,
    "best_over": {
-    "odds": -118,
-    "line": 575.5,
-    "book": "PrizePicks"
+    "odds": 100,
+    "line": 425.5,
+    "book": "Hard Rock"
    },
    "best_under": {
-    "odds": -4900,
+    "odds": -104,
     "line": 749.5,
     "book": "Kalshi"
    },
@@ -19288,26 +19576,26 @@
    "source": "bettingpros"
   },
   {
-   "player": "Kyle Pitts Sr.",
-   "team": "ATL",
+   "player": "Juwan Johnson",
+   "team": "NO",
    "pos": "TE",
    "stat_type": "Receiving Yards",
    "stat_key": "rec_yd",
-   "line": 749.5,
-   "posted_line": 749.5,
-   "fair_prob_over": 0.5,
+   "line": 578.65,
+   "posted_line": 575.5,
+   "fair_prob_over": 0.5062,
    "devig_method": "normal",
-   "consensus_over_odds": -110,
+   "consensus_over_odds": -116,
    "consensus_under_odds": -110,
    "best_over": {
     "odds": -115,
-    "line": 725.5,
-    "book": "BetMGM"
+    "line": 575.5,
+    "book": "Caesars"
    },
    "best_under": {
-    "odds": -110,
-    "line": 775.5,
-    "book": "Hard Rock"
+    "odds": -1539,
+    "line": 774.5,
+    "book": "Polymarket"
    },
    "source": "bettingpros"
   },
@@ -19336,6 +19624,78 @@
    "source": "bettingpros"
   },
   {
+   "player": "Kyle Pitts Sr.",
+   "team": "ATL",
+   "pos": "TE",
+   "stat_type": "Receiving Yards",
+   "stat_key": "rec_yd",
+   "line": 749.5,
+   "posted_line": 749.5,
+   "fair_prob_over": 0.5,
+   "devig_method": "normal",
+   "consensus_over_odds": -110,
+   "consensus_under_odds": -110,
+   "best_over": {
+    "odds": -115,
+    "line": 725.5,
+    "book": "BetMGM"
+   },
+   "best_under": {
+    "odds": -110,
+    "line": 775.5,
+    "book": "Hard Rock"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Mark Andrews",
+   "team": "BAL",
+   "pos": "TE",
+   "stat_type": "Receiving Yards",
+   "stat_key": "rec_yd",
+   "line": 500.5,
+   "posted_line": 500.5,
+   "fair_prob_over": 0.5,
+   "devig_method": "normal",
+   "consensus_over_odds": -112,
+   "consensus_under_odds": -112,
+   "best_over": {
+    "odds": -110,
+    "line": 499.5,
+    "book": "DraftKings"
+   },
+   "best_under": {
+    "odds": -900,
+    "line": 749.5,
+    "book": "Kalshi"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Ashton Jeanty",
+   "team": "LV",
+   "pos": "RB",
+   "stat_type": "Receiving Yards",
+   "stat_key": "rec_yd",
+   "line": 350.5,
+   "posted_line": 350.5,
+   "fair_prob_over": 0.5,
+   "devig_method": "normal",
+   "consensus_over_odds": -115,
+   "consensus_under_odds": -115,
+   "best_over": {
+    "odds": -118,
+    "line": 349.5,
+    "book": "PrizePicks"
+   },
+   "best_under": {
+    "odds": -4900,
+    "line": 749.5,
+    "book": "Kalshi"
+   },
+   "source": "bettingpros"
+  },
+  {
    "player": "Jordyn Tyson",
    "team": "NO",
    "pos": "WR",
@@ -19360,6 +19720,102 @@
    "source": "bettingpros"
   },
   {
+   "player": "Romeo Doubs",
+   "team": "NE",
+   "pos": "WR",
+   "stat_type": "Receiving Yards",
+   "stat_key": "rec_yd",
+   "line": 625.5,
+   "posted_line": 625.5,
+   "fair_prob_over": 0.5,
+   "devig_method": "normal",
+   "consensus_over_odds": -115,
+   "consensus_under_odds": -115,
+   "best_over": {
+    "odds": -120,
+    "line": 600.5,
+    "book": "BetMGM"
+   },
+   "best_under": {
+    "odds": 456,
+    "line": 749.5,
+    "book": "Kalshi"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Jonathon Brooks",
+   "team": "CAR",
+   "pos": "RB",
+   "stat_type": "Rush Yards",
+   "stat_key": "rush_yd",
+   "line": 575.5,
+   "posted_line": 575.5,
+   "fair_prob_over": 0.5,
+   "devig_method": "normal",
+   "consensus_over_odds": -118,
+   "consensus_under_odds": -118,
+   "best_over": {
+    "odds": -118,
+    "line": 575.5,
+    "book": "PrizePicks"
+   },
+   "best_under": {
+    "odds": -4900,
+    "line": 749.5,
+    "book": "Kalshi"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Kayshon Boutte",
+   "team": "HOU",
+   "pos": "WR",
+   "stat_type": "Receiving Yards",
+   "stat_key": "rec_yd",
+   "line": 499.5,
+   "posted_line": 499.5,
+   "fair_prob_over": 0.5,
+   "devig_method": "normal",
+   "consensus_over_odds": -118,
+   "consensus_under_odds": -118,
+   "best_over": {
+    "odds": -118,
+    "line": 499.5,
+    "book": "PrizePicks"
+   },
+   "best_under": {
+    "odds": -4900,
+    "line": 749.5,
+    "book": "Kalshi"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Jerry Jeudy",
+   "team": "CLE",
+   "pos": "WR",
+   "stat_type": "Receiving Yards",
+   "stat_key": "rec_yd",
+   "line": 496.36,
+   "posted_line": 500.5,
+   "fair_prob_over": 0.4906,
+   "devig_method": "normal",
+   "consensus_over_odds": -108,
+   "consensus_under_odds": -117,
+   "best_over": {
+    "odds": 117,
+    "line": 424.5,
+    "book": "Polymarket"
+   },
+   "best_under": {
+    "odds": -4900,
+    "line": 749.5,
+    "book": "Kalshi"
+   },
+   "source": "bettingpros"
+  },
+  {
    "player": "Xavier Worthy",
    "team": "KC",
    "pos": "WR",
@@ -19372,7 +19828,7 @@
    "consensus_over_odds": -110,
    "consensus_under_odds": -110,
    "best_over": {
-    "odds": 456,
+    "odds": -213,
     "line": 449.5,
     "book": "Polymarket"
    },
@@ -19432,78 +19888,6 @@
    "source": "bettingpros"
   },
   {
-   "player": "Mark Andrews",
-   "team": "BAL",
-   "pos": "TE",
-   "stat_type": "Receiving Yards",
-   "stat_key": "rec_yd",
-   "line": 500.5,
-   "posted_line": 500.5,
-   "fair_prob_over": 0.5,
-   "devig_method": "normal",
-   "consensus_over_odds": -112,
-   "consensus_under_odds": -112,
-   "best_over": {
-    "odds": -110,
-    "line": 499.5,
-    "book": "DraftKings"
-   },
-   "best_under": {
-    "odds": -900,
-    "line": 749.5,
-    "book": "Kalshi"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Jacory Croskey-Merritt",
-   "team": "WAS",
-   "pos": "RB",
-   "stat_type": "Rush Yards",
-   "stat_key": "rush_yd",
-   "line": 607.09,
-   "posted_line": 600.5,
-   "fair_prob_over": 0.5115,
-   "devig_method": "normal",
-   "consensus_over_odds": -118,
-   "consensus_under_odds": -107,
-   "best_over": {
-    "odds": -115,
-    "line": 575.5,
-    "book": "BetMGM"
-   },
-   "best_under": {
-    "odds": -1900,
-    "line": 774.5,
-    "book": "Polymarket"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Ashton Jeanty",
-   "team": "LV",
-   "pos": "RB",
-   "stat_type": "Receiving Yards",
-   "stat_key": "rec_yd",
-   "line": 350.5,
-   "posted_line": 350.5,
-   "fair_prob_over": 0.5,
-   "devig_method": "normal",
-   "consensus_over_odds": -115,
-   "consensus_under_odds": -115,
-   "best_over": {
-    "odds": -118,
-    "line": 349.5,
-    "book": "PrizePicks"
-   },
-   "best_under": {
-    "odds": -4900,
-    "line": 749.5,
-    "book": "Kalshi"
-   },
-   "source": "bettingpros"
-  },
-  {
    "player": "Quentin Johnston",
    "team": "LAC",
    "pos": "WR",
@@ -19519,6 +19903,30 @@
     "odds": -426,
     "line": 649.5,
     "book": "Polymarket"
+   },
+   "best_under": {
+    "odds": -9900,
+    "line": 749.5,
+    "book": "Kalshi"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Hunter Henry",
+   "team": "NE",
+   "pos": "TE",
+   "stat_type": "Receiving Yards",
+   "stat_key": "rec_yd",
+   "line": 500.5,
+   "posted_line": 500.5,
+   "fair_prob_over": 0.5,
+   "devig_method": "normal",
+   "consensus_over_odds": -115,
+   "consensus_under_odds": -115,
+   "best_over": {
+    "odds": -115,
+    "line": 500.5,
+    "book": "Caesars"
    },
    "best_under": {
     "odds": -9900,
@@ -19552,24 +19960,48 @@
    "source": "bettingpros"
   },
   {
-   "player": "Jerry Jeudy",
-   "team": "CLE",
+   "player": "Woody Marks",
+   "team": "HOU",
+   "pos": "RB",
+   "stat_type": "Rush Yards",
+   "stat_key": "rush_yd",
+   "line": 680.11,
+   "posted_line": 749.5,
+   "fair_prob_over": 0.4038,
+   "devig_method": "normal",
+   "consensus_over_odds": 117,
+   "consensus_under_odds": -213,
+   "best_over": {
+    "odds": 117,
+    "line": 749.5,
+    "book": "Kalshi"
+   },
+   "best_under": {
+    "odds": -213,
+    "line": 749.5,
+    "book": "Kalshi"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "DeMario Douglas",
+   "team": "NE",
    "pos": "WR",
    "stat_type": "Receiving Yards",
    "stat_key": "rec_yd",
-   "line": 496.36,
-   "posted_line": 500.5,
-   "fair_prob_over": 0.4906,
+   "line": 755.38,
+   "posted_line": 749.5,
+   "fair_prob_over": 0.5089,
    "devig_method": "normal",
-   "consensus_over_odds": -108,
-   "consensus_under_odds": -117,
+   "consensus_over_odds": -138,
+   "consensus_under_odds": -127,
    "best_over": {
-    "odds": 117,
-    "line": 424.5,
-    "book": "Polymarket"
+    "odds": -138,
+    "line": 749.5,
+    "book": "Kalshi"
    },
    "best_under": {
-    "odds": -4900,
+    "odds": -127,
     "line": 749.5,
     "book": "Kalshi"
    },
@@ -19600,54 +20032,6 @@
    "source": "bettingpros"
   },
   {
-   "player": "Woody Marks",
-   "team": "HOU",
-   "pos": "RB",
-   "stat_type": "Rush Yards",
-   "stat_key": "rush_yd",
-   "line": 680.11,
-   "posted_line": 749.5,
-   "fair_prob_over": 0.4038,
-   "devig_method": "normal",
-   "consensus_over_odds": 117,
-   "consensus_under_odds": -213,
-   "best_over": {
-    "odds": 117,
-    "line": 749.5,
-    "book": "Kalshi"
-   },
-   "best_under": {
-    "odds": -213,
-    "line": 749.5,
-    "book": "Kalshi"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Hunter Henry",
-   "team": "NE",
-   "pos": "TE",
-   "stat_type": "Receiving Yards",
-   "stat_key": "rec_yd",
-   "line": 500.5,
-   "posted_line": 500.5,
-   "fair_prob_over": 0.5,
-   "devig_method": "normal",
-   "consensus_over_odds": -115,
-   "consensus_under_odds": -115,
-   "best_over": {
-    "odds": -115,
-    "line": 500.5,
-    "book": "Caesars"
-   },
-   "best_under": {
-    "odds": -9900,
-    "line": 749.5,
-    "book": "Kalshi"
-   },
-   "source": "bettingpros"
-  },
-  {
    "player": "Rico Dowdle",
    "team": "PIT",
    "pos": "RB",
@@ -19672,50 +20056,26 @@
    "source": "bettingpros"
   },
   {
-   "player": "DeMario Douglas",
-   "team": "NE",
+   "player": "Jordan Addison",
+   "team": "MIN",
    "pos": "WR",
    "stat_type": "Receiving Yards",
    "stat_key": "rec_yd",
-   "line": 755.38,
-   "posted_line": 749.5,
-   "fair_prob_over": 0.5089,
+   "line": 647.52,
+   "posted_line": 650.5,
+   "fair_prob_over": 0.4948,
    "devig_method": "normal",
-   "consensus_over_odds": -138,
-   "consensus_under_odds": -127,
-   "best_over": {
-    "odds": -138,
-    "line": 749.5,
-    "book": "Kalshi"
-   },
-   "best_under": {
-    "odds": -127,
-    "line": 749.5,
-    "book": "Kalshi"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Tucker Kraft",
-   "team": "GB",
-   "pos": "TE",
-   "stat_type": "Receiving Yards",
-   "stat_key": "rec_yd",
-   "line": 700.5,
-   "posted_line": 700.5,
-   "fair_prob_over": 0.5,
-   "devig_method": "normal",
-   "consensus_over_odds": -115,
+   "consensus_over_odds": -110,
    "consensus_under_odds": -115,
    "best_over": {
-    "odds": 108,
-    "line": 449.5,
-    "book": "Polymarket"
+    "odds": -105,
+    "line": 650.5,
+    "book": "Hard Rock"
    },
    "best_under": {
-    "odds": -110,
-    "line": 750.5,
-    "book": "Hard Rock"
+    "odds": -118,
+    "line": 749.5,
+    "book": "PrizePicks"
    },
    "source": "bettingpros"
   },
@@ -19744,6 +20104,30 @@
    "source": "bettingpros"
   },
   {
+   "player": "Tucker Kraft",
+   "team": "GB",
+   "pos": "TE",
+   "stat_type": "Receiving Yards",
+   "stat_key": "rec_yd",
+   "line": 700.5,
+   "posted_line": 700.5,
+   "fair_prob_over": 0.5,
+   "devig_method": "normal",
+   "consensus_over_odds": -115,
+   "consensus_under_odds": -115,
+   "best_over": {
+    "odds": 108,
+    "line": 449.5,
+    "book": "Polymarket"
+   },
+   "best_under": {
+    "odds": -110,
+    "line": 750.5,
+    "book": "Hard Rock"
+   },
+   "source": "bettingpros"
+  },
+  {
    "player": "Jalen Coker",
    "team": "CAR",
    "pos": "WR",
@@ -19761,33 +20145,33 @@
     "book": "DraftKings"
    },
    "best_under": {
-    "odds": -122,
+    "odds": 122,
     "line": 749.5,
     "book": "Kalshi"
    },
    "source": "bettingpros"
   },
   {
-   "player": "Stefon Diggs",
+   "player": "Jacory Croskey-Merritt",
    "team": "WAS",
-   "pos": "WR",
-   "stat_type": "Receiving Yards",
-   "stat_key": "rec_yd",
-   "line": 749.5,
-   "posted_line": 749.5,
-   "fair_prob_over": 0.5,
+   "pos": "RB",
+   "stat_type": "Rush Yards",
+   "stat_key": "rush_yd",
+   "line": 607.09,
+   "posted_line": 600.5,
+   "fair_prob_over": 0.5115,
    "devig_method": "normal",
-   "consensus_over_odds": -110,
-   "consensus_under_odds": -110,
+   "consensus_over_odds": -118,
+   "consensus_under_odds": -107,
    "best_over": {
-    "odds": -110,
-    "line": 749.5,
-    "book": "DraftKings"
+    "odds": 150,
+    "line": 574.5,
+    "book": "Polymarket"
    },
    "best_under": {
-    "odds": -110,
+    "odds": -118,
     "line": 749.5,
-    "book": "DraftKings"
+    "book": "PrizePicks"
    },
    "source": "bettingpros"
   },
@@ -19840,6 +20224,30 @@
    "source": "bettingpros"
   },
   {
+   "player": "Stefon Diggs",
+   "team": "WAS",
+   "pos": "WR",
+   "stat_type": "Receiving Yards",
+   "stat_key": "rec_yd",
+   "line": 749.5,
+   "posted_line": 749.5,
+   "fair_prob_over": 0.5,
+   "devig_method": "normal",
+   "consensus_over_odds": -110,
+   "consensus_under_odds": -110,
+   "best_over": {
+    "odds": -110,
+    "line": 749.5,
+    "book": "DraftKings"
+   },
+   "best_under": {
+    "odds": -110,
+    "line": 749.5,
+    "book": "DraftKings"
+   },
+   "source": "bettingpros"
+  },
+  {
    "player": "Chris Godwin Jr.",
    "team": "TB",
    "pos": "WR",
@@ -19864,30 +20272,6 @@
    "source": "bettingpros"
   },
   {
-   "player": "Jordan Mason",
-   "team": "MIN",
-   "pos": "RB",
-   "stat_type": "Rush Yards",
-   "stat_key": "rush_yd",
-   "line": 663.98,
-   "posted_line": 650.5,
-   "fair_prob_over": 0.5217,
-   "devig_method": "normal",
-   "consensus_over_odds": -120,
-   "consensus_under_odds": 100,
-   "best_over": {
-    "odds": 223,
-    "line": 649.5,
-    "book": "Polymarket"
-   },
-   "best_under": {
-    "odds": -115,
-    "line": 675.5,
-    "book": "Caesars"
-   },
-   "source": "bettingpros"
-  },
-  {
    "player": "Jakobi Meyers",
    "team": "JAC",
    "pos": "WR",
@@ -19908,6 +20292,30 @@
     "odds": -115,
     "line": 675.5,
     "book": "Hard Rock"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Jordan Mason",
+   "team": "MIN",
+   "pos": "RB",
+   "stat_type": "Rush Yards",
+   "stat_key": "rush_yd",
+   "line": 663.98,
+   "posted_line": 650.5,
+   "fair_prob_over": 0.5217,
+   "devig_method": "normal",
+   "consensus_over_odds": -120,
+   "consensus_under_odds": 100,
+   "best_over": {
+    "odds": 233,
+    "line": 649.5,
+    "book": "Polymarket"
+   },
+   "best_under": {
+    "odds": -115,
+    "line": 675.5,
+    "book": "Caesars"
    },
    "source": "bettingpros"
   },
@@ -20080,30 +20488,6 @@
    "source": "bettingpros"
   },
   {
-   "player": "Evan Engram",
-   "team": "DEN",
-   "pos": "TE",
-   "stat_type": "Receiving Yards",
-   "stat_key": "rec_yd",
-   "line": 449.5,
-   "posted_line": 449.5,
-   "fair_prob_over": 0.5,
-   "devig_method": "normal",
-   "consensus_over_odds": -110,
-   "consensus_under_odds": -110,
-   "best_over": {
-    "odds": -110,
-    "line": 449.5,
-    "book": "DraftKings"
-   },
-   "best_under": {
-    "odds": -110,
-    "line": 449.5,
-    "book": "DraftKings"
-   },
-   "source": "bettingpros"
-  },
-  {
    "player": "Rashod Bateman",
    "team": "BAL",
    "pos": "WR",
@@ -20124,6 +20508,30 @@
     "odds": -125,
     "line": 450.5,
     "book": "Caesars"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Evan Engram",
+   "team": "DEN",
+   "pos": "TE",
+   "stat_type": "Receiving Yards",
+   "stat_key": "rec_yd",
+   "line": 449.5,
+   "posted_line": 449.5,
+   "fair_prob_over": 0.5,
+   "devig_method": "normal",
+   "consensus_over_odds": -110,
+   "consensus_under_odds": -110,
+   "best_over": {
+    "odds": -110,
+    "line": 449.5,
+    "book": "DraftKings"
+   },
+   "best_under": {
+    "odds": -110,
+    "line": 449.5,
+    "book": "DraftKings"
    },
    "source": "bettingpros"
   },
@@ -20224,30 +20632,6 @@
    "source": "bettingpros"
   },
   {
-   "player": "Germie Bernard",
-   "team": "PIT",
-   "pos": "WR",
-   "stat_type": "Receiving Yards",
-   "stat_key": "rec_yd",
-   "line": 372.17,
-   "posted_line": 375.5,
-   "fair_prob_over": 0.4899,
-   "devig_method": "normal",
-   "consensus_over_odds": -110,
-   "consensus_under_odds": -120,
-   "best_over": {
-    "odds": -118,
-    "line": 374.5,
-    "book": "PrizePicks"
-   },
-   "best_under": {
-    "odds": -120,
-    "line": 375.5,
-    "book": "Caesars"
-   },
-   "source": "bettingpros"
-  },
-  {
    "player": "Saquon Barkley",
    "team": "PHI",
    "pos": "RB",
@@ -20267,6 +20651,30 @@
    "best_under": {
     "odds": -115,
     "line": 350.5,
+    "book": "Caesars"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Germie Bernard",
+   "team": "PIT",
+   "pos": "WR",
+   "stat_type": "Receiving Yards",
+   "stat_key": "rec_yd",
+   "line": 372.17,
+   "posted_line": 375.5,
+   "fair_prob_over": 0.4899,
+   "devig_method": "normal",
+   "consensus_over_odds": -110,
+   "consensus_under_odds": -120,
+   "best_over": {
+    "odds": -118,
+    "line": 374.5,
+    "book": "PrizePicks"
+   },
+   "best_under": {
+    "odds": -120,
+    "line": 375.5,
     "book": "Caesars"
    },
    "source": "bettingpros"
@@ -20392,6 +20800,54 @@
    "source": "bettingpros"
   },
   {
+   "player": "Justin Herbert",
+   "team": "LAC",
+   "pos": "QB",
+   "stat_type": "Rush Yards",
+   "stat_key": "rush_yd",
+   "line": 300.5,
+   "posted_line": 300.5,
+   "fair_prob_over": 0.5,
+   "devig_method": "normal",
+   "consensus_over_odds": -112,
+   "consensus_under_odds": -112,
+   "best_over": {
+    "odds": -118,
+    "line": 299.5,
+    "book": "PrizePicks"
+   },
+   "best_under": {
+    "odds": -110,
+    "line": 300.5,
+    "book": "BetMGM"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Kenneth Walker III",
+   "team": "KC",
+   "pos": "RB",
+   "stat_type": "Receiving Yards",
+   "stat_key": "rec_yd",
+   "line": 299.5,
+   "posted_line": 299.5,
+   "fair_prob_over": 0.5,
+   "devig_method": "normal",
+   "consensus_over_odds": -118,
+   "consensus_under_odds": -118,
+   "best_over": {
+    "odds": -118,
+    "line": 299.5,
+    "book": "PrizePicks"
+   },
+   "best_under": {
+    "odds": -118,
+    "line": 299.5,
+    "book": "PrizePicks"
+   },
+   "source": "bettingpros"
+  },
+  {
    "player": "James Cook III",
    "team": "BUF",
    "pos": "RB",
@@ -20434,6 +20890,30 @@
    },
    "best_under": {
     "odds": -118,
+    "line": 274.5,
+    "book": "PrizePicks"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Josh Jacobs",
+   "team": "GB",
+   "pos": "RB",
+   "stat_type": "Receiving Yards",
+   "stat_key": "rec_yd",
+   "line": 270.54,
+   "posted_line": 274.5,
+   "fair_prob_over": 0.4836,
+   "devig_method": "normal",
+   "consensus_over_odds": -118,
+   "consensus_under_odds": -137,
+   "best_over": {
+    "odds": -118,
+    "line": 274.5,
+    "book": "PrizePicks"
+   },
+   "best_under": {
+    "odds": -137,
     "line": 274.5,
     "book": "PrizePicks"
    },
@@ -20560,30 +21040,6 @@
    "source": "bettingpros"
   },
   {
-   "player": "Puka Nacua",
-   "team": "LAR",
-   "pos": "WR",
-   "stat_type": "Rush Yards",
-   "stat_key": "rush_yd",
-   "line": 74.5,
-   "posted_line": 74.5,
-   "fair_prob_over": 0.5,
-   "devig_method": "normal",
-   "consensus_over_odds": -118,
-   "consensus_under_odds": -118,
-   "best_over": {
-    "odds": -118,
-    "line": 74.5,
-    "book": "PrizePicks"
-   },
-   "best_under": {
-    "odds": -118,
-    "line": 74.5,
-    "book": "PrizePicks"
-   },
-   "source": "bettingpros"
-  },
-  {
    "player": "Zay Flowers",
    "team": "BAL",
    "pos": "WR",
@@ -20632,24 +21088,48 @@
    "source": "bettingpros"
   },
   {
-   "player": "Jordan Love",
-   "team": "GB",
+   "player": "Brock Purdy",
+   "team": "SF",
    "pos": "QB",
    "stat_type": "Pass TDs",
    "stat_key": "pass_td",
-   "line": 25.82,
-   "posted_line": 25.5,
-   "fair_prob_over": 0.5118,
+   "line": 27.67,
+   "posted_line": 27.5,
+   "fair_prob_over": 0.5,
    "devig_method": "poisson",
-   "consensus_over_odds": -130,
-   "consensus_under_odds": -117,
+   "consensus_over_odds": -110,
+   "consensus_under_odds": -110,
    "best_over": {
-    "odds": -130,
-    "line": 24.5,
-    "book": "BetMGM"
+    "odds": -135,
+    "line": 25.5,
+    "book": "Caesars"
    },
    "best_under": {
-    "odds": -317,
+    "odds": 170,
+    "line": 34.5,
+    "book": "Kalshi"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Dak Prescott",
+   "team": "DAL",
+   "pos": "QB",
+   "stat_type": "Pass TDs",
+   "stat_key": "pass_td",
+   "line": 27.38,
+   "posted_line": 27.5,
+   "fair_prob_over": 0.4783,
+   "devig_method": "poisson",
+   "consensus_over_odds": 100,
+   "consensus_under_odds": -120,
+   "best_over": {
+    "odds": 100,
+    "line": 27.5,
+    "book": "DraftKings"
+   },
+   "best_under": {
+    "odds": 170,
     "line": 34.5,
     "book": "Kalshi"
    },
@@ -20676,30 +21156,6 @@
     "odds": -118,
     "line": 34.5,
     "book": "PrizePicks"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Dak Prescott",
-   "team": "DAL",
-   "pos": "QB",
-   "stat_type": "Pass TDs",
-   "stat_key": "pass_td",
-   "line": 27.38,
-   "posted_line": 27.5,
-   "fair_prob_over": 0.4783,
-   "devig_method": "poisson",
-   "consensus_over_odds": 100,
-   "consensus_under_odds": -120,
-   "best_over": {
-    "odds": 100,
-    "line": 27.5,
-    "book": "DraftKings"
-   },
-   "best_under": {
-    "odds": 170,
-    "line": 34.5,
-    "book": "Kalshi"
    },
    "source": "bettingpros"
   },
@@ -20752,6 +21208,30 @@
    "source": "bettingpros"
   },
   {
+   "player": "Drake Maye",
+   "team": "NE",
+   "pos": "QB",
+   "stat_type": "Pass TDs",
+   "stat_key": "pass_td",
+   "line": 27.02,
+   "posted_line": 26.5,
+   "fair_prob_over": 0.5273,
+   "devig_method": "poisson",
+   "consensus_over_odds": -148,
+   "consensus_under_odds": -115,
+   "best_over": {
+    "odds": 900,
+    "line": 20.5,
+    "book": "Polymarket US"
+   },
+   "best_under": {
+    "odds": -213,
+    "line": 29.5,
+    "book": "Kalshi"
+   },
+   "source": "bettingpros"
+  },
+  {
    "player": "Matthew Stafford",
    "team": "LAR",
    "pos": "QB",
@@ -20772,6 +21252,30 @@
     "odds": -115,
     "line": 30.5,
     "book": "BetMGM"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Jordan Love",
+   "team": "GB",
+   "pos": "QB",
+   "stat_type": "Pass TDs",
+   "stat_key": "pass_td",
+   "line": 25.82,
+   "posted_line": 25.5,
+   "fair_prob_over": 0.5118,
+   "devig_method": "poisson",
+   "consensus_over_odds": -130,
+   "consensus_under_odds": -117,
+   "best_over": {
+    "odds": -130,
+    "line": 24.5,
+    "book": "BetMGM"
+   },
+   "best_under": {
+    "odds": 133,
+    "line": 30.5,
+    "book": "Polymarket"
    },
    "source": "bettingpros"
   },
@@ -20800,30 +21304,6 @@
    "source": "bettingpros"
   },
   {
-   "player": "Jared Goff",
-   "team": "DET",
-   "pos": "QB",
-   "stat_type": "Pass TDs",
-   "stat_key": "pass_td",
-   "line": 29.82,
-   "posted_line": 29.5,
-   "fair_prob_over": 0.5108,
-   "devig_method": "poisson",
-   "consensus_over_odds": -115,
-   "consensus_under_odds": -105,
-   "best_over": {
-    "odds": -140,
-    "line": 28.5,
-    "book": "Caesars"
-   },
-   "best_under": {
-    "odds": 178,
-    "line": 29.5,
-    "book": "Polymarket"
-   },
-   "source": "bettingpros"
-  },
-  {
    "player": "C.J. Stroud",
    "team": "HOU",
    "pos": "QB",
@@ -20844,6 +21324,30 @@
     "odds": 150,
     "line": 29.5,
     "book": "Kalshi"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Jared Goff",
+   "team": "DET",
+   "pos": "QB",
+   "stat_type": "Pass TDs",
+   "stat_key": "pass_td",
+   "line": 29.82,
+   "posted_line": 29.5,
+   "fair_prob_over": 0.5108,
+   "devig_method": "poisson",
+   "consensus_over_odds": -115,
+   "consensus_under_odds": -105,
+   "best_over": {
+    "odds": -140,
+    "line": 28.5,
+    "book": "Caesars"
+   },
+   "best_under": {
+    "odds": 178,
+    "line": 29.5,
+    "book": "Polymarket"
    },
    "source": "bettingpros"
   },
@@ -20896,6 +21400,54 @@
    "source": "bettingpros"
   },
   {
+   "player": "Justin Herbert",
+   "team": "LAC",
+   "pos": "QB",
+   "stat_type": "Pass TDs",
+   "stat_key": "pass_td",
+   "line": 26.1,
+   "posted_line": 25.5,
+   "fair_prob_over": 0.5339,
+   "devig_method": "poisson",
+   "consensus_over_odds": -150,
+   "consensus_under_odds": -110,
+   "best_over": {
+    "odds": 376,
+    "line": 18.5,
+    "book": "Polymarket"
+   },
+   "best_under": {
+    "odds": -110,
+    "line": 25.5,
+    "book": "DraftKings"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Aaron Rodgers",
+   "team": "FA",
+   "pos": "QB",
+   "stat_type": "Pass TDs",
+   "stat_key": "pass_td",
+   "line": 21.28,
+   "posted_line": 20.5,
+   "fair_prob_over": 0.5529,
+   "devig_method": "poisson",
+   "consensus_over_odds": -140,
+   "consensus_under_odds": 112,
+   "best_over": {
+    "odds": 669,
+    "line": 16.5,
+    "book": "Polymarket US"
+   },
+   "best_under": {
+    "odds": -9900,
+    "line": 24.5,
+    "book": "Kalshi"
+   },
+   "source": "bettingpros"
+  },
+  {
    "player": "Baker Mayfield",
    "team": "TB",
    "pos": "QB",
@@ -20932,12 +21484,36 @@
    "consensus_over_odds": -102,
    "consensus_under_odds": -115,
    "best_over": {
-    "odds": -233,
-    "line": 19.5,
-    "book": "Kalshi"
+    "odds": -138,
+    "line": 18.5,
+    "book": "Polymarket"
    },
    "best_under": {
     "odds": -110,
+    "line": 24.5,
+    "book": "BetMGM"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Caleb Williams",
+   "team": "CHI",
+   "pos": "QB",
+   "stat_type": "Pass TDs",
+   "stat_key": "pass_td",
+   "line": 24.53,
+   "posted_line": 24.5,
+   "fair_prob_over": 0.4892,
+   "devig_method": "poisson",
+   "consensus_over_odds": -105,
+   "consensus_under_odds": -115,
+   "best_over": {
+    "odds": -163,
+    "line": 18.5,
+    "book": "Polymarket"
+   },
+   "best_under": {
+    "odds": 105,
     "line": 24.5,
     "book": "BetMGM"
    },
@@ -20956,38 +21532,14 @@
    "consensus_over_odds": -107,
    "consensus_under_odds": -112,
    "best_over": {
-    "odds": 194,
-    "line": 20.5,
-    "book": "Polymarket"
+    "odds": 100,
+    "line": 22.5,
+    "book": "Caesars"
    },
    "best_under": {
     "odds": -1900,
     "line": 24.5,
     "book": "Kalshi"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Caleb Williams",
-   "team": "CHI",
-   "pos": "QB",
-   "stat_type": "Pass TDs",
-   "stat_key": "pass_td",
-   "line": 24.53,
-   "posted_line": 24.5,
-   "fair_prob_over": 0.4892,
-   "devig_method": "poisson",
-   "consensus_over_odds": -105,
-   "consensus_under_odds": -115,
-   "best_over": {
-    "odds": -233,
-    "line": 19.5,
-    "book": "Kalshi"
-   },
-   "best_under": {
-    "odds": 105,
-    "line": 24.5,
-    "book": "BetMGM"
    },
    "source": "bettingpros"
   },
@@ -21040,30 +21592,6 @@
    "source": "bettingpros"
   },
   {
-   "player": "Cam Ward",
-   "team": "TEN",
-   "pos": "QB",
-   "stat_type": "Pass TDs",
-   "stat_key": "pass_td",
-   "line": 19.67,
-   "posted_line": 19.5,
-   "fair_prob_over": 0.5,
-   "devig_method": "poisson",
-   "consensus_over_odds": -110,
-   "consensus_under_odds": -110,
-   "best_over": {
-    "odds": 733,
-    "line": 18.5,
-    "book": "Polymarket"
-   },
-   "best_under": {
-    "odds": -115,
-    "line": 20.5,
-    "book": "DraftKings"
-   },
-   "source": "bettingpros"
-  },
-  {
    "player": "Kyler Murray",
    "team": "MIN",
    "pos": "QB",
@@ -21084,6 +21612,30 @@
     "odds": -118,
     "line": 19.5,
     "book": "PrizePicks"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Cam Ward",
+   "team": "TEN",
+   "pos": "QB",
+   "stat_type": "Pass TDs",
+   "stat_key": "pass_td",
+   "line": 19.67,
+   "posted_line": 19.5,
+   "fair_prob_over": 0.5,
+   "devig_method": "poisson",
+   "consensus_over_odds": -110,
+   "consensus_under_odds": -110,
+   "best_over": {
+    "odds": 733,
+    "line": 18.5,
+    "book": "Polymarket"
+   },
+   "best_under": {
+    "odds": -115,
+    "line": 20.5,
+    "book": "DraftKings"
    },
    "source": "bettingpros"
   },
@@ -21136,30 +21688,6 @@
    "source": "bettingpros"
   },
   {
-   "player": "Josh Allen",
-   "team": "BUF",
-   "pos": "QB",
-   "stat_type": "Rush TDs",
-   "stat_key": "rush_td",
-   "line": 10.67,
-   "posted_line": 10.5,
-   "fair_prob_over": 0.5,
-   "devig_method": "poisson",
-   "consensus_over_odds": -115,
-   "consensus_under_odds": -115,
-   "best_over": {
-    "odds": 130,
-    "line": 10.5,
-    "book": "theScore Bet"
-   },
-   "best_under": {
-    "odds": -3233,
-    "line": 18.5,
-    "book": "Polymarket US"
-   },
-   "source": "bettingpros"
-  },
-  {
    "player": "Geno Smith",
    "team": "NYJ",
    "pos": "QB",
@@ -21180,6 +21708,30 @@
     "odds": 203,
     "line": 19.5,
     "book": "Kalshi"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Jonathan Taylor",
+   "team": "IND",
+   "pos": "RB",
+   "stat_type": "Rush TDs",
+   "stat_key": "rush_td",
+   "line": 11.38,
+   "posted_line": 11.5,
+   "fair_prob_over": 0.4658,
+   "devig_method": "poisson",
+   "consensus_over_odds": 105,
+   "consensus_under_odds": -127,
+   "best_over": {
+    "odds": -4900,
+    "line": 9.5,
+    "book": "Kalshi"
+   },
+   "best_under": {
+    "odds": -1329,
+    "line": 18.5,
+    "book": "Polymarket US"
    },
    "source": "bettingpros"
   },
@@ -21225,9 +21777,105 @@
     "book": "PrizePicks"
    },
    "best_under": {
-    "odds": 1900,
+    "odds": 3233,
     "line": 18.5,
     "book": "Polymarket US"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Cam Skattebo",
+   "team": "NYG",
+   "pos": "RB",
+   "stat_type": "Rush TDs",
+   "stat_key": "rush_td",
+   "line": 6.36,
+   "posted_line": 6.5,
+   "fair_prob_over": 0.4517,
+   "devig_method": "poisson",
+   "consensus_over_odds": 110,
+   "consensus_under_odds": -137,
+   "best_over": {
+    "odds": -355,
+    "line": 5.5,
+    "book": "Kalshi"
+   },
+   "best_under": {
+    "odds": -9900,
+    "line": 15.5,
+    "book": "Polymarket US"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "CeeDee Lamb",
+   "team": "DAL",
+   "pos": "WR",
+   "stat_type": "Rec TDs",
+   "stat_key": "rec_td",
+   "line": 7.65,
+   "posted_line": 7.5,
+   "fair_prob_over": 0.4979,
+   "devig_method": "poisson",
+   "consensus_over_odds": -110,
+   "consensus_under_odds": -112,
+   "best_over": {
+    "odds": 115,
+    "line": 7.5,
+    "book": "theScore Bet"
+   },
+   "best_under": {
+    "odds": -488,
+    "line": 15.5,
+    "book": "Polymarket US"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Josh Allen",
+   "team": "BUF",
+   "pos": "QB",
+   "stat_type": "Rush TDs",
+   "stat_key": "rush_td",
+   "line": 10.67,
+   "posted_line": 10.5,
+   "fair_prob_over": 0.5,
+   "devig_method": "poisson",
+   "consensus_over_odds": -115,
+   "consensus_under_odds": -115,
+   "best_over": {
+    "odds": 130,
+    "line": 10.5,
+    "book": "theScore Bet"
+   },
+   "best_under": {
+    "odds": -133,
+    "line": 15.5,
+    "book": "Polymarket US"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Javonte Williams",
+   "team": "DAL",
+   "pos": "RB",
+   "stat_type": "Rush TDs",
+   "stat_key": "rush_td",
+   "line": 9.64,
+   "posted_line": 9.5,
+   "fair_prob_over": 0.4969,
+   "devig_method": "poisson",
+   "consensus_over_odds": -112,
+   "consensus_under_odds": -115,
+   "best_over": {
+    "odds": 100,
+    "line": 9.5,
+    "book": "Hard Rock"
+   },
+   "best_under": {
+    "odds": -317,
+    "line": 15.5,
+    "book": "Kalshi"
    },
    "source": "bettingpros"
   },
@@ -21250,30 +21898,6 @@
    },
    "best_under": {
     "odds": 108,
-    "line": 15.5,
-    "book": "Polymarket US"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Amon-Ra St. Brown",
-   "team": "DET",
-   "pos": "WR",
-   "stat_type": "Rec TDs",
-   "stat_key": "rec_td",
-   "line": 9.71,
-   "posted_line": 9.5,
-   "fair_prob_over": 0.5052,
-   "devig_method": "poisson",
-   "consensus_over_odds": -115,
-   "consensus_under_odds": -110,
-   "best_over": {
-    "odds": 100,
-    "line": 9.5,
-    "book": "theScore Bet"
-   },
-   "best_under": {
-    "odds": -233,
     "line": 15.5,
     "book": "Polymarket US"
    },
@@ -21321,33 +21945,9 @@
     "book": "Caesars"
    },
    "best_under": {
-    "odds": -426,
-    "line": 15.5,
-    "book": "Polymarket US"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Javonte Williams",
-   "team": "DAL",
-   "pos": "RB",
-   "stat_type": "Rush TDs",
-   "stat_key": "rush_td",
-   "line": 9.64,
-   "posted_line": 9.5,
-   "fair_prob_over": 0.4969,
-   "devig_method": "poisson",
-   "consensus_over_odds": -112,
-   "consensus_under_odds": -115,
-   "best_over": {
-    "odds": 100,
-    "line": 9.5,
-    "book": "Hard Rock"
-   },
-   "best_under": {
-    "odds": -317,
-    "line": 15.5,
-    "book": "Kalshi"
+    "odds": 144,
+    "line": 14.5,
+    "book": "Polymarket"
    },
    "source": "bettingpros"
   },
@@ -21371,30 +21971,6 @@
    "best_under": {
     "odds": -3233,
     "line": 14.5,
-    "book": "Polymarket"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Jonathan Taylor",
-   "team": "IND",
-   "pos": "RB",
-   "stat_type": "Rush TDs",
-   "stat_key": "rush_td",
-   "line": 11.38,
-   "posted_line": 11.5,
-   "fair_prob_over": 0.4658,
-   "devig_method": "poisson",
-   "consensus_over_odds": 105,
-   "consensus_under_odds": -127,
-   "best_over": {
-    "odds": -4900,
-    "line": 9.5,
-    "book": "Kalshi"
-   },
-   "best_under": {
-    "odds": -1011,
-    "line": 13.5,
     "book": "Polymarket"
    },
    "source": "bettingpros"
@@ -21424,6 +22000,30 @@
    "source": "bettingpros"
   },
   {
+   "player": "Kenneth Walker III",
+   "team": "KC",
+   "pos": "RB",
+   "stat_type": "Rush TDs",
+   "stat_key": "rush_td",
+   "line": 7.56,
+   "posted_line": 7.5,
+   "fair_prob_over": 0.4843,
+   "devig_method": "poisson",
+   "consensus_over_odds": -105,
+   "consensus_under_odds": -120,
+   "best_over": {
+    "odds": -105,
+    "line": 7.5,
+    "book": "DraftKings"
+   },
+   "best_under": {
+    "odds": -194,
+    "line": 13.5,
+    "book": "Kalshi"
+   },
+   "source": "bettingpros"
+  },
+  {
    "player": "Jaxon Smith-Njigba",
    "team": "SEA",
    "pos": "WR",
@@ -21448,26 +22048,26 @@
    "source": "bettingpros"
   },
   {
-   "player": "Puka Nacua",
-   "team": "LAR",
+   "player": "Tee Higgins",
+   "team": "CIN",
    "pos": "WR",
    "stat_type": "Rec TDs",
    "stat_key": "rec_td",
-   "line": 8.74,
-   "posted_line": 8.5,
-   "fair_prob_over": 0.5093,
+   "line": 7.85,
+   "posted_line": 7.5,
+   "fair_prob_over": 0.5263,
    "devig_method": "poisson",
-   "consensus_over_odds": -150,
-   "consensus_under_odds": -137,
+   "consensus_over_odds": -125,
+   "consensus_under_odds": 100,
    "best_over": {
-    "odds": 122,
+    "odds": -125,
     "line": 7.5,
-    "book": "Polymarket"
+    "book": "Caesars"
    },
    "best_under": {
-    "odds": -9900,
+    "odds": -313,
     "line": 12.5,
-    "book": "Polymarket US"
+    "book": "Polymarket"
    },
    "source": "bettingpros"
   },
@@ -21496,24 +22096,24 @@
    "source": "bettingpros"
   },
   {
-   "player": "CeeDee Lamb",
-   "team": "DAL",
+   "player": "Amon-Ra St. Brown",
+   "team": "DET",
    "pos": "WR",
    "stat_type": "Rec TDs",
    "stat_key": "rec_td",
-   "line": 7.65,
-   "posted_line": 7.5,
-   "fair_prob_over": 0.4979,
+   "line": 9.71,
+   "posted_line": 9.5,
+   "fair_prob_over": 0.5052,
    "devig_method": "poisson",
-   "consensus_over_odds": -110,
-   "consensus_under_odds": -112,
+   "consensus_over_odds": -115,
+   "consensus_under_odds": -110,
    "best_over": {
-    "odds": 115,
-    "line": 7.5,
+    "odds": 100,
+    "line": 9.5,
     "book": "theScore Bet"
    },
    "best_under": {
-    "odds": -133,
+    "odds": -245,
     "line": 12.5,
     "book": "Polymarket US"
    },
@@ -21544,21 +22144,45 @@
    "source": "bettingpros"
   },
   {
-   "player": "Ja'Marr Chase",
-   "team": "CIN",
-   "pos": "WR",
-   "stat_type": "Rush Yards",
-   "stat_key": "rush_yd",
-   "line": 11.5,
-   "posted_line": 11.5,
-   "fair_prob_over": 0.5,
-   "devig_method": "normal",
-   "consensus_over_odds": -118,
-   "consensus_under_odds": -118,
+   "player": "Brock Bowers",
+   "team": "LV",
+   "pos": "TE",
+   "stat_type": "Rec TDs",
+   "stat_key": "rec_td",
+   "line": 6.4,
+   "posted_line": 6.5,
+   "fair_prob_over": 0.4569,
+   "devig_method": "poisson",
+   "consensus_over_odds": 125,
+   "consensus_under_odds": -112,
    "best_over": {
-    "odds": -118,
+    "odds": 160,
+    "line": 6.5,
+    "book": "theScore Bet"
+   },
+   "best_under": {
+    "odds": -400,
     "line": 11.5,
-    "book": "PrizePicks"
+    "book": "Kalshi"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Josh Jacobs",
+   "team": "GB",
+   "pos": "RB",
+   "stat_type": "Rush TDs",
+   "stat_key": "rush_td",
+   "line": 11.24,
+   "posted_line": 11.5,
+   "fair_prob_over": 0.4494,
+   "devig_method": "poisson",
+   "consensus_over_odds": 110,
+   "consensus_under_odds": -140,
+   "best_over": {
+    "odds": -133,
+    "line": 5.5,
+    "book": "Kalshi"
    },
    "best_under": {
     "odds": -118,
@@ -21580,7 +22204,7 @@
    "consensus_over_odds": -110,
    "consensus_under_odds": -115,
    "best_over": {
-    "odds": 288,
+    "odds": 178,
     "line": 3.5,
     "book": "Polymarket"
    },
@@ -21588,6 +22212,30 @@
     "odds": -3233,
     "line": 11.5,
     "book": "Kalshi"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Ja'Marr Chase",
+   "team": "CIN",
+   "pos": "WR",
+   "stat_type": "Rush Yards",
+   "stat_key": "rush_yd",
+   "line": 11.5,
+   "posted_line": 11.5,
+   "fair_prob_over": 0.5,
+   "devig_method": "normal",
+   "consensus_over_odds": -118,
+   "consensus_under_odds": -118,
+   "best_over": {
+    "odds": -118,
+    "line": 11.5,
+    "book": "PrizePicks"
+   },
+   "best_under": {
+    "odds": -118,
+    "line": 11.5,
+    "book": "PrizePicks"
    },
    "source": "bettingpros"
   },
@@ -21640,30 +22288,6 @@
    "source": "bettingpros"
   },
   {
-   "player": "Deshaun Watson",
-   "team": "CLE",
-   "pos": "QB",
-   "stat_type": "Pass TDs",
-   "stat_key": "pass_td",
-   "line": 11.11,
-   "posted_line": 11.5,
-   "fair_prob_over": 0.4344,
-   "devig_method": "poisson",
-   "consensus_over_odds": 120,
-   "consensus_under_odds": -145,
-   "best_over": {
-    "odds": 120,
-    "line": 11.5,
-    "book": "DraftKings"
-   },
-   "best_under": {
-    "odds": -145,
-    "line": 11.5,
-    "book": "DraftKings"
-   },
-   "source": "bettingpros"
-  },
-  {
    "player": "Tetairoa McMillan",
    "team": "CAR",
    "pos": "WR",
@@ -21705,31 +22329,7 @@
     "book": "theScore Bet"
    },
    "best_under": {
-    "odds": -117,
-    "line": 10.5,
-    "book": "Polymarket"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Nico Collins",
-   "team": "HOU",
-   "pos": "WR",
-   "stat_type": "Rec TDs",
-   "stat_key": "rec_td",
-   "line": 6.69,
-   "posted_line": 6.5,
-   "fair_prob_over": 0.5029,
-   "devig_method": "poisson",
-   "consensus_over_odds": -120,
-   "consensus_under_odds": -117,
-   "best_over": {
-    "odds": 145,
-    "line": 6.5,
-    "book": "theScore Bet"
-   },
-   "best_under": {
-    "odds": -138,
+    "odds": -104,
     "line": 10.5,
     "book": "Polymarket"
    },
@@ -21772,62 +22372,14 @@
    "consensus_over_odds": 110,
    "consensus_under_odds": -130,
    "best_over": {
-    "odds": 285,
-    "line": 7.5,
+    "odds": 138,
+    "line": 5.5,
     "book": "Polymarket"
    },
    "best_under": {
     "odds": -117,
     "line": 9.5,
     "book": "Kalshi"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Jadarian Price",
-   "team": "SEA",
-   "pos": "RB",
-   "stat_type": "Rush TDs",
-   "stat_key": "rush_td",
-   "line": 6.6,
-   "posted_line": 6.5,
-   "fair_prob_over": 0.4895,
-   "devig_method": "poisson",
-   "consensus_over_odds": -107,
-   "consensus_under_odds": -117,
-   "best_over": {
-    "odds": -118,
-    "line": 6,
-    "book": "PrizePicks"
-   },
-   "best_under": {
-    "odds": -3233,
-    "line": 9.5,
-    "book": "Polymarket US"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Rome Odunze",
-   "team": "CHI",
-   "pos": "WR",
-   "stat_type": "Rec TDs",
-   "stat_key": "rec_td",
-   "line": 5.9,
-   "posted_line": 5.5,
-   "fair_prob_over": 0.5385,
-   "devig_method": "poisson",
-   "consensus_over_odds": -125,
-   "consensus_under_odds": 110,
-   "best_over": {
-    "odds": 170,
-    "line": 5.5,
-    "book": "Kalshi"
-   },
-   "best_under": {
-    "odds": -3471,
-    "line": 9.5,
-    "book": "Polymarket"
    },
    "source": "bettingpros"
   },
@@ -21850,6 +22402,30 @@
    },
    "best_under": {
     "odds": -4900,
+    "line": 9.5,
+    "book": "Kalshi"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Parker Washington",
+   "team": "JAC",
+   "pos": "WR",
+   "stat_type": "Rec TDs",
+   "stat_key": "rec_td",
+   "line": 4.7,
+   "posted_line": 4.5,
+   "fair_prob_over": 0.5052,
+   "devig_method": "poisson",
+   "consensus_over_odds": -115,
+   "consensus_under_odds": -110,
+   "best_over": {
+    "odds": -110,
+    "line": 4.5,
+    "book": "Hard Rock"
+   },
+   "best_under": {
+    "odds": -133,
     "line": 9.5,
     "book": "Kalshi"
    },
@@ -21880,26 +22456,98 @@
    "source": "bettingpros"
   },
   {
-   "player": "George Kittle",
-   "team": "SF",
+   "player": "Jadarian Price",
+   "team": "SEA",
+   "pos": "RB",
+   "stat_type": "Rush TDs",
+   "stat_key": "rush_td",
+   "line": 6.6,
+   "posted_line": 6.5,
+   "fair_prob_over": 0.4895,
+   "devig_method": "poisson",
+   "consensus_over_odds": -107,
+   "consensus_under_odds": -117,
+   "best_over": {
+    "odds": -118,
+    "line": 6,
+    "book": "PrizePicks"
+   },
+   "best_under": {
+    "odds": -3233,
+    "line": 9.5,
+    "book": "Polymarket US"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Harold Fannin Jr.",
+   "team": "CLE",
    "pos": "TE",
    "stat_type": "Rec TDs",
    "stat_key": "rec_td",
-   "line": 5.8,
-   "posted_line": 5.5,
-   "fair_prob_over": 0.5223,
+   "line": 4.93,
+   "posted_line": 4.5,
+   "fair_prob_over": 0.5468,
    "devig_method": "poisson",
-   "consensus_over_odds": -130,
-   "consensus_under_odds": -107,
+   "consensus_over_odds": -135,
+   "consensus_under_odds": 110,
    "best_over": {
-    "odds": -110,
-    "line": 5.5,
-    "book": "Caesars"
+    "odds": -118,
+    "line": 4.5,
+    "book": "PrizePicks"
    },
    "best_under": {
-    "odds": -118,
+    "odds": -809,
     "line": 9.5,
-    "book": "PrizePicks"
+    "book": "Kalshi"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Rome Odunze",
+   "team": "CHI",
+   "pos": "WR",
+   "stat_type": "Rec TDs",
+   "stat_key": "rec_td",
+   "line": 5.9,
+   "posted_line": 5.5,
+   "fair_prob_over": 0.5385,
+   "devig_method": "poisson",
+   "consensus_over_odds": -125,
+   "consensus_under_odds": 110,
+   "best_over": {
+    "odds": 170,
+    "line": 5.5,
+    "book": "Kalshi"
+   },
+   "best_under": {
+    "odds": -2464,
+    "line": 9.5,
+    "book": "Polymarket"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Bhayshul Tuten",
+   "team": "JAC",
+   "pos": "RB",
+   "stat_type": "Rush TDs",
+   "stat_key": "rush_td",
+   "line": 5.48,
+   "posted_line": 5.5,
+   "fair_prob_over": 0.4675,
+   "devig_method": "poisson",
+   "consensus_over_odds": 105,
+   "consensus_under_odds": -125,
+   "best_over": {
+    "odds": 105,
+    "line": 5.5,
+    "book": "DraftKings"
+   },
+   "best_under": {
+    "odds": -213,
+    "line": 9.5,
+    "book": "Kalshi"
    },
    "source": "bettingpros"
   },
@@ -21928,144 +22576,24 @@
    "source": "bettingpros"
   },
   {
-   "player": "Mike Evans",
-   "team": "SF",
+   "player": "George Pickens",
+   "team": "DAL",
    "pos": "WR",
    "stat_type": "Rec TDs",
    "stat_key": "rec_td",
-   "line": 6.53,
+   "line": 6.42,
    "posted_line": 6.5,
-   "fair_prob_over": 0.4783,
+   "fair_prob_over": 0.4601,
    "devig_method": "poisson",
-   "consensus_over_odds": 100,
-   "consensus_under_odds": -120,
+   "consensus_over_odds": 125,
+   "consensus_under_odds": -109,
    "best_over": {
-    "odds": -145,
-    "line": 5.5,
-    "book": "theScore Bet"
-   },
-   "best_under": {
-    "odds": -223,
-    "line": 9.5,
-    "book": "Kalshi"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Colston Loveland",
-   "team": "CHI",
-   "pos": "TE",
-   "stat_type": "Rec TDs",
-   "stat_key": "rec_td",
-   "line": 6.08,
-   "posted_line": 5.5,
-   "fair_prob_over": 0.567,
-   "devig_method": "poisson",
-   "consensus_over_odds": -147,
-   "consensus_under_odds": 120,
-   "best_over": {
-    "odds": -135,
-    "line": 5.5,
-    "book": "theScore Bet"
-   },
-   "best_under": {
-    "odds": -3126,
-    "line": 9.5,
+    "odds": 113,
+    "line": 4.5,
     "book": "Polymarket"
    },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Trey McBride",
-   "team": "ARI",
-   "pos": "TE",
-   "stat_type": "Rec TDs",
-   "stat_key": "rec_td",
-   "line": 6.5,
-   "posted_line": 6.5,
-   "fair_prob_over": 0.4737,
-   "devig_method": "poisson",
-   "consensus_over_odds": 100,
-   "consensus_under_odds": -125,
-   "best_over": {
-    "odds": 150,
-    "line": 5.5,
-    "book": "theScore Bet"
-   },
    "best_under": {
-    "odds": -245,
-    "line": 9.5,
-    "book": "Kalshi"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Jameson Williams",
-   "team": "DET",
-   "pos": "WR",
-   "stat_type": "Rec TDs",
-   "stat_key": "rec_td",
-   "line": 5.67,
-   "posted_line": 5.5,
-   "fair_prob_over": 0.5,
-   "devig_method": "poisson",
-   "consensus_over_odds": -115,
-   "consensus_under_odds": -115,
-   "best_over": {
-    "odds": -105,
-    "line": 5.5,
-    "book": "DraftKings"
-   },
-   "best_under": {
-    "odds": -245,
-    "line": 9.5,
-    "book": "Polymarket"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Blake Corum",
-   "team": "LAR",
-   "pos": "RB",
-   "stat_type": "Rush TDs",
-   "stat_key": "rush_td",
-   "line": 5.85,
-   "posted_line": 5.5,
-   "fair_prob_over": 0.5306,
-   "devig_method": "poisson",
-   "consensus_over_odds": -130,
-   "consensus_under_odds": 100,
-   "best_over": {
-    "odds": -115,
-    "line": 5.5,
-    "book": "BetMGM"
-   },
-   "best_under": {
-    "odds": 257,
-    "line": 9.5,
-    "book": "Kalshi"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Tony Pollard",
-   "team": "TEN",
-   "pos": "RB",
-   "stat_type": "Rush TDs",
-   "stat_key": "rush_td",
-   "line": 5.28,
-   "posted_line": 5.5,
-   "fair_prob_over": 0.433,
-   "devig_method": "poisson",
-   "consensus_over_odds": 120,
-   "consensus_under_odds": -147,
-   "best_over": {
-    "odds": -118,
-    "line": 5,
-    "book": "PrizePicks"
-   },
-   "best_under": {
-    "odds": 108,
+    "odds": -233,
     "line": 9.5,
     "book": "Kalshi"
    },
@@ -22096,6 +22624,174 @@
    "source": "bettingpros"
   },
   {
+   "player": "Blake Corum",
+   "team": "LAR",
+   "pos": "RB",
+   "stat_type": "Rush TDs",
+   "stat_key": "rush_td",
+   "line": 5.85,
+   "posted_line": 5.5,
+   "fair_prob_over": 0.5306,
+   "devig_method": "poisson",
+   "consensus_over_odds": -130,
+   "consensus_under_odds": 100,
+   "best_over": {
+    "odds": -115,
+    "line": 5.5,
+    "book": "BetMGM"
+   },
+   "best_under": {
+    "odds": 257,
+    "line": 9.5,
+    "book": "Kalshi"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Mike Evans",
+   "team": "SF",
+   "pos": "WR",
+   "stat_type": "Rec TDs",
+   "stat_key": "rec_td",
+   "line": 6.53,
+   "posted_line": 6.5,
+   "fair_prob_over": 0.4783,
+   "devig_method": "poisson",
+   "consensus_over_odds": 100,
+   "consensus_under_odds": -120,
+   "best_over": {
+    "odds": -145,
+    "line": 5.5,
+    "book": "theScore Bet"
+   },
+   "best_under": {
+    "odds": -223,
+    "line": 9.5,
+    "book": "Kalshi"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Jameson Williams",
+   "team": "DET",
+   "pos": "WR",
+   "stat_type": "Rec TDs",
+   "stat_key": "rec_td",
+   "line": 5.67,
+   "posted_line": 5.5,
+   "fair_prob_over": 0.5,
+   "devig_method": "poisson",
+   "consensus_over_odds": -115,
+   "consensus_under_odds": -115,
+   "best_over": {
+    "odds": -105,
+    "line": 5.5,
+    "book": "DraftKings"
+   },
+   "best_under": {
+    "odds": -245,
+    "line": 9.5,
+    "book": "Polymarket"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "George Kittle",
+   "team": "SF",
+   "pos": "TE",
+   "stat_type": "Rec TDs",
+   "stat_key": "rec_td",
+   "line": 5.8,
+   "posted_line": 5.5,
+   "fair_prob_over": 0.5223,
+   "devig_method": "poisson",
+   "consensus_over_odds": -130,
+   "consensus_under_odds": -107,
+   "best_over": {
+    "odds": -110,
+    "line": 5.5,
+    "book": "Caesars"
+   },
+   "best_under": {
+    "odds": -118,
+    "line": 9.5,
+    "book": "PrizePicks"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Nico Collins",
+   "team": "HOU",
+   "pos": "WR",
+   "stat_type": "Rec TDs",
+   "stat_key": "rec_td",
+   "line": 6.69,
+   "posted_line": 6.5,
+   "fair_prob_over": 0.5029,
+   "devig_method": "poisson",
+   "consensus_over_odds": -120,
+   "consensus_under_odds": -117,
+   "best_over": {
+    "odds": 145,
+    "line": 6.5,
+    "book": "theScore Bet"
+   },
+   "best_under": {
+    "odds": -270,
+    "line": 9.5,
+    "book": "Kalshi"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Trey McBride",
+   "team": "ARI",
+   "pos": "TE",
+   "stat_type": "Rec TDs",
+   "stat_key": "rec_td",
+   "line": 6.5,
+   "posted_line": 6.5,
+   "fair_prob_over": 0.4737,
+   "devig_method": "poisson",
+   "consensus_over_odds": 100,
+   "consensus_under_odds": -125,
+   "best_over": {
+    "odds": 150,
+    "line": 5.5,
+    "book": "theScore Bet"
+   },
+   "best_under": {
+    "odds": -245,
+    "line": 9.5,
+    "book": "Kalshi"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Tony Pollard",
+   "team": "TEN",
+   "pos": "RB",
+   "stat_type": "Rush TDs",
+   "stat_key": "rush_td",
+   "line": 5.28,
+   "posted_line": 5.5,
+   "fair_prob_over": 0.433,
+   "devig_method": "poisson",
+   "consensus_over_odds": 120,
+   "consensus_under_odds": -147,
+   "best_over": {
+    "odds": -118,
+    "line": 5,
+    "book": "PrizePicks"
+   },
+   "best_under": {
+    "odds": 108,
+    "line": 9.5,
+    "book": "Kalshi"
+   },
+   "source": "bettingpros"
+  },
+  {
    "player": "Christian Watson",
    "team": "GB",
    "pos": "WR",
@@ -22116,54 +22812,6 @@
     "odds": -118,
     "line": 9.5,
     "book": "PrizePicks"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Harold Fannin Jr.",
-   "team": "CLE",
-   "pos": "TE",
-   "stat_type": "Rec TDs",
-   "stat_key": "rec_td",
-   "line": 4.93,
-   "posted_line": 4.5,
-   "fair_prob_over": 0.5468,
-   "devig_method": "poisson",
-   "consensus_over_odds": -135,
-   "consensus_under_odds": 110,
-   "best_over": {
-    "odds": -118,
-    "line": 4.5,
-    "book": "PrizePicks"
-   },
-   "best_under": {
-    "odds": -809,
-    "line": 9.5,
-    "book": "Kalshi"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "George Pickens",
-   "team": "DAL",
-   "pos": "WR",
-   "stat_type": "Rec TDs",
-   "stat_key": "rec_td",
-   "line": 6.42,
-   "posted_line": 6.5,
-   "fair_prob_over": 0.4601,
-   "devig_method": "poisson",
-   "consensus_over_odds": 125,
-   "consensus_under_odds": -109,
-   "best_over": {
-    "odds": 113,
-    "line": 4.5,
-    "book": "Polymarket"
-   },
-   "best_under": {
-    "odds": -233,
-    "line": 9.5,
-    "book": "Kalshi"
    },
    "source": "bettingpros"
   },
@@ -22216,24 +22864,48 @@
    "source": "bettingpros"
   },
   {
-   "player": "Kyle Pitts Sr.",
-   "team": "ATL",
+   "player": "Garrett Wilson",
+   "team": "NYJ",
+   "pos": "WR",
+   "stat_type": "Rec TDs",
+   "stat_key": "rec_td",
+   "line": 5.14,
+   "posted_line": 4.5,
+   "fair_prob_over": 0.583,
+   "devig_method": "poisson",
+   "consensus_over_odds": -155,
+   "consensus_under_odds": 130,
+   "best_over": {
+    "odds": 115,
+    "line": 4.5,
+    "book": "theScore Bet"
+   },
+   "best_under": {
+    "odds": -1567,
+    "line": 8.5,
+    "book": "Polymarket"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Dallas Goedert",
+   "team": "PHI",
    "pos": "TE",
    "stat_type": "Rec TDs",
    "stat_key": "rec_td",
-   "line": 4.73,
+   "line": 4.85,
    "posted_line": 4.5,
-   "fair_prob_over": 0.5108,
+   "fair_prob_over": 0.5325,
    "devig_method": "poisson",
-   "consensus_over_odds": -115,
-   "consensus_under_odds": -105,
+   "consensus_over_odds": -125,
+   "consensus_under_odds": 105,
    "best_over": {
-    "odds": 100,
+    "odds": -125,
     "line": 4.5,
     "book": "Caesars"
    },
    "best_under": {
-    "odds": -900,
+    "odds": -1900,
     "line": 8.5,
     "book": "Polymarket"
    },
@@ -22264,48 +22936,48 @@
    "source": "bettingpros"
   },
   {
-   "player": "Dallas Goedert",
-   "team": "PHI",
+   "player": "Kyle Pitts Sr.",
+   "team": "ATL",
    "pos": "TE",
    "stat_type": "Rec TDs",
    "stat_key": "rec_td",
-   "line": 4.85,
+   "line": 4.73,
    "posted_line": 4.5,
-   "fair_prob_over": 0.5325,
+   "fair_prob_over": 0.5108,
    "devig_method": "poisson",
-   "consensus_over_odds": -125,
-   "consensus_under_odds": 105,
+   "consensus_over_odds": -115,
+   "consensus_under_odds": -105,
    "best_over": {
-    "odds": -125,
+    "odds": 100,
     "line": 4.5,
     "book": "Caesars"
    },
    "best_under": {
-    "odds": -1900,
+    "odds": -669,
     "line": 8.5,
     "book": "Polymarket"
    },
    "source": "bettingpros"
   },
   {
-   "player": "Garrett Wilson",
-   "team": "NYJ",
+   "player": "Emeka Egbuka",
+   "team": "TB",
    "pos": "WR",
    "stat_type": "Rec TDs",
    "stat_key": "rec_td",
-   "line": 5.14,
-   "posted_line": 4.5,
-   "fair_prob_over": 0.583,
+   "line": 6.53,
+   "posted_line": 6.5,
+   "fair_prob_over": 0.4783,
    "devig_method": "poisson",
-   "consensus_over_odds": -155,
-   "consensus_under_odds": 130,
+   "consensus_over_odds": 100,
+   "consensus_under_odds": -120,
    "best_over": {
-    "odds": 115,
-    "line": 4.5,
-    "book": "theScore Bet"
+    "odds": 138,
+    "line": 5.5,
+    "book": "Kalshi"
    },
    "best_under": {
-    "odds": -1567,
+    "odds": -910,
     "line": 8.5,
     "book": "Polymarket"
    },
@@ -22324,62 +22996,14 @@
    "consensus_over_odds": -145,
    "consensus_under_odds": 115,
    "best_over": {
-    "odds": -113,
-    "line": 5.5,
-    "book": "Kalshi"
+    "odds": -127,
+    "line": 6.5,
+    "book": "Polymarket US"
    },
    "best_under": {
     "odds": -118,
     "line": 8,
     "book": "PrizePicks"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Drake London",
-   "team": "ATL",
-   "pos": "WR",
-   "stat_type": "Rec TDs",
-   "stat_key": "rec_td",
-   "line": 7.25,
-   "posted_line": 7.5,
-   "fair_prob_over": 0.4378,
-   "devig_method": "poisson",
-   "consensus_over_odds": 117,
-   "consensus_under_odds": -145,
-   "best_over": {
-    "odds": 669,
-    "line": 3.5,
-    "book": "Polymarket"
-   },
-   "best_under": {
-    "odds": -135,
-    "line": 7.5,
-    "book": "DraftKings"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Jaylen Waddle",
-   "team": "DEN",
-   "pos": "WR",
-   "stat_type": "Rec TDs",
-   "stat_key": "rec_td",
-   "line": 5.7,
-   "posted_line": 5.5,
-   "fair_prob_over": 0.5052,
-   "devig_method": "poisson",
-   "consensus_over_odds": -115,
-   "consensus_under_odds": -110,
-   "best_over": {
-    "odds": -140,
-    "line": 4.5,
-    "book": "theScore Bet"
-   },
-   "best_under": {
-    "odds": -1900,
-    "line": 7.5,
-    "book": "Polymarket"
    },
    "source": "bettingpros"
   },
@@ -22408,6 +23032,54 @@
    "source": "bettingpros"
   },
   {
+   "player": "Brian Thomas Jr.",
+   "team": "JAC",
+   "pos": "WR",
+   "stat_type": "Rec TDs",
+   "stat_key": "rec_td",
+   "line": 4.5,
+   "posted_line": 4.5,
+   "fair_prob_over": 0.4675,
+   "devig_method": "poisson",
+   "consensus_over_odds": 105,
+   "consensus_under_odds": -125,
+   "best_over": {
+    "odds": 110,
+    "line": 4.5,
+    "book": "Caesars"
+   },
+   "best_under": {
+    "odds": -733,
+    "line": 7.5,
+    "book": "Kalshi"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Jaylen Waddle",
+   "team": "DEN",
+   "pos": "WR",
+   "stat_type": "Rec TDs",
+   "stat_key": "rec_td",
+   "line": 5.7,
+   "posted_line": 5.5,
+   "fair_prob_over": 0.5052,
+   "devig_method": "poisson",
+   "consensus_over_odds": -115,
+   "consensus_under_odds": -110,
+   "best_over": {
+    "odds": -140,
+    "line": 4.5,
+    "book": "theScore Bet"
+   },
+   "best_under": {
+    "odds": -1900,
+    "line": 7.5,
+    "book": "Polymarket"
+   },
+   "source": "bettingpros"
+  },
+  {
    "player": "DK Metcalf",
    "team": "PIT",
    "pos": "WR",
@@ -22428,6 +23100,30 @@
     "odds": -9900,
     "line": 7.5,
     "book": "Kalshi"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Drake London",
+   "team": "ATL",
+   "pos": "WR",
+   "stat_type": "Rec TDs",
+   "stat_key": "rec_td",
+   "line": 7.25,
+   "posted_line": 7.5,
+   "fair_prob_over": 0.4378,
+   "devig_method": "poisson",
+   "consensus_over_odds": 117,
+   "consensus_under_odds": -145,
+   "best_over": {
+    "odds": 317,
+    "line": 3.5,
+    "book": "Polymarket"
+   },
+   "best_under": {
+    "odds": -135,
+    "line": 7.5,
+    "book": "DraftKings"
    },
    "source": "bettingpros"
   },
@@ -22480,6 +23176,54 @@
    "source": "bettingpros"
   },
   {
+   "player": "Quinshon Judkins",
+   "team": "CLE",
+   "pos": "RB",
+   "stat_type": "Rush TDs",
+   "stat_key": "rush_td",
+   "line": 6.59,
+   "posted_line": 6.5,
+   "fair_prob_over": 0.4875,
+   "devig_method": "poisson",
+   "consensus_over_odds": -107,
+   "consensus_under_odds": -119,
+   "best_over": {
+    "odds": 105,
+    "line": 6.5,
+    "book": "Caesars"
+   },
+   "best_under": {
+    "odds": -194,
+    "line": 7.5,
+    "book": "Kalshi"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "DeVonta Smith",
+   "team": "PHI",
+   "pos": "WR",
+   "stat_type": "Rec TDs",
+   "stat_key": "rec_td",
+   "line": 5.67,
+   "posted_line": 5.5,
+   "fair_prob_over": 0.5,
+   "devig_method": "poisson",
+   "consensus_over_odds": -110,
+   "consensus_under_odds": -110,
+   "best_over": {
+    "odds": 178,
+    "line": 5.5,
+    "book": "Kalshi"
+   },
+   "best_under": {
+    "odds": -212,
+    "line": 7.5,
+    "book": "Polymarket"
+   },
+   "source": "bettingpros"
+  },
+  {
    "player": "Zach Charbonnet",
    "team": "SEA",
    "pos": "RB",
@@ -22498,30 +23242,6 @@
    },
    "best_under": {
     "odds": -4900,
-    "line": 7.5,
-    "book": "Kalshi"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Brian Thomas Jr.",
-   "team": "JAC",
-   "pos": "WR",
-   "stat_type": "Rec TDs",
-   "stat_key": "rec_td",
-   "line": 4.5,
-   "posted_line": 4.5,
-   "fair_prob_over": 0.4675,
-   "devig_method": "poisson",
-   "consensus_over_odds": 105,
-   "consensus_under_odds": -125,
-   "best_over": {
-    "odds": 110,
-    "line": 4.5,
-    "book": "Caesars"
-   },
-   "best_under": {
-    "odds": -733,
     "line": 7.5,
     "book": "Kalshi"
    },
@@ -22576,30 +23296,6 @@
    "source": "bettingpros"
   },
   {
-   "player": "Quinshon Judkins",
-   "team": "CLE",
-   "pos": "RB",
-   "stat_type": "Rush TDs",
-   "stat_key": "rush_td",
-   "line": 6.59,
-   "posted_line": 6.5,
-   "fair_prob_over": 0.4875,
-   "devig_method": "poisson",
-   "consensus_over_odds": -107,
-   "consensus_under_odds": -119,
-   "best_over": {
-    "odds": 105,
-    "line": 6.5,
-    "book": "Caesars"
-   },
-   "best_under": {
-    "odds": -194,
-    "line": 7.5,
-    "book": "Kalshi"
-   },
-   "source": "bettingpros"
-  },
-  {
    "player": "Jonah Coleman",
    "team": "DEN",
    "pos": "RB",
@@ -22620,54 +23316,6 @@
     "odds": -1011,
     "line": 7.5,
     "book": "Kalshi"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "TreVeyon Henderson",
-   "team": "NE",
-   "pos": "RB",
-   "stat_type": "Rush TDs",
-   "stat_key": "rush_td",
-   "line": 5.4,
-   "posted_line": 5.5,
-   "fair_prob_over": 0.4532,
-   "devig_method": "poisson",
-   "consensus_over_odds": 110,
-   "consensus_under_odds": -135,
-   "best_over": {
-    "odds": 335,
-    "line": 2.5,
-    "book": "Polymarket"
-   },
-   "best_under": {
-    "odds": -150,
-    "line": 6.5,
-    "book": "DraftKings"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Christian McCaffrey",
-   "team": "SF",
-   "pos": "RB",
-   "stat_type": "Rec TDs",
-   "stat_key": "rec_td",
-   "line": 4.35,
-   "posted_line": 4.5,
-   "fair_prob_over": 0.4401,
-   "devig_method": "poisson",
-   "consensus_over_odds": 115,
-   "consensus_under_odds": -145,
-   "best_over": {
-    "odds": 120,
-    "line": 4.5,
-    "book": "BetMGM"
-   },
-   "best_under": {
-    "odds": -3233,
-    "line": 6.5,
-    "book": "Polymarket"
    },
    "source": "bettingpros"
   },
@@ -22696,6 +23344,102 @@
    "source": "bettingpros"
   },
   {
+   "player": "Romeo Doubs",
+   "team": "NE",
+   "pos": "WR",
+   "stat_type": "Rec TDs",
+   "stat_key": "rec_td",
+   "line": 4.78,
+   "posted_line": 4.5,
+   "fair_prob_over": 0.5203,
+   "devig_method": "poisson",
+   "consensus_over_odds": -125,
+   "consensus_under_odds": -105,
+   "best_over": {
+    "odds": -115,
+    "line": 4.5,
+    "book": "BetMGM"
+   },
+   "best_under": {
+    "odds": -567,
+    "line": 6.5,
+    "book": "Polymarket"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Christian McCaffrey",
+   "team": "SF",
+   "pos": "RB",
+   "stat_type": "Rec TDs",
+   "stat_key": "rec_td",
+   "line": 4.35,
+   "posted_line": 4.5,
+   "fair_prob_over": 0.4401,
+   "devig_method": "poisson",
+   "consensus_over_odds": 115,
+   "consensus_under_odds": -145,
+   "best_over": {
+    "odds": 120,
+    "line": 4.5,
+    "book": "BetMGM"
+   },
+   "best_under": {
+    "odds": -3233,
+    "line": 6.5,
+    "book": "Polymarket"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Chase Brown",
+   "team": "CIN",
+   "pos": "RB",
+   "stat_type": "Rush TDs",
+   "stat_key": "rush_td",
+   "line": 6.5,
+   "posted_line": 6.5,
+   "fair_prob_over": 0.4737,
+   "devig_method": "poisson",
+   "consensus_over_odds": 100,
+   "consensus_under_odds": -125,
+   "best_over": {
+    "odds": -285,
+    "line": 1.5,
+    "book": "Polymarket"
+   },
+   "best_under": {
+    "odds": -120,
+    "line": 6.5,
+    "book": "BetMGM"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Jake Ferguson",
+   "team": "DAL",
+   "pos": "TE",
+   "stat_type": "Rec TDs",
+   "stat_key": "rec_td",
+   "line": 4.89,
+   "posted_line": 4.5,
+   "fair_prob_over": 0.5408,
+   "devig_method": "poisson",
+   "consensus_over_odds": -132,
+   "consensus_under_odds": 107,
+   "best_over": {
+    "odds": 100,
+    "line": 4.5,
+    "book": "theScore Bet"
+   },
+   "best_under": {
+    "odds": -900,
+    "line": 6.5,
+    "book": "Polymarket"
+   },
+   "source": "bettingpros"
+  },
+  {
    "player": "Travis Kelce",
    "team": "KC",
    "pos": "TE",
@@ -22713,105 +23457,9 @@
     "book": "Caesars"
    },
    "best_under": {
-    "odds": -108,
-    "line": 6.5,
-    "book": "Polymarket US"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Emeka Egbuka",
-   "team": "TB",
-   "pos": "WR",
-   "stat_type": "Rec TDs",
-   "stat_key": "rec_td",
-   "line": 6.53,
-   "posted_line": 6.5,
-   "fair_prob_over": 0.4783,
-   "devig_method": "poisson",
-   "consensus_over_odds": 100,
-   "consensus_under_odds": -120,
-   "best_over": {
-    "odds": 138,
-    "line": 5.5,
-    "book": "Kalshi"
-   },
-   "best_under": {
-    "odds": -118,
-    "line": 6.5,
-    "book": "PrizePicks"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Chase Brown",
-   "team": "CIN",
-   "pos": "RB",
-   "stat_type": "Rush TDs",
-   "stat_key": "rush_td",
-   "line": 6.5,
-   "posted_line": 6.5,
-   "fair_prob_over": 0.4737,
-   "devig_method": "poisson",
-   "consensus_over_odds": 100,
-   "consensus_under_odds": -125,
-   "best_over": {
-    "odds": 525,
-    "line": 3.5,
-    "book": "Polymarket US"
-   },
-   "best_under": {
-    "odds": -120,
-    "line": 6.5,
-    "book": "BetMGM"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Sam LaPorta",
-   "team": "DET",
-   "pos": "TE",
-   "stat_type": "Rec TDs",
-   "stat_key": "rec_td",
-   "line": 4.87,
-   "posted_line": 4.5,
-   "fair_prob_over": 0.5368,
-   "devig_method": "poisson",
-   "consensus_over_odds": -130,
-   "consensus_under_odds": 105,
-   "best_over": {
-    "odds": -118,
-    "line": 4.5,
-    "book": "PrizePicks"
-   },
-   "best_under": {
-    "odds": -178,
+    "odds": -156,
     "line": 6.5,
     "book": "Polymarket"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "DeVonta Smith",
-   "team": "PHI",
-   "pos": "WR",
-   "stat_type": "Rec TDs",
-   "stat_key": "rec_td",
-   "line": 5.67,
-   "posted_line": 5.5,
-   "fair_prob_over": 0.5,
-   "devig_method": "poisson",
-   "consensus_over_odds": -110,
-   "consensus_under_odds": -110,
-   "best_over": {
-    "odds": 178,
-    "line": 5.5,
-    "book": "Kalshi"
-   },
-   "best_under": {
-    "odds": -223,
-    "line": 6.5,
-    "book": "Polymarket US"
    },
    "source": "bettingpros"
   },
@@ -22840,26 +23488,50 @@
    "source": "bettingpros"
   },
   {
-   "player": "Cam Skattebo",
-   "team": "NYG",
-   "pos": "RB",
-   "stat_type": "Rush TDs",
-   "stat_key": "rush_td",
-   "line": 6.36,
-   "posted_line": 6.5,
-   "fair_prob_over": 0.4517,
+   "player": "Sam LaPorta",
+   "team": "DET",
+   "pos": "TE",
+   "stat_type": "Rec TDs",
+   "stat_key": "rec_td",
+   "line": 4.87,
+   "posted_line": 4.5,
+   "fair_prob_over": 0.5368,
    "devig_method": "poisson",
-   "consensus_over_odds": 110,
-   "consensus_under_odds": -137,
+   "consensus_over_odds": -130,
+   "consensus_under_odds": 105,
    "best_over": {
-    "odds": -355,
-    "line": 5.5,
-    "book": "Kalshi"
+    "odds": -118,
+    "line": 4.5,
+    "book": "PrizePicks"
    },
    "best_under": {
-    "odds": -127,
+    "odds": -178,
     "line": 6.5,
     "book": "Polymarket"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Colston Loveland",
+   "team": "CHI",
+   "pos": "TE",
+   "stat_type": "Rec TDs",
+   "stat_key": "rec_td",
+   "line": 6.08,
+   "posted_line": 5.5,
+   "fair_prob_over": 0.567,
+   "devig_method": "poisson",
+   "consensus_over_odds": -147,
+   "consensus_under_odds": 120,
+   "best_over": {
+    "odds": -178,
+    "line": 3.5,
+    "book": "Polymarket"
+   },
+   "best_under": {
+    "odds": -118,
+    "line": 6,
+    "book": "PrizePicks"
    },
    "source": "bettingpros"
   },
@@ -22912,6 +23584,30 @@
    "source": "bettingpros"
   },
   {
+   "player": "Drake Maye",
+   "team": "NE",
+   "pos": "QB",
+   "stat_type": "Rush TDs",
+   "stat_key": "rush_td",
+   "line": 3.6,
+   "posted_line": 3.5,
+   "fair_prob_over": 0.4843,
+   "devig_method": "poisson",
+   "consensus_over_odds": -105,
+   "consensus_under_odds": -120,
+   "best_over": {
+    "odds": -105,
+    "line": 3.5,
+    "book": "Caesars"
+   },
+   "best_under": {
+    "odds": -1900,
+    "line": 5.5,
+    "book": "Kalshi"
+   },
+   "source": "bettingpros"
+  },
+  {
    "player": "Isiah Pacheco",
    "team": "DET",
    "pos": "RB",
@@ -22930,30 +23626,6 @@
    },
    "best_under": {
     "odds": -9900,
-    "line": 5.5,
-    "book": "Kalshi"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Jonathon Brooks",
-   "team": "CAR",
-   "pos": "RB",
-   "stat_type": "Rush TDs",
-   "stat_key": "rush_td",
-   "line": 3.88,
-   "posted_line": 5.5,
-   "fair_prob_over": 0.1963,
-   "devig_method": "poisson",
-   "consensus_over_odds": 355,
-   "consensus_under_odds": -900,
-   "best_over": {
-    "odds": 355,
-    "line": 5.5,
-    "book": "Kalshi"
-   },
-   "best_under": {
-    "odds": -900,
     "line": 5.5,
     "book": "Kalshi"
    },
@@ -22984,6 +23656,54 @@
    "source": "bettingpros"
   },
   {
+   "player": "Jeremiyah Love",
+   "team": "ARI",
+   "pos": "RB",
+   "stat_type": "Rush TDs",
+   "stat_key": "rush_td",
+   "line": 5.84,
+   "posted_line": 5.5,
+   "fair_prob_over": 0.5281,
+   "devig_method": "poisson",
+   "consensus_over_odds": -127,
+   "consensus_under_odds": 100,
+   "best_over": {
+    "odds": 257,
+    "line": 3.5,
+    "book": "Polymarket US"
+   },
+   "best_under": {
+    "odds": 110,
+    "line": 5.5,
+    "book": "BetMGM"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Fernando Mendoza",
+   "team": "LV",
+   "pos": "QB",
+   "stat_type": "Rush TDs",
+   "stat_key": "rush_td",
+   "line": 4.29,
+   "posted_line": 5.5,
+   "fair_prob_over": 0.261,
+   "devig_method": "poisson",
+   "consensus_over_odds": 186,
+   "consensus_under_odds": -9900,
+   "best_over": {
+    "odds": 186,
+    "line": 5.5,
+    "book": "Kalshi"
+   },
+   "best_under": {
+    "odds": -9900,
+    "line": 5.5,
+    "book": "Kalshi"
+   },
+   "source": "bettingpros"
+  },
+  {
    "player": "Alvin Kamara",
    "team": "NO",
    "pos": "RB",
@@ -23008,45 +23728,93 @@
    "source": "bettingpros"
   },
   {
-   "player": "Calvin Ridley",
-   "team": "TEN",
-   "pos": "WR",
+   "player": "Tyler Warren",
+   "team": "IND",
+   "pos": "TE",
    "stat_type": "Rec TDs",
    "stat_key": "rec_td",
-   "line": 3.41,
-   "posted_line": 3.5,
-   "fair_prob_over": 0.4436,
+   "line": 5.04,
+   "posted_line": 4.5,
+   "fair_prob_over": 0.567,
    "devig_method": "poisson",
-   "consensus_over_odds": 115,
-   "consensus_under_odds": -140,
+   "consensus_over_odds": -147,
+   "consensus_under_odds": 120,
    "best_over": {
-    "odds": 135,
-    "line": 3.5,
+    "odds": -160,
+    "line": 4.5,
     "book": "Caesars"
    },
    "best_under": {
-    "odds": -1900,
+    "odds": -145,
     "line": 5.5,
-    "book": "Polymarket"
+    "book": "DraftKings"
    },
    "source": "bettingpros"
   },
   {
-   "player": "Makai Lemon",
-   "team": "PHI",
-   "pos": "WR",
-   "stat_type": "Rec TDs",
-   "stat_key": "rec_td",
-   "line": 3.67,
-   "posted_line": 3.5,
-   "fair_prob_over": 0.5,
+   "player": "Jonathon Brooks",
+   "team": "CAR",
+   "pos": "RB",
+   "stat_type": "Rush TDs",
+   "stat_key": "rush_td",
+   "line": 3.88,
+   "posted_line": 5.5,
+   "fair_prob_over": 0.1963,
    "devig_method": "poisson",
-   "consensus_over_odds": -118,
-   "consensus_under_odds": -118,
+   "consensus_over_odds": 355,
+   "consensus_under_odds": -900,
    "best_over": {
-    "odds": -118,
-    "line": 3.5,
-    "book": "PrizePicks"
+    "odds": 355,
+    "line": 5.5,
+    "book": "Kalshi"
+   },
+   "best_under": {
+    "odds": -900,
+    "line": 5.5,
+    "book": "Kalshi"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "RJ Harvey",
+   "team": "DEN",
+   "pos": "RB",
+   "stat_type": "Rush TDs",
+   "stat_key": "rush_td",
+   "line": 4.35,
+   "posted_line": 5.5,
+   "fair_prob_over": 0.2723,
+   "devig_method": "poisson",
+   "consensus_over_odds": 170,
+   "consensus_under_odds": -9900,
+   "best_over": {
+    "odds": 170,
+    "line": 5.5,
+    "book": "Kalshi"
+   },
+   "best_under": {
+    "odds": -9900,
+    "line": 5.5,
+    "book": "Kalshi"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Mike Washington Jr.",
+   "team": "LV",
+   "pos": "RB",
+   "stat_type": "Rush TDs",
+   "stat_key": "rush_td",
+   "line": 3.91,
+   "posted_line": 5.5,
+   "fair_prob_over": 0.2017,
+   "devig_method": "poisson",
+   "consensus_over_odds": 335,
+   "consensus_under_odds": -1011,
+   "best_over": {
+    "odds": 335,
+    "line": 5.5,
+    "book": "Kalshi"
    },
    "best_under": {
     "odds": -1011,
@@ -23056,26 +23824,74 @@
    "source": "bettingpros"
   },
   {
-   "player": "Rico Dowdle",
-   "team": "PIT",
+   "player": "Zay Flowers",
+   "team": "BAL",
+   "pos": "WR",
+   "stat_type": "Rec TDs",
+   "stat_key": "rec_td",
+   "line": 5.59,
+   "posted_line": 5.5,
+   "fair_prob_over": 0.4866,
+   "devig_method": "poisson",
+   "consensus_over_odds": -107,
+   "consensus_under_odds": -120,
+   "best_over": {
+    "odds": 127,
+    "line": 5.5,
+    "book": "Polymarket"
+   },
+   "best_under": {
+    "odds": 100,
+    "line": 5.5,
+    "book": "Hard Rock"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "J.K. Dobbins",
+   "team": "DEN",
    "pos": "RB",
    "stat_type": "Rush TDs",
    "stat_key": "rush_td",
-   "line": 4.62,
-   "posted_line": 4.5,
-   "fair_prob_over": 0.4899,
+   "line": 5.32,
+   "posted_line": 5.5,
+   "fair_prob_over": 0.4401,
    "devig_method": "poisson",
-   "consensus_over_odds": -110,
-   "consensus_under_odds": -120,
+   "consensus_over_odds": 115,
+   "consensus_under_odds": -145,
    "best_over": {
-    "odds": -110,
-    "line": 4.5,
-    "book": "Caesars"
+    "odds": 135,
+    "line": 5.5,
+    "book": "BetMGM"
    },
    "best_under": {
-    "odds": -160,
+    "odds": -118,
     "line": 5.5,
-    "book": "DraftKings"
+    "book": "PrizePicks"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Kenyon Sadiq",
+   "team": "NYJ",
+   "pos": "TE",
+   "stat_type": "Rec TDs",
+   "stat_key": "rec_td",
+   "line": 3.38,
+   "posted_line": 3.5,
+   "fair_prob_over": 0.4378,
+   "devig_method": "poisson",
+   "consensus_over_odds": 117,
+   "consensus_under_odds": -145,
+   "best_over": {
+    "odds": 120,
+    "line": 3.5,
+    "book": "BetMGM"
+   },
+   "best_under": {
+    "odds": -223,
+    "line": 5.5,
+    "book": "Kalshi"
    },
    "source": "bettingpros"
   },
@@ -23104,24 +23920,72 @@
    "source": "bettingpros"
   },
   {
-   "player": "Fernando Mendoza",
-   "team": "LV",
-   "pos": "QB",
+   "player": "Calvin Ridley",
+   "team": "TEN",
+   "pos": "WR",
+   "stat_type": "Rec TDs",
+   "stat_key": "rec_td",
+   "line": 3.41,
+   "posted_line": 3.5,
+   "fair_prob_over": 0.4436,
+   "devig_method": "poisson",
+   "consensus_over_odds": 115,
+   "consensus_under_odds": -140,
+   "best_over": {
+    "odds": 135,
+    "line": 3.5,
+    "book": "Caesars"
+   },
+   "best_under": {
+    "odds": -1567,
+    "line": 5.5,
+    "book": "Polymarket"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Breece Hall",
+   "team": "NYJ",
+   "pos": "RB",
    "stat_type": "Rush TDs",
    "stat_key": "rush_td",
-   "line": 4.29,
+   "line": 5.3,
    "posted_line": 5.5,
-   "fair_prob_over": 0.261,
+   "fair_prob_over": 0.4364,
    "devig_method": "poisson",
-   "consensus_over_odds": 186,
-   "consensus_under_odds": -9900,
+   "consensus_over_odds": 117,
+   "consensus_under_odds": -147,
    "best_over": {
-    "odds": 186,
+    "odds": 285,
+    "line": 3.5,
+    "book": "Polymarket US"
+   },
+   "best_under": {
+    "odds": -135,
+    "line": 5.5,
+    "book": "theScore Bet"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Woody Marks",
+   "team": "HOU",
+   "pos": "RB",
+   "stat_type": "Rush TDs",
+   "stat_key": "rush_td",
+   "line": 4.71,
+   "posted_line": 5.5,
+   "fair_prob_over": 0.3334,
+   "devig_method": "poisson",
+   "consensus_over_odds": 163,
+   "consensus_under_odds": -317,
+   "best_over": {
+    "odds": 163,
     "line": 5.5,
     "book": "Kalshi"
    },
    "best_under": {
-    "odds": -9900,
+    "odds": -317,
     "line": 5.5,
     "book": "Kalshi"
    },
@@ -23152,6 +24016,54 @@
    "source": "bettingpros"
   },
   {
+   "player": "Rico Dowdle",
+   "team": "PIT",
+   "pos": "RB",
+   "stat_type": "Rush TDs",
+   "stat_key": "rush_td",
+   "line": 4.62,
+   "posted_line": 4.5,
+   "fair_prob_over": 0.4899,
+   "devig_method": "poisson",
+   "consensus_over_odds": -110,
+   "consensus_under_odds": -120,
+   "best_over": {
+    "odds": -110,
+    "line": 4.5,
+    "book": "Caesars"
+   },
+   "best_under": {
+    "odds": -160,
+    "line": 5.5,
+    "book": "DraftKings"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Makai Lemon",
+   "team": "PHI",
+   "pos": "WR",
+   "stat_type": "Rec TDs",
+   "stat_key": "rec_td",
+   "line": 3.67,
+   "posted_line": 3.5,
+   "fair_prob_over": 0.5,
+   "devig_method": "poisson",
+   "consensus_over_odds": -118,
+   "consensus_under_odds": -118,
+   "best_over": {
+    "odds": -118,
+    "line": 3.5,
+    "book": "PrizePicks"
+   },
+   "best_under": {
+    "odds": -1011,
+    "line": 5.5,
+    "book": "Kalshi"
+   },
+   "source": "bettingpros"
+  },
+  {
    "player": "Kaelon Black",
    "team": "SF",
    "pos": "RB",
@@ -23176,30 +24088,6 @@
    "source": "bettingpros"
   },
   {
-   "player": "Kenyon Sadiq",
-   "team": "NYJ",
-   "pos": "TE",
-   "stat_type": "Rec TDs",
-   "stat_key": "rec_td",
-   "line": 3.38,
-   "posted_line": 3.5,
-   "fair_prob_over": 0.4378,
-   "devig_method": "poisson",
-   "consensus_over_odds": 117,
-   "consensus_under_odds": -145,
-   "best_over": {
-    "odds": 120,
-    "line": 3.5,
-    "book": "BetMGM"
-   },
-   "best_under": {
-    "odds": -223,
-    "line": 5.5,
-    "book": "Kalshi"
-   },
-   "source": "bettingpros"
-  },
-  {
    "player": "Tyler Allgeier",
    "team": "ARI",
    "pos": "RB",
@@ -23213,30 +24101,6 @@
    "consensus_under_odds": -1011,
    "best_over": {
     "odds": 317,
-    "line": 5.5,
-    "book": "Kalshi"
-   },
-   "best_under": {
-    "odds": -1011,
-    "line": 5.5,
-    "book": "Kalshi"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Mike Washington Jr.",
-   "team": "LV",
-   "pos": "RB",
-   "stat_type": "Rush TDs",
-   "stat_key": "rush_td",
-   "line": 3.91,
-   "posted_line": 5.5,
-   "fair_prob_over": 0.2017,
-   "devig_method": "poisson",
-   "consensus_over_odds": 335,
-   "consensus_under_odds": -1011,
-   "best_over": {
-    "odds": 335,
     "line": 5.5,
     "book": "Kalshi"
    },
@@ -23272,122 +24136,26 @@
    "source": "bettingpros"
   },
   {
-   "player": "Carnell Tate",
-   "team": "TEN",
+   "player": "Ladd McConkey",
+   "team": "LAC",
    "pos": "WR",
    "stat_type": "Rec TDs",
    "stat_key": "rec_td",
-   "line": 4.24,
-   "posted_line": 4.5,
-   "fair_prob_over": 0.417,
-   "devig_method": "poisson",
-   "consensus_over_odds": 130,
-   "consensus_under_odds": -155,
-   "best_over": {
-    "odds": 733,
-    "line": 4.5,
-    "book": "Polymarket"
-   },
-   "best_under": {
-    "odds": -233,
-    "line": 5.5,
-    "book": "Kalshi"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Woody Marks",
-   "team": "HOU",
-   "pos": "RB",
-   "stat_type": "Rush TDs",
-   "stat_key": "rush_td",
-   "line": 4.71,
+   "line": 5.75,
    "posted_line": 5.5,
-   "fair_prob_over": 0.3334,
+   "fair_prob_over": 0.5128,
    "devig_method": "poisson",
-   "consensus_over_odds": 163,
-   "consensus_under_odds": -317,
+   "consensus_over_odds": -117,
+   "consensus_under_odds": -105,
    "best_over": {
-    "odds": 163,
-    "line": 5.5,
-    "book": "Kalshi"
-   },
-   "best_under": {
-    "odds": -317,
-    "line": 5.5,
-    "book": "Kalshi"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Tyler Warren",
-   "team": "IND",
-   "pos": "TE",
-   "stat_type": "Rec TDs",
-   "stat_key": "rec_td",
-   "line": 5.04,
-   "posted_line": 4.5,
-   "fair_prob_over": 0.567,
-   "devig_method": "poisson",
-   "consensus_over_odds": -147,
-   "consensus_under_odds": 120,
-   "best_over": {
-    "odds": -160,
+    "odds": -120,
     "line": 4.5,
-    "book": "Caesars"
+    "book": "theScore Bet"
    },
    "best_under": {
-    "odds": -145,
-    "line": 5.5,
-    "book": "DraftKings"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Zay Flowers",
-   "team": "BAL",
-   "pos": "WR",
-   "stat_type": "Rec TDs",
-   "stat_key": "rec_td",
-   "line": 5.59,
-   "posted_line": 5.5,
-   "fair_prob_over": 0.4866,
-   "devig_method": "poisson",
-   "consensus_over_odds": -107,
-   "consensus_under_odds": -120,
-   "best_over": {
-    "odds": 194,
-    "line": 5.5,
-    "book": "Polymarket"
-   },
-   "best_under": {
-    "odds": 100,
+    "odds": 120,
     "line": 5.5,
     "book": "Hard Rock"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Tucker Kraft",
-   "team": "GB",
-   "pos": "TE",
-   "stat_type": "Rec TDs",
-   "stat_key": "rec_td",
-   "line": 5.44,
-   "posted_line": 5.5,
-   "fair_prob_over": 0.4608,
-   "devig_method": "poisson",
-   "consensus_over_odds": 107,
-   "consensus_under_odds": -130,
-   "best_over": {
-    "odds": -175,
-    "line": 4.5,
-    "book": "Caesars"
-   },
-   "best_under": {
-    "odds": -118,
-    "line": 5.5,
-    "book": "PrizePicks"
    },
    "source": "bettingpros"
   },
@@ -23416,6 +24184,78 @@
    "source": "bettingpros"
   },
   {
+   "player": "Jakobi Meyers",
+   "team": "JAC",
+   "pos": "WR",
+   "stat_type": "Rec TDs",
+   "stat_key": "rec_td",
+   "line": 5.18,
+   "posted_line": 5.5,
+   "fair_prob_over": 0.4158,
+   "devig_method": "poisson",
+   "consensus_over_odds": 130,
+   "consensus_under_odds": -157,
+   "best_over": {
+    "odds": -118,
+    "line": 4.5,
+    "book": "PrizePicks"
+   },
+   "best_under": {
+    "odds": -155,
+    "line": 5.5,
+    "book": "Caesars"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Carnell Tate",
+   "team": "TEN",
+   "pos": "WR",
+   "stat_type": "Rec TDs",
+   "stat_key": "rec_td",
+   "line": 4.24,
+   "posted_line": 4.5,
+   "fair_prob_over": 0.417,
+   "devig_method": "poisson",
+   "consensus_over_odds": 130,
+   "consensus_under_odds": -155,
+   "best_over": {
+    "odds": 614,
+    "line": 4.5,
+    "book": "Polymarket"
+   },
+   "best_under": {
+    "odds": -233,
+    "line": 5.5,
+    "book": "Kalshi"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Tucker Kraft",
+   "team": "GB",
+   "pos": "TE",
+   "stat_type": "Rec TDs",
+   "stat_key": "rec_td",
+   "line": 5.44,
+   "posted_line": 5.5,
+   "fair_prob_over": 0.4608,
+   "devig_method": "poisson",
+   "consensus_over_odds": 107,
+   "consensus_under_odds": -130,
+   "best_over": {
+    "odds": -175,
+    "line": 4.5,
+    "book": "Caesars"
+   },
+   "best_under": {
+    "odds": -118,
+    "line": 5.5,
+    "book": "PrizePicks"
+   },
+   "source": "bettingpros"
+  },
+  {
    "player": "Aaron Jones Sr.",
    "team": "MIN",
    "pos": "RB",
@@ -23440,54 +24280,6 @@
    "source": "bettingpros"
   },
   {
-   "player": "Breece Hall",
-   "team": "NYJ",
-   "pos": "RB",
-   "stat_type": "Rush TDs",
-   "stat_key": "rush_td",
-   "line": 5.3,
-   "posted_line": 5.5,
-   "fair_prob_over": 0.4364,
-   "devig_method": "poisson",
-   "consensus_over_odds": 117,
-   "consensus_under_odds": -147,
-   "best_over": {
-    "odds": 270,
-    "line": 3.5,
-    "book": "Polymarket US"
-   },
-   "best_under": {
-    "odds": -135,
-    "line": 5.5,
-    "book": "theScore Bet"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Ladd McConkey",
-   "team": "LAC",
-   "pos": "WR",
-   "stat_type": "Rec TDs",
-   "stat_key": "rec_td",
-   "line": 5.75,
-   "posted_line": 5.5,
-   "fair_prob_over": 0.5128,
-   "devig_method": "poisson",
-   "consensus_over_odds": -117,
-   "consensus_under_odds": -105,
-   "best_over": {
-    "odds": -120,
-    "line": 4.5,
-    "book": "theScore Bet"
-   },
-   "best_under": {
-    "odds": 120,
-    "line": 5.5,
-    "book": "Hard Rock"
-   },
-   "source": "bettingpros"
-  },
-  {
    "player": "Luther Burden III",
    "team": "CHI",
    "pos": "WR",
@@ -23508,30 +24300,6 @@
     "odds": -1900,
     "line": 5.5,
     "book": "Kalshi"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Jakobi Meyers",
-   "team": "JAC",
-   "pos": "WR",
-   "stat_type": "Rec TDs",
-   "stat_key": "rec_td",
-   "line": 5.18,
-   "posted_line": 5.5,
-   "fair_prob_over": 0.4158,
-   "devig_method": "poisson",
-   "consensus_over_odds": 130,
-   "consensus_under_odds": -157,
-   "best_over": {
-    "odds": -118,
-    "line": 4.5,
-    "book": "PrizePicks"
-   },
-   "best_under": {
-    "odds": -155,
-    "line": 5.5,
-    "book": "Caesars"
    },
    "source": "bettingpros"
   },
@@ -23584,54 +24352,6 @@
    "source": "bettingpros"
   },
   {
-   "player": "Chris Godwin Jr.",
-   "team": "TB",
-   "pos": "WR",
-   "stat_type": "Rec TDs",
-   "stat_key": "rec_td",
-   "line": 4.79,
-   "posted_line": 4.5,
-   "fair_prob_over": 0.5217,
-   "devig_method": "poisson",
-   "consensus_over_odds": -120,
-   "consensus_under_odds": 100,
-   "best_over": {
-    "odds": 900,
-    "line": 4.5,
-    "book": "Polymarket"
-   },
-   "best_under": {
-    "odds": 100,
-    "line": 4.5,
-    "book": "DraftKings"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Tyler Shough",
-   "team": "NO",
-   "pos": "QB",
-   "stat_type": "Rush TDs",
-   "stat_key": "rush_td",
-   "line": 4.67,
-   "posted_line": 4.5,
-   "fair_prob_over": 0.5,
-   "devig_method": "poisson",
-   "consensus_over_odds": -118,
-   "consensus_under_odds": -118,
-   "best_over": {
-    "odds": -118,
-    "line": 4.5,
-    "book": "PrizePicks"
-   },
-   "best_under": {
-    "odds": -118,
-    "line": 4.5,
-    "book": "PrizePicks"
-   },
-   "source": "bettingpros"
-  },
-  {
    "player": "Xavier Worthy",
    "team": "KC",
    "pos": "WR",
@@ -23656,50 +24376,26 @@
    "source": "bettingpros"
   },
   {
-   "player": "Dalton Kincaid",
-   "team": "BUF",
-   "pos": "TE",
-   "stat_type": "Rec TDs",
-   "stat_key": "rec_td",
-   "line": 4.3,
-   "posted_line": 4.5,
-   "fair_prob_over": 0.4288,
-   "devig_method": "poisson",
-   "consensus_over_odds": 122,
-   "consensus_under_odds": -150,
-   "best_over": {
-    "odds": 150,
-    "line": 3.5,
-    "book": "Polymarket"
-   },
-   "best_under": {
-    "odds": -140,
-    "line": 4.5,
-    "book": "BetMGM"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Jordyn Tyson",
-   "team": "NO",
+   "player": "Chris Godwin Jr.",
+   "team": "TB",
    "pos": "WR",
    "stat_type": "Rec TDs",
    "stat_key": "rec_td",
-   "line": 4.55,
+   "line": 4.79,
    "posted_line": 4.5,
-   "fair_prob_over": 0.4783,
+   "fair_prob_over": 0.5217,
    "devig_method": "poisson",
-   "consensus_over_odds": 100,
-   "consensus_under_odds": -120,
+   "consensus_over_odds": -120,
+   "consensus_under_odds": 100,
    "best_over": {
-    "odds": 100,
+    "odds": 900,
     "line": 4.5,
-    "book": "Caesars"
+    "book": "Polymarket"
    },
    "best_under": {
-    "odds": -105,
+    "odds": 100,
     "line": 4.5,
-    "book": "Hard Rock"
+    "book": "DraftKings"
    },
    "source": "bettingpros"
   },
@@ -23728,6 +24424,54 @@
    "source": "bettingpros"
   },
   {
+   "player": "Jordyn Tyson",
+   "team": "NO",
+   "pos": "WR",
+   "stat_type": "Rec TDs",
+   "stat_key": "rec_td",
+   "line": 4.55,
+   "posted_line": 4.5,
+   "fair_prob_over": 0.4783,
+   "devig_method": "poisson",
+   "consensus_over_odds": 100,
+   "consensus_under_odds": -120,
+   "best_over": {
+    "odds": 100,
+    "line": 4.5,
+    "book": "Caesars"
+   },
+   "best_under": {
+    "odds": -105,
+    "line": 4.5,
+    "book": "Hard Rock"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Tyler Shough",
+   "team": "NO",
+   "pos": "QB",
+   "stat_type": "Rush TDs",
+   "stat_key": "rush_td",
+   "line": 4.67,
+   "posted_line": 4.5,
+   "fair_prob_over": 0.5,
+   "devig_method": "poisson",
+   "consensus_over_odds": -118,
+   "consensus_under_odds": -118,
+   "best_over": {
+    "odds": -118,
+    "line": 4.5,
+    "book": "PrizePicks"
+   },
+   "best_under": {
+    "odds": -118,
+    "line": 4.5,
+    "book": "PrizePicks"
+   },
+   "source": "bettingpros"
+  },
+  {
    "player": "Jahmyr Gibbs",
    "team": "DET",
    "pos": "RB",
@@ -23748,6 +24492,54 @@
     "odds": -185,
     "line": 4.5,
     "book": "DraftKings"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Dalton Kincaid",
+   "team": "BUF",
+   "pos": "TE",
+   "stat_type": "Rec TDs",
+   "stat_key": "rec_td",
+   "line": 4.3,
+   "posted_line": 4.5,
+   "fair_prob_over": 0.4288,
+   "devig_method": "poisson",
+   "consensus_over_odds": 122,
+   "consensus_under_odds": -150,
+   "best_over": {
+    "odds": 150,
+    "line": 3.5,
+    "book": "Polymarket"
+   },
+   "best_under": {
+    "odds": -140,
+    "line": 4.5,
+    "book": "BetMGM"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Jordan Addison",
+   "team": "MIN",
+   "pos": "WR",
+   "stat_type": "Rec TDs",
+   "stat_key": "rec_td",
+   "line": 4.56,
+   "posted_line": 4.5,
+   "fair_prob_over": 0.4797,
+   "devig_method": "poisson",
+   "consensus_over_odds": -105,
+   "consensus_under_odds": -125,
+   "best_over": {
+    "odds": 110,
+    "line": 4.5,
+    "book": "DraftKings"
+   },
+   "best_under": {
+    "odds": -110,
+    "line": 4.5,
+    "book": "BetMGM"
    },
    "source": "bettingpros"
   },
@@ -23800,8 +24592,8 @@
    "source": "bettingpros"
   },
   {
-   "player": "Deebo Samuel Sr.",
-   "team": "SF",
+   "player": "Josh Downs",
+   "team": "KC",
    "pos": "WR",
    "stat_type": "Rec TDs",
    "stat_key": "rec_td",
@@ -23824,8 +24616,8 @@
    "source": "bettingpros"
   },
   {
-   "player": "Josh Downs",
-   "team": "KC",
+   "player": "Deebo Samuel Sr.",
+   "team": "SF",
    "pos": "WR",
    "stat_type": "Rec TDs",
    "stat_key": "rec_td",
@@ -23867,6 +24659,54 @@
    "best_under": {
     "odds": -118,
     "line": 4,
+    "book": "PrizePicks"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Omar Cooper Jr.",
+   "team": "NYJ",
+   "pos": "WR",
+   "stat_type": "Rec TDs",
+   "stat_key": "rec_td",
+   "line": 3.33,
+   "posted_line": 3.5,
+   "fair_prob_over": 0.4263,
+   "devig_method": "poisson",
+   "consensus_over_odds": 122,
+   "consensus_under_odds": -154,
+   "best_over": {
+    "odds": 130,
+    "line": 3.5,
+    "book": "Caesars"
+   },
+   "best_under": {
+    "odds": -118,
+    "line": 3.5,
+    "book": "PrizePicks"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Jerry Jeudy",
+   "team": "CLE",
+   "pos": "WR",
+   "stat_type": "Rec TDs",
+   "stat_key": "rec_td",
+   "line": 3.67,
+   "posted_line": 3.5,
+   "fair_prob_over": 0.5,
+   "devig_method": "poisson",
+   "consensus_over_odds": -118,
+   "consensus_under_odds": -118,
+   "best_over": {
+    "odds": -118,
+    "line": 3.5,
+    "book": "PrizePicks"
+   },
+   "best_under": {
+    "odds": -118,
+    "line": 3.5,
     "book": "PrizePicks"
    },
    "source": "bettingpros"
@@ -23920,80 +24760,8 @@
    "source": "bettingpros"
   },
   {
-   "player": "Bo Nix",
-   "team": "DEN",
-   "pos": "QB",
-   "stat_type": "Rush TDs",
-   "stat_key": "rush_td",
-   "line": 3.67,
-   "posted_line": 3.5,
-   "fair_prob_over": 0.5,
-   "devig_method": "poisson",
-   "consensus_over_odds": -118,
-   "consensus_under_odds": -118,
-   "best_over": {
-    "odds": -118,
-    "line": 3.5,
-    "book": "PrizePicks"
-   },
-   "best_under": {
-    "odds": -118,
-    "line": 3.5,
-    "book": "PrizePicks"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Jerry Jeudy",
+   "player": "KC Concepcion Jr.",
    "team": "CLE",
-   "pos": "WR",
-   "stat_type": "Rec TDs",
-   "stat_key": "rec_td",
-   "line": 3.67,
-   "posted_line": 3.5,
-   "fair_prob_over": 0.5,
-   "devig_method": "poisson",
-   "consensus_over_odds": -118,
-   "consensus_under_odds": -118,
-   "best_over": {
-    "odds": -118,
-    "line": 3.5,
-    "book": "PrizePicks"
-   },
-   "best_under": {
-    "odds": -118,
-    "line": 3.5,
-    "book": "PrizePicks"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Cade Otton",
-   "team": "TB",
-   "pos": "TE",
-   "stat_type": "Rec TDs",
-   "stat_key": "rec_td",
-   "line": 3.67,
-   "posted_line": 3.5,
-   "fair_prob_over": 0.5,
-   "devig_method": "poisson",
-   "consensus_over_odds": -118,
-   "consensus_under_odds": -118,
-   "best_over": {
-    "odds": -118,
-    "line": 3.5,
-    "book": "PrizePicks"
-   },
-   "best_under": {
-    "odds": -118,
-    "line": 3.5,
-    "book": "PrizePicks"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Khalil Shakir",
-   "team": "BUF",
    "pos": "WR",
    "stat_type": "Rec TDs",
    "stat_key": "rec_td",
@@ -24064,8 +24832,56 @@
    "source": "bettingpros"
   },
   {
-   "player": "KC Concepcion Jr.",
-   "team": "CLE",
+   "player": "Cade Otton",
+   "team": "TB",
+   "pos": "TE",
+   "stat_type": "Rec TDs",
+   "stat_key": "rec_td",
+   "line": 3.67,
+   "posted_line": 3.5,
+   "fair_prob_over": 0.5,
+   "devig_method": "poisson",
+   "consensus_over_odds": -118,
+   "consensus_under_odds": -118,
+   "best_over": {
+    "odds": -118,
+    "line": 3.5,
+    "book": "PrizePicks"
+   },
+   "best_under": {
+    "odds": -118,
+    "line": 3.5,
+    "book": "PrizePicks"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Bo Nix",
+   "team": "DEN",
+   "pos": "QB",
+   "stat_type": "Rush TDs",
+   "stat_key": "rush_td",
+   "line": 3.67,
+   "posted_line": 3.5,
+   "fair_prob_over": 0.5,
+   "devig_method": "poisson",
+   "consensus_over_odds": -118,
+   "consensus_under_odds": -118,
+   "best_over": {
+    "odds": -118,
+    "line": 3.5,
+    "book": "PrizePicks"
+   },
+   "best_under": {
+    "odds": -118,
+    "line": 3.5,
+    "book": "PrizePicks"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Khalil Shakir",
+   "team": "BUF",
    "pos": "WR",
    "stat_type": "Rec TDs",
    "stat_key": "rec_td",
@@ -24136,11 +24952,83 @@
    "source": "bettingpros"
   },
   {
+   "player": "Juwan Johnson",
+   "team": "NO",
+   "pos": "TE",
+   "stat_type": "Rec TDs",
+   "stat_key": "rec_td",
+   "line": 3.67,
+   "posted_line": 3.5,
+   "fair_prob_over": 0.5,
+   "devig_method": "poisson",
+   "consensus_over_odds": -118,
+   "consensus_under_odds": -118,
+   "best_over": {
+    "odds": -118,
+    "line": 3.5,
+    "book": "PrizePicks"
+   },
+   "best_under": {
+    "odds": -118,
+    "line": 3.5,
+    "book": "PrizePicks"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Denzel Boston",
+   "team": "CLE",
+   "pos": "WR",
+   "stat_type": "Rec TDs",
+   "stat_key": "rec_td",
+   "line": 3.67,
+   "posted_line": 3.5,
+   "fair_prob_over": 0.5,
+   "devig_method": "poisson",
+   "consensus_over_odds": -118,
+   "consensus_under_odds": -118,
+   "best_over": {
+    "odds": -118,
+    "line": 3.5,
+    "book": "PrizePicks"
+   },
+   "best_under": {
+    "odds": -118,
+    "line": 3.5,
+    "book": "PrizePicks"
+   },
+   "source": "bettingpros"
+  },
+  {
    "player": "Tre Tucker",
    "team": "LV",
    "pos": "WR",
    "stat_type": "Rec TDs",
    "stat_key": "rec_td",
+   "line": 3.67,
+   "posted_line": 3,
+   "fair_prob_over": 0.5,
+   "devig_method": "poisson",
+   "consensus_over_odds": -118,
+   "consensus_under_odds": -118,
+   "best_over": {
+    "odds": -118,
+    "line": 3,
+    "book": "PrizePicks"
+   },
+   "best_under": {
+    "odds": -118,
+    "line": 3,
+    "book": "PrizePicks"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Brock Purdy",
+   "team": "SF",
+   "pos": "QB",
+   "stat_type": "Rush TDs",
+   "stat_key": "rush_td",
    "line": 3.67,
    "posted_line": 3,
    "fair_prob_over": 0.5,
@@ -24208,6 +25096,30 @@
    "source": "bettingpros"
   },
   {
+   "player": "Ashton Jeanty",
+   "team": "LV",
+   "pos": "RB",
+   "stat_type": "Rec TDs",
+   "stat_key": "rec_td",
+   "line": 2.67,
+   "posted_line": 2.5,
+   "fair_prob_over": 0.5,
+   "devig_method": "poisson",
+   "consensus_over_odds": -118,
+   "consensus_under_odds": -118,
+   "best_over": {
+    "odds": -118,
+    "line": 2.5,
+    "book": "PrizePicks"
+   },
+   "best_under": {
+    "odds": -118,
+    "line": 2.5,
+    "book": "PrizePicks"
+   },
+   "source": "bettingpros"
+  },
+  {
    "player": "Saquon Barkley",
    "team": "PHI",
    "pos": "RB",
@@ -24237,6 +25149,30 @@
    "pos": "RB",
    "stat_type": "Rec TDs",
    "stat_key": "rec_td",
+   "line": 2.67,
+   "posted_line": 2.5,
+   "fair_prob_over": 0.5,
+   "devig_method": "poisson",
+   "consensus_over_odds": -118,
+   "consensus_under_odds": -118,
+   "best_over": {
+    "odds": -118,
+    "line": 2.5,
+    "book": "PrizePicks"
+   },
+   "best_under": {
+    "odds": -118,
+    "line": 2.5,
+    "book": "PrizePicks"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Justin Herbert",
+   "team": "LAC",
+   "pos": "QB",
+   "stat_type": "Rush TDs",
+   "stat_key": "rush_td",
    "line": 2.67,
    "posted_line": 2.5,
    "fair_prob_over": 0.5,
@@ -24328,35 +25264,11 @@
    "source": "bettingpros"
   },
   {
-   "player": "Ashton Jeanty",
-   "team": "LV",
+   "player": "Breece Hall",
+   "team": "NYJ",
    "pos": "RB",
    "stat_type": "Rec TDs",
    "stat_key": "rec_td",
-   "line": 2.67,
-   "posted_line": 2.5,
-   "fair_prob_over": 0.5,
-   "devig_method": "poisson",
-   "consensus_over_odds": -118,
-   "consensus_under_odds": -118,
-   "best_over": {
-    "odds": -118,
-    "line": 2.5,
-    "book": "PrizePicks"
-   },
-   "best_under": {
-    "odds": -118,
-    "line": 2.5,
-    "book": "PrizePicks"
-   },
-   "source": "bettingpros"
-  },
-  {
-   "player": "Bryce Young",
-   "team": "CAR",
-   "pos": "QB",
-   "stat_type": "Rush TDs",
-   "stat_key": "rush_td",
    "line": 2.67,
    "posted_line": 2,
    "fair_prob_over": 0.5,
@@ -24376,11 +25288,11 @@
    "source": "bettingpros"
   },
   {
-   "player": "Breece Hall",
-   "team": "NYJ",
-   "pos": "RB",
-   "stat_type": "Rec TDs",
-   "stat_key": "rec_td",
+   "player": "Bryce Young",
+   "team": "CAR",
+   "pos": "QB",
+   "stat_type": "Rush TDs",
+   "stat_key": "rush_td",
    "line": 2.67,
    "posted_line": 2,
    "fair_prob_over": 0.5,
@@ -24424,8 +25336,8 @@
    "source": "bettingpros"
   },
   {
-   "player": "James Cook III",
-   "team": "BUF",
+   "player": "Jonathan Taylor",
+   "team": "IND",
    "pos": "RB",
    "stat_type": "Rec TDs",
    "stat_key": "rec_td",
@@ -24448,8 +25360,8 @@
    "source": "bettingpros"
   },
   {
-   "player": "Jonathan Taylor",
-   "team": "IND",
+   "player": "James Cook III",
+   "team": "BUF",
    "pos": "RB",
    "stat_type": "Rec TDs",
    "stat_key": "rec_td",
@@ -24496,8 +25408,8 @@
    "source": "bettingpros"
   },
   {
-   "player": "Jordan Love",
-   "team": "GB",
+   "player": "C.J. Stroud",
+   "team": "HOU",
    "pos": "QB",
    "stat_type": "Rush TDs",
    "stat_key": "rush_td",
@@ -24520,8 +25432,8 @@
    "source": "bettingpros"
   },
   {
-   "player": "C.J. Stroud",
-   "team": "HOU",
+   "player": "Jordan Love",
+   "team": "GB",
    "pos": "QB",
    "stat_type": "Rush TDs",
    "stat_key": "rush_td",
@@ -24568,30 +25480,6 @@
    "source": "bettingpros"
   },
   {
-   "player": "Cam Ward",
-   "team": "TEN",
-   "pos": "QB",
-   "stat_type": "Rush TDs",
-   "stat_key": "rush_td",
-   "line": 1.68,
-   "posted_line": 1.5,
-   "fair_prob_over": 0.5,
-   "devig_method": "poisson",
-   "consensus_over_odds": -118,
-   "consensus_under_odds": -118,
-   "best_over": {
-    "odds": -118,
-    "line": 1.5,
-    "book": "PrizePicks"
-   },
-   "best_under": {
-    "odds": -118,
-    "line": 1.5,
-    "book": "PrizePicks"
-   },
-   "source": "bettingpros"
-  },
-  {
    "player": "Baker Mayfield",
    "team": "TB",
    "pos": "QB",
@@ -24616,25 +25504,25 @@
    "source": "bettingpros"
   },
   {
-   "player": "Puka Nacua",
-   "team": "LAR",
-   "pos": "WR",
+   "player": "Cam Ward",
+   "team": "TEN",
+   "pos": "QB",
    "stat_type": "Rush TDs",
    "stat_key": "rush_td",
-   "line": 0.69,
-   "posted_line": 0.5,
+   "line": 1.68,
+   "posted_line": 1.5,
    "fair_prob_over": 0.5,
    "devig_method": "poisson",
    "consensus_over_odds": -118,
    "consensus_under_odds": -118,
    "best_over": {
     "odds": -118,
-    "line": 0.5,
+    "line": 1.5,
     "book": "PrizePicks"
    },
    "best_under": {
     "odds": -118,
-    "line": 0.5,
+    "line": 1.5,
     "book": "PrizePicks"
    },
    "source": "bettingpros"
@@ -24738,6 +25626,30 @@
   {
    "player": "Javonte Williams",
    "team": "DAL",
+   "pos": "RB",
+   "stat_type": "Rec TDs",
+   "stat_key": "rec_td",
+   "line": 0.69,
+   "posted_line": 0.5,
+   "fair_prob_over": 0.5,
+   "devig_method": "poisson",
+   "consensus_over_odds": -118,
+   "consensus_under_odds": -118,
+   "best_over": {
+    "odds": -118,
+    "line": 0.5,
+    "book": "PrizePicks"
+   },
+   "best_under": {
+    "odds": -118,
+    "line": 0.5,
+    "book": "PrizePicks"
+   },
+   "source": "bettingpros"
+  },
+  {
+   "player": "Josh Jacobs",
+   "team": "GB",
    "pos": "RB",
    "stat_type": "Rec TDs",
    "stat_key": "rec_td",
@@ -25061,12 +25973,13 @@
    "team": "CIN",
    "pos": "WR",
    "lines": {
-    "Receiving Yards": 55.5,
+    "Receiving Yards": 878.51,
     "Longest Reception": 21.5,
     "Fantasy Score": 11.5,
     "Yards on First Reception": 11.5,
     "Rec Targets": 6.5,
-    "Receptions": 4
+    "Receptions": 4,
+    "Rec TDs": 7.85
    }
   },
   {
@@ -25102,7 +26015,7 @@
    "team": "HOU",
    "pos": "WR",
    "lines": {
-    "Receiving Yards": 35.5,
+    "Receiving Yards": 499.5,
     "Longest Reception": 18.5,
     "Fantasy Score": 8,
     "Rec Targets": 4.5,
@@ -25242,30 +26155,32 @@
    "pos": "QB",
    "lines": {
     "Pass+Rush Yds": 255.5,
-    "Pass Yards": 225.5,
+    "Pass Yards": 3775.99,
     "Completion Percentage": 69.5,
     "Longest Completion": 34.5,
     "Pass Attempts": 29.5,
-    "Rush Yards": 25.5,
+    "Rush Yards": 423.38,
     "Pass Completions": 20.5,
     "Fantasy Score": 18.5,
     "Longest Rush": 11.5,
-    "Sacks Taken": 3.5
+    "Sacks Taken": 3.5,
+    "Pass TDs": 27.02,
+    "Rush TDs": 3.6
    }
   },
   {
    "player": "Aaron Rodgers",
-   "team": "PIT",
+   "team": "FA",
    "pos": "QB",
    "lines": {
     "Pass+Rush Yds": 207.5,
-    "Pass Yards": 206.5,
+    "Pass Yards": 3075.85,
     "Completion Percentage": 62.3,
     "Pass Attempts": 35.5,
     "Longest Completion": 33.5,
     "Pass Completions": 21,
     "Fantasy Score": 12.5,
-    "Pass TDs": 1,
+    "Pass TDs": 21.28,
     "Rush Yards": 0.5,
     "Longest Rush": 0.5
    }
@@ -25372,13 +26287,12 @@
    "pos": "RB",
    "lines": {
     "Rush+Rec Yds": 44.5,
-    "Rush Yards": 697.01,
+    "Rush Yards": 36.5,
     "Longest Rush": 8.5,
     "Longest Reception": 7.5,
     "Receiving Yards": 7.5,
     "Fantasy Score": 7.5,
-    "Receptions": 1.5,
-    "Rush TDs": 5.4
+    "Receptions": 1.5
    }
   },
   {
@@ -25386,11 +26300,12 @@
    "team": "NE",
    "pos": "WR",
    "lines": {
-    "Receiving Yards": 39.5,
+    "Receiving Yards": 625.5,
     "Longest Reception": 18.5,
     "Yards on First Reception": 10.5,
     "Fantasy Score": 9,
-    "Rec Targets": 5.5
+    "Rec Targets": 5.5,
+    "Rec TDs": 4.78
    }
   },
   {
@@ -25712,10 +26627,11 @@
    "team": "MIN",
    "pos": "WR",
    "lines": {
-    "Receiving Yards": 39.5,
+    "Receiving Yards": 647.52,
     "Longest Reception": 17.5,
     "Fantasy Score": 8.5,
-    "Rec Targets": 5
+    "Rec Targets": 5,
+    "Rec TDs": 4.56
    }
   },
   {
@@ -26553,11 +27469,12 @@
    "team": "NO",
    "pos": "TE",
    "lines": {
-    "Receiving Yards": 38.5,
+    "Receiving Yards": 578.65,
     "Longest Reception": 16.5,
     "Yards on First Reception": 9.5,
     "Fantasy Score": 8.5,
-    "Rec Targets": 5
+    "Rec Targets": 5,
+    "Rec TDs": 3.67
    }
   },
   {
@@ -27032,15 +27949,14 @@
    "pos": "QB",
    "lines": {
     "Pass+Rush Yds": 199.5,
-    "Pass Yards": 1476.61,
+    "Pass Yards": 175.5,
     "Completion Percentage": 61.4,
     "Longest Completion": 31.5,
     "Pass Attempts": 29,
     "Rush Yards": 22.5,
     "Pass Completions": 17,
     "Fantasy Score": 13,
-    "Longest Rush": 10.5,
-    "Pass TDs": 11.11
+    "Longest Rush": 10.5
    }
   },
   {
@@ -27159,12 +28075,13 @@
    "team": "CLE",
    "pos": "WR",
    "lines": {
-    "Receiving Yards": 30.5,
+    "Receiving Yards": 490.54,
     "Longest Reception": 16.5,
     "Yards on First Reception": 10.5,
     "Fantasy Score": 7,
     "Rec Targets": 4.5,
-    "Receptions": 2.5
+    "Receptions": 2.5,
+    "Rec TDs": 3.67
    }
   },
   {
@@ -27458,7 +28375,7 @@
    "pos": "RB",
    "lines": {
     "Rush+Rec Yds": 61.5,
-    "Rush Yards": 57.5,
+    "Rush Yards": 675.5,
     "Rush Yards in First 5 Attempts": 19.5,
     "Longest Rush": 13.5,
     "Rush Attempts": 13.5,
@@ -27466,7 +28383,8 @@
     "Rush Yards Per Carry": 4.2,
     "Longest Reception": 3.5,
     "Receiving Yards": 3.5,
-    "Yards on First Rush Attempt": 3.5
+    "Yards on First Rush Attempt": 3.5,
+    "Rush TDs": 5.32
    }
   },
   {
@@ -27474,12 +28392,13 @@
    "team": "JAC",
    "pos": "WR",
    "lines": {
-    "Receiving Yards": 59.5,
+    "Receiving Yards": 824.5,
     "Longest Reception": 22.5,
     "Fantasy Score": 12,
     "Yards on First Reception": 11.5,
     "Rec Targets": 7,
-    "Receptions": 4.5
+    "Receptions": 4.5,
+    "Rec TDs": 4.7
    }
   },
   {
@@ -27488,7 +28407,7 @@
    "pos": "RB",
    "lines": {
     "Rush+Rec Yds": 57.5,
-    "Rush Yards": 48.5,
+    "Rush Yards": 739.64,
     "Rush Yards in First 5 Attempts": 19.5,
     "Longest Rush": 12.5,
     "Rush Attempts": 12,
@@ -27496,7 +28415,8 @@
     "Receiving Yards": 8.5,
     "Longest Reception": 6.5,
     "Rush Yards Per Carry": 4.2,
-    "Yards on First Rush Attempt": 3.5
+    "Yards on First Rush Attempt": 3.5,
+    "Rush TDs": 5.48
    }
   },
   {
@@ -27522,7 +28442,8 @@
     "Receiving Yards": 19.5,
     "Longest Reception": 11.5,
     "Longest Rush": 7.5,
-    "Rush Attempts": 7
+    "Rush Attempts": 7,
+    "Rush TDs": 4.35
    }
   },
   {
@@ -27688,16 +28609,17 @@
    "pos": "QB",
    "lines": {
     "Pass+Rush Yds": 254.5,
-    "Pass Yards": 224.5,
+    "Pass Yards": 3675.31,
     "Completion Percentage": 68.4,
     "Longest Completion": 39.5,
     "Pass Attempts": 28.5,
-    "Rush Yards": 23.5,
+    "Rush Yards": 300.5,
     "Fantasy Score": 17.5,
     "Longest Rush": 11.5,
     "Rush Attempts": 4.5,
     "Sacks Taken": 3,
-    "Pass TDs": 1.5
+    "Pass TDs": 26.1,
+    "Rush TDs": 2.67
    }
   },
   {
@@ -28121,11 +29043,12 @@
    "team": "DAL",
    "pos": "TE",
    "lines": {
-    "Receiving Yards": 26.5,
+    "Receiving Yards": 523.09,
     "Longest Reception": 14.5,
     "Fantasy Score": 7.5,
     "Yards on First Reception": 7.5,
-    "Rec Targets": 4.5
+    "Rec Targets": 4.5,
+    "Rec TDs": 4.89
    }
   },
   {
@@ -28230,7 +29153,7 @@
    "pos": "QB",
    "lines": {
     "Pass+Rush Yds": 251.5,
-    "Pass Yards": 238.5,
+    "Pass Yards": 3750.5,
     "Completion Percentage": 71.9,
     "Longest Completion": 36.5,
     "Pass Attempts": 28.5,
@@ -28239,7 +29162,8 @@
     "Rush Yards": 14.5,
     "Longest Rush": 8.5,
     "Rush Attempts": 4,
-    "Pass TDs": 2
+    "Pass TDs": 27.67,
+    "Rush TDs": 3.67
    }
   },
   {
@@ -28578,13 +29502,14 @@
    "pos": "RB",
    "lines": {
     "Rush+Rec Yds": 56.5,
-    "Rush Yards": 37.5,
+    "Rush Yards": 773.92,
     "Receiving Yards": 16.5,
     "Longest Rush": 11.5,
     "Fantasy Score": 10,
     "Rush Attempts": 9,
     "Longest Reception": 8.5,
-    "Rec Targets": 3.5
+    "Rec Targets": 3.5,
+    "Rush TDs": 5.84
    }
   },
   {
@@ -28817,8 +29742,8 @@
    "pos": "RB",
    "lines": {
     "Rush+Rec Yds": 104.5,
-    "Rush Yards": 80.5,
-    "Receiving Yards": 20.5,
+    "Rush Yards": 945.76,
+    "Receiving Yards": 299.5,
     "Rush Yards in First 5 Attempts": 20.5,
     "Rush Attempts": 18.5,
     "Fantasy Score": 18,
@@ -28827,7 +29752,7 @@
     "Rush Yards Per Carry": 4.4,
     "Yards on First Rush Attempt": 3.5,
     "Receptions": 3,
-    "Rush TDs": 0.5
+    "Rush TDs": 7.56
    }
   },
   {
@@ -29185,15 +30110,13 @@
    "team": "LAR",
    "pos": "WR",
    "lines": {
-    "Receiving Yards": 1324.5,
+    "Receiving Yards": 84.5,
     "Longest Reception": 26.5,
     "Fantasy Score": 18.5,
     "Yards on First Reception": 10.5,
     "Rec Targets": 9.5,
     "Receptions": 7,
-    "Rush Yards": 74.5,
-    "Rec TDs": 8.74,
-    "Rush TDs": 0.69
+    "Rush Yards": 0.5
    }
   },
   {
@@ -29421,6 +30344,35 @@
    }
   },
   {
+   "player": "Brock Bowers",
+   "team": "LV",
+   "pos": "TE",
+   "lines": {
+    "Receiving Yards": 941.46,
+    "Rec TDs": 6.4
+   }
+  },
+  {
+   "player": "Khalil Shakir",
+   "team": "BUF",
+   "pos": "WR",
+   "lines": {
+    "Receiving Yards": 625.5,
+    "Rec TDs": 3.67
+   }
+  },
+  {
+   "player": "Josh Jacobs",
+   "team": "GB",
+   "pos": "RB",
+   "lines": {
+    "Rush Yards": 977.48,
+    "Receiving Yards": 270.54,
+    "Rush TDs": 11.24,
+    "Rec TDs": 0.69
+   }
+  },
+  {
    "player": "DJ Moore",
    "team": "BUF",
    "pos": "WR",
@@ -29448,21 +30400,21 @@
    }
   },
   {
-   "player": "Khalil Shakir",
-   "team": "BUF",
-   "pos": "WR",
-   "lines": {
-    "Receiving Yards": 625.5,
-    "Rec TDs": 3.67
-   }
-  },
-  {
    "player": "Isiah Pacheco",
    "team": "DET",
    "pos": "RB",
    "lines": {
     "Rush Yards": 500.5,
     "Rush TDs": 4.51
+   }
+  },
+  {
+   "player": "Omar Cooper Jr.",
+   "team": "NYJ",
+   "pos": "WR",
+   "lines": {
+    "Receiving Yards": 421.46,
+    "Rec TDs": 3.33
    }
   },
   {

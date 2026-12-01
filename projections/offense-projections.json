@@ -48,14 +48,14 @@
      "rush_2pt": 1.0
     },
     "blend": {
-     "pass_int": 10.0,
-     "fum_lost": 3.0,
-     "pass_2pt": 1.0,
-     "rush_2pt": 1.0,
      "rush_td": 10.8,
+     "pass_int": 10.0,
+     "rush_2pt": 1.0,
+     "rush_yd": 517.8,
      "pass_td": 25.9,
+     "fum_lost": 3.0,
      "pass_yd": 3644.4,
-     "rush_yd": 517.8
+     "pass_2pt": 1.0
     }
    }
   },
@@ -88,13 +88,52 @@
      "rush_2pt": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
+     "rush_td": 12.2,
      "rec": 63.0,
      "rush_2pt": 1.0,
-     "rec_yd": 503.2,
-     "rush_td": 12.2,
+     "rec_td": 3.4,
      "rush_yd": 1231.3,
-     "rec_td": 3.4
+     "fum_lost": 1.0,
+     "rec_yd": 503.2
+    }
+   }
+  },
+  {
+   "id": "11564",
+   "name": "Drake Maye",
+   "pos": "QB",
+   "team": "NE",
+   "pp": 312.1,
+   "sleeper": 320.8,
+   "blend": 316.5,
+   "pp_borrowed": [
+    "pass_int"
+   ],
+   "stats": {
+    "pp": {
+     "pass_yd": 3775.99,
+     "rush_yd": 423.38,
+     "pass_td": 27.02,
+     "rush_td": 3.6,
+     "pass_int": 11.0
+    },
+    "sleeper": {
+     "pass_yd": 3854.0,
+     "pass_td": 29.0,
+     "pass_int": 11.0,
+     "rush_yd": 416.0,
+     "rush_td": 4.0,
+     "fum_lost": 3.0,
+     "pass_2pt": 1.0
+    },
+    "blend": {
+     "rush_td": 3.8,
+     "pass_int": 11.0,
+     "rush_yd": 419.7,
+     "pass_td": 28.0,
+     "fum_lost": 3.0,
+     "pass_yd": 3815.0,
+     "pass_2pt": 1.0
     }
    }
   },
@@ -127,13 +166,13 @@
      "pass_2pt": 1.0
     },
     "blend": {
-     "pass_int": 12.0,
-     "fum_lost": 3.0,
-     "pass_2pt": 1.0,
      "rush_td": 5.3,
+     "pass_int": 12.0,
+     "rush_yd": 319.2,
      "pass_td": 25.8,
+     "fum_lost": 3.0,
      "pass_yd": 3766.2,
-     "rush_yd": 319.2
+     "pass_2pt": 1.0
     }
    }
   },
@@ -168,12 +207,12 @@
     },
     "blend": {
      "pass_int": 10.0,
-     "fum_lost": 3.0,
-     "pass_2pt": 2.0,
      "rush_td": 2.0,
+     "rush_yd": 73.2,
      "pass_td": 32.9,
+     "fum_lost": 3.0,
      "pass_yd": 3983.9,
-     "rush_yd": 73.2
+     "pass_2pt": 2.0
     }
    }
   },
@@ -206,13 +245,13 @@
      "pass_2pt": 1.0
     },
     "blend": {
-     "pass_int": 9.0,
-     "fum_lost": 3.0,
-     "pass_2pt": 1.0,
      "rush_td": 5.3,
+     "pass_int": 9.0,
+     "rush_yd": 617.8,
      "pass_td": 21.2,
+     "fum_lost": 3.0,
      "pass_yd": 3263.8,
-     "rush_yd": 617.8
+     "pass_2pt": 1.0
     }
    }
   },
@@ -245,13 +284,52 @@
      "pass_2pt": 1.0
     },
     "blend": {
-     "pass_int": 10.0,
-     "fum_lost": 3.0,
-     "pass_2pt": 1.0,
      "rush_td": 2.8,
+     "pass_int": 10.0,
+     "rush_yd": 373.8,
      "pass_td": 26.3,
+     "fum_lost": 3.0,
      "pass_yd": 3654.8,
-     "rush_yd": 373.8
+     "pass_2pt": 1.0
+    }
+   }
+  },
+  {
+   "id": "6797",
+   "name": "Justin Herbert",
+   "pos": "QB",
+   "team": "LAC",
+   "pp": 287.5,
+   "sleeper": 295.5,
+   "blend": 291.5,
+   "pp_borrowed": [
+    "pass_int"
+   ],
+   "stats": {
+    "pp": {
+     "pass_yd": 3675.31,
+     "rush_yd": 300.5,
+     "pass_td": 26.1,
+     "rush_td": 2.67,
+     "pass_int": 10.0
+    },
+    "sleeper": {
+     "pass_yd": 3842.0,
+     "pass_td": 26.0,
+     "pass_int": 10.0,
+     "rush_yd": 338.0,
+     "rush_td": 3.0,
+     "fum_lost": 3.0,
+     "pass_2pt": 1.0
+    },
+    "blend": {
+     "rush_td": 2.8,
+     "pass_int": 10.0,
+     "rush_yd": 319.2,
+     "pass_td": 26.1,
+     "fum_lost": 3.0,
+     "pass_yd": 3758.7,
+     "pass_2pt": 1.0
     }
    }
   },
@@ -282,13 +360,52 @@
      "rush_2pt": 1.0
     },
     "blend": {
-     "fum_lost": 2.0,
+     "rush_td": 8.9,
      "rec": 34.5,
      "rush_2pt": 1.0,
-     "rec_yd": 554.9,
-     "rush_td": 8.9,
+     "rec_td": 3.3,
      "rush_yd": 1263.1,
-     "rec_td": 3.3
+     "fum_lost": 2.0,
+     "rec_yd": 554.9
+    }
+   }
+  },
+  {
+   "id": "8183",
+   "name": "Brock Purdy",
+   "pos": "QB",
+   "team": "SF",
+   "pp": 271.2,
+   "sleeper": 303.2,
+   "blend": 287.2,
+   "pp_borrowed": [
+    "pass_int"
+   ],
+   "stats": {
+    "pp": {
+     "pass_yd": 3750.5,
+     "rush_yd": 14.5,
+     "pass_td": 27.67,
+     "rush_td": 3.67,
+     "pass_int": 13.0
+    },
+    "sleeper": {
+     "pass_yd": 3900.0,
+     "pass_td": 30.0,
+     "pass_int": 13.0,
+     "rush_yd": 242.0,
+     "rush_td": 3.0,
+     "fum_lost": 3.0,
+     "pass_2pt": 2.0
+    },
+    "blend": {
+     "rush_td": 3.3,
+     "pass_int": 13.0,
+     "rush_yd": 128.2,
+     "pass_td": 28.8,
+     "fum_lost": 3.0,
+     "pass_yd": 3825.2,
+     "pass_2pt": 2.0
     }
    }
   },
@@ -321,13 +438,13 @@
      "pass_2pt": 2.0
     },
     "blend": {
-     "pass_int": 13.0,
-     "fum_lost": 2.0,
-     "pass_2pt": 2.0,
      "rush_td": 1.3,
+     "pass_int": 13.0,
+     "rush_yd": 80.2,
      "pass_td": 29.2,
+     "fum_lost": 2.0,
      "pass_yd": 4125.9,
-     "rush_yd": 80.2
+     "pass_2pt": 2.0
     }
    }
   },
@@ -358,12 +475,12 @@
      "rec_2pt": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
      "rec": 106.0,
-     "rec_yd": 1243.4,
-     "rec_2pt": 1.0,
+     "rec_td": 8.9,
      "rush_yd": 14.2,
-     "rec_td": 8.9
+     "fum_lost": 1.0,
+     "rec_yd": 1243.4,
+     "rec_2pt": 1.0
     }
    }
   },
@@ -397,13 +514,13 @@
      "pass_2pt": 2.0
     },
     "blend": {
-     "pass_int": 10.0,
-     "fum_lost": 3.0,
-     "pass_2pt": 2.0,
      "rush_td": 0.8,
+     "pass_int": 10.0,
+     "rush_yd": 53.0,
      "pass_td": 29.9,
+     "fum_lost": 3.0,
      "pass_yd": 4064.8,
-     "rush_yd": 53.0
+     "pass_2pt": 2.0
     }
    }
   },
@@ -439,12 +556,12 @@
     },
     "blend": {
      "pass_int": 12.0,
-     "fum_lost": 2.0,
-     "pass_2pt": 1.0,
      "rush_td": 1.0,
+     "rush_yd": 202.0,
      "pass_td": 27.2,
+     "fum_lost": 2.0,
      "pass_yd": 3812.4,
-     "rush_yd": 202.0
+     "pass_2pt": 1.0
     }
    }
   },
@@ -477,11 +594,11 @@
     },
     "blend": {
      "pass_int": 11.0,
-     "fum_lost": 2.0,
-     "pass_2pt": 2.0,
+     "rush_yd": 19.0,
      "pass_td": 31.2,
+     "fum_lost": 2.0,
      "pass_yd": 3941.8,
-     "rush_yd": 19.0
+     "pass_2pt": 2.0
     }
    }
   },
@@ -514,13 +631,13 @@
      "pass_2pt": 1.0
     },
     "blend": {
-     "pass_int": 12.0,
-     "fum_lost": 3.0,
-     "pass_2pt": 1.0,
      "rush_td": 3.8,
+     "pass_int": 12.0,
+     "rush_yd": 173.8,
      "pass_td": 25.2,
+     "fum_lost": 3.0,
      "pass_yd": 3634.6,
-     "rush_yd": 173.8
+     "pass_2pt": 1.0
     }
    }
   },
@@ -553,13 +670,13 @@
      "pass_2pt": 1.0
     },
     "blend": {
-     "pass_int": 13.0,
-     "fum_lost": 4.0,
-     "pass_2pt": 1.0,
      "rush_td": 1.8,
+     "pass_int": 13.0,
+     "rush_yd": 307.8,
      "pass_td": 25.7,
+     "fum_lost": 4.0,
      "pass_yd": 3591.2,
-     "rush_yd": 307.8
+     "pass_2pt": 1.0
     }
    }
   },
@@ -592,13 +709,13 @@
      "pass_2pt": 1.0
     },
     "blend": {
-     "pass_int": 10.0,
-     "fum_lost": 3.0,
-     "pass_2pt": 1.0,
      "rush_td": 1.8,
+     "pass_int": 10.0,
+     "rush_yd": 188.2,
      "pass_td": 26.4,
+     "fum_lost": 3.0,
      "pass_yd": 3639.8,
-     "rush_yd": 188.2
+     "pass_2pt": 1.0
     }
    }
   },
@@ -630,12 +747,12 @@
      "rec_2pt": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
      "rec": 96.0,
-     "rec_yd": 1217.2,
-     "rec_2pt": 1.0,
+     "rec_td": 7.8,
      "rush_yd": 16.0,
-     "rec_td": 7.8
+     "fum_lost": 1.0,
+     "rec_yd": 1217.2,
+     "rec_2pt": 1.0
     }
    }
   },
@@ -668,13 +785,13 @@
      "pass_2pt": 1.0
     },
     "blend": {
-     "pass_int": 10.0,
-     "fum_lost": 3.0,
-     "pass_2pt": 1.0,
      "rush_td": 3.5,
+     "pass_int": 10.0,
+     "rush_yd": 439.2,
      "pass_td": 20.1,
+     "fum_lost": 3.0,
      "pass_yd": 3254.2,
-     "rush_yd": 439.2
+     "pass_2pt": 1.0
     }
    }
   },
@@ -704,12 +821,12 @@
      "fum_lost": 2.0
     },
     "blend": {
-     "fum_lost": 2.0,
-     "rec": 37.5,
-     "rec_yd": 590.2,
      "rush_td": 7.8,
+     "rec": 37.5,
+     "rec_td": 4.2,
      "rush_yd": 950.3,
-     "rec_td": 4.2
+     "fum_lost": 2.0,
+     "rec_yd": 590.2
     }
    }
   },
@@ -745,48 +862,12 @@
     },
     "blend": {
      "pass_int": 12.0,
-     "fum_lost": 3.0,
-     "pass_2pt": 1.0,
      "rush_td": 2.0,
+     "rush_yd": 157.0,
      "pass_td": 24.8,
+     "fum_lost": 3.0,
      "pass_yd": 3675.8,
-     "rush_yd": 157.0
-    }
-   }
-  },
-  {
-   "id": "9493",
-   "name": "Puka Nacua",
-   "pos": "WR",
-   "team": "LAR",
-   "pp": 203.5,
-   "sleeper": 312.5,
-   "blend": 258.0,
-   "pp_borrowed": [],
-   "stats": {
-    "pp": {
-     "rec_yd": 1324.5,
-     "rec": 7,
-     "rush_yd": 74.5,
-     "rec_td": 8.74,
-     "rush_td": 0.69
-    },
-    "sleeper": {
-     "rush_yd": 55.0,
-     "rec": 107.0,
-     "rec_yd": 1400.0,
-     "rec_td": 10.0,
-     "fum_lost": 1.0,
-     "rec_2pt": 1.0
-    },
-    "blend": {
-     "fum_lost": 1.0,
-     "rec": 57.0,
-     "rush_td": 0.7,
-     "rec_yd": 1362.2,
-     "rec_2pt": 1.0,
-     "rush_yd": 64.8,
-     "rec_td": 9.4
+     "pass_2pt": 1.0
     }
    }
   },
@@ -815,12 +896,12 @@
      "rec_2pt": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
      "rec": 57.8,
-     "rec_yd": 1334.0,
-     "rec_2pt": 1.0,
+     "rec_td": 10.6,
      "rush_yd": 13.8,
-     "rec_td": 10.6
+     "fum_lost": 1.0,
+     "rec_yd": 1334.0,
+     "rec_2pt": 1.0
     }
    }
   },
@@ -853,13 +934,13 @@
      "rush_2pt": 1.0
     },
     "blend": {
-     "fum_lost": 2.0,
+     "rush_td": 10.6,
      "rec": 31.0,
      "rush_2pt": 1.0,
-     "rec_yd": 271.8,
-     "rush_td": 10.6,
+     "rec_td": 1.8,
      "rush_yd": 1234.0,
-     "rec_td": 1.8
+     "fum_lost": 2.0,
+     "rec_yd": 271.8
     }
    }
   },
@@ -892,13 +973,13 @@
      "pass_2pt": 1.0
     },
     "blend": {
-     "pass_int": 12.0,
-     "fum_lost": 3.0,
-     "pass_2pt": 1.0,
      "rush_td": 3.8,
+     "pass_int": 12.0,
+     "rush_yd": 178.8,
      "pass_td": 21.4,
+     "fum_lost": 3.0,
      "pass_yd": 3552.0,
-     "rush_yd": 178.8
+     "pass_2pt": 1.0
     }
    }
   },
@@ -930,10 +1011,10 @@
     },
     "blend": {
      "rec": 84.0,
-     "rec_yd": 1203.6,
-     "rec_2pt": 1.0,
+     "rec_td": 7.3,
      "rush_yd": 18.0,
-     "rec_td": 7.3
+     "rec_yd": 1203.6,
+     "rec_2pt": 1.0
     }
    }
   },
@@ -966,13 +1047,13 @@
      "pass_2pt": 1.0
     },
     "blend": {
-     "pass_int": 12.0,
-     "fum_lost": 3.0,
-     "pass_2pt": 1.0,
      "rush_td": 1.8,
+     "pass_int": 12.0,
+     "rush_yd": 200.2,
      "pass_td": 22.4,
+     "fum_lost": 3.0,
      "pass_yd": 3571.8,
-     "rush_yd": 200.2
+     "pass_2pt": 1.0
     }
    }
   },
@@ -1005,13 +1086,13 @@
      "rush_2pt": 1.0
     },
     "blend": {
-     "fum_lost": 2.0,
+     "rush_td": 12.3,
      "rec": 17.0,
      "rush_2pt": 1.0,
-     "rec_yd": 146.2,
-     "rush_td": 12.3,
+     "rec_td": 0.8,
      "rush_yd": 1304.5,
-     "rec_td": 0.8
+     "fum_lost": 2.0,
+     "rec_yd": 146.2
     }
    }
   },
@@ -1042,13 +1123,13 @@
      "rush_2pt": 1.0
     },
     "blend": {
-     "fum_lost": 2.0,
+     "rush_td": 11.2,
      "rec": 19.2,
      "rush_2pt": 1.0,
-     "rec_yd": 147.2,
-     "rush_td": 11.2,
+     "rec_td": 1.3,
      "rush_yd": 1290.2,
-     "rec_td": 1.3
+     "fum_lost": 2.0,
+     "rec_yd": 147.2
     }
    }
   },
@@ -1084,12 +1165,12 @@
     },
     "blend": {
      "pass_int": 8.0,
-     "fum_lost": 4.0,
-     "pass_2pt": 1.0,
      "rush_td": 5.0,
+     "rush_yd": 354.2,
      "pass_td": 27.0,
+     "fum_lost": 4.0,
      "pass_yd": 1796.8,
-     "rush_yd": 354.2
+     "pass_2pt": 1.0
     }
    }
   },
@@ -1120,53 +1201,12 @@
      "rec_2pt": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
      "rec": 52.8,
-     "rec_yd": 1276.0,
-     "rec_2pt": 1.0,
+     "rec_td": 8.2,
      "rush_yd": 33.0,
-     "rec_td": 8.2
-    }
-   }
-  },
-  {
-   "id": "11564",
-   "name": "Drake Maye",
-   "pos": "QB",
-   "team": "NE",
-   "pp": 140.6,
-   "sleeper": 320.8,
-   "blend": 230.7,
-   "pp_borrowed": [
-    "pass_td",
-    "pass_int",
-    "rush_td"
-   ],
-   "stats": {
-    "pp": {
-     "pass_yd": 225.5,
-     "rush_yd": 25.5,
-     "pass_td": 29.0,
-     "pass_int": 11.0,
-     "rush_td": 4.0
-    },
-    "sleeper": {
-     "pass_yd": 3854.0,
-     "pass_td": 29.0,
-     "pass_int": 11.0,
-     "rush_yd": 416.0,
-     "rush_td": 4.0,
-     "fum_lost": 3.0,
-     "pass_2pt": 1.0
-    },
-    "blend": {
-     "pass_int": 11.0,
-     "fum_lost": 3.0,
-     "pass_2pt": 1.0,
-     "rush_td": 4.0,
-     "pass_td": 29.0,
-     "pass_yd": 2039.8,
-     "rush_yd": 220.8
+     "fum_lost": 1.0,
+     "rec_yd": 1276.0,
+     "rec_2pt": 1.0
     }
    }
   },
@@ -1199,13 +1239,13 @@
      "pass_2pt": 1.0
     },
     "blend": {
-     "pass_int": 11.0,
-     "fum_lost": 3.0,
-     "pass_2pt": 1.0,
      "rush_td": 2.8,
+     "pass_int": 11.0,
+     "rush_yd": 234.8,
      "pass_td": 20.3,
+     "fum_lost": 3.0,
      "pass_yd": 3038.8,
-     "rush_yd": 234.8
+     "pass_2pt": 1.0
     }
    }
   },
@@ -1236,13 +1276,13 @@
      "rush_2pt": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
+     "rush_td": 7.9,
      "rec": 19.5,
      "rush_2pt": 1.0,
-     "rec_yd": 313.8,
-     "rush_td": 7.9,
+     "rec_td": 2.3,
      "rush_yd": 1147.8,
-     "rec_td": 2.3
+     "fum_lost": 1.0,
+     "rec_yd": 313.8
     }
    }
   },
@@ -1251,12 +1291,20 @@
    "name": "Brock Bowers",
    "pos": "TE",
    "team": "LV",
-   "pp": null,
+   "pp": 226.1,
    "sleeper": 226.5,
-   "blend": 226.5,
-   "pp_borrowed": [],
+   "blend": 226.3,
+   "pp_borrowed": [
+    "rush_yd",
+    "rec"
+   ],
    "stats": {
-    "pp": {},
+    "pp": {
+     "rec_yd": 941.46,
+     "rec_td": 6.4,
+     "rush_yd": 16.0,
+     "rec": 92.0
+    },
     "sleeper": {
      "rush_yd": 16.0,
      "rec": 92.0,
@@ -1266,12 +1314,12 @@
      "rec_2pt": 1.0
     },
     "blend": {
-     "rec_yd": 969.0,
-     "fum_lost": 1.0,
-     "rec_2pt": 1.0,
      "rec": 92.0,
+     "rec_td": 6.2,
      "rush_yd": 16.0,
-     "rec_td": 6.0
+     "fum_lost": 1.0,
+     "rec_yd": 955.2,
+     "rec_2pt": 1.0
     }
    }
   },
@@ -1307,12 +1355,12 @@
     },
     "blend": {
      "pass_int": 8.0,
-     "fum_lost": 3.0,
-     "pass_2pt": 1.0,
      "rush_td": 9.0,
+     "rush_yd": 272.2,
      "pass_td": 21.0,
+     "fum_lost": 3.0,
      "pass_yd": 1766.2,
-     "rush_yd": 272.2
+     "pass_2pt": 1.0
     }
    }
   },
@@ -1342,12 +1390,12 @@
      "fum_lost": 2.0
     },
     "blend": {
-     "fum_lost": 2.0,
-     "rec": 26.5,
-     "rec_yd": 357.2,
      "rush_td": 7.8,
+     "rec": 26.5,
+     "rec_td": 2.3,
      "rush_yd": 1049.2,
-     "rec_td": 2.3
+     "fum_lost": 2.0,
+     "rec_yd": 357.2
     }
    }
   },
@@ -1378,12 +1426,12 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
-     "rec": 81.0,
      "rush_td": 0.7,
-     "rec_yd": 1046.8,
+     "rec": 81.0,
+     "rec_td": 5.8,
      "rush_yd": 41.8,
-     "rec_td": 5.8
+     "fum_lost": 1.0,
+     "rec_yd": 1046.8
     }
    }
   },
@@ -1414,9 +1462,9 @@
     },
     "blend": {
      "rec": 80.0,
-     "rec_yd": 1060.7,
+     "rec_td": 6.3,
      "rush_yd": 6.0,
-     "rec_td": 6.3
+     "rec_yd": 1060.7
     }
    }
   },
@@ -1424,7 +1472,7 @@
    "id": "5870",
    "name": "Daniel Jones",
    "pos": "QB",
-   "team": null,
+   "team": "ATL",
    "pp": 224.7,
    "sleeper": 223.5,
    "blend": 224.1,
@@ -1449,13 +1497,13 @@
      "pass_2pt": 1.0
     },
     "blend": {
-     "pass_int": 11.0,
-     "fum_lost": 3.0,
-     "pass_2pt": 1.0,
      "rush_td": 3.1,
+     "pass_int": 11.0,
+     "rush_yd": 99.8,
      "pass_td": 19.3,
+     "fum_lost": 3.0,
      "pass_yd": 3286.8,
-     "rush_yd": 99.8
+     "pass_2pt": 1.0
     }
    }
   },
@@ -1485,12 +1533,12 @@
      "fum_lost": 2.0
     },
     "blend": {
-     "fum_lost": 2.0,
-     "rec": 30.2,
-     "rec_yd": 383.2,
      "rush_td": 7.2,
+     "rec": 30.2,
+     "rec_td": 3.3,
      "rush_yd": 902.1,
-     "rec_td": 3.3
+     "fum_lost": 2.0,
+     "rec_yd": 383.2
     }
    }
   },
@@ -1521,9 +1569,9 @@
     },
     "blend": {
      "rec": 81.0,
-     "rec_yd": 972.3,
+     "rec_td": 6.4,
      "rush_yd": 12.0,
-     "rec_td": 6.4
+     "rec_yd": 972.3
     }
    }
   },
@@ -1556,13 +1604,50 @@
      "pass_2pt": 1.0
     },
     "blend": {
-     "pass_int": 13.0,
-     "fum_lost": 4.0,
-     "pass_2pt": 1.0,
      "rush_td": 1.8,
+     "pass_int": 13.0,
+     "rush_yd": 96.8,
      "pass_td": 19.3,
+     "fum_lost": 4.0,
      "pass_yd": 3389.5,
-     "rush_yd": 96.8
+     "pass_2pt": 1.0
+    }
+   }
+  },
+  {
+   "id": "8151",
+   "name": "Kenneth Walker III",
+   "pos": "RB",
+   "team": "KC",
+   "pp": 184.9,
+   "sleeper": 244.0,
+   "blend": 214.4,
+   "pp_borrowed": [
+    "rec_td"
+   ],
+   "stats": {
+    "pp": {
+     "rush_yd": 945.76,
+     "rec_yd": 299.5,
+     "rec": 3,
+     "rush_td": 7.56,
+     "rec_td": 2.0
+    },
+    "sleeper": {
+     "rush_yd": 1158.0,
+     "rush_td": 9.0,
+     "rec": 37.0,
+     "rec_yd": 272.0,
+     "rec_td": 2.0,
+     "fum_lost": 1.0
+    },
+    "blend": {
+     "rush_td": 8.3,
+     "rec": 20.0,
+     "rec_td": 2.0,
+     "rush_yd": 1051.9,
+     "fum_lost": 1.0,
+     "rec_yd": 285.8
     }
    }
   },
@@ -1593,9 +1678,9 @@
     },
     "blend": {
      "rec": 77.0,
-     "rec_yd": 963.8,
+     "rec_td": 6.3,
      "rush_yd": 18.0,
-     "rec_td": 6.3
+     "rec_yd": 963.8
     }
    }
   },
@@ -1627,12 +1712,12 @@
      "fum_lost": 2.0
     },
     "blend": {
-     "fum_lost": 2.0,
-     "rec": 37.0,
-     "rec_yd": 319.8,
      "rush_td": 5.7,
+     "rec": 37.0,
+     "rec_td": 2.3,
      "rush_yd": 943.2,
-     "rec_td": 2.3
+     "fum_lost": 2.0,
+     "rec_yd": 319.8
     }
    }
   },
@@ -1662,9 +1747,9 @@
     },
     "blend": {
      "rec": 48.2,
-     "rec_yd": 1163.2,
+     "rec_td": 7.2,
      "rush_yd": 6.0,
-     "rec_td": 7.2
+     "rec_yd": 1163.2
     }
    }
   },
@@ -1692,10 +1777,10 @@
      "rec_2pt": 1.0
     },
     "blend": {
-     "rec_2pt": 1.0,
      "rec": 70.0,
+     "rec_td": 7.3,
      "rec_yd": 912.0,
-     "rec_td": 7.3
+     "rec_2pt": 1.0
     }
    }
   },
@@ -1726,10 +1811,10 @@
     },
     "blend": {
      "rec": 47.2,
-     "rec_yd": 1125.7,
-     "rec_2pt": 1.0,
+     "rec_td": 7.1,
      "rush_yd": 6.0,
-     "rec_td": 7.1
+     "rec_yd": 1125.7,
+     "rec_2pt": 1.0
     }
    }
   },
@@ -1762,12 +1847,12 @@
      "fum_lost": 2.0
     },
     "blend": {
-     "fum_lost": 2.0,
-     "rec": 32.0,
-     "rec_yd": 115.8,
      "rush_td": 8.9,
+     "rec": 32.0,
+     "rec_td": 2.0,
      "rush_yd": 963.4,
-     "rec_td": 2.0
+     "fum_lost": 2.0,
+     "rec_yd": 115.8
     }
    }
   },
@@ -1799,12 +1884,12 @@
      "fum_lost": 2.0
     },
     "blend": {
-     "fum_lost": 2.0,
-     "rec": 25.0,
-     "rec_yd": 187.2,
      "rush_td": 8.0,
+     "rec": 25.0,
+     "rec_td": 2.0,
      "rush_yd": 989.6,
-     "rec_td": 2.0
+     "fum_lost": 2.0,
+     "rec_yd": 187.2
     }
    }
   },
@@ -1834,11 +1919,11 @@
      "rec_td": 7.0
     },
     "blend": {
-     "rec": 60.0,
      "rush_td": 0.7,
-     "rec_yd": 947.2,
+     "rec": 60.0,
+     "rec_td": 6.3,
      "rush_yd": 39.2,
-     "rec_td": 6.3
+     "rec_yd": 947.2
     }
    }
   },
@@ -1870,12 +1955,12 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
-     "rec": 42.0,
-     "rec_yd": 275.8,
      "rush_td": 6.2,
+     "rec": 42.0,
+     "rec_td": 1.3,
      "rush_yd": 845.2,
-     "rec_td": 1.3
+     "fum_lost": 1.0,
+     "rec_yd": 275.8
     }
    }
   },
@@ -1905,9 +1990,9 @@
     },
     "blend": {
      "rec": 72.0,
-     "rec_yd": 871.7,
+     "rec_td": 5.8,
      "rush_yd": 30.8,
-     "rec_td": 5.8
+     "rec_yd": 871.7
     }
    }
   },
@@ -1938,9 +2023,9 @@
     },
     "blend": {
      "rec": 83.0,
-     "rec_yd": 811.2,
+     "rec_td": 5.0,
      "rush_yd": 19.0,
-     "rec_td": 5.0
+     "rec_yd": 811.2
     }
    }
   },
@@ -1970,12 +2055,12 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
-     "rec": 20.2,
-     "rec_yd": 235.2,
      "rush_td": 8.3,
+     "rec": 20.2,
+     "rec_td": 0.8,
      "rush_yd": 982.4,
-     "rec_td": 0.8
+     "fum_lost": 1.0,
+     "rec_yd": 235.2
     }
    }
   },
@@ -2006,10 +2091,10 @@
     },
     "blend": {
      "rec": 42.2,
-     "rec_yd": 1108.0,
-     "rec_2pt": 1.0,
+     "rec_td": 6.7,
      "rush_yd": 6.0,
-     "rec_td": 6.7
+     "rec_yd": 1108.0,
+     "rec_2pt": 1.0
     }
    }
   },
@@ -2037,10 +2122,84 @@
      "rec_2pt": 1.0
     },
     "blend": {
-     "rec_2pt": 1.0,
      "rec": 63.0,
+     "rec_td": 8.7,
      "rec_yd": 783.5,
-     "rec_td": 8.7
+     "rec_2pt": 1.0
+    }
+   }
+  },
+  {
+   "id": "9493",
+   "name": "Puka Nacua",
+   "pos": "WR",
+   "team": "LAR",
+   "pp": 75.5,
+   "sleeper": 312.5,
+   "blend": 194.0,
+   "pp_borrowed": [
+    "rec_td"
+   ],
+   "stats": {
+    "pp": {
+     "rec_yd": 84.5,
+     "rec": 7,
+     "rush_yd": 0.5,
+     "rec_td": 10.0
+    },
+    "sleeper": {
+     "rush_yd": 55.0,
+     "rec": 107.0,
+     "rec_yd": 1400.0,
+     "rec_td": 10.0,
+     "fum_lost": 1.0,
+     "rec_2pt": 1.0
+    },
+    "blend": {
+     "rec": 57.0,
+     "rec_td": 10.0,
+     "rush_yd": 27.8,
+     "fum_lost": 1.0,
+     "rec_yd": 742.2,
+     "rec_2pt": 1.0
+    }
+   }
+  },
+  {
+   "id": "13287",
+   "name": "Jeremiyah Love",
+   "pos": "RB",
+   "team": "ARI",
+   "pp": 173.1,
+   "sleeper": 211.8,
+   "blend": 192.4,
+   "pp_borrowed": [
+    "rec",
+    "rec_td"
+   ],
+   "stats": {
+    "pp": {
+     "rush_yd": 773.92,
+     "rec_yd": 16.5,
+     "rush_td": 5.84,
+     "rec": 47.0,
+     "rec_td": 2.0
+    },
+    "sleeper": {
+     "rush_yd": 897.0,
+     "rush_td": 5.0,
+     "rec": 47.0,
+     "rec_yd": 351.0,
+     "rec_td": 2.0,
+     "fum_lost": 1.0
+    },
+    "blend": {
+     "rush_td": 5.4,
+     "rec": 47.0,
+     "rec_td": 2.0,
+     "rush_yd": 835.5,
+     "fum_lost": 1.0,
+     "rec_yd": 183.8
     }
    }
   },
@@ -2071,12 +2230,12 @@
      "rec_2pt": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
      "rec": 46.5,
-     "rec_yd": 969.8,
-     "rec_2pt": 1.0,
+     "rec_td": 7.6,
      "rush_yd": 29.0,
-     "rec_td": 7.6
+     "fum_lost": 1.0,
+     "rec_yd": 969.8,
+     "rec_2pt": 1.0
     }
    }
   },
@@ -2107,10 +2266,46 @@
     },
     "blend": {
      "rec": 44.0,
-     "rec_yd": 1076.2,
-     "rec_2pt": 1.0,
+     "rec_td": 6.4,
      "rush_yd": 6.0,
-     "rec_td": 6.4
+     "rec_yd": 1076.2,
+     "rec_2pt": 1.0
+    }
+   }
+  },
+  {
+   "id": "96",
+   "name": "Aaron Rodgers",
+   "pos": "QB",
+   "team": null,
+   "pp": 201.2,
+   "sleeper": 177.0,
+   "blend": 189.1,
+   "pp_borrowed": [
+    "pass_int"
+   ],
+   "stats": {
+    "pp": {
+     "pass_yd": 3075.85,
+     "pass_td": 21.28,
+     "rush_yd": 0.5,
+     "pass_int": 7.0
+    },
+    "sleeper": {
+     "pass_yd": 2700.0,
+     "pass_td": 18.0,
+     "pass_int": 7.0,
+     "rush_yd": 60.0,
+     "fum_lost": 2.0,
+     "pass_2pt": 1.0
+    },
+    "blend": {
+     "pass_int": 7.0,
+     "rush_yd": 30.2,
+     "pass_td": 19.6,
+     "fum_lost": 2.0,
+     "pass_yd": 2887.9,
+     "pass_2pt": 1.0
     }
    }
   },
@@ -2144,11 +2339,11 @@
     },
     "blend": {
      "pass_int": 14.0,
-     "fum_lost": 4.0,
      "rush_td": 1.0,
+     "rush_yd": 81.8,
      "pass_td": 18.3,
-     "pass_yd": 2986.2,
-     "rush_yd": 81.8
+     "fum_lost": 4.0,
+     "pass_yd": 2986.2
     }
    }
   },
@@ -2179,10 +2374,10 @@
     },
     "blend": {
      "rec": 45.8,
-     "rec_yd": 1041.8,
-     "rec_2pt": 1.0,
+     "rec_td": 6.0,
      "rush_yd": 17.0,
-     "rec_td": 6.0
+     "rec_yd": 1041.8,
+     "rec_2pt": 1.0
     }
    }
   },
@@ -2216,13 +2411,13 @@
      "pass_2pt": 1.0
     },
     "blend": {
-     "pass_int": 11.0,
-     "fum_lost": 3.0,
-     "pass_2pt": 1.0,
      "rush_td": 3.1,
+     "pass_int": 11.0,
+     "rush_yd": 234.0,
      "pass_td": 15.7,
+     "fum_lost": 3.0,
      "pass_yd": 2409.3,
-     "rush_yd": 234.0
+     "pass_2pt": 1.0
     }
    }
   },
@@ -2249,11 +2444,11 @@
      "rec_2pt": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
      "rec": 51.2,
+     "rec_td": 6.8,
+     "fum_lost": 1.0,
      "rec_yd": 961.9,
-     "rec_2pt": 1.0,
-     "rec_td": 6.8
+     "rec_2pt": 1.0
     }
    }
   },
@@ -2286,12 +2481,12 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
-     "rec": 37.0,
-     "rec_yd": 141.8,
      "rush_td": 6.9,
+     "rec": 37.0,
+     "rec_td": 1.0,
      "rush_yd": 901.2,
-     "rec_td": 1.0
+     "fum_lost": 1.0,
+     "rec_yd": 141.8
     }
    }
   },
@@ -2322,13 +2517,13 @@
      "rush_2pt": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
+     "rush_td": 5.6,
      "rec": 19.0,
      "rush_2pt": 1.0,
-     "rec_yd": 306.2,
-     "rush_td": 5.6,
+     "rec_td": 2.3,
      "rush_yd": 887.8,
-     "rec_td": 2.3
+     "fum_lost": 1.0,
+     "rec_yd": 306.2
     }
    }
   },
@@ -2363,11 +2558,11 @@
     },
     "blend": {
      "pass_int": 9.0,
-     "fum_lost": 2.0,
      "rush_td": 5.0,
+     "rush_yd": 374.2,
      "pass_td": 17.0,
-     "pass_yd": 1514.8,
-     "rush_yd": 374.2
+     "fum_lost": 2.0,
+     "pass_yd": 1514.8
     }
    }
   },
@@ -2398,11 +2593,11 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
      "rec": 63.0,
-     "rec_yd": 840.1,
+     "rec_td": 5.6,
      "rush_yd": 29.0,
-     "rec_td": 5.6
+     "fum_lost": 1.0,
+     "rec_yd": 840.1
     }
    }
   },
@@ -2433,9 +2628,43 @@
     },
     "blend": {
      "rec": 76.0,
-     "rec_yd": 733.8,
+     "rec_td": 5.4,
      "rush_yd": 3.0,
-     "rec_td": 5.4
+     "rec_yd": 733.8
+    }
+   }
+  },
+  {
+   "id": "6801",
+   "name": "Tee Higgins",
+   "pos": "WR",
+   "team": "CIN",
+   "pp": 139.6,
+   "sleeper": 224.4,
+   "blend": 182.0,
+   "pp_borrowed": [
+    "rush_yd"
+   ],
+   "stats": {
+    "pp": {
+     "rec_yd": 878.51,
+     "rec": 4,
+     "rec_td": 7.85,
+     "rush_yd": 6.0
+    },
+    "sleeper": {
+     "rush_yd": 6.0,
+     "rec": 75.0,
+     "rec_yd": 1048.0,
+     "rec_td": 7.0,
+     "rec_2pt": 1.0
+    },
+    "blend": {
+     "rec": 39.5,
+     "rec_td": 7.4,
+     "rush_yd": 6.0,
+     "rec_yd": 963.3,
+     "rec_2pt": 1.0
     }
    }
   },
@@ -2466,10 +2695,10 @@
     },
     "blend": {
      "rec": 40.8,
-     "rec_yd": 1012.2,
-     "rec_2pt": 1.0,
+     "rec_td": 6.3,
      "rush_yd": 6.0,
-     "rec_td": 6.3
+     "rec_yd": 1012.2,
+     "rec_2pt": 1.0
     }
    }
   },
@@ -2499,9 +2728,9 @@
     },
     "blend": {
      "rec": 44.5,
-     "rec_yd": 1013.4,
+     "rec_td": 5.6,
      "rush_yd": 16.0,
-     "rec_td": 5.6
+     "rec_yd": 1013.4
     }
    }
   },
@@ -2532,9 +2761,48 @@
     },
     "blend": {
      "rec": 62.0,
-     "rec_yd": 821.8,
+     "rec_td": 5.8,
      "rush_yd": 10.0,
-     "rec_td": 5.8
+     "rec_yd": 821.8
+    }
+   }
+  },
+  {
+   "id": "5850",
+   "name": "Josh Jacobs",
+   "pos": "RB",
+   "team": "GB",
+   "pp": 219.4,
+   "sleeper": 139.4,
+   "blend": 179.4,
+   "pp_borrowed": [
+    "rec"
+   ],
+   "stats": {
+    "pp": {
+     "rush_yd": 977.48,
+     "rec_yd": 270.54,
+     "rush_td": 11.24,
+     "rec_td": 0.69,
+     "rec": 23.0
+    },
+    "sleeper": {
+     "rush_yd": 637.0,
+     "rush_td": 5.0,
+     "rec": 23.0,
+     "rec_yd": 167.0,
+     "rec_td": 1.0,
+     "fum_lost": 1.0,
+     "rush_2pt": 1.0
+    },
+    "blend": {
+     "rush_td": 8.1,
+     "rec": 23.0,
+     "rush_2pt": 1.0,
+     "rec_td": 0.8,
+     "rush_yd": 807.2,
+     "fum_lost": 1.0,
+     "rec_yd": 218.8
     }
    }
   },
@@ -2564,9 +2832,9 @@
     },
     "blend": {
      "rec": 40.5,
-     "rec_yd": 962.7,
+     "rec_td": 6.8,
      "rush_yd": 21.0,
-     "rec_td": 6.8
+     "rec_yd": 962.7
     }
    }
   },
@@ -2599,12 +2867,12 @@
      "fum_lost": 2.0
     },
     "blend": {
-     "fum_lost": 2.0,
-     "rec": 36.0,
-     "rec_yd": 143.8,
      "rush_td": 5.6,
+     "rec": 36.0,
+     "rec_td": 2.0,
      "rush_yd": 843.0,
-     "rec_td": 2.0
+     "fum_lost": 2.0,
+     "rec_yd": 143.8
     }
    }
   },
@@ -2635,9 +2903,9 @@
     },
     "blend": {
      "rec": 65.0,
-     "rec_yd": 791.6,
+     "rec_td": 4.6,
      "rush_yd": 10.0,
-     "rec_td": 4.6
+     "rec_yd": 791.6
     }
    }
   },
@@ -2669,12 +2937,12 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
-     "rec": 17.0,
-     "rec_yd": 123.2,
      "rush_td": 7.8,
+     "rec": 17.0,
+     "rec_td": 1.0,
      "rush_yd": 904.9,
-     "rec_td": 1.0
+     "fum_lost": 1.0,
+     "rec_yd": 123.2
     }
    }
   },
@@ -2702,8 +2970,8 @@
     },
     "blend": {
      "rec": 66.0,
-     "rec_yd": 752.8,
-     "rec_td": 4.9
+     "rec_td": 4.9,
+     "rec_yd": 752.8
     }
    }
   },
@@ -2733,9 +3001,9 @@
     },
     "blend": {
      "rec": 44.2,
-     "rec_yd": 887.8,
+     "rec_td": 6.0,
      "rush_yd": 4.0,
-     "rec_td": 6.0
+     "rec_yd": 887.8
     }
    }
   },
@@ -2770,12 +3038,12 @@
     },
     "blend": {
      "pass_int": 12.0,
-     "fum_lost": 3.0,
-     "pass_2pt": 1.0,
      "rush_td": 6.0,
+     "rush_yd": 284.2,
      "pass_td": 11.5,
+     "fum_lost": 3.0,
      "pass_yd": 1790.2,
-     "rush_yd": 284.2
+     "pass_2pt": 1.0
     }
    }
   },
@@ -2798,11 +3066,45 @@
      "rec_2pt": 1.0
     },
     "blend": {
-     "rec_yd": 805.0,
-     "rec_2pt": 1.0,
      "rec": 54.0,
+     "rec_td": 5.0,
      "rush_yd": 5.0,
-     "rec_td": 5.0
+     "rec_yd": 805.0,
+     "rec_2pt": 1.0
+    }
+   }
+  },
+  {
+   "id": "9487",
+   "name": "Parker Washington",
+   "pos": "WR",
+   "team": "JAX",
+   "pp": 121.0,
+   "sleeper": 212.4,
+   "blend": 166.7,
+   "pp_borrowed": [
+    "rush_yd"
+   ],
+   "stats": {
+    "pp": {
+     "rec_yd": 824.5,
+     "rec": 4.5,
+     "rec_td": 4.7,
+     "rush_yd": 58.0
+    },
+    "sleeper": {
+     "rush_yd": 58.0,
+     "rec": 72.0,
+     "rec_yd": 906.0,
+     "rec_td": 7.0,
+     "rec_2pt": 1.0
+    },
+    "blend": {
+     "rec": 38.2,
+     "rec_td": 5.8,
+     "rush_yd": 58.0,
+     "rec_yd": 865.2,
+     "rec_2pt": 1.0
     }
    }
   },
@@ -2834,12 +3136,12 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
-     "rec": 17.0,
-     "rec_yd": 118.8,
      "rush_td": 6.3,
+     "rec": 17.0,
+     "rec_td": 1.0,
      "rush_yd": 943.2,
-     "rec_td": 1.0
+     "fum_lost": 1.0,
+     "rec_yd": 118.8
     }
    }
   },
@@ -2870,9 +3172,9 @@
     },
     "blend": {
      "rec": 64.0,
-     "rec_yd": 691.2,
+     "rec_td": 5.1,
      "rush_yd": 21.0,
-     "rec_td": 5.1
+     "rec_yd": 691.2
     }
    }
   },
@@ -2902,49 +3204,9 @@
     },
     "blend": {
      "rec": 33.5,
-     "rec_yd": 897.4,
+     "rec_td": 6.6,
      "rush_yd": 14.0,
-     "rec_td": 6.6
-    }
-   }
-  },
-  {
-   "id": "8183",
-   "name": "Brock Purdy",
-   "pos": "QB",
-   "team": "SF",
-   "pp": 24.0,
-   "sleeper": 303.2,
-   "blend": 163.6,
-   "pp_borrowed": [
-    "pass_int",
-    "rush_td"
-   ],
-   "stats": {
-    "pp": {
-     "pass_yd": 238.5,
-     "rush_yd": 14.5,
-     "pass_td": 2,
-     "pass_int": 13.0,
-     "rush_td": 3.0
-    },
-    "sleeper": {
-     "pass_yd": 3900.0,
-     "pass_td": 30.0,
-     "pass_int": 13.0,
-     "rush_yd": 242.0,
-     "rush_td": 3.0,
-     "fum_lost": 3.0,
-     "pass_2pt": 2.0
-    },
-    "blend": {
-     "pass_int": 13.0,
-     "fum_lost": 3.0,
-     "pass_2pt": 2.0,
-     "rush_td": 3.0,
-     "pass_td": 16.0,
-     "pass_yd": 2069.2,
-     "rush_yd": 128.2
+     "rec_yd": 897.4
     }
    }
   },
@@ -2975,9 +3237,9 @@
     },
     "blend": {
      "rec": 71.0,
-     "rec_yd": 686.2,
+     "rec_td": 3.8,
      "rush_yd": 10.0,
-     "rec_td": 3.8
+     "rec_yd": 686.2
     }
    }
   },
@@ -3007,9 +3269,42 @@
     },
     "blend": {
      "rec": 35.2,
-     "rec_yd": 888.6,
+     "rec_td": 6.5,
      "rush_yd": 6.0,
-     "rec_td": 6.5
+     "rec_yd": 888.6
+    }
+   }
+  },
+  {
+   "id": "9756",
+   "name": "Jordan Addison",
+   "pos": "WR",
+   "team": "MIN",
+   "pp": 154.3,
+   "sleeper": 171.7,
+   "blend": 163.0,
+   "pp_borrowed": [
+    "rush_yd",
+    "rec"
+   ],
+   "stats": {
+    "pp": {
+     "rec_yd": 647.52,
+     "rec_td": 4.56,
+     "rush_yd": 22.0,
+     "rec": 60.0
+    },
+    "sleeper": {
+     "rush_yd": 22.0,
+     "rec": 60.0,
+     "rec_yd": 795.0,
+     "rec_td": 5.0
+    },
+    "blend": {
+     "rec": 60.0,
+     "rec_td": 4.8,
+     "rush_yd": 22.0,
+     "rec_yd": 721.3
     }
    }
   },
@@ -3046,12 +3341,12 @@
     },
     "blend": {
      "pass_int": 8.0,
-     "fum_lost": 3.0,
-     "pass_2pt": 1.0,
      "rush_td": 1.0,
+     "rush_yd": 94.0,
      "pass_td": 13.0,
+     "fum_lost": 3.0,
      "pass_yd": 2582.7,
-     "rush_yd": 94.0
+     "pass_2pt": 1.0
     }
    }
   },
@@ -3085,52 +3380,50 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
-     "rec": 55.0,
      "rush_td": 1.0,
-     "rec_yd": 672.2,
+     "rec": 55.0,
+     "rec_td": 4.1,
      "rush_yd": 90.0,
-     "rec_td": 4.1
+     "fum_lost": 1.0,
+     "rec_yd": 672.2
     }
    }
   },
   {
-   "id": "6797",
-   "name": "Justin Herbert",
-   "pos": "QB",
-   "team": "LAC",
-   "pp": 25.3,
-   "sleeper": 295.5,
-   "blend": 160.4,
+   "id": "12490",
+   "name": "Bhayshul Tuten",
+   "pos": "RB",
+   "team": "JAX",
+   "pp": 145.7,
+   "sleeper": 174.8,
+   "blend": 160.2,
    "pp_borrowed": [
-    "pass_int",
-    "rush_td"
+    "rec",
+    "rec_td"
    ],
    "stats": {
     "pp": {
-     "pass_yd": 224.5,
-     "rush_yd": 23.5,
-     "pass_td": 1.5,
-     "pass_int": 10.0,
-     "rush_td": 3.0
+     "rush_yd": 739.64,
+     "rec_yd": 8.5,
+     "rush_td": 5.48,
+     "rec": 32.0,
+     "rec_td": 1.0
     },
     "sleeper": {
-     "pass_yd": 3842.0,
-     "pass_td": 26.0,
-     "pass_int": 10.0,
-     "rush_yd": 338.0,
-     "rush_td": 3.0,
-     "fum_lost": 3.0,
-     "pass_2pt": 1.0
+     "rush_yd": 794.0,
+     "rush_td": 6.0,
+     "rec": 32.0,
+     "rec_yd": 234.0,
+     "rec_td": 1.0,
+     "fum_lost": 1.0
     },
     "blend": {
-     "pass_int": 10.0,
-     "fum_lost": 3.0,
-     "pass_2pt": 1.0,
-     "rush_td": 3.0,
-     "pass_td": 13.8,
-     "pass_yd": 2033.2,
-     "rush_yd": 180.8
+     "rush_td": 5.7,
+     "rec": 32.0,
+     "rec_td": 1.0,
+     "rush_yd": 766.8,
+     "fum_lost": 1.0,
+     "rec_yd": 121.2
     }
    }
   },
@@ -3163,12 +3456,12 @@
      "fum_lost": 2.0
     },
     "blend": {
-     "fum_lost": 2.0,
-     "rec": 29.5,
-     "rec_yd": 221.8,
      "rush_td": 6.0,
+     "rec": 29.5,
+     "rec_td": 2.0,
      "rush_yd": 613.2,
-     "rec_td": 2.0
+     "fum_lost": 2.0,
+     "rec_yd": 221.8
     }
    }
   },
@@ -3200,11 +3493,42 @@
      "fum_lost": 1.0
     },
     "blend": {
+     "rec": 70.0,
+     "rec_td": 6.0,
+     "rush_yd": 83.0,
+     "fum_lost": 1.0,
+     "rec_yd": 444.2
+    }
+   }
+  },
+  {
+   "id": "8110",
+   "name": "Jake Ferguson",
+   "pos": "TE",
+   "team": "DAL",
+   "pp": 151.6,
+   "sleeper": 159.8,
+   "blend": 155.7,
+   "pp_borrowed": [
+    "rec"
+   ],
+   "stats": {
+    "pp": {
+     "rec_yd": 523.09,
+     "rec_td": 4.89,
+     "rec": 70.0
+    },
+    "sleeper": {
+     "rec": 70.0,
+     "rec_yd": 618.0,
+     "rec_td": 5.0,
+     "fum_lost": 1.0
+    },
+    "blend": {
      "fum_lost": 1.0,
      "rec": 70.0,
-     "rec_yd": 444.2,
-     "rush_yd": 83.0,
-     "rec_td": 6.0
+     "rec_td": 4.9,
+     "rec_yd": 570.5
     }
    }
   },
@@ -3232,8 +3556,37 @@
     },
     "blend": {
      "rec": 66.0,
-     "rec_yd": 646.5,
-     "rec_td": 4.2
+     "rec_td": 4.2,
+     "rec_yd": 646.5
+    }
+   }
+  },
+  {
+   "id": "8121",
+   "name": "Romeo Doubs",
+   "pos": "WR",
+   "team": "NE",
+   "pp": 148.2,
+   "sleeper": 161.2,
+   "blend": 154.7,
+   "pp_borrowed": [
+    "rec"
+   ],
+   "stats": {
+    "pp": {
+     "rec_yd": 625.5,
+     "rec_td": 4.78,
+     "rec": 57.0
+    },
+    "sleeper": {
+     "rec": 57.0,
+     "rec_yd": 742.0,
+     "rec_td": 5.0
+    },
+    "blend": {
+     "rec": 57.0,
+     "rec_td": 4.9,
+     "rec_yd": 683.8
     }
    }
   },
@@ -3267,50 +3620,11 @@
     },
     "blend": {
      "pass_int": 7.0,
-     "fum_lost": 3.0,
      "rush_td": 1.0,
+     "rush_yd": 59.8,
      "pass_td": 13.2,
-     "pass_yd": 2475.2,
-     "rush_yd": 59.8
-    }
-   }
-  },
-  {
-   "id": "13287",
-   "name": "Jeremiyah Love",
-   "pos": "RB",
-   "team": "ARI",
-   "pp": 94.4,
-   "sleeper": 211.8,
-   "blend": 153.1,
-   "pp_borrowed": [
-    "rush_td",
-    "rec",
-    "rec_td"
-   ],
-   "stats": {
-    "pp": {
-     "rush_yd": 37.5,
-     "rec_yd": 16.5,
-     "rush_td": 5.0,
-     "rec": 47.0,
-     "rec_td": 2.0
-    },
-    "sleeper": {
-     "rush_yd": 897.0,
-     "rush_td": 5.0,
-     "rec": 47.0,
-     "rec_yd": 351.0,
-     "rec_td": 2.0,
-     "fum_lost": 1.0
-    },
-    "blend": {
-     "fum_lost": 1.0,
-     "rec": 47.0,
-     "rec_yd": 183.8,
-     "rush_td": 5.0,
-     "rush_yd": 467.2,
-     "rec_td": 2.0
+     "fum_lost": 3.0,
+     "pass_yd": 2475.2
     }
    }
   },
@@ -3340,9 +3654,9 @@
     },
     "blend": {
      "rec": 28.5,
-     "rec_yd": 884.2,
+     "rec_td": 5.8,
      "rush_yd": 7.0,
-     "rec_td": 5.8
+     "rec_yd": 884.2
     }
    }
   },
@@ -3375,12 +3689,12 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
-     "rec": 38.0,
-     "rec_yd": 142.8,
      "rush_td": 4.3,
+     "rec": 38.0,
+     "rec_td": 1.0,
      "rush_yd": 689.2,
-     "rec_td": 1.0
+     "fum_lost": 1.0,
+     "rec_yd": 142.8
     }
    }
   },
@@ -3406,8 +3720,8 @@
     },
     "blend": {
      "rec": 32.5,
-     "rec_yd": 851.9,
-     "rec_td": 5.6
+     "rec_td": 5.6,
+     "rec_yd": 851.9
     }
    }
   },
@@ -3439,10 +3753,10 @@
     },
     "blend": {
      "pass_int": 3.0,
-     "fum_lost": 2.0,
+     "rush_yd": 6.0,
      "pass_td": 14.6,
-     "pass_yd": 2390.6,
-     "rush_yd": 6.0
+     "fum_lost": 2.0,
+     "pass_yd": 2390.6
     }
    }
   },
@@ -3472,9 +3786,9 @@
     },
     "blend": {
      "rec": 32.2,
-     "rec_yd": 805.7,
+     "rec_td": 5.8,
      "rush_yd": 17.0,
-     "rec_td": 5.8
+     "rec_yd": 805.7
     }
    }
   },
@@ -3502,8 +3816,8 @@
     },
     "blend": {
      "rec": 63.0,
-     "rec_yd": 590.2,
-     "rec_td": 4.3
+     "rec_td": 4.3,
+     "rec_yd": 590.2
     }
    }
   },
@@ -3535,12 +3849,48 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
-     "rec": 10.2,
-     "rec_yd": 73.2,
      "rush_td": 6.8,
+     "rec": 10.2,
+     "rec_td": 1.0,
      "rush_yd": 829.7,
+     "fum_lost": 1.0,
+     "rec_yd": 73.2
+    }
+   }
+  },
+  {
+   "id": "6806",
+   "name": "J.K. Dobbins",
+   "pos": "RB",
+   "team": "DEN",
+   "pp": 131.8,
+   "sleeper": 160.2,
+   "blend": 146.0,
+   "pp_borrowed": [
+    "rec",
+    "rec_td"
+   ],
+   "stats": {
+    "pp": {
+     "rush_yd": 675.5,
+     "rec_yd": 3.5,
+     "rush_td": 5.32,
+     "rec": 26.0,
      "rec_td": 1.0
+    },
+    "sleeper": {
+     "rush_yd": 732.0,
+     "rush_td": 6.0,
+     "rec": 26.0,
+     "rec_yd": 190.0,
+     "rec_td": 1.0
+    },
+    "blend": {
+     "rush_td": 5.7,
+     "rec": 26.0,
+     "rec_td": 1.0,
+     "rush_yd": 703.8,
+     "rec_yd": 96.8
     }
    }
   },
@@ -3574,12 +3924,12 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
-     "rec": 20.0,
-     "rec_yd": 140.0,
      "rush_td": 5.4,
+     "rec": 20.0,
+     "rec_td": 1.0,
      "rush_yd": 730.5,
-     "rec_td": 1.0
+     "fum_lost": 1.0,
+     "rec_yd": 140.0
     }
    }
   },
@@ -3605,8 +3955,8 @@
     },
     "blend": {
      "rec": 31.2,
-     "rec_yd": 755.6,
-     "rec_td": 6.2
+     "rec_td": 6.2,
+     "rec_yd": 755.6
     }
    }
   },
@@ -3634,8 +3984,8 @@
     },
     "blend": {
      "rec": 58.0,
-     "rec_yd": 577.8,
-     "rec_td": 4.7
+     "rec_td": 4.7,
+     "rec_yd": 577.8
     }
    }
   },
@@ -3665,9 +4015,9 @@
     },
     "blend": {
      "rec": 39.0,
-     "rec_yd": 707.2,
+     "rec_td": 5.0,
      "rush_yd": 25.0,
-     "rec_td": 5.0
+     "rec_yd": 707.2
     }
    }
   },
@@ -3697,46 +4047,9 @@
     },
     "blend": {
      "rec": 37.0,
-     "rec_yd": 772.2,
+     "rec_td": 4.3,
      "rush_yd": 13.0,
-     "rec_td": 4.3
-    }
-   }
-  },
-  {
-   "id": "12529",
-   "name": "TreVeyon Henderson",
-   "pos": "RB",
-   "team": "NE",
-   "pp": 110.4,
-   "sleeper": 171.0,
-   "blend": 140.7,
-   "pp_borrowed": [
-    "rec_td"
-   ],
-   "stats": {
-    "pp": {
-     "rush_yd": 697.01,
-     "rec_yd": 7.5,
-     "rec": 1.5,
-     "rush_td": 5.4,
-     "rec_td": 1.0
-    },
-    "sleeper": {
-     "rush_yd": 760.0,
-     "rush_td": 5.0,
-     "rec": 35.0,
-     "rec_yd": 260.0,
-     "rec_td": 1.0,
-     "fum_lost": 1.0
-    },
-    "blend": {
-     "fum_lost": 1.0,
-     "rec": 18.2,
-     "rec_yd": 133.8,
-     "rush_td": 5.2,
-     "rush_yd": 728.5,
-     "rec_td": 1.0
+     "rec_yd": 772.2
     }
    }
   },
@@ -3768,12 +4081,12 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
-     "rec": 16.0,
-     "rec_yd": 115.8,
      "rush_td": 6.0,
+     "rec": 16.0,
+     "rec_td": 1.0,
      "rush_yd": 718.2,
-     "rec_td": 1.0
+     "fum_lost": 1.0,
+     "rec_yd": 115.8
     }
    }
   },
@@ -3799,8 +4112,8 @@
     },
     "blend": {
      "rec": 35.5,
-     "rec_yd": 737.2,
-     "rec_td": 5.2
+     "rec_td": 5.2,
+     "rec_yd": 737.2
     }
    }
   },
@@ -3829,39 +4142,8 @@
     },
     "blend": {
      "rec": 61.0,
-     "rec_yd": 545.8,
-     "rec_td": 4.0
-    }
-   }
-  },
-  {
-   "id": "5850",
-   "name": "Josh Jacobs",
-   "pos": "RB",
-   "team": "GB",
-   "pp": null,
-   "sleeper": 139.4,
-   "blend": 139.4,
-   "pp_borrowed": [],
-   "stats": {
-    "pp": {},
-    "sleeper": {
-     "rush_yd": 637.0,
-     "rush_td": 5.0,
-     "rec": 23.0,
-     "rec_yd": 167.0,
-     "rec_td": 1.0,
-     "fum_lost": 1.0,
-     "rush_2pt": 1.0
-    },
-    "blend": {
-     "rec_yd": 167.0,
-     "rec_td": 1.0,
-     "fum_lost": 1.0,
-     "rush_2pt": 1.0,
-     "rec": 23.0,
-     "rush_yd": 637.0,
-     "rush_td": 5.0
+     "rec_td": 4.0,
+     "rec_yd": 545.8
     }
    }
   },
@@ -3894,12 +4176,12 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
-     "rec": 23.0,
-     "rec_yd": 87.8,
      "rush_td": 5.4,
+     "rec": 23.0,
+     "rec_td": 1.0,
      "rush_yd": 700.8,
-     "rec_td": 1.0
+     "fum_lost": 1.0,
+     "rec_yd": 87.8
     }
    }
   },
@@ -3925,8 +4207,8 @@
     },
     "blend": {
      "rec": 33.0,
-     "rec_yd": 708.4,
-     "rec_td": 5.9
+     "rec_td": 5.9,
+     "rec_yd": 708.4
     }
    }
   },
@@ -3958,12 +4240,41 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
-     "rec": 14.8,
-     "rec_yd": 98.2,
      "rush_td": 5.1,
+     "rec": 14.8,
+     "rec_td": 1.0,
      "rush_yd": 784.8,
-     "rec_td": 1.0
+     "fum_lost": 1.0,
+     "rec_yd": 98.2
+    }
+   }
+  },
+  {
+   "id": "7002",
+   "name": "Juwan Johnson",
+   "pos": "TE",
+   "team": "NO",
+   "pp": 135.9,
+   "sleeper": 140.9,
+   "blend": 138.4,
+   "pp_borrowed": [
+    "rec"
+   ],
+   "stats": {
+    "pp": {
+     "rec_yd": 578.65,
+     "rec_td": 3.67,
+     "rec": 56.0
+    },
+    "sleeper": {
+     "rec": 56.0,
+     "rec_yd": 609.0,
+     "rec_td": 4.0
+    },
+    "blend": {
+     "rec": 56.0,
+     "rec_td": 3.8,
+     "rec_yd": 593.8
     }
    }
   },
@@ -3996,47 +4307,12 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
-     "rec": 34.0,
-     "rec_yd": 126.2,
      "rush_td": 3.9,
+     "rec": 34.0,
+     "rec_td": 1.0,
      "rush_yd": 629.8,
-     "rec_td": 1.0
-    }
-   }
-  },
-  {
-   "id": "6801",
-   "name": "Tee Higgins",
-   "pos": "WR",
-   "team": "CIN",
-   "pp": 52.1,
-   "sleeper": 224.4,
-   "blend": 138.2,
-   "pp_borrowed": [
-    "rush_yd",
-    "rec_td"
-   ],
-   "stats": {
-    "pp": {
-     "rec_yd": 55.5,
-     "rec": 4,
-     "rush_yd": 6.0,
-     "rec_td": 7.0
-    },
-    "sleeper": {
-     "rush_yd": 6.0,
-     "rec": 75.0,
-     "rec_yd": 1048.0,
-     "rec_td": 7.0,
-     "rec_2pt": 1.0
-    },
-    "blend": {
-     "rec": 39.5,
-     "rec_yd": 551.8,
-     "rec_2pt": 1.0,
-     "rush_yd": 6.0,
-     "rec_td": 7.0
+     "fum_lost": 1.0,
+     "rec_yd": 126.2
     }
    }
   },
@@ -4066,9 +4342,9 @@
     },
     "blend": {
      "rec": 36.0,
-     "rec_yd": 709.9,
+     "rec_td": 4.9,
      "rush_yd": 6.0,
-     "rec_td": 4.9
+     "rec_yd": 709.9
     }
    }
   },
@@ -4101,12 +4377,12 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
-     "rec": 22.0,
-     "rec_yd": 82.2,
      "rush_td": 4.8,
+     "rec": 22.0,
+     "rec_td": 1.0,
      "rush_yd": 729.1,
-     "rec_td": 1.0
+     "fum_lost": 1.0,
+     "rec_yd": 82.2
     }
    }
   },
@@ -4138,12 +4414,12 @@
      "fum_lost": 2.0
     },
     "blend": {
-     "fum_lost": 2.0,
-     "rec": 19.5,
-     "rec_yd": 142.8,
      "rush_td": 5.1,
+     "rec": 19.5,
+     "rec_td": 1.0,
      "rush_yd": 686.2,
-     "rec_td": 1.0
+     "fum_lost": 2.0,
+     "rec_yd": 142.8
     }
    }
   },
@@ -4173,9 +4449,9 @@
     },
     "blend": {
      "rec": 36.2,
-     "rec_yd": 748.8,
+     "rec_td": 4.2,
      "rush_yd": 7.0,
-     "rec_td": 4.2
+     "rec_yd": 748.8
     }
    }
   },
@@ -4205,46 +4481,9 @@
     },
     "blend": {
      "rec": 31.0,
-     "rec_yd": 711.2,
+     "rec_td": 4.8,
      "rush_yd": 51.0,
-     "rec_td": 4.8
-    }
-   }
-  },
-  {
-   "id": "8151",
-   "name": "Kenneth Walker III",
-   "pos": "RB",
-   "team": "KC",
-   "pp": 28.1,
-   "sleeper": 244.0,
-   "blend": 136.1,
-   "pp_borrowed": [
-    "rec_td"
-   ],
-   "stats": {
-    "pp": {
-     "rush_yd": 80.5,
-     "rec_yd": 20.5,
-     "rec": 3,
-     "rush_td": 0.5,
-     "rec_td": 2.0
-    },
-    "sleeper": {
-     "rush_yd": 1158.0,
-     "rush_td": 9.0,
-     "rec": 37.0,
-     "rec_yd": 272.0,
-     "rec_td": 2.0,
-     "fum_lost": 1.0
-    },
-    "blend": {
-     "fum_lost": 1.0,
-     "rec": 20.0,
-     "rec_yd": 146.2,
-     "rush_td": 4.8,
-     "rush_yd": 619.2,
-     "rec_td": 2.0
+     "rec_yd": 711.2
     }
    }
   },
@@ -4276,44 +4515,9 @@
     },
     "blend": {
      "rec": 71.0,
-     "rec_yd": 389.2,
+     "rec_td": 4.0,
      "rush_yd": 16.0,
-     "rec_td": 4.0
-    }
-   }
-  },
-  {
-   "id": "9487",
-   "name": "Parker Washington",
-   "pos": "WR",
-   "team": "JAX",
-   "pp": 58.2,
-   "sleeper": 212.4,
-   "blend": 135.3,
-   "pp_borrowed": [
-    "rush_yd",
-    "rec_td"
-   ],
-   "stats": {
-    "pp": {
-     "rec_yd": 59.5,
-     "rec": 4.5,
-     "rush_yd": 58.0,
-     "rec_td": 7.0
-    },
-    "sleeper": {
-     "rush_yd": 58.0,
-     "rec": 72.0,
-     "rec_yd": 906.0,
-     "rec_td": 7.0,
-     "rec_2pt": 1.0
-    },
-    "blend": {
-     "rec": 38.2,
-     "rec_yd": 482.8,
-     "rec_2pt": 1.0,
-     "rush_yd": 58.0,
-     "rec_td": 7.0
+     "rec_yd": 389.2
     }
    }
   },
@@ -4339,42 +4543,8 @@
     },
     "blend": {
      "rec": 37.0,
-     "rec_yd": 694.8,
-     "rec_td": 4.8
-    }
-   }
-  },
-  {
-   "id": "9756",
-   "name": "Jordan Addison",
-   "pos": "WR",
-   "team": "MIN",
-   "pp": 96.2,
-   "sleeper": 171.7,
-   "blend": 133.9,
-   "pp_borrowed": [
-    "rush_yd",
-    "rec",
-    "rec_td"
-   ],
-   "stats": {
-    "pp": {
-     "rec_yd": 39.5,
-     "rush_yd": 22.0,
-     "rec": 60.0,
-     "rec_td": 5.0
-    },
-    "sleeper": {
-     "rush_yd": 22.0,
-     "rec": 60.0,
-     "rec_yd": 795.0,
-     "rec_td": 5.0
-    },
-    "blend": {
-     "rec": 60.0,
-     "rec_yd": 417.2,
-     "rush_yd": 22.0,
-     "rec_td": 5.0
+     "rec_td": 4.8,
+     "rec_yd": 694.8
     }
    }
   },
@@ -4404,9 +4574,9 @@
     },
     "blend": {
      "rec": 31.0,
-     "rec_yd": 696.0,
+     "rec_td": 5.3,
      "rush_yd": 11.0,
-     "rec_td": 5.3
+     "rec_yd": 696.0
     }
    }
   },
@@ -4436,9 +4606,9 @@
     },
     "blend": {
      "rec": 34.2,
-     "rec_yd": 718.2,
+     "rec_td": 4.4,
      "rush_yd": 6.0,
-     "rec_td": 4.4
+     "rec_yd": 718.2
     }
    }
   },
@@ -4469,11 +4639,11 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
-     "rec": 15.0,
-     "rec_yd": 106.0,
      "rush_td": 5.9,
-     "rush_yd": 728.2
+     "rec": 15.0,
+     "rush_yd": 728.2,
+     "fum_lost": 1.0,
+     "rec_yd": 106.0
     }
    }
   },
@@ -4502,40 +4672,8 @@
     },
     "blend": {
      "rec": 46.0,
-     "rec_yd": 614.5,
-     "rec_td": 4.0
-    }
-   }
-  },
-  {
-   "id": "8110",
-   "name": "Jake Ferguson",
-   "pos": "TE",
-   "team": "DAL",
-   "pp": 102.7,
-   "sleeper": 159.8,
-   "blend": 131.2,
-   "pp_borrowed": [
-    "rec",
-    "rec_td"
-   ],
-   "stats": {
-    "pp": {
-     "rec_yd": 26.5,
-     "rec": 70.0,
-     "rec_td": 5.0
-    },
-    "sleeper": {
-     "rec": 70.0,
-     "rec_yd": 618.0,
-     "rec_td": 5.0,
-     "fum_lost": 1.0
-    },
-    "blend": {
-     "fum_lost": 1.0,
-     "rec": 70.0,
-     "rec_yd": 322.2,
-     "rec_td": 5.0
+     "rec_td": 4.0,
+     "rec_yd": 614.5
     }
    }
   },
@@ -4557,10 +4695,10 @@
      "rec_td": 4.0
     },
     "blend": {
-     "rec": 46.0,
-     "rec_yd": 587.0,
      "rush_yd": 19.0,
-     "rec_td": 4.0
+     "rec": 46.0,
+     "rec_td": 4.0,
+     "rec_yd": 587.0
     }
    }
   },
@@ -4591,9 +4729,9 @@
     },
     "blend": {
      "rec": 39.0,
-     "rec_yd": 542.2,
+     "rec_td": 6.0,
      "rush_yd": 7.0,
-     "rec_td": 6.0
+     "rec_yd": 542.2
     }
    }
   },
@@ -4625,9 +4763,9 @@
     },
     "blend": {
      "rec": 59.0,
-     "rec_yd": 400.8,
+     "rec_td": 5.0,
      "rush_yd": 6.0,
-     "rec_td": 5.0
+     "rec_yd": 400.8
     }
    }
   },
@@ -4658,9 +4796,9 @@
     },
     "blend": {
      "rec": 41.0,
-     "rec_yd": 642.3,
+     "rec_td": 3.8,
      "rush_yd": 6.0,
-     "rec_td": 3.8
+     "rec_yd": 642.3
     }
    }
   },
@@ -4691,9 +4829,9 @@
     },
     "blend": {
      "rec": 46.0,
-     "rec_yd": 583.7,
+     "rec_td": 3.3,
      "rush_yd": 37.0,
-     "rec_td": 3.3
+     "rec_yd": 583.7
     }
    }
   },
@@ -4726,12 +4864,12 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
-     "rec": 19.0,
-     "rec_yd": 68.8,
      "rush_td": 6.0,
+     "rec": 19.0,
+     "rec_td": 1.0,
      "rush_yd": 610.5,
-     "rec_td": 1.0
+     "fum_lost": 1.0,
+     "rec_yd": 68.8
     }
    }
   },
@@ -4763,76 +4901,12 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
-     "rec": 29.5,
      "rush_td": 1.0,
-     "rec_yd": 623.3,
+     "rec": 29.5,
+     "rec_td": 4.3,
      "rush_yd": 47.2,
-     "rec_td": 4.3
-    }
-   }
-  },
-  {
-   "id": "12490",
-   "name": "Bhayshul Tuten",
-   "pos": "RB",
-   "team": "JAX",
-   "pp": 79.7,
-   "sleeper": 174.8,
-   "blend": 127.2,
-   "pp_borrowed": [
-    "rush_td",
-    "rec",
-    "rec_td"
-   ],
-   "stats": {
-    "pp": {
-     "rush_yd": 48.5,
-     "rec_yd": 8.5,
-     "rush_td": 6.0,
-     "rec": 32.0,
-     "rec_td": 1.0
-    },
-    "sleeper": {
-     "rush_yd": 794.0,
-     "rush_td": 6.0,
-     "rec": 32.0,
-     "rec_yd": 234.0,
-     "rec_td": 1.0,
-     "fum_lost": 1.0
-    },
-    "blend": {
      "fum_lost": 1.0,
-     "rec": 32.0,
-     "rec_yd": 121.2,
-     "rush_td": 6.0,
-     "rush_yd": 421.2,
-     "rec_td": 1.0
-    }
-   }
-  },
-  {
-   "id": "13276",
-   "name": "Omar Cooper Jr.",
-   "pos": "WR",
-   "team": "NYJ",
-   "pp": null,
-   "sleeper": 127.1,
-   "blend": 127.1,
-   "pp_borrowed": [],
-   "stats": {
-    "pp": {},
-    "sleeper": {
-     "rush_yd": 14.0,
-     "rec": 45.0,
-     "rec_yd": 567.0,
-     "rec_td": 4.0
-    },
-    "blend": {
-     "rec": 45.0,
-     "rec_yd": 567.0,
-     "rush_yd": 14.0,
-     "rec_td": 4.0
+     "rec_yd": 623.3
     }
    }
   },
@@ -4862,9 +4936,9 @@
     },
     "blend": {
      "rec": 32.2,
-     "rec_yd": 676.8,
+     "rec_td": 4.3,
      "rush_yd": 6.0,
-     "rec_td": 4.3
+     "rec_yd": 676.8
     }
    }
   },
@@ -4894,39 +4968,9 @@
     },
     "blend": {
      "rec": 32.0,
-     "rec_yd": 576.8,
+     "rec_td": 5.9,
      "rush_yd": 12.0,
-     "rec_td": 5.9
-    }
-   }
-  },
-  {
-   "id": "8121",
-   "name": "Romeo Doubs",
-   "pos": "WR",
-   "team": "NE",
-   "pp": 91.0,
-   "sleeper": 161.2,
-   "blend": 126.1,
-   "pp_borrowed": [
-    "rec",
-    "rec_td"
-   ],
-   "stats": {
-    "pp": {
-     "rec_yd": 39.5,
-     "rec": 57.0,
-     "rec_td": 5.0
-    },
-    "sleeper": {
-     "rec": 57.0,
-     "rec_yd": 742.0,
-     "rec_td": 5.0
-    },
-    "blend": {
-     "rec": 57.0,
-     "rec_yd": 390.8,
-     "rec_td": 5.0
+     "rec_yd": 576.8
     }
    }
   },
@@ -4956,9 +5000,9 @@
     },
     "blend": {
      "rec": 31.2,
-     "rec_yd": 676.6,
+     "rec_td": 4.3,
      "rush_yd": 10.0,
-     "rec_td": 4.3
+     "rec_yd": 676.6
     }
    }
   },
@@ -4984,8 +5028,8 @@
     },
     "blend": {
      "rec": 33.2,
-     "rec_yd": 638.8,
-     "rec_td": 4.4
+     "rec_td": 4.4,
+     "rec_yd": 638.8
     }
    }
   },
@@ -5013,11 +5057,11 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
      "rec": 30.5,
-     "rec_yd": 655.2,
+     "rec_td": 3.8,
      "rush_yd": 31.8,
-     "rec_td": 3.8
+     "fum_lost": 1.0,
+     "rec_yd": 655.2
     }
    }
   },
@@ -5050,49 +5094,45 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
-     "rec": 47.0,
-     "rec_yd": 183.8,
      "rush_td": 3.4,
+     "rec": 47.0,
+     "rec_td": 2.0,
      "rush_yd": 222.2,
-     "rec_td": 2.0
+     "fum_lost": 1.0,
+     "rec_yd": 183.8
     }
    }
   },
   {
-   "id": "6806",
-   "name": "J.K. Dobbins",
-   "pos": "RB",
-   "team": "DEN",
-   "pp": 74.1,
-   "sleeper": 160.2,
-   "blend": 117.1,
+   "id": "13276",
+   "name": "Omar Cooper Jr.",
+   "pos": "WR",
+   "team": "NYJ",
+   "pp": 108.5,
+   "sleeper": 127.1,
+   "blend": 117.8,
    "pp_borrowed": [
-    "rush_td",
-    "rec",
-    "rec_td"
+    "rush_yd",
+    "rec"
    ],
    "stats": {
     "pp": {
-     "rush_yd": 57.5,
-     "rec_yd": 3.5,
-     "rush_td": 6.0,
-     "rec": 26.0,
-     "rec_td": 1.0
+     "rec_yd": 421.46,
+     "rec_td": 3.33,
+     "rush_yd": 14.0,
+     "rec": 45.0
     },
     "sleeper": {
-     "rush_yd": 732.0,
-     "rush_td": 6.0,
-     "rec": 26.0,
-     "rec_yd": 190.0,
-     "rec_td": 1.0
+     "rush_yd": 14.0,
+     "rec": 45.0,
+     "rec_yd": 567.0,
+     "rec_td": 4.0
     },
     "blend": {
-     "rec": 26.0,
-     "rec_yd": 96.8,
-     "rush_td": 6.0,
-     "rush_yd": 394.8,
-     "rec_td": 1.0
+     "rec": 45.0,
+     "rec_td": 3.7,
+     "rush_yd": 14.0,
+     "rec_yd": 494.2
     }
    }
   },
@@ -5118,8 +5158,8 @@
     },
     "blend": {
      "rec": 34.5,
-     "rec_yd": 577.2,
-     "rec_td": 3.8
+     "rec_td": 3.8,
+     "rec_yd": 577.2
     }
    }
   },
@@ -5145,8 +5185,8 @@
     },
     "blend": {
      "rec": 34.8,
-     "rec_yd": 574.1,
-     "rec_td": 3.8
+     "rec_td": 3.8,
+     "rec_yd": 574.1
     }
    }
   },
@@ -5172,38 +5212,8 @@
     },
     "blend": {
      "rec": 28.2,
-     "rec_yd": 579.8,
-     "rec_td": 4.4
-    }
-   }
-  },
-  {
-   "id": "7002",
-   "name": "Juwan Johnson",
-   "pos": "TE",
-   "team": "NO",
-   "pp": 83.8,
-   "sleeper": 140.9,
-   "blend": 112.3,
-   "pp_borrowed": [
-    "rec",
-    "rec_td"
-   ],
-   "stats": {
-    "pp": {
-     "rec_yd": 38.5,
-     "rec": 56.0,
-     "rec_td": 4.0
-    },
-    "sleeper": {
-     "rec": 56.0,
-     "rec_yd": 609.0,
-     "rec_td": 4.0
-    },
-    "blend": {
-     "rec": 56.0,
-     "rec_yd": 323.8,
-     "rec_td": 4.0
+     "rec_td": 4.4,
+     "rec_yd": 579.8
     }
    }
   },
@@ -5232,8 +5242,46 @@
     },
     "blend": {
      "rec": 56.0,
-     "rec_yd": 319.8,
-     "rec_td": 4.0
+     "rec_td": 4.0,
+     "rec_yd": 319.8
+    }
+   }
+  },
+  {
+   "id": "12489",
+   "name": "RJ Harvey",
+   "pos": "RB",
+   "team": "DEN",
+   "pp": 79.8,
+   "sleeper": 144.1,
+   "blend": 111.9,
+   "pp_borrowed": [
+    "rec",
+    "rec_td"
+   ],
+   "stats": {
+    "pp": {
+     "rush_yd": 27.5,
+     "rec_yd": 19.5,
+     "rush_td": 4.35,
+     "rec": 37.0,
+     "rec_td": 2.0
+    },
+    "sleeper": {
+     "rush_yd": 515.0,
+     "rush_td": 3.0,
+     "rec": 37.0,
+     "rec_yd": 276.0,
+     "rec_td": 2.0,
+     "fum_lost": 1.0
+    },
+    "blend": {
+     "rush_td": 3.7,
+     "rec": 37.0,
+     "rec_td": 2.0,
+     "rush_yd": 271.2,
+     "fum_lost": 1.0,
+     "rec_yd": 147.8
     }
    }
   },
@@ -5257,12 +5305,12 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "rec_yd": 155.0,
-     "rec_td": 1.0,
+     "rush_td": 3.0,
      "fum_lost": 1.0,
      "rec": 21.0,
+     "rec_td": 1.0,
      "rush_yd": 528.0,
-     "rush_td": 3.0
+     "rec_yd": 155.0
     }
    }
   },
@@ -5294,12 +5342,12 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
-     "rec": 18.2,
-     "rec_yd": 131.8,
      "rush_td": 3.8,
+     "rec": 18.2,
+     "rec_td": 1.0,
      "rush_yd": 520.4,
-     "rec_td": 1.0
+     "fum_lost": 1.0,
+     "rec_yd": 131.8
     }
    }
   },
@@ -5329,11 +5377,11 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
      "rec": 23.5,
-     "rec_yd": 613.2,
+     "rec_td": 3.7,
      "rush_yd": 46.0,
-     "rec_td": 3.7
+     "fum_lost": 1.0,
+     "rec_yd": 613.2
     }
    }
   },
@@ -5362,47 +5410,8 @@
     },
     "blend": {
      "rec": 47.0,
-     "rec_yd": 449.8,
-     "rec_td": 3.0
-    }
-   }
-  },
-  {
-   "id": "12489",
-   "name": "RJ Harvey",
-   "pos": "RB",
-   "team": "DEN",
-   "pp": 71.7,
-   "sleeper": 144.1,
-   "blend": 107.9,
-   "pp_borrowed": [
-    "rush_td",
-    "rec",
-    "rec_td"
-   ],
-   "stats": {
-    "pp": {
-     "rush_yd": 27.5,
-     "rec_yd": 19.5,
-     "rush_td": 3.0,
-     "rec": 37.0,
-     "rec_td": 2.0
-    },
-    "sleeper": {
-     "rush_yd": 515.0,
-     "rush_td": 3.0,
-     "rec": 37.0,
-     "rec_yd": 276.0,
-     "rec_td": 2.0,
-     "fum_lost": 1.0
-    },
-    "blend": {
-     "fum_lost": 1.0,
-     "rec": 37.0,
-     "rec_yd": 147.8,
-     "rush_td": 3.0,
-     "rush_yd": 271.2,
-     "rec_td": 2.0
+     "rec_td": 3.0,
+     "rec_yd": 449.8
     }
    }
   },
@@ -5436,50 +5445,50 @@
      "fum_lost": 2.0
     },
     "blend": {
-     "fum_lost": 2.0,
-     "rec": 24.0,
-     "rec_yd": 92.2,
      "rush_td": 5.0,
+     "rec": 24.0,
+     "rec_td": 1.0,
      "rush_yd": 402.8,
-     "rec_td": 1.0
+     "fum_lost": 2.0,
+     "rec_yd": 92.2
     }
    }
   },
   {
-   "id": "4017",
-   "name": "Deshaun Watson",
-   "pos": "QB",
-   "team": "CLE",
-   "pp": 111.8,
-   "sleeper": 102.1,
-   "blend": 106.9,
+   "id": "12529",
+   "name": "TreVeyon Henderson",
+   "pos": "RB",
+   "team": "NE",
+   "pp": 41.9,
+   "sleeper": 171.0,
+   "blend": 106.5,
    "pp_borrowed": [
-    "pass_int",
-    "rush_td"
+    "rush_td",
+    "rec_td"
    ],
    "stats": {
     "pp": {
-     "pass_yd": 1476.61,
-     "rush_yd": 22.5,
-     "pass_td": 11.11,
-     "pass_int": 6.0,
-     "rush_td": 2.0
+     "rush_yd": 36.5,
+     "rec_yd": 7.5,
+     "rec": 1.5,
+     "rush_td": 5.0,
+     "rec_td": 1.0
     },
     "sleeper": {
-     "pass_yd": 1374.0,
-     "pass_td": 8.0,
-     "pass_int": 6.0,
-     "rush_yd": 131.0,
-     "rush_td": 2.0,
-     "fum_lost": 2.0
+     "rush_yd": 760.0,
+     "rush_td": 5.0,
+     "rec": 35.0,
+     "rec_yd": 260.0,
+     "rec_td": 1.0,
+     "fum_lost": 1.0
     },
     "blend": {
-     "pass_int": 6.0,
-     "fum_lost": 2.0,
-     "rush_td": 2.0,
-     "pass_td": 9.6,
-     "pass_yd": 1425.3,
-     "rush_yd": 76.8
+     "rush_td": 5.0,
+     "rec": 18.2,
+     "rec_td": 1.0,
+     "rush_yd": 398.2,
+     "fum_lost": 1.0,
+     "rec_yd": 133.8
     }
    }
   },
@@ -5501,8 +5510,8 @@
     },
     "blend": {
      "rec": 39.0,
-     "rec_yd": 487.0,
-     "rec_td": 3.0
+     "rec_td": 3.0,
+     "rec_yd": 487.0
     }
    }
   },
@@ -5524,10 +5533,42 @@
      "rec_td": 4.0
     },
     "blend": {
-     "rec": 35.0,
-     "rec_yd": 453.0,
      "rush_yd": 6.0,
-     "rec_td": 4.0
+     "rec": 35.0,
+     "rec_td": 4.0,
+     "rec_yd": 453.0
+    }
+   }
+  },
+  {
+   "id": "13346",
+   "name": "Denzel Boston",
+   "pos": "WR",
+   "team": "CLE",
+   "pp": 74.9,
+   "sleeper": 134.7,
+   "blend": 104.8,
+   "pp_borrowed": [
+    "rush_yd"
+   ],
+   "stats": {
+    "pp": {
+     "rec_yd": 490.54,
+     "rec": 2.5,
+     "rec_td": 3.67,
+     "rush_yd": 13.0
+    },
+    "sleeper": {
+     "rush_yd": 13.0,
+     "rec": 53.0,
+     "rec_yd": 624.0,
+     "rec_td": 3.0
+    },
+    "blend": {
+     "rec": 27.8,
+     "rec_td": 3.3,
+     "rush_yd": 13.0,
+     "rec_yd": 557.3
     }
    }
   },
@@ -5560,12 +5601,12 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
-     "rec": 19.0,
-     "rec_yd": 73.8,
      "rush_td": 3.4,
+     "rec": 19.0,
+     "rec_td": 1.0,
      "rush_yd": 515.6,
-     "rec_td": 1.0
+     "fum_lost": 1.0,
+     "rec_yd": 73.8
     }
    }
   },
@@ -5598,12 +5639,41 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
-     "rec": 18.0,
-     "rec_yd": 132.2,
      "rush_td": 3.0,
+     "rec": 18.0,
+     "rec_td": 1.0,
      "rush_yd": 471.8,
-     "rec_td": 1.0
+     "fum_lost": 1.0,
+     "rec_yd": 132.2
+    }
+   }
+  },
+  {
+   "id": "9504",
+   "name": "Kayshon Boutte",
+   "pos": "WR",
+   "team": "HOU",
+   "pp": 77.0,
+   "sleeper": 125.2,
+   "blend": 101.1,
+   "pp_borrowed": [
+    "rec_td"
+   ],
+   "stats": {
+    "pp": {
+     "rec_yd": 499.5,
+     "rec": 3,
+     "rec_td": 4.0
+    },
+    "sleeper": {
+     "rec": 41.0,
+     "rec_yd": 602.0,
+     "rec_td": 4.0
+    },
+    "blend": {
+     "rec": 22.0,
+     "rec_td": 4.0,
+     "rec_yd": 550.8
     }
    }
   },
@@ -5632,8 +5702,8 @@
     },
     "blend": {
      "rec": 36.0,
-     "rec_yd": 462.7,
-     "rec_td": 3.0
+     "rec_td": 3.0,
+     "rec_yd": 462.7
     }
    }
   },
@@ -5659,8 +5729,8 @@
     },
     "blend": {
      "rec": 27.0,
-     "rec_yd": 479.8,
-     "rec_td": 3.8
+     "rec_td": 3.8,
+     "rec_yd": 479.8
     }
    }
   },
@@ -5682,10 +5752,10 @@
      "rec_td": 3.0
     },
     "blend": {
-     "rec": 36.0,
-     "rec_yd": 426.0,
      "rush_yd": 13.0,
-     "rec_td": 3.0
+     "rec": 36.0,
+     "rec_td": 3.0,
+     "rec_yd": 426.0
     }
    }
   },
@@ -5714,8 +5784,8 @@
     },
     "blend": {
      "rec": 47.0,
-     "rec_yd": 267.2,
-     "rec_td": 4.0
+     "rec_td": 4.0,
+     "rec_yd": 267.2
     }
    }
   },
@@ -5745,9 +5815,9 @@
     },
     "blend": {
      "rec": 22.8,
-     "rec_yd": 538.7,
+     "rec_td": 3.3,
      "rush_yd": 5.0,
-     "rec_td": 3.3
+     "rec_yd": 538.7
     }
    }
   },
@@ -5773,10 +5843,10 @@
     "blend": {
      "pass_int": 5.0,
      "pass_yd": 1433.0,
+     "rush_td": 2.0,
      "fum_lost": 2.0,
      "rush_yd": 88.0,
-     "pass_td": 7.0,
-     "rush_td": 2.0
+     "pass_td": 7.0
     }
    }
   },
@@ -5798,10 +5868,10 @@
      "rec_td": 3.0
     },
     "blend": {
-     "rec": 35.0,
-     "rec_yd": 415.0,
      "rush_yd": 21.0,
-     "rec_td": 3.0
+     "rec": 35.0,
+     "rec_td": 3.0,
+     "rec_yd": 415.0
     }
    }
   },
@@ -5833,9 +5903,9 @@
     },
     "blend": {
      "rec": 47.0,
-     "rec_yd": 289.8,
+     "rec_td": 3.0,
      "rush_yd": 13.0,
-     "rec_td": 3.0
+     "rec_yd": 289.8
     }
    }
   },
@@ -5861,8 +5931,8 @@
     },
     "blend": {
      "rec": 28.0,
-     "rec_yd": 469.2,
-     "rec_td": 3.3
+     "rec_td": 3.3,
+     "rec_yd": 469.2
     }
    }
   },
@@ -5893,9 +5963,9 @@
     },
     "blend": {
      "rec": 36.0,
-     "rec_yd": 405.6,
+     "rec_td": 2.8,
      "rush_yd": 10.0,
-     "rec_td": 2.8
+     "rec_yd": 405.6
     }
    }
   },
@@ -5917,8 +5987,8 @@
     },
     "blend": {
      "rec": 34.0,
-     "rec_yd": 425.0,
-     "rec_td": 3.0
+     "rec_td": 3.0,
+     "rec_yd": 425.0
     }
    }
   },
@@ -5940,10 +6010,10 @@
      "rec_td": 3.0
     },
     "blend": {
-     "rec": 33.0,
-     "rec_yd": 422.0,
      "rush_yd": 5.0,
-     "rec_td": 3.0
+     "rec": 33.0,
+     "rec_td": 3.0,
+     "rec_yd": 422.0
     }
    }
   },
@@ -5970,8 +6040,8 @@
      "pass_int": 6.0,
      "pass_yd": 1499.0,
      "fum_lost": 3.0,
-     "pass_2pt": 3.0,
      "rush_yd": 30.0,
+     "pass_2pt": 3.0,
      "pass_td": 9.0
     }
    }
@@ -5998,8 +6068,8 @@
     },
     "blend": {
      "rec": 30.0,
-     "rec_yd": 451.8,
-     "rec_td": 2.8
+     "rec_td": 2.8,
+     "rec_yd": 451.8
     }
    }
   },
@@ -6021,46 +6091,10 @@
      "rec_td": 3.0
     },
     "blend": {
-     "rec": 31.0,
-     "rec_yd": 421.0,
      "rush_yd": 9.0,
-     "rec_td": 3.0
-    }
-   }
-  },
-  {
-   "id": "96",
-   "name": "Aaron Rodgers",
-   "pos": "QB",
-   "team": null,
-   "pp": 5.3,
-   "sleeper": 177.0,
-   "blend": 91.2,
-   "pp_borrowed": [
-    "pass_int"
-   ],
-   "stats": {
-    "pp": {
-     "pass_yd": 206.5,
-     "pass_td": 1,
-     "rush_yd": 0.5,
-     "pass_int": 7.0
-    },
-    "sleeper": {
-     "pass_yd": 2700.0,
-     "pass_td": 18.0,
-     "pass_int": 7.0,
-     "rush_yd": 60.0,
-     "fum_lost": 2.0,
-     "pass_2pt": 1.0
-    },
-    "blend": {
-     "pass_int": 7.0,
-     "fum_lost": 2.0,
-     "pass_2pt": 1.0,
-     "pass_td": 9.5,
-     "pass_yd": 1453.2,
-     "rush_yd": 30.2
+     "rec": 31.0,
+     "rec_td": 3.0,
+     "rec_yd": 421.0
     }
    }
   },
@@ -6091,11 +6125,11 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
-     "rec": 7.8,
-     "rec_yd": 107.0,
      "rush_td": 6.0,
-     "rush_yd": 376.2
+     "rec": 7.8,
+     "rush_yd": 376.2,
+     "fum_lost": 1.0,
+     "rec_yd": 107.0
     }
    }
   },
@@ -6126,9 +6160,9 @@
     },
     "blend": {
      "rec": 27.0,
-     "rec_yd": 463.8,
+     "rec_td": 2.7,
      "rush_yd": 6.0,
-     "rec_td": 2.7
+     "rec_yd": 463.8
     }
    }
   },
@@ -6151,11 +6185,11 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "rec_yd": 384.0,
      "fum_lost": 1.0,
      "rec": 38.0,
+     "rec_td": 2.0,
      "rush_yd": 30.0,
-     "rec_td": 2.0
+     "rec_yd": 384.0
     }
    }
   },
@@ -6188,11 +6222,11 @@
      "rec_td": 4.0
     },
     "blend": {
-     "rec": 30.2,
-     "rec_yd": 276.2,
      "rush_td": 1.0,
+     "rec": 30.2,
+     "rec_td": 4.0,
      "rush_yd": 14.0,
-     "rec_td": 4.0
+     "rec_yd": 276.2
     }
    }
   },
@@ -6216,12 +6250,12 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "rec_yd": 176.0,
-     "rec_td": 1.0,
+     "rush_td": 2.0,
      "fum_lost": 1.0,
      "rec": 23.0,
+     "rec_td": 1.0,
      "rush_yd": 321.0,
-     "rush_td": 2.0
+     "rec_yd": 176.0
     }
    }
   },
@@ -6253,9 +6287,9 @@
     },
     "blend": {
      "rec": 42.0,
-     "rec_yd": 268.8,
+     "rec_td": 3.0,
      "rush_yd": 10.0,
-     "rec_td": 3.0
+     "rec_yd": 268.8
     }
    }
   },
@@ -6288,11 +6322,11 @@
      "rec_td": 3.0
     },
     "blend": {
-     "rec": 25.8,
-     "rec_yd": 252.8,
      "rush_td": 1.0,
+     "rec": 25.8,
+     "rec_td": 3.0,
      "rush_yd": 121.0,
-     "rec_td": 3.0
+     "rec_yd": 252.8
     }
    }
   },
@@ -6323,9 +6357,9 @@
     },
     "blend": {
      "rec": 16.0,
-     "rec_yd": 557.7,
+     "rec_td": 2.0,
      "rush_yd": 34.0,
-     "rec_td": 2.0
+     "rec_yd": 557.7
     }
    }
   },
@@ -6347,10 +6381,10 @@
      "rec_td": 3.0
     },
     "blend": {
-     "rec": 28.0,
-     "rec_yd": 402.0,
      "rush_yd": 9.0,
-     "rec_td": 3.0
+     "rec": 28.0,
+     "rec_td": 3.0,
+     "rec_yd": 402.0
     }
    }
   },
@@ -6379,8 +6413,8 @@
     },
     "blend": {
      "rec": 44.0,
-     "rec_yd": 239.2,
-     "rec_td": 3.0
+     "rec_td": 3.0,
+     "rec_yd": 239.2
     }
    }
   },
@@ -6402,10 +6436,10 @@
      "rec_td": 3.0
     },
     "blend": {
-     "rec": 29.0,
-     "rec_yd": 375.0,
      "rush_yd": 13.0,
-     "rec_td": 3.0
+     "rec": 29.0,
+     "rec_td": 3.0,
+     "rec_yd": 375.0
     }
    }
   },
@@ -6435,9 +6469,9 @@
     },
     "blend": {
      "rec": 21.2,
-     "rec_yd": 432.2,
+     "rec_td": 3.2,
      "rush_yd": 7.0,
-     "rec_td": 3.2
+     "rec_yd": 432.2
     }
    }
   },
@@ -6469,9 +6503,9 @@
     },
     "blend": {
      "rec": 38.0,
-     "rec_yd": 255.8,
+     "rec_td": 3.0,
      "rush_yd": 7.0,
-     "rec_td": 3.0
+     "rec_yd": 255.8
     }
    }
   },
@@ -6493,10 +6527,10 @@
      "rec_td": 3.0
     },
     "blend": {
-     "rec": 31.0,
-     "rec_yd": 319.0,
      "rush_yd": 5.0,
-     "rec_td": 3.0
+     "rec": 31.0,
+     "rec_td": 3.0,
+     "rec_yd": 319.0
     }
    }
   },
@@ -6518,8 +6552,8 @@
     },
     "blend": {
      "rec": 34.0,
-     "rec_yd": 348.0,
-     "rec_td": 2.0
+     "rec_td": 2.0,
+     "rec_yd": 348.0
     }
    }
   },
@@ -6548,41 +6582,8 @@
     },
     "blend": {
      "rec": 35.0,
-     "rec_yd": 216.8,
-     "rec_td": 4.0
-    }
-   }
-  },
-  {
-   "id": "13346",
-   "name": "Denzel Boston",
-   "pos": "WR",
-   "team": "CLE",
-   "pp": 24.9,
-   "sleeper": 134.7,
-   "blend": 79.8,
-   "pp_borrowed": [
-    "rush_yd",
-    "rec_td"
-   ],
-   "stats": {
-    "pp": {
-     "rec_yd": 30.5,
-     "rec": 2.5,
-     "rush_yd": 13.0,
-     "rec_td": 3.0
-    },
-    "sleeper": {
-     "rush_yd": 13.0,
-     "rec": 53.0,
-     "rec_yd": 624.0,
-     "rec_td": 3.0
-    },
-    "blend": {
-     "rec": 27.8,
-     "rec_yd": 327.2,
-     "rush_yd": 13.0,
-     "rec_td": 3.0
+     "rec_td": 4.0,
+     "rec_yd": 216.8
     }
    }
   },
@@ -6613,9 +6614,9 @@
     },
     "blend": {
      "rec": 23.0,
-     "rec_yd": 292.2,
+     "rec_td": 4.0,
      "rush_yd": 33.0,
-     "rec_td": 4.0
+     "rec_yd": 292.2
     }
    }
   },
@@ -6644,8 +6645,8 @@
     },
     "blend": {
      "rec": 31.0,
-     "rec_yd": 363.2,
-     "rec_td": 2.0
+     "rec_td": 2.0,
+     "rec_yd": 363.2
     }
    }
   },
@@ -6680,12 +6681,12 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
-     "rec": 10.0,
-     "rec_yd": 75.0,
      "rush_td": 4.3,
+     "rec": 10.0,
+     "rec_td": 1.0,
      "rush_yd": 304.0,
-     "rec_td": 1.0
+     "fum_lost": 1.0,
+     "rec_yd": 75.0
     }
    }
   },
@@ -6707,8 +6708,8 @@
     },
     "blend": {
      "rec": 30.0,
-     "rec_yd": 365.0,
-     "rec_td": 2.0
+     "rec_td": 2.0,
+     "rec_yd": 365.0
     }
    }
   },
@@ -6741,11 +6742,11 @@
      "rec_td": 1.0
     },
     "blend": {
-     "rec": 16.0,
-     "rec_yd": 117.0,
      "rush_td": 3.5,
+     "rec": 16.0,
+     "rec_td": 1.0,
      "rush_yd": 238.2,
-     "rec_td": 1.0
+     "rec_yd": 117.0
     }
    }
   },
@@ -6777,9 +6778,9 @@
     },
     "blend": {
      "rec": 35.0,
-     "rec_yd": 238.8,
+     "rec_td": 3.0,
      "rush_yd": 10.0,
-     "rec_td": 3.0
+     "rec_yd": 238.8
     }
    }
   },
@@ -6801,39 +6802,10 @@
      "rec_td": 2.0
     },
     "blend": {
-     "rec": 30.0,
-     "rec_yd": 350.0,
      "rush_yd": 9.0,
-     "rec_td": 2.0
-    }
-   }
-  },
-  {
-   "id": "9504",
-   "name": "Kayshon Boutte",
-   "pos": "WR",
-   "team": "HOU",
-   "pp": 30.6,
-   "sleeper": 125.2,
-   "blend": 77.9,
-   "pp_borrowed": [
-    "rec_td"
-   ],
-   "stats": {
-    "pp": {
-     "rec_yd": 35.5,
-     "rec": 3,
-     "rec_td": 4.0
-    },
-    "sleeper": {
-     "rec": 41.0,
-     "rec_yd": 602.0,
-     "rec_td": 4.0
-    },
-    "blend": {
-     "rec": 22.0,
-     "rec_yd": 318.8,
-     "rec_td": 4.0
+     "rec": 30.0,
+     "rec_td": 2.0,
+     "rec_yd": 350.0
     }
    }
   },
@@ -6868,12 +6840,12 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
-     "rec": 11.0,
-     "rec_yd": 78.0,
      "rush_td": 4.6,
+     "rec": 11.0,
+     "rec_td": 1.0,
      "rush_yd": 264.0,
-     "rec_td": 1.0
+     "fum_lost": 1.0,
+     "rec_yd": 78.0
     }
    }
   },
@@ -6895,8 +6867,8 @@
     },
     "blend": {
      "rec": 31.0,
-     "rec_yd": 340.0,
-     "rec_td": 2.0
+     "rec_td": 2.0,
+     "rec_yd": 340.0
     }
    }
   },
@@ -6918,8 +6890,8 @@
     },
     "blend": {
      "rec": 28.0,
-     "rec_yd": 304.0,
-     "rec_td": 3.0
+     "rec_td": 3.0,
+     "rec_yd": 304.0
     }
    }
   },
@@ -6941,8 +6913,47 @@
     },
     "blend": {
      "rec": 26.0,
-     "rec_yd": 383.0,
-     "rec_td": 2.0
+     "rec_td": 2.0,
+     "rec_yd": 383.0
+    }
+   }
+  },
+  {
+   "id": "4017",
+   "name": "Deshaun Watson",
+   "pos": "QB",
+   "team": "CLE",
+   "pp": 47.3,
+   "sleeper": 102.1,
+   "blend": 74.7,
+   "pp_borrowed": [
+    "pass_td",
+    "pass_int",
+    "rush_td"
+   ],
+   "stats": {
+    "pp": {
+     "pass_yd": 175.5,
+     "rush_yd": 22.5,
+     "pass_td": 8.0,
+     "pass_int": 6.0,
+     "rush_td": 2.0
+    },
+    "sleeper": {
+     "pass_yd": 1374.0,
+     "pass_td": 8.0,
+     "pass_int": 6.0,
+     "rush_yd": 131.0,
+     "rush_td": 2.0,
+     "fum_lost": 2.0
+    },
+    "blend": {
+     "pass_int": 6.0,
+     "rush_td": 2.0,
+     "rush_yd": 76.8,
+     "pass_td": 8.0,
+     "fum_lost": 2.0,
+     "pass_yd": 774.8
     }
    }
   },
@@ -6973,11 +6984,11 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
-     "rec": 10.0,
-     "rec_yd": 73.0,
      "rush_td": 3.3,
-     "rush_yd": 381.8
+     "rec": 10.0,
+     "rush_yd": 381.8,
+     "fum_lost": 1.0,
+     "rec_yd": 73.0
     }
    }
   },
@@ -6999,10 +7010,10 @@
      "rec_td": 2.0
     },
     "blend": {
-     "rec": 25.0,
-     "rec_yd": 361.0,
      "rush_yd": 3.0,
-     "rec_td": 2.0
+     "rec": 25.0,
+     "rec_td": 2.0,
+     "rec_yd": 361.0
     }
    }
   },
@@ -7024,8 +7035,8 @@
     },
     "blend": {
      "rec": 29.0,
-     "rec_yd": 312.0,
-     "rec_td": 2.0
+     "rec_td": 2.0,
+     "rec_yd": 312.0
     }
    }
   },
@@ -7056,9 +7067,9 @@
     },
     "blend": {
      "rec": 21.0,
-     "rec_yd": 262.8,
+     "rec_td": 4.0,
      "rush_yd": 6.0,
-     "rec_td": 4.0
+     "rec_yd": 262.8
     }
    }
   },
@@ -7082,12 +7093,12 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "rec_yd": 268.0,
-     "rec_td": 2.0,
+     "rush_td": 1.0,
      "fum_lost": 1.0,
      "rec": 21.0,
+     "rec_td": 2.0,
      "rush_yd": 77.0,
-     "rush_td": 1.0
+     "rec_yd": 268.0
     }
    }
   },
@@ -7121,12 +7132,12 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
-     "rec": 18.0,
-     "rec_yd": 71.8,
      "rush_td": 3.0,
+     "rec": 18.0,
+     "rec_td": 1.0,
      "rush_yd": 228.8,
-     "rec_td": 1.0
+     "fum_lost": 1.0,
+     "rec_yd": 71.8
     }
    }
   },
@@ -7148,8 +7159,8 @@
     },
     "blend": {
      "rec": 30.0,
-     "rec_yd": 288.0,
-     "rec_td": 2.0
+     "rec_td": 2.0,
+     "rec_yd": 288.0
     }
    }
   },
@@ -7172,11 +7183,11 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "rec_yd": 293.0,
      "fum_lost": 1.0,
      "rec": 27.0,
+     "rec_td": 2.0,
      "rush_yd": 36.0,
-     "rec_td": 2.0
+     "rec_yd": 293.0
     }
    }
   },
@@ -7205,8 +7216,8 @@
     },
     "blend": {
      "rec": 32.0,
-     "rec_yd": 193.8,
-     "rec_td": 3.0
+     "rec_td": 3.0,
+     "rec_yd": 193.8
     }
    }
   },
@@ -7239,12 +7250,12 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
-     "rec": 18.8,
-     "rec_yd": 132.2,
      "rush_td": 2.0,
+     "rec": 18.8,
+     "rec_td": 1.0,
      "rush_yd": 202.8,
-     "rec_td": 1.0
+     "fum_lost": 1.0,
+     "rec_yd": 132.2
     }
    }
   },
@@ -7273,8 +7284,8 @@
     },
     "blend": {
      "rec": 33.0,
-     "rec_yd": 178.8,
-     "rec_td": 3.0
+     "rec_td": 3.0,
+     "rec_yd": 178.8
     }
    }
   },
@@ -7296,8 +7307,8 @@
     },
     "blend": {
      "rec": 25.0,
-     "rec_yd": 305.0,
-     "rec_td": 2.0
+     "rec_td": 2.0,
+     "rec_yd": 305.0
     }
    }
   },
@@ -7319,10 +7330,10 @@
      "rec_yd": 68.0
     },
     "blend": {
-     "rec": 9.0,
-     "rec_yd": 68.0,
      "rush_yd": 313.0,
-     "rush_td": 3.0
+     "rec": 9.0,
+     "rush_td": 3.0,
+     "rec_yd": 68.0
     }
    }
   },
@@ -7350,8 +7361,8 @@
     },
     "blend": {
      "rec": 22.2,
-     "rec_yd": 236.8,
-     "rec_td": 3.0
+     "rec_td": 3.0,
+     "rec_yd": 236.8
     }
    }
   },
@@ -7375,12 +7386,12 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "rec_yd": 87.0,
-     "rec_td": 1.0,
+     "rush_td": 2.0,
      "fum_lost": 1.0,
      "rec": 12.0,
+     "rec_td": 1.0,
      "rush_yd": 270.0,
-     "rush_td": 2.0
+     "rec_yd": 87.0
     }
    }
   },
@@ -7402,10 +7413,10 @@
      "rec_td": 2.0
     },
     "blend": {
-     "rec": 22.0,
-     "rec_yd": 291.0,
      "rush_yd": 5.0,
-     "rec_td": 2.0
+     "rec": 22.0,
+     "rec_td": 2.0,
+     "rec_yd": 291.0
     }
    }
   },
@@ -7427,8 +7438,8 @@
     },
     "blend": {
      "rec": 22.0,
-     "rec_yd": 290.0,
-     "rec_td": 2.0
+     "rec_td": 2.0,
+     "rec_yd": 290.0
     }
    }
   },
@@ -7457,8 +7468,8 @@
     },
     "blend": {
      "rec": 29.0,
-     "rec_yd": 160.2,
-     "rec_td": 3.0
+     "rec_td": 3.0,
+     "rec_yd": 160.2
     }
    }
   },
@@ -7480,10 +7491,10 @@
      "rec_td": 2.0
     },
     "blend": {
-     "rec": 22.0,
-     "rec_yd": 269.0,
      "rush_yd": 19.0,
-     "rec_td": 2.0
+     "rec": 22.0,
+     "rec_td": 2.0,
+     "rec_yd": 269.0
     }
    }
   },
@@ -7505,8 +7516,8 @@
     },
     "blend": {
      "rec": 25.0,
-     "rec_yd": 246.0,
-     "rec_td": 2.0
+     "rec_td": 2.0,
+     "rec_yd": 246.0
     }
    }
   },
@@ -7528,10 +7539,10 @@
      "rec_td": 2.0
     },
     "blend": {
-     "rec": 22.0,
-     "rec_yd": 270.0,
      "rush_yd": 4.0,
-     "rec_td": 2.0
+     "rec": 22.0,
+     "rec_td": 2.0,
+     "rec_yd": 270.0
     }
    }
   },
@@ -7562,9 +7573,9 @@
     },
     "blend": {
      "rec": 19.0,
-     "rec_yd": 227.8,
+     "rec_td": 3.0,
      "rush_yd": 9.0,
-     "rec_td": 3.0
+     "rec_yd": 227.8
     }
    }
   },
@@ -7586,8 +7597,8 @@
     },
     "blend": {
      "rec": 21.0,
-     "rec_yd": 276.0,
-     "rec_td": 2.0
+     "rec_td": 2.0,
+     "rec_yd": 276.0
     }
    }
   },
@@ -7609,10 +7620,10 @@
      "rec_yd": 94.0
     },
     "blend": {
-     "rec": 13.0,
-     "rec_yd": 94.0,
      "rush_yd": 261.0,
-     "rush_td": 2.0
+     "rec": 13.0,
+     "rush_td": 2.0,
+     "rec_yd": 94.0
     }
    }
   },
@@ -7634,10 +7645,10 @@
      "rec_yd": 97.0
     },
     "blend": {
-     "rec": 14.0,
-     "rec_yd": 97.0,
      "rush_yd": 243.0,
-     "rush_td": 2.0
+     "rec": 14.0,
+     "rush_td": 2.0,
+     "rec_yd": 97.0
     }
    }
   },
@@ -7669,9 +7680,9 @@
     },
     "blend": {
      "rec": 30.0,
-     "rec_yd": 166.8,
+     "rec_td": 2.0,
      "rush_yd": 12.0,
-     "rec_td": 2.0
+     "rec_yd": 166.8
     }
    }
   },
@@ -7699,8 +7710,8 @@
     },
     "blend": {
      "rec": 18.5,
-     "rec_yd": 233.2,
-     "rec_td": 3.0
+     "rec_td": 3.0,
+     "rec_yd": 233.2
     }
    }
   },
@@ -7732,9 +7743,9 @@
     },
     "blend": {
      "rec": 28.0,
-     "rec_yd": 182.8,
+     "rec_td": 2.0,
      "rush_yd": 13.0,
-     "rec_td": 2.0
+     "rec_yd": 182.8
     }
    }
   },
@@ -7756,10 +7767,10 @@
      "rec_td": 2.0
     },
     "blend": {
-     "rec": 21.0,
-     "rec_yd": 244.0,
      "rush_yd": 22.0,
-     "rec_td": 2.0
+     "rec": 21.0,
+     "rec_td": 2.0,
+     "rec_yd": 244.0
     }
    }
   },
@@ -7787,8 +7798,8 @@
     },
     "blend": {
      "rec": 21.2,
-     "rec_yd": 200.8,
-     "rec_td": 3.0
+     "rec_td": 3.0,
+     "rec_yd": 200.8
     }
    }
   },
@@ -7821,12 +7832,12 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
-     "rec": 20.0,
-     "rec_yd": 78.8,
      "rush_td": 2.5,
+     "rec": 20.0,
+     "rec_td": 1.0,
      "rush_yd": 100.8,
-     "rec_td": 1.0
+     "fum_lost": 1.0,
+     "rec_yd": 78.8
     }
    }
   },
@@ -7848,8 +7859,8 @@
     },
     "blend": {
      "rec": 23.0,
-     "rec_yd": 230.0,
-     "rec_td": 2.0
+     "rec_td": 2.0,
+     "rec_yd": 230.0
     }
    }
   },
@@ -7871,8 +7882,8 @@
     },
     "blend": {
      "rec": 23.0,
-     "rec_yd": 228.0,
-     "rec_td": 2.0
+     "rec_td": 2.0,
+     "rec_yd": 228.0
     }
    }
   },
@@ -7901,8 +7912,8 @@
     },
     "blend": {
      "rec": 27.0,
-     "rec_yd": 184.8,
-     "rec_td": 2.0
+     "rec_td": 2.0,
+     "rec_yd": 184.8
     }
    }
   },
@@ -7926,12 +7937,12 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "rec_yd": 82.0,
-     "rec_td": 1.0,
+     "rush_td": 2.0,
      "fum_lost": 1.0,
      "rec": 11.0,
+     "rec_td": 1.0,
      "rush_yd": 220.0,
-     "rush_td": 2.0
+     "rec_yd": 82.0
     }
    }
   },
@@ -7953,8 +7964,8 @@
     },
     "blend": {
      "rec": 20.0,
-     "rec_yd": 252.0,
-     "rec_td": 2.0
+     "rec_td": 2.0,
+     "rec_yd": 252.0
     }
    }
   },
@@ -7984,11 +7995,11 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
-     "rec": 9.0,
-     "rec_yd": 34.8,
      "rush_td": 3.5,
-     "rush_yd": 247.2
+     "rec": 9.0,
+     "rush_yd": 247.2,
+     "fum_lost": 1.0,
+     "rec_yd": 34.8
     }
    }
   },
@@ -8010,10 +8021,10 @@
      "rec_yd": 67.0
     },
     "blend": {
-     "rec": 9.0,
-     "rec_yd": 67.0,
      "rush_yd": 289.0,
-     "rush_td": 2.0
+     "rec": 9.0,
+     "rush_td": 2.0,
+     "rec_yd": 67.0
     }
    }
   },
@@ -8044,9 +8055,9 @@
     },
     "blend": {
      "rec": 16.8,
-     "rec_yd": 208.8,
+     "rec_td": 3.0,
      "rush_yd": 10.0,
-     "rec_td": 3.0
+     "rec_yd": 208.8
     }
    }
   },
@@ -8068,10 +8079,10 @@
      "rec_yd": 86.0
     },
     "blend": {
-     "rec": 11.0,
-     "rec_yd": 86.0,
      "rush_yd": 249.0,
-     "rush_td": 2.0
+     "rec": 11.0,
+     "rush_td": 2.0,
+     "rec_yd": 86.0
     }
    }
   },
@@ -8100,10 +8111,10 @@
      "rec_yd": 77.0
     },
     "blend": {
-     "rec": 11.0,
-     "rec_yd": 39.8,
      "rush_td": 3.6,
-     "rush_yd": 199.8
+     "rec": 11.0,
+     "rush_yd": 199.8,
+     "rec_yd": 39.8
     }
    }
   },
@@ -8135,9 +8146,9 @@
     },
     "blend": {
      "rec": 26.0,
-     "rec_yd": 166.8,
+     "rec_td": 2.0,
      "rush_yd": 16.0,
-     "rec_td": 2.0
+     "rec_yd": 166.8
     }
    }
   },
@@ -8160,11 +8171,11 @@
      "rec_td": 1.0
     },
     "blend": {
-     "rec_yd": 127.0,
-     "rec_td": 1.0,
+     "rush_td": 1.0,
      "rec": 18.0,
+     "rec_td": 1.0,
      "rush_yd": 135.0,
-     "rush_td": 1.0
+     "rec_yd": 127.0
     }
    }
   },
@@ -8186,8 +8197,8 @@
     },
     "blend": {
      "rec": 22.0,
-     "rec_yd": 221.0,
-     "rec_td": 2.0
+     "rec_td": 2.0,
+     "rec_yd": 221.0
     }
    }
   },
@@ -8210,11 +8221,11 @@
      "rec_td": 1.0
     },
     "blend": {
-     "rec_yd": 131.0,
-     "rec_td": 1.0,
+     "rush_td": 1.0,
      "rec": 17.0,
+     "rec_td": 1.0,
      "rush_yd": 137.0,
-     "rush_td": 1.0
+     "rec_yd": 131.0
     }
    }
   },
@@ -8240,10 +8251,10 @@
     "blend": {
      "pass_int": 4.0,
      "pass_yd": 778.0,
+     "rush_td": 1.0,
      "fum_lost": 1.0,
      "rush_yd": 38.0,
-     "pass_td": 5.0,
-     "rush_td": 1.0
+     "pass_td": 5.0
     }
    }
   },
@@ -8275,9 +8286,9 @@
     },
     "blend": {
      "rec": 25.0,
-     "rec_yd": 159.8,
+     "rec_td": 2.0,
      "rush_yd": 3.0,
-     "rec_td": 2.0
+     "rec_yd": 159.8
     }
    }
   },
@@ -8299,8 +8310,8 @@
     },
     "blend": {
      "rec": 21.0,
-     "rec_yd": 203.0,
-     "rec_td": 2.0
+     "rec_td": 2.0,
+     "rec_yd": 203.0
     }
    }
   },
@@ -8333,11 +8344,11 @@
      "rec_td": 1.0
     },
     "blend": {
-     "rec": 24.0,
-     "rec_yd": 95.2,
      "rush_td": 1.0,
+     "rec": 24.0,
+     "rec_td": 1.0,
      "rush_yd": 77.2,
-     "rec_td": 1.0
+     "rec_yd": 95.2
     }
    }
   },
@@ -8368,10 +8379,10 @@
      "rec_yd": 91.0
     },
     "blend": {
-     "rec": 13.0,
-     "rec_yd": 91.0,
      "rush_td": 2.0,
-     "rush_yd": 191.8
+     "rec": 13.0,
+     "rush_yd": 191.8,
+     "rec_yd": 91.0
     }
    }
   },
@@ -8402,9 +8413,9 @@
     },
     "blend": {
      "rec": 17.2,
-     "rec_yd": 199.8,
+     "rec_td": 2.0,
      "rush_yd": 38.0,
-     "rec_td": 2.0
+     "rec_yd": 199.8
     }
    }
   },
@@ -8427,11 +8438,11 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "rec_yd": 57.0,
+     "rush_td": 2.0,
      "fum_lost": 1.0,
      "rec": 8.0,
      "rush_yd": 288.0,
-     "rush_td": 2.0
+     "rec_yd": 57.0
     }
    }
   },
@@ -8463,9 +8474,9 @@
     },
     "blend": {
      "rec": 24.0,
-     "rec_yd": 153.2,
+     "rec_td": 2.0,
      "rush_yd": 10.0,
-     "rec_td": 2.0
+     "rec_yd": 153.2
     }
    }
   },
@@ -8497,9 +8508,9 @@
     },
     "blend": {
      "rec": 24.0,
-     "rec_yd": 148.8,
+     "rec_td": 2.0,
      "rush_yd": 14.0,
-     "rec_td": 2.0
+     "rec_yd": 148.8
     }
    }
   },
@@ -8532,11 +8543,11 @@
      "rec_td": 1.0
     },
     "blend": {
-     "rec": 14.0,
-     "rec_yd": 55.2,
      "rush_td": 2.0,
+     "rec": 14.0,
+     "rec_td": 1.0,
      "rush_yd": 146.2,
-     "rec_td": 1.0
+     "rec_yd": 55.2
     }
    }
   },
@@ -8558,10 +8569,10 @@
      "rec_td": 2.0
     },
     "blend": {
-     "rec": 17.0,
-     "rec_yd": 218.0,
      "rush_yd": 11.0,
-     "rec_td": 2.0
+     "rec": 17.0,
+     "rec_td": 2.0,
+     "rec_yd": 218.0
     }
    }
   },
@@ -8595,11 +8606,11 @@
      "rec_td": 1.0
     },
     "blend": {
-     "rec": 17.0,
-     "rec_yd": 119.0,
      "rush_td": 1.0,
+     "rec": 17.0,
+     "rec_td": 1.0,
      "rush_yd": 90.8,
-     "rec_td": 1.0
+     "rec_yd": 119.0
     }
    }
   },
@@ -8621,10 +8632,10 @@
      "rec_td": 2.0
     },
     "blend": {
-     "rec": 16.0,
-     "rec_yd": 213.0,
      "rush_yd": 3.0,
-     "rec_td": 2.0
+     "rec": 16.0,
+     "rec_td": 2.0,
+     "rec_yd": 213.0
     }
    }
   },
@@ -8656,11 +8667,11 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
-     "rec": 8.0,
-     "rec_yd": 59.0,
      "rush_td": 3.0,
-     "rush_yd": 181.2
+     "rec": 8.0,
+     "rush_yd": 181.2,
+     "fum_lost": 1.0,
+     "rec_yd": 59.0
     }
    }
   },
@@ -8694,12 +8705,12 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
-     "rec": 12.0,
-     "rec_yd": 46.8,
      "rush_td": 2.0,
+     "rec": 12.0,
+     "rec_td": 1.0,
      "rush_yd": 151.8,
-     "rec_td": 1.0
+     "fum_lost": 1.0,
+     "rec_yd": 46.8
     }
    }
   },
@@ -8721,10 +8732,10 @@
      "rec_td": 1.0
     },
     "blend": {
-     "rec": 20.0,
-     "rec_yd": 220.0,
      "rush_yd": 8.0,
-     "rec_td": 1.0
+     "rec": 20.0,
+     "rec_td": 1.0,
+     "rec_yd": 220.0
     }
    }
   },
@@ -8747,11 +8758,11 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "rec_yd": 215.0,
      "fum_lost": 1.0,
      "rec": 21.0,
+     "rec_td": 1.0,
      "rush_yd": 16.0,
-     "rec_td": 1.0
+     "rec_yd": 215.0
     }
    }
   },
@@ -8780,8 +8791,8 @@
     },
     "blend": {
      "rec": 24.0,
-     "rec_yd": 121.2,
-     "rec_td": 2.0
+     "rec_td": 2.0,
+     "rec_yd": 121.2
     }
    }
   },
@@ -8810,8 +8821,8 @@
     },
     "blend": {
      "rec": 20.0,
-     "rec_yd": 160.2,
-     "rec_td": 2.0
+     "rec_td": 2.0,
+     "rec_yd": 160.2
     }
    }
   },
@@ -8840,8 +8851,8 @@
     },
     "blend": {
      "rec": 23.0,
-     "rec_yd": 127.2,
-     "rec_td": 2.0
+     "rec_td": 2.0,
+     "rec_yd": 127.2
     }
    }
   },
@@ -8869,8 +8880,8 @@
     },
     "blend": {
      "rec": 16.8,
-     "rec_yd": 183.8,
-     "rec_td": 2.0
+     "rec_td": 2.0,
+     "rec_yd": 183.8
     }
    }
   },
@@ -8898,8 +8909,8 @@
     },
     "blend": {
      "rec": 17.8,
-     "rec_yd": 175.2,
-     "rec_td": 2.0
+     "rec_td": 2.0,
+     "rec_yd": 175.2
     }
    }
   },
@@ -8921,10 +8932,10 @@
      "rec_td": 1.0
     },
     "blend": {
-     "rec": 19.0,
-     "rec_yd": 205.0,
      "rush_yd": 9.0,
-     "rec_td": 1.0
+     "rec": 19.0,
+     "rec_td": 1.0,
+     "rec_yd": 205.0
     }
    }
   },
@@ -8947,11 +8958,11 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "rec_yd": 59.0,
+     "rush_td": 2.0,
      "fum_lost": 1.0,
      "rec": 8.0,
      "rush_yd": 220.0,
-     "rush_td": 2.0
+     "rec_yd": 59.0
     }
    }
   },
@@ -8980,8 +8991,8 @@
     },
     "blend": {
      "rec": 20.0,
-     "rec_yd": 128.8,
-     "rec_td": 2.0
+     "rec_td": 2.0,
+     "rec_yd": 128.8
     }
    }
   },
@@ -9012,9 +9023,9 @@
     },
     "blend": {
      "rec": 14.2,
-     "rec_yd": 173.2,
+     "rec_td": 2.0,
      "rush_yd": 8.0,
-     "rec_td": 2.0
+     "rec_yd": 173.2
     }
    }
   },
@@ -9036,10 +9047,10 @@
      "rec_yd": 38.0
     },
     "blend": {
-     "rec": 6.0,
-     "rec_yd": 38.0,
      "rush_yd": 223.0,
-     "rush_td": 2.0
+     "rec": 6.0,
+     "rush_td": 2.0,
+     "rec_yd": 38.0
     }
    }
   },
@@ -9069,10 +9080,10 @@
      "rec_yd": 100.0
     },
     "blend": {
-     "rec": 14.0,
-     "rec_yd": 53.8,
      "rush_td": 2.0,
-     "rush_yd": 113.8
+     "rec": 14.0,
+     "rush_yd": 113.8,
+     "rec_yd": 53.8
     }
    }
   },
@@ -9094,8 +9105,8 @@
     },
     "blend": {
      "rec": 18.0,
-     "rec_yd": 179.0,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 179.0
     }
    }
   },
@@ -9117,8 +9128,8 @@
     },
     "blend": {
      "rec": 16.0,
-     "rec_yd": 197.0,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 197.0
     }
    }
   },
@@ -9140,10 +9151,10 @@
      "rec_2pt": 6.0
     },
     "blend": {
-     "rec_2pt": 6.0,
      "rec": 11.0,
-     "rec_yd": 114.0,
-     "rec_td": 1.0
+     "rec_2pt": 6.0,
+     "rec_td": 1.0,
+     "rec_yd": 114.0
     }
    }
   },
@@ -9165,8 +9176,8 @@
     },
     "blend": {
      "rec": 17.0,
-     "rec_yd": 164.0,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 164.0
     }
    }
   },
@@ -9188,10 +9199,10 @@
      "rec_td": 1.0
     },
     "blend": {
-     "rec": 15.0,
-     "rec_yd": 177.0,
      "rush_yd": 6.0,
-     "rec_td": 1.0
+     "rec": 15.0,
+     "rec_td": 1.0,
+     "rec_yd": 177.0
     }
    }
   },
@@ -9213,8 +9224,8 @@
     },
     "blend": {
      "rec": 14.0,
-     "rec_yd": 190.0,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 190.0
     }
    }
   },
@@ -9236,10 +9247,10 @@
      "rec_yd": 87.0
     },
     "blend": {
-     "rec": 12.0,
-     "rec_yd": 87.0,
      "rush_yd": 120.0,
-     "rush_td": 1.0
+     "rec": 12.0,
+     "rush_td": 1.0,
+     "rec_yd": 87.0
     }
    }
   },
@@ -9269,10 +9280,10 @@
      "rec_yd": 69.0
     },
     "blend": {
-     "rec": 10.0,
-     "rec_yd": 36.2,
      "rush_td": 2.0,
-     "rush_yd": 128.8
+     "rec": 10.0,
+     "rush_yd": 128.8,
+     "rec_yd": 36.2
     }
    }
   },
@@ -9294,10 +9305,10 @@
      "rec_td": 1.0
     },
     "blend": {
-     "rec": 14.0,
-     "rec_yd": 174.0,
      "rush_yd": 10.0,
-     "rec_td": 1.0
+     "rec": 14.0,
+     "rec_td": 1.0,
+     "rec_yd": 174.0
     }
    }
   },
@@ -9328,9 +9339,9 @@
     },
     "blend": {
      "rec": 11.5,
-     "rec_yd": 142.8,
+     "rec_td": 2.0,
      "rush_yd": 6.0,
-     "rec_td": 2.0
+     "rec_yd": 142.8
     }
    }
   },
@@ -9352,10 +9363,10 @@
      "rec_td": 1.0
     },
     "blend": {
-     "rec": 14.0,
-     "rec_yd": 163.0,
      "rush_yd": 14.0,
-     "rec_td": 1.0
+     "rec": 14.0,
+     "rec_td": 1.0,
+     "rec_yd": 163.0
     }
    }
   },
@@ -9377,8 +9388,8 @@
     },
     "blend": {
      "rec": 16.0,
-     "rec_yd": 147.0,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 147.0
     }
    }
   },
@@ -9400,10 +9411,10 @@
      "rec_yd": 49.0
     },
     "blend": {
-     "rec": 7.0,
-     "rec_yd": 49.0,
      "rush_yd": 184.0,
-     "rush_td": 1.0
+     "rec": 7.0,
+     "rush_td": 1.0,
+     "rec_yd": 49.0
     }
    }
   },
@@ -9425,10 +9436,10 @@
      "rec_yd": 58.0
     },
     "blend": {
-     "rec": 8.0,
-     "rec_yd": 58.0,
      "rush_yd": 164.0,
-     "rush_td": 1.0
+     "rec": 8.0,
+     "rush_td": 1.0,
+     "rec_yd": 58.0
     }
    }
   },
@@ -9471,10 +9482,10 @@
      "rec_td": 1.0
     },
     "blend": {
-     "rec": 13.0,
-     "rec_yd": 159.0,
      "rush_yd": 6.0,
-     "rec_td": 1.0
+     "rec": 13.0,
+     "rec_td": 1.0,
+     "rec_yd": 159.0
     }
    }
   },
@@ -9496,10 +9507,10 @@
      "rec_td": 1.0
     },
     "blend": {
-     "rec": 12.0,
-     "rec_yd": 152.0,
      "rush_yd": 16.0,
-     "rec_td": 1.0
+     "rec": 12.0,
+     "rec_td": 1.0,
+     "rec_yd": 152.0
     }
    }
   },
@@ -9525,10 +9536,10 @@
     "blend": {
      "pass_int": 2.0,
      "pass_yd": 363.0,
+     "rush_td": 1.0,
      "fum_lost": 1.0,
      "rush_yd": 102.0,
-     "pass_td": 2.0,
-     "rush_td": 1.0
+     "pass_td": 2.0
     }
    }
   },
@@ -9571,8 +9582,8 @@
     },
     "blend": {
      "rec": 13.0,
-     "rec_yd": 152.0,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 152.0
     }
    }
   },
@@ -9594,10 +9605,10 @@
      "rec_td": 1.0
     },
     "blend": {
-     "rec": 13.0,
-     "rec_yd": 143.0,
      "rush_yd": 6.0,
-     "rec_td": 1.0
+     "rec": 13.0,
+     "rec_td": 1.0,
+     "rec_yd": 143.0
     }
    }
   },
@@ -9619,10 +9630,10 @@
      "rec_yd": 73.0
     },
     "blend": {
-     "rec": 10.0,
-     "rec_yd": 73.0,
      "rush_yd": 105.0,
-     "rush_td": 1.0
+     "rec": 10.0,
+     "rush_td": 1.0,
+     "rec_yd": 73.0
     }
    }
   },
@@ -9644,8 +9655,8 @@
     },
     "blend": {
      "rec": 14.0,
-     "rec_yd": 138.0,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 138.0
     }
    }
   },
@@ -9667,8 +9678,8 @@
     },
     "blend": {
      "rec": 14.0,
-     "rec_yd": 135.0,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 135.0
     }
    }
   },
@@ -9690,10 +9701,10 @@
      "rec_yd": 59.0
     },
     "blend": {
-     "rec": 9.0,
-     "rec_yd": 59.0,
      "rush_yd": 124.0,
-     "rush_td": 1.0
+     "rec": 9.0,
+     "rush_td": 1.0,
+     "rec_yd": 59.0
     }
    }
   },
@@ -9715,10 +9726,10 @@
      "rec_td": 1.0
     },
     "blend": {
-     "rec": 14.0,
-     "rec_yd": 130.0,
      "rush_yd": 2.0,
-     "rec_td": 1.0
+     "rec": 14.0,
+     "rec_td": 1.0,
+     "rec_yd": 130.0
     }
    }
   },
@@ -9740,8 +9751,8 @@
     },
     "blend": {
      "rec": 14.0,
-     "rec_yd": 132.0,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 132.0
     }
    }
   },
@@ -9763,8 +9774,8 @@
     },
     "blend": {
      "rec": 14.0,
-     "rec_yd": 129.0,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 129.0
     }
    }
   },
@@ -9786,8 +9797,8 @@
     },
     "blend": {
      "rec": 14.0,
-     "rec_yd": 128.0,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 128.0
     }
    }
   },
@@ -9809,8 +9820,8 @@
     },
     "blend": {
      "rec": 12.0,
-     "rec_yd": 146.0,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 146.0
     }
    }
   },
@@ -9832,8 +9843,8 @@
     },
     "blend": {
      "rec": 12.0,
-     "rec_yd": 144.0,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 144.0
     }
    }
   },
@@ -9855,10 +9866,10 @@
      "rec_yd": 36.0
     },
     "blend": {
-     "rec": 5.0,
-     "rec_yd": 36.0,
      "rush_yd": 174.0,
-     "rush_td": 1.0
+     "rec": 5.0,
+     "rush_td": 1.0,
+     "rec_yd": 36.0
     }
    }
   },
@@ -9880,10 +9891,10 @@
      "rec_td": 1.0
     },
     "blend": {
-     "rec": 10.0,
-     "rec_yd": 118.0,
      "rush_yd": 42.0,
-     "rec_td": 1.0
+     "rec": 10.0,
+     "rec_td": 1.0,
+     "rec_yd": 118.0
     }
    }
   },
@@ -9906,11 +9917,11 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "rec_yd": 49.0,
+     "rush_td": 1.0,
      "fum_lost": 1.0,
      "rec": 7.0,
      "rush_yd": 160.0,
-     "rush_td": 1.0
+     "rec_yd": 49.0
     }
    }
   },
@@ -9932,8 +9943,8 @@
     },
     "blend": {
      "rec": 13.0,
-     "rec_yd": 129.0,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 129.0
     }
    }
   },
@@ -9955,8 +9966,8 @@
     },
     "blend": {
      "rec": 13.0,
-     "rec_yd": 128.0,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 128.0
     }
    }
   },
@@ -9985,8 +9996,8 @@
     },
     "blend": {
      "rec": 17.0,
-     "rec_yd": 87.2,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 87.2
     }
    }
   },
@@ -10008,8 +10019,8 @@
     },
     "blend": {
      "rec": 13.0,
-     "rec_yd": 126.0,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 126.0
     }
    }
   },
@@ -10031,8 +10042,8 @@
     },
     "blend": {
      "rec": 13.0,
-     "rec_yd": 126.0,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 126.0
     }
    }
   },
@@ -10054,8 +10065,8 @@
     },
     "blend": {
      "rec": 13.0,
-     "rec_yd": 126.0,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 126.0
     }
    }
   },
@@ -10077,8 +10088,8 @@
     },
     "blend": {
      "rec": 13.0,
-     "rec_yd": 124.0,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 124.0
     }
    }
   },
@@ -10100,10 +10111,10 @@
      "rec_td": 1.0
     },
     "blend": {
-     "rec": 10.0,
-     "rec_yd": 148.0,
      "rush_yd": 4.0,
-     "rec_td": 1.0
+     "rec": 10.0,
+     "rec_td": 1.0,
+     "rec_yd": 148.0
     }
    }
   },
@@ -10125,8 +10136,8 @@
     },
     "blend": {
      "rec": 11.0,
-     "rec_yd": 140.0,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 140.0
     }
    }
   },
@@ -10155,8 +10166,8 @@
     },
     "blend": {
      "rec": 15.0,
-     "rec_yd": 97.2,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 97.2
     }
    }
   },
@@ -10178,10 +10189,10 @@
      "rec_yd": 37.0
     },
     "blend": {
-     "rec": 5.0,
-     "rec_yd": 37.0,
      "rush_yd": 160.0,
-     "rush_td": 1.0
+     "rec": 5.0,
+     "rush_td": 1.0,
+     "rec_yd": 37.0
     }
    }
   },
@@ -10203,10 +10214,10 @@
      "rec_yd": 64.0
     },
     "blend": {
-     "rec": 10.0,
-     "rec_yd": 64.0,
      "rush_yd": 82.0,
-     "rush_td": 1.0
+     "rec": 10.0,
+     "rush_td": 1.0,
+     "rec_yd": 64.0
     }
    }
   },
@@ -10238,9 +10249,9 @@
     },
     "blend": {
      "rec": 16.0,
-     "rec_yd": 84.8,
+     "rec_td": 1.0,
      "rush_yd": 2.0,
-     "rec_td": 1.0
+     "rec_yd": 84.8
     }
    }
   },
@@ -10262,10 +10273,10 @@
      "rec_yd": 40.0
     },
     "blend": {
-     "rec": 6.0,
-     "rec_yd": 40.0,
      "rush_yd": 144.0,
-     "rush_td": 1.0
+     "rec": 6.0,
+     "rush_td": 1.0,
+     "rec_yd": 40.0
     }
    }
   },
@@ -10291,10 +10302,10 @@
     "blend": {
      "pass_int": 2.0,
      "pass_yd": 335.0,
+     "rush_td": 1.0,
      "fum_lost": 1.0,
      "rush_yd": 69.0,
-     "pass_td": 2.0,
-     "rush_td": 1.0
+     "pass_td": 2.0
     }
    }
   },
@@ -10316,10 +10327,10 @@
      "rec_td": 1.0
     },
     "blend": {
-     "rec": 10.0,
-     "rec_yd": 124.0,
      "rush_yd": 18.0,
-     "rec_td": 1.0
+     "rec": 10.0,
+     "rec_td": 1.0,
+     "rec_yd": 124.0
     }
    }
   },
@@ -10341,8 +10352,8 @@
     },
     "blend": {
      "rec": 11.0,
-     "rec_yd": 132.0,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 132.0
     }
    }
   },
@@ -10364,10 +10375,10 @@
      "rec_yd": 58.0
     },
     "blend": {
-     "rec": 8.0,
-     "rec_yd": 58.0,
      "rush_yd": 103.0,
-     "rush_td": 1.0
+     "rec": 8.0,
+     "rush_td": 1.0,
+     "rec_yd": 58.0
     }
    }
   },
@@ -10389,8 +10400,8 @@
     },
     "blend": {
      "rec": 11.0,
-     "rec_yd": 131.0,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 131.0
     }
    }
   },
@@ -10412,10 +10423,10 @@
      "rec_yd": 43.0
     },
     "blend": {
-     "rec": 6.0,
-     "rec_yd": 43.0,
      "rush_yd": 137.0,
-     "rush_td": 1.0
+     "rec": 6.0,
+     "rush_td": 1.0,
+     "rec_yd": 43.0
     }
    }
   },
@@ -10437,8 +10448,8 @@
     },
     "blend": {
      "rec": 10.0,
-     "rec_yd": 135.0,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 135.0
     }
    }
   },
@@ -10460,8 +10471,8 @@
     },
     "blend": {
      "rec": 12.0,
-     "rec_yd": 115.0,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 115.0
     }
    }
   },
@@ -10493,9 +10504,9 @@
     },
     "blend": {
      "rec": 15.0,
-     "rec_yd": 75.8,
+     "rec_td": 1.0,
      "rush_yd": 10.0,
-     "rec_td": 1.0
+     "rec_yd": 75.8
     }
    }
   },
@@ -10524,8 +10535,8 @@
     },
     "blend": {
      "rec": 15.0,
-     "rec_yd": 85.2,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 85.2
     }
    }
   },
@@ -10547,8 +10558,8 @@
     },
     "blend": {
      "rec": 11.0,
-     "rec_yd": 124.0,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 124.0
     }
    }
   },
@@ -10570,10 +10581,10 @@
      "rec_td": 1.0
     },
     "blend": {
-     "rec": 10.0,
-     "rec_yd": 126.0,
      "rush_yd": 6.0,
-     "rec_td": 1.0
+     "rec": 10.0,
+     "rec_td": 1.0,
+     "rec_yd": 126.0
     }
    }
   },
@@ -10595,8 +10606,8 @@
     },
     "blend": {
      "rec": 10.0,
-     "rec_yd": 128.0,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 128.0
     }
    }
   },
@@ -10619,9 +10630,9 @@
     },
     "blend": {
      "pass_int": 2.0,
+     "pass_yd": 448.0,
      "pass_td": 3.0,
-     "rush_yd": 8.0,
-     "pass_yd": 448.0
+     "rush_yd": 8.0
     }
    }
   },
@@ -10643,8 +10654,8 @@
     },
     "blend": {
      "rec": 11.0,
-     "rec_yd": 113.0,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 113.0
     }
    }
   },
@@ -10667,9 +10678,9 @@
     },
     "blend": {
      "pass_int": 2.0,
+     "pass_yd": 394.0,
      "pass_td": 3.0,
-     "rush_yd": 22.0,
-     "pass_yd": 394.0
+     "rush_yd": 22.0
     }
    }
   },
@@ -10691,8 +10702,8 @@
     },
     "blend": {
      "rec": 11.0,
-     "rec_yd": 108.0,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 108.0
     }
    }
   },
@@ -10714,8 +10725,8 @@
     },
     "blend": {
      "rec": 11.0,
-     "rec_yd": 103.0,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 103.0
     }
    }
   },
@@ -10764,10 +10775,10 @@
      "rec_yd": 33.0
     },
     "blend": {
-     "rec": 5.0,
-     "rec_yd": 33.0,
      "rush_yd": 127.0,
-     "rush_td": 1.0
+     "rec": 5.0,
+     "rush_td": 1.0,
+     "rec_yd": 33.0
     }
    }
   },
@@ -10789,8 +10800,8 @@
     },
     "blend": {
      "rec": 11.0,
-     "rec_yd": 100.0,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 100.0
     }
    }
   },
@@ -10812,10 +10823,10 @@
      "rec_td": 1.0
     },
     "blend": {
-     "rec": 8.0,
-     "rec_yd": 123.0,
      "rush_yd": 6.0,
-     "rec_td": 1.0
+     "rec": 8.0,
+     "rec_td": 1.0,
+     "rec_yd": 123.0
     }
    }
   },
@@ -10837,10 +10848,10 @@
      "rec_td": 1.0
     },
     "blend": {
-     "rec": 9.0,
-     "rec_yd": 113.0,
      "rush_yd": 6.0,
-     "rec_td": 1.0
+     "rec": 9.0,
+     "rec_td": 1.0,
+     "rec_yd": 113.0
     }
    }
   },
@@ -10896,8 +10907,8 @@
     },
     "blend": {
      "rec": 14.0,
-     "rec_yd": 67.2,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 67.2
     }
    }
   },
@@ -10919,10 +10930,10 @@
      "rec_yd": 46.0
     },
     "blend": {
-     "rec": 6.0,
-     "rec_yd": 46.0,
      "rush_yd": 97.0,
-     "rush_td": 1.0
+     "rec": 6.0,
+     "rush_td": 1.0,
+     "rec_yd": 46.0
     }
    }
   },
@@ -10944,10 +10955,10 @@
      "rec_yd": 36.0
     },
     "blend": {
-     "rec": 5.0,
-     "rec_yd": 36.0,
      "rush_yd": 117.0,
-     "rush_td": 1.0
+     "rec": 5.0,
+     "rush_td": 1.0,
+     "rec_yd": 36.0
     }
    }
   },
@@ -10969,8 +10980,8 @@
     },
     "blend": {
      "rec": 9.0,
-     "rec_yd": 111.0,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 111.0
     }
    }
   },
@@ -10999,8 +11010,8 @@
     },
     "blend": {
      "rec": 13.0,
-     "rec_yd": 70.8,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 70.8
     }
    }
   },
@@ -11022,10 +11033,10 @@
      "rec_td": 1.0
     },
     "blend": {
-     "rec": 8.0,
-     "rec_yd": 114.0,
      "rush_yd": 6.0,
-     "rec_td": 1.0
+     "rec": 8.0,
+     "rec_td": 1.0,
+     "rec_yd": 114.0
     }
    }
   },
@@ -11047,8 +11058,8 @@
     },
     "blend": {
      "rec": 9.0,
-     "rec_yd": 109.0,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 109.0
     }
    }
   },
@@ -11077,8 +11088,8 @@
     },
     "blend": {
      "rec": 13.0,
-     "rec_yd": 68.8,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 68.8
     }
    }
   },
@@ -11107,8 +11118,8 @@
     },
     "blend": {
      "rec": 13.0,
-     "rec_yd": 66.8,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 66.8
     }
    }
   },
@@ -11130,8 +11141,8 @@
     },
     "blend": {
      "rec": 8.0,
-     "rec_yd": 116.0,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 116.0
     }
    }
   },
@@ -11153,8 +11164,8 @@
     },
     "blend": {
      "rec": 10.0,
-     "rec_yd": 96.0,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 96.0
     }
    }
   },
@@ -11176,10 +11187,10 @@
      "rec_yd": 30.0
     },
     "blend": {
-     "rec": 4.0,
-     "rec_yd": 30.0,
      "rush_yd": 125.0,
-     "rush_td": 1.0
+     "rec": 4.0,
+     "rush_td": 1.0,
+     "rec_yd": 30.0
     }
    }
   },
@@ -11201,10 +11212,10 @@
      "rec_yd": 31.0
     },
     "blend": {
-     "rec": 4.0,
-     "rec_yd": 31.0,
      "rush_yd": 122.0,
-     "rush_td": 1.0
+     "rec": 4.0,
+     "rush_td": 1.0,
+     "rec_yd": 31.0
     }
    }
   },
@@ -11226,8 +11237,8 @@
     },
     "blend": {
      "rec": 10.0,
-     "rec_yd": 89.0,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 89.0
     }
    }
   },
@@ -11250,11 +11261,11 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "rec_yd": 30.0,
+     "rush_td": 1.0,
      "fum_lost": 1.0,
      "rec": 4.0,
      "rush_yd": 138.0,
-     "rush_td": 1.0
+     "rec_yd": 30.0
     }
    }
   },
@@ -11276,10 +11287,10 @@
      "rec_yd": 22.0
     },
     "blend": {
-     "rec": 3.0,
-     "rec_yd": 22.0,
      "rush_yd": 132.0,
-     "rush_td": 1.0
+     "rec": 3.0,
+     "rush_td": 1.0,
+     "rec_yd": 22.0
     }
    }
   },
@@ -11301,10 +11312,10 @@
      "rec_yd": 22.0
     },
     "blend": {
-     "rec": 3.0,
-     "rec_yd": 22.0,
      "rush_yd": 130.0,
-     "rush_td": 1.0
+     "rec": 3.0,
+     "rush_td": 1.0,
+     "rec_yd": 22.0
     }
    }
   },
@@ -11332,8 +11343,8 @@
     },
     "blend": {
      "rec": 8.2,
-     "rec_yd": 98.2,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 98.2
     }
    }
   },
@@ -11355,10 +11366,10 @@
      "rec_td": 1.0
     },
     "blend": {
-     "rec": 7.0,
-     "rec_yd": 95.0,
      "rush_yd": 16.0,
-     "rec_td": 1.0
+     "rec": 7.0,
+     "rec_td": 1.0,
+     "rec_yd": 95.0
     }
    }
   },
@@ -11387,8 +11398,8 @@
     },
     "blend": {
      "rec": 12.0,
-     "rec_yd": 60.8,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 60.8
     }
    }
   },
@@ -11411,9 +11422,9 @@
     },
     "blend": {
      "pass_int": 2.0,
+     "pass_yd": 400.0,
      "pass_td": 2.0,
-     "rush_yd": 20.0,
-     "pass_yd": 400.0
+     "rush_yd": 20.0
     }
    }
   },
@@ -11435,8 +11446,8 @@
     },
     "blend": {
      "rec": 8.0,
-     "rec_yd": 100.0,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 100.0
     }
    }
   },
@@ -11458,10 +11469,10 @@
      "rec_td": 1.0
     },
     "blend": {
-     "rec": 8.0,
-     "rec_yd": 87.0,
      "rush_yd": 6.0,
-     "rec_td": 1.0
+     "rec": 8.0,
+     "rec_td": 1.0,
+     "rec_yd": 87.0
     }
    }
   },
@@ -11483,10 +11494,10 @@
      "rec_td": 1.0
     },
     "blend": {
-     "rec": 8.0,
-     "rec_yd": 91.0,
      "rush_yd": 2.0,
-     "rec_td": 1.0
+     "rec": 8.0,
+     "rec_td": 1.0,
+     "rec_yd": 91.0
     }
    }
   },
@@ -11508,10 +11519,10 @@
      "rec_yd": 22.0
     },
     "blend": {
-     "rec": 3.0,
-     "rec_yd": 22.0,
      "rush_yd": 120.0,
-     "rush_td": 1.0
+     "rec": 3.0,
+     "rush_td": 1.0,
+     "rec_yd": 22.0
     }
    }
   },
@@ -11543,9 +11554,9 @@
     },
     "blend": {
      "rec": 9.0,
-     "rec_yd": 70.2,
+     "rec_td": 1.0,
      "rush_yd": 11.0,
-     "rec_td": 1.0
+     "rec_yd": 70.2
     }
    }
   },
@@ -11574,8 +11585,8 @@
     },
     "blend": {
      "rec": 11.0,
-     "rec_yd": 58.2,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 58.2
     }
    }
   },
@@ -11597,10 +11608,10 @@
      "rec_yd": 17.0
     },
     "blend": {
-     "rec": 3.0,
-     "rec_yd": 17.0,
      "rush_yd": 119.0,
-     "rush_td": 1.0
+     "rec": 3.0,
+     "rush_td": 1.0,
+     "rec_yd": 17.0
     }
    }
   },
@@ -11656,8 +11667,8 @@
     },
     "blend": {
      "rec": 9.0,
-     "rec_yd": 74.2,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 74.2
     }
    }
   },
@@ -11686,8 +11697,8 @@
     },
     "blend": {
      "rec": 11.0,
-     "rec_yd": 53.8,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 53.8
     }
    }
   },
@@ -11739,9 +11750,9 @@
     "blend": {
      "pass_int": 1.0,
      "pass_yd": 193.0,
+     "rush_td": 1.0,
      "rush_yd": 46.0,
-     "pass_td": 1.0,
-     "rush_td": 1.0
+     "pass_td": 1.0
     }
    }
   },
@@ -11772,11 +11783,11 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "fum_lost": 1.0,
      "rec": 6.8,
-     "rec_yd": 73.8,
+     "rec_td": 1.0,
      "rush_yd": 18.0,
-     "rec_td": 1.0
+     "fum_lost": 1.0,
+     "rec_yd": 73.8
     }
    }
   },
@@ -11804,8 +11815,8 @@
     },
     "blend": {
      "rec": 10.0,
-     "rec_yd": 62.8,
-     "rec_td": 0.8
+     "rec_td": 0.8,
+     "rec_yd": 62.8
     }
    }
   },
@@ -11827,10 +11838,10 @@
      "rec_yd": 22.0
     },
     "blend": {
-     "rec": 3.0,
-     "rec_yd": 22.0,
      "rush_yd": 92.0,
-     "rush_td": 1.0
+     "rec": 3.0,
+     "rush_td": 1.0,
+     "rec_yd": 22.0
     }
    }
   },
@@ -11858,8 +11869,8 @@
     },
     "blend": {
      "rec": 7.2,
-     "rec_yd": 70.8,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 70.8
     }
    }
   },
@@ -11890,9 +11901,9 @@
     },
     "blend": {
      "rec": 5.8,
-     "rec_yd": 76.2,
+     "rec_td": 1.0,
      "rush_yd": 6.0,
-     "rec_td": 1.0
+     "rec_yd": 76.2
     }
    }
   },
@@ -11913,9 +11924,9 @@
      "rec_yd": 80.0
     },
     "blend": {
+     "rush_yd": 9.0,
      "rec": 11.0,
-     "rec_yd": 80.0,
-     "rush_yd": 9.0
+     "rec_yd": 80.0
     }
    }
   },
@@ -11944,10 +11955,10 @@
      "rec_yd": 29.0
     },
     "blend": {
-     "rec": 2.8,
-     "rec_yd": 18.8,
      "rush_td": 1.0,
-     "rush_yd": 77.8
+     "rec": 2.8,
+     "rush_yd": 77.8,
+     "rec_yd": 18.8
     }
    }
   },
@@ -11975,8 +11986,8 @@
     },
     "blend": {
      "rec": 6.2,
-     "rec_yd": 58.8,
-     "rec_td": 1.0
+     "rec_td": 1.0,
+     "rec_yd": 58.8
     }
    }
   },
@@ -12040,10 +12051,10 @@
      "rec_yd": 33.0
     },
     "blend": {
-     "rec": 4.0,
-     "rec_yd": 33.0,
      "rush_yd": 14.0,
-     "rush_td": 1.0
+     "rec": 4.0,
+     "rush_td": 1.0,
+     "rec_yd": 33.0
     }
    }
   },
@@ -12066,9 +12077,9 @@
     },
     "blend": {
      "pass_int": 1.0,
+     "pass_yd": 183.0,
      "pass_td": 1.0,
-     "rush_yd": 43.0,
-     "pass_yd": 183.0
+     "rush_yd": 43.0
     }
    }
   },
@@ -12091,9 +12102,9 @@
     },
     "blend": {
      "pass_int": 1.0,
+     "pass_yd": 164.0,
      "pass_td": 1.0,
-     "rush_yd": 43.0,
-     "pass_yd": 164.0
+     "rush_yd": 43.0
     }
    }
   },
@@ -12158,9 +12169,9 @@
     },
     "blend": {
      "pass_int": 1.0,
+     "pass_yd": 213.0,
      "pass_td": 1.0,
-     "rush_yd": 21.0,
-     "pass_yd": 213.0
+     "rush_yd": 21.0
     }
    }
   },
@@ -12183,9 +12194,9 @@
     },
     "blend": {
      "pass_int": 1.0,
+     "pass_yd": 218.0,
      "pass_td": 1.0,
-     "rush_yd": 19.0,
-     "pass_yd": 218.0
+     "rush_yd": 19.0
     }
    }
   },
@@ -12227,9 +12238,9 @@
      "rec_yd": 52.0
     },
     "blend": {
+     "rush_yd": 30.0,
      "rec": 5.0,
-     "rec_yd": 52.0,
-     "rush_yd": 30.0
+     "rec_yd": 52.0
     }
    }
   },
@@ -12252,9 +12263,9 @@
     },
     "blend": {
      "pass_int": 1.0,
+     "pass_yd": 188.0,
      "pass_td": 1.0,
-     "rush_yd": 26.0,
-     "pass_yd": 188.0
+     "rush_yd": 26.0
     }
    }
   },
@@ -12277,9 +12288,9 @@
     },
     "blend": {
      "pass_int": 1.0,
+     "pass_yd": 214.0,
      "pass_td": 1.0,
-     "rush_yd": 13.0,
-     "pass_yd": 214.0
+     "rush_yd": 13.0
     }
    }
   },
@@ -12302,9 +12313,9 @@
     },
     "blend": {
      "pass_int": 1.0,
+     "pass_yd": 205.0,
      "pass_td": 1.0,
-     "rush_yd": 17.0,
-     "pass_yd": 205.0
+     "rush_yd": 17.0
     }
    }
   },
@@ -12327,9 +12338,9 @@
     },
     "blend": {
      "pass_int": 1.0,
+     "pass_yd": 202.0,
      "pass_td": 1.0,
-     "rush_yd": 16.0,
-     "pass_yd": 202.0
+     "rush_yd": 16.0
     }
    }
   },
@@ -12352,9 +12363,9 @@
     },
     "blend": {
      "pass_int": 1.0,
+     "pass_yd": 182.0,
      "pass_td": 1.0,
-     "rush_yd": 24.0,
-     "pass_yd": 182.0
+     "rush_yd": 24.0
     }
    }
   },
@@ -12377,9 +12388,9 @@
     },
     "blend": {
      "pass_int": 1.0,
+     "pass_yd": 205.0,
      "pass_td": 1.0,
-     "rush_yd": 15.0,
-     "pass_yd": 205.0
+     "rush_yd": 15.0
     }
    }
   },
@@ -12402,9 +12413,9 @@
     },
     "blend": {
      "pass_int": 1.0,
+     "pass_yd": 195.0,
      "pass_td": 1.0,
-     "rush_yd": 17.0,
-     "pass_yd": 195.0
+     "rush_yd": 17.0
     }
    }
   },
@@ -12427,9 +12438,9 @@
     },
     "blend": {
      "pass_int": 1.0,
+     "pass_yd": 183.0,
      "pass_td": 1.0,
-     "rush_yd": 22.0,
-     "pass_yd": 183.0
+     "rush_yd": 22.0
     }
    }
   },
@@ -12450,9 +12461,9 @@
      "rec_yd": 33.0
     },
     "blend": {
+     "rush_yd": 42.0,
      "rec": 5.0,
-     "rec_yd": 33.0,
-     "rush_yd": 42.0
+     "rec_yd": 33.0
     }
    }
   },
@@ -12460,7 +12471,7 @@
    "id": "10217",
    "name": "Clayton Tune",
    "pos": "QB",
-   "team": null,
+   "team": "BUF",
    "pp": null,
    "sleeper": 12.4,
    "blend": 12.4,
@@ -12475,9 +12486,9 @@
     },
     "blend": {
      "pass_int": 1.0,
+     "pass_yd": 195.0,
      "pass_td": 1.0,
-     "rush_yd": 16.0,
-     "pass_yd": 195.0
+     "rush_yd": 16.0
     }
    }
   },
@@ -12500,9 +12511,9 @@
     },
     "blend": {
      "pass_int": 1.0,
+     "pass_yd": 202.0,
      "pass_td": 1.0,
-     "rush_yd": 13.0,
-     "pass_yd": 202.0
+     "rush_yd": 13.0
     }
    }
   },
@@ -12525,9 +12536,9 @@
     },
     "blend": {
      "pass_int": 1.0,
+     "pass_yd": 195.0,
      "pass_td": 1.0,
-     "rush_yd": 16.0,
-     "pass_yd": 195.0
+     "rush_yd": 16.0
     }
    }
   },
@@ -12550,9 +12561,9 @@
     },
     "blend": {
      "pass_int": 1.0,
+     "pass_yd": 196.0,
      "pass_td": 1.0,
-     "rush_yd": 16.0,
-     "pass_yd": 196.0
+     "rush_yd": 16.0
     }
    }
   },
@@ -12575,9 +12586,9 @@
     },
     "blend": {
      "pass_int": 1.0,
+     "pass_yd": 195.0,
      "pass_td": 1.0,
-     "rush_yd": 16.0,
-     "pass_yd": 195.0
+     "rush_yd": 16.0
     }
    }
   },
@@ -12608,9 +12619,9 @@
     },
     "blend": {
      "pass_int": 1.0,
+     "rush_yd": 7.2,
      "pass_td": 1.0,
-     "pass_yd": 218.8,
-     "rush_yd": 7.2
+     "pass_yd": 218.8
     }
    }
   },
@@ -12633,9 +12644,9 @@
     },
     "blend": {
      "pass_int": 1.0,
+     "pass_yd": 195.0,
      "pass_td": 1.0,
-     "rush_yd": 16.0,
-     "pass_yd": 195.0
+     "rush_yd": 16.0
     }
    }
   },
@@ -12658,9 +12669,9 @@
     },
     "blend": {
      "pass_int": 1.0,
+     "pass_yd": 198.0,
      "pass_td": 1.0,
-     "rush_yd": 15.0,
-     "pass_yd": 198.0
+     "rush_yd": 15.0
     }
    }
   },
@@ -12683,9 +12694,9 @@
     },
     "blend": {
      "pass_int": 1.0,
+     "pass_yd": 218.0,
      "pass_td": 1.0,
-     "rush_yd": 6.0,
-     "pass_yd": 218.0
+     "rush_yd": 6.0
     }
    }
   },
@@ -12708,9 +12719,9 @@
     },
     "blend": {
      "pass_int": 1.0,
+     "pass_yd": 198.0,
      "pass_td": 1.0,
-     "rush_yd": 13.0,
-     "pass_yd": 198.0
+     "rush_yd": 13.0
     }
    }
   },
@@ -12733,9 +12744,9 @@
     },
     "blend": {
      "pass_int": 1.0,
+     "pass_yd": 211.0,
      "pass_td": 1.0,
-     "rush_yd": 6.0,
-     "pass_yd": 211.0
+     "rush_yd": 6.0
     }
    }
   },
@@ -12758,9 +12769,9 @@
     },
     "blend": {
      "pass_int": 1.0,
+     "pass_yd": 195.0,
      "pass_td": 1.0,
-     "rush_yd": 12.0,
-     "pass_yd": 195.0
+     "rush_yd": 12.0
     }
    }
   },
@@ -12783,9 +12794,9 @@
     },
     "blend": {
      "pass_int": 1.0,
+     "pass_yd": 211.0,
      "pass_td": 1.0,
-     "rush_yd": 6.0,
-     "pass_yd": 211.0
+     "rush_yd": 6.0
     }
    }
   },
@@ -12808,9 +12819,9 @@
     },
     "blend": {
      "pass_int": 1.0,
+     "pass_yd": 189.0,
      "pass_td": 1.0,
-     "rush_yd": 13.0,
-     "pass_yd": 189.0
+     "rush_yd": 13.0
     }
    }
   },
@@ -12833,9 +12844,9 @@
     },
     "blend": {
      "pass_int": 1.0,
+     "pass_yd": 186.0,
      "pass_td": 1.0,
-     "rush_yd": 15.0,
-     "pass_yd": 186.0
+     "rush_yd": 15.0
     }
    }
   },
@@ -12856,9 +12867,9 @@
      "rec_yd": 29.0
     },
     "blend": {
+     "rush_yd": 50.0,
      "rec": 4.0,
-     "rec_yd": 29.0,
-     "rush_yd": 50.0
+     "rec_yd": 29.0
     }
    }
   },
@@ -12881,9 +12892,9 @@
     },
     "blend": {
      "pass_int": 1.0,
+     "pass_yd": 208.0,
      "pass_td": 1.0,
-     "rush_yd": 5.0,
-     "pass_yd": 208.0
+     "rush_yd": 5.0
     }
    }
   },
@@ -12908,8 +12919,8 @@
      "rec_yd": 74.0
     },
     "blend": {
-     "rec": 8.0,
-     "rec_yd": 37.2
+     "rec_yd": 37.2,
+     "rec": 8.0
     }
    }
   },
@@ -12932,9 +12943,9 @@
     },
     "blend": {
      "pass_int": 1.0,
+     "pass_yd": 202.0,
      "pass_td": 1.0,
-     "rush_yd": 6.0,
-     "pass_yd": 202.0
+     "rush_yd": 6.0
     }
    }
   },
@@ -12957,9 +12968,9 @@
     },
     "blend": {
      "pass_int": 1.0,
+     "pass_yd": 202.0,
      "pass_td": 1.0,
-     "rush_yd": 5.0,
-     "pass_yd": 202.0
+     "rush_yd": 5.0
     }
    }
   },
@@ -12982,9 +12993,9 @@
     },
     "blend": {
      "pass_int": 1.0,
+     "pass_yd": 176.0,
      "pass_td": 1.0,
-     "rush_yd": 13.0,
-     "pass_yd": 176.0
+     "rush_yd": 13.0
     }
    }
   },
@@ -13005,9 +13016,9 @@
      "rec_yd": 19.0
     },
     "blend": {
+     "rush_yd": 63.0,
      "rec": 3.0,
-     "rec_yd": 19.0,
-     "rush_yd": 63.0
+     "rec_yd": 19.0
     }
    }
   },
@@ -13029,8 +13040,8 @@
     },
     "blend": {
      "pass_int": 1.0,
-     "pass_td": 1.0,
-     "pass_yd": 194.0
+     "pass_yd": 194.0,
+     "pass_td": 1.0
     }
    }
   },
@@ -13051,9 +13062,9 @@
      "rec_yd": 62.0
     },
     "blend": {
+     "rush_yd": 5.0,
      "rec": 4.0,
-     "rec_yd": 62.0,
-     "rush_yd": 5.0
+     "rec_yd": 62.0
     }
    }
   },
@@ -13074,9 +13085,9 @@
      "rec_yd": 22.0
     },
     "blend": {
+     "rush_yd": 49.0,
      "rec": 3.0,
-     "rec_yd": 22.0,
-     "rush_yd": 49.0
+     "rec_yd": 22.0
     }
    }
   },
@@ -13097,9 +13108,9 @@
      "rec_yd": 52.0
     },
     "blend": {
+     "rush_yd": 6.0,
      "rec": 4.0,
-     "rec_yd": 52.0,
-     "rush_yd": 6.0
+     "rec_yd": 52.0
     }
    }
   },
@@ -13141,9 +13152,9 @@
      "rec_yd": 13.0
     },
     "blend": {
+     "rush_yd": 63.0,
      "rec": 2.0,
-     "rec_yd": 13.0,
-     "rush_yd": 63.0
+     "rec_yd": 13.0
     }
    }
   },
@@ -13185,9 +13196,9 @@
      "rec_yd": 35.0
     },
     "blend": {
+     "rush_yd": 20.0,
      "rec": 4.0,
-     "rec_yd": 35.0,
-     "rush_yd": 20.0
+     "rec_yd": 35.0
     }
    }
   },
@@ -13208,9 +13219,9 @@
      "rec_yd": 22.0
     },
     "blend": {
+     "rush_yd": 42.0,
      "rec": 3.0,
-     "rec_yd": 22.0,
-     "rush_yd": 42.0
+     "rec_yd": 22.0
     }
    }
   },
@@ -13231,9 +13242,9 @@
      "rec_yd": 22.0
     },
     "blend": {
+     "rush_yd": 41.0,
      "rec": 3.0,
-     "rec_yd": 22.0,
-     "rush_yd": 41.0
+     "rec_yd": 22.0
     }
    }
   },
@@ -13254,9 +13265,9 @@
      "rec_yd": 14.0
     },
     "blend": {
+     "rush_yd": 59.0,
      "rec": 2.0,
-     "rec_yd": 14.0,
-     "rush_yd": 59.0
+     "rec_yd": 14.0
     }
    }
   },
@@ -13340,9 +13351,9 @@
      "rec_yd": 28.0
     },
     "blend": {
+     "rush_yd": 24.0,
      "rec": 4.0,
-     "rec_yd": 28.0,
-     "rush_yd": 24.0
+     "rec_yd": 28.0
     }
    }
   },
@@ -13350,7 +13361,7 @@
    "id": "6920",
    "name": "Isaiah Hodgins",
    "pos": "WR",
-   "team": null,
+   "team": "PIT",
    "pp": null,
    "sleeper": 9.2,
    "blend": 9.2,
@@ -13384,9 +13395,9 @@
      "rec_yd": 33.0
     },
     "blend": {
+     "rush_yd": 7.0,
      "rec": 5.0,
-     "rec_yd": 33.0,
-     "rush_yd": 7.0
+     "rec_yd": 33.0
     }
    }
   },
@@ -13436,7 +13447,7 @@
    "id": "7039",
    "name": "Cody White",
    "pos": "WR",
-   "team": null,
+   "team": "MIN",
    "pp": null,
    "sleeper": 8.5,
    "blend": 8.5,
@@ -13470,9 +13481,9 @@
      "rec_yd": 18.0
     },
     "blend": {
+     "rush_yd": 46.0,
      "rec": 2.0,
-     "rec_yd": 18.0,
-     "rush_yd": 46.0
+     "rec_yd": 18.0
     }
    }
   },
@@ -13493,9 +13504,9 @@
      "rec_yd": 28.0
     },
     "blend": {
+     "rush_yd": 16.0,
      "rec": 4.0,
-     "rec_yd": 28.0,
-     "rush_yd": 16.0
+     "rec_yd": 28.0
     }
    }
   },
@@ -13516,9 +13527,9 @@
      "rec_yd": 22.0
     },
     "blend": {
+     "rush_yd": 29.0,
      "rec": 3.0,
-     "rec_yd": 22.0,
-     "rush_yd": 29.0
+     "rec_yd": 22.0
     }
    }
   },
@@ -13648,8 +13659,8 @@
      "rec_yd": 51.0
     },
     "blend": {
-     "rec": 5.0,
-     "rec_yd": 28.8
+     "rec_yd": 28.8,
+     "rec": 5.0
     }
    }
   },
@@ -13674,8 +13685,8 @@
      "rec_yd": 49.0
     },
     "blend": {
-     "rec": 5.0,
-     "rec_yd": 28.2
+     "rec_yd": 28.2,
+     "rec": 5.0
     }
    }
   },
@@ -13696,9 +13707,9 @@
      "rec_yd": 14.0
     },
     "blend": {
+     "rush_yd": 42.0,
      "rec": 2.0,
-     "rec_yd": 14.0,
-     "rush_yd": 42.0
+     "rec_yd": 14.0
     }
    }
   },
@@ -13706,7 +13717,7 @@
    "id": "11439",
    "name": "Jaleel McLaughlin",
    "pos": "RB",
-   "team": null,
+   "team": "LAC",
    "pp": null,
    "sleeper": 7.5,
    "blend": 7.5,
@@ -13719,9 +13730,9 @@
      "rec_yd": 15.0
     },
     "blend": {
+     "rush_yd": 40.0,
      "rec": 2.0,
-     "rec_yd": 15.0,
-     "rush_yd": 40.0
+     "rec_yd": 15.0
     }
    }
   },
@@ -13742,9 +13753,9 @@
      "rec_yd": 14.0
     },
     "blend": {
+     "rush_yd": 41.0,
      "rec": 2.0,
-     "rec_yd": 14.0,
-     "rush_yd": 41.0
+     "rec_yd": 14.0
     }
    }
   },
@@ -13828,9 +13839,9 @@
      "rec_yd": 37.0
     },
     "blend": {
+     "rush_yd": 6.0,
      "rec": 3.0,
-     "rec_yd": 37.0,
-     "rush_yd": 6.0
+     "rec_yd": 37.0
     }
    }
   },
@@ -13912,9 +13923,9 @@
      "rec_yd": 20.0
     },
     "blend": {
+     "rush_yd": 21.0,
      "rec": 3.0,
-     "rec_yd": 20.0,
-     "rush_yd": 21.0
+     "rec_yd": 20.0
     }
    }
   },
@@ -13935,9 +13946,9 @@
      "rec_yd": 35.0
     },
     "blend": {
+     "rush_yd": 6.0,
      "rec": 3.0,
-     "rec_yd": 35.0,
-     "rush_yd": 6.0
+     "rec_yd": 35.0
     }
    }
   },
@@ -13958,9 +13969,9 @@
      "rec_yd": 35.0
     },
     "blend": {
+     "rush_yd": 6.0,
      "rec": 3.0,
-     "rec_yd": 35.0,
-     "rush_yd": 6.0
+     "rec_yd": 35.0
     }
    }
   },
@@ -13981,9 +13992,9 @@
      "rec_yd": 20.0
     },
     "blend": {
+     "rush_yd": 28.0,
      "rec": 2.0,
-     "rec_yd": 20.0,
-     "rush_yd": 28.0
+     "rec_yd": 20.0
     }
    }
   },
@@ -14025,9 +14036,9 @@
      "rec_yd": 15.0
     },
     "blend": {
+     "rush_yd": 32.0,
      "rec": 2.0,
-     "rec_yd": 15.0,
-     "rush_yd": 32.0
+     "rec_yd": 15.0
     }
    }
   },
@@ -14237,9 +14248,9 @@
      "rec_yd": 34.0
     },
     "blend": {
+     "rush_yd": 1.0,
      "rec": 3.0,
-     "rec_yd": 34.0,
-     "rush_yd": 1.0
+     "rec_yd": 34.0
     }
    }
   },
@@ -14281,9 +14292,9 @@
      "rec_yd": 6.0
     },
     "blend": {
+     "rush_yd": 46.0,
      "rec": 1.0,
-     "rec_yd": 6.0,
-     "rush_yd": 46.0
+     "rec_yd": 6.0
     }
    }
   },
@@ -14449,9 +14460,9 @@
      "rec_yd": 15.0
     },
     "blend": {
+     "rush_yd": 21.0,
      "rec": 2.0,
-     "rec_yd": 15.0,
-     "rush_yd": 21.0
+     "rec_yd": 15.0
     }
    }
   },
@@ -14472,9 +14483,9 @@
      "rec_yd": 16.0
     },
     "blend": {
+     "rush_yd": 20.0,
      "rec": 2.0,
-     "rec_yd": 16.0,
-     "rush_yd": 20.0
+     "rec_yd": 16.0
     }
    }
   },
@@ -14495,9 +14506,9 @@
      "rec_yd": 16.0
     },
     "blend": {
+     "rush_yd": 20.0,
      "rec": 2.0,
-     "rec_yd": 16.0,
-     "rush_yd": 20.0
+     "rec_yd": 16.0
     }
    }
   },
@@ -14518,9 +14529,9 @@
      "rec_yd": 16.0
     },
     "blend": {
+     "rush_yd": 20.0,
      "rec": 2.0,
-     "rec_yd": 16.0,
-     "rush_yd": 20.0
+     "rec_yd": 16.0
     }
    }
   },
@@ -14583,9 +14594,9 @@
      "rec_yd": 27.0
     },
     "blend": {
+     "rush_yd": 6.0,
      "rec": 2.0,
-     "rec_yd": 27.0,
-     "rush_yd": 6.0
+     "rec_yd": 27.0
     }
    }
   },
@@ -14606,9 +14617,9 @@
      "rec_yd": 16.0
     },
     "blend": {
+     "rush_yd": 16.0,
      "rec": 2.0,
-     "rec_yd": 16.0,
-     "rush_yd": 16.0
+     "rec_yd": 16.0
     }
    }
   },
@@ -14629,9 +14640,9 @@
      "rec_yd": 6.0
     },
     "blend": {
+     "rush_yd": 36.0,
      "rec": 1.0,
-     "rec_yd": 6.0,
-     "rush_yd": 36.0
+     "rec_yd": 6.0
     }
    }
   },
@@ -14652,9 +14663,9 @@
      "rec_yd": 15.0
     },
     "blend": {
+     "rush_yd": 16.0,
      "rec": 2.0,
-     "rec_yd": 15.0,
-     "rush_yd": 16.0
+     "rec_yd": 15.0
     }
    }
   },
@@ -14675,9 +14686,9 @@
      "rec_yd": 10.0
     },
     "blend": {
+     "rush_yd": 21.0,
      "rec": 2.0,
-     "rec_yd": 10.0,
-     "rush_yd": 21.0
+     "rec_yd": 10.0
     }
    }
   },
@@ -14698,9 +14709,9 @@
      "rec_yd": 23.0
     },
     "blend": {
+     "rush_yd": 6.0,
      "rec": 2.0,
-     "rec_yd": 23.0,
-     "rush_yd": 6.0
+     "rec_yd": 23.0
     }
    }
   },
@@ -14721,9 +14732,9 @@
      "rec_yd": 15.0
     },
     "blend": {
+     "rush_yd": 13.0,
      "rec": 2.0,
-     "rec_yd": 15.0,
-     "rush_yd": 13.0
+     "rec_yd": 15.0
     }
    }
   },
@@ -14744,9 +14755,9 @@
      "rec_yd": 15.0
     },
     "blend": {
+     "rush_yd": 13.0,
      "rec": 2.0,
-     "rec_yd": 15.0,
-     "rush_yd": 13.0
+     "rec_yd": 15.0
     }
    }
   },
@@ -14788,9 +14799,9 @@
      "rec_yd": 22.0
     },
     "blend": {
+     "rush_yd": 6.0,
      "rec": 2.0,
-     "rec_yd": 22.0,
-     "rush_yd": 6.0
+     "rec_yd": 22.0
     }
    }
   },
@@ -14832,9 +14843,9 @@
      "rec_yd": 25.0
     },
     "blend": {
+     "rush_yd": 1.0,
      "rec": 2.0,
-     "rec_yd": 25.0,
-     "rush_yd": 1.0
+     "rec_yd": 25.0
     }
    }
   },
@@ -14876,9 +14887,9 @@
      "rec_yd": 16.0
     },
     "blend": {
+     "rush_yd": 8.0,
      "rec": 2.0,
-     "rec_yd": 16.0,
-     "rush_yd": 8.0
+     "rec_yd": 16.0
     }
    }
   },
@@ -14920,9 +14931,9 @@
      "rec_yd": 5.0
     },
     "blend": {
+     "rush_yd": 28.0,
      "rec": 1.0,
-     "rec_yd": 5.0,
-     "rush_yd": 28.0
+     "rec_yd": 5.0
     }
    }
   },
@@ -14943,9 +14954,9 @@
      "rec_yd": 15.0
     },
     "blend": {
+     "rush_yd": 8.0,
      "rec": 2.0,
-     "rec_yd": 15.0,
-     "rush_yd": 8.0
+     "rec_yd": 15.0
     }
    }
   },
@@ -14953,7 +14964,7 @@
    "id": "8129",
    "name": "Dameon Pierce",
    "pos": "RB",
-   "team": null,
+   "team": "CHI",
    "pp": null,
    "sleeper": 4.3,
    "blend": 4.3,
@@ -14966,9 +14977,9 @@
      "rec_yd": 6.0
     },
     "blend": {
+     "rush_yd": 27.0,
      "rec": 1.0,
-     "rec_yd": 6.0,
-     "rush_yd": 27.0
+     "rec_yd": 6.0
     }
    }
   },
@@ -15017,9 +15028,9 @@
      "rec_yd": 23.0
     },
     "blend": {
-     "rec_yd": 16.8,
      "rec": 2.0,
-     "rush_yd": 6.0
+     "rush_yd": 6.0,
+     "rec_yd": 16.8
     }
    }
   },
@@ -15040,9 +15051,9 @@
      "rec_yd": 15.0
     },
     "blend": {
+     "rush_yd": 7.0,
      "rec": 2.0,
-     "rec_yd": 15.0,
-     "rush_yd": 7.0
+     "rec_yd": 15.0
     }
    }
   },
@@ -15176,9 +15187,9 @@
      "rec_yd": 20.0
     },
     "blend": {
+     "rush_yd": 1.0,
      "rec": 2.0,
-     "rec_yd": 20.0,
-     "rush_yd": 1.0
+     "rec_yd": 20.0
     }
    }
   },
@@ -15199,9 +15210,9 @@
      "rec_yd": 16.0
     },
     "blend": {
+     "rush_yd": 4.0,
      "rec": 2.0,
-     "rec_yd": 16.0,
-     "rush_yd": 4.0
+     "rec_yd": 16.0
     }
    }
   },
@@ -15222,9 +15233,9 @@
      "rec_yd": 5.0
     },
     "blend": {
+     "rush_yd": 25.0,
      "rec": 1.0,
-     "rec_yd": 5.0,
-     "rush_yd": 25.0
+     "rec_yd": 5.0
     }
    }
   },
@@ -15245,9 +15256,9 @@
      "rec_yd": 19.0
     },
     "blend": {
+     "rush_yd": 1.0,
      "rec": 2.0,
-     "rec_yd": 19.0,
-     "rush_yd": 1.0
+     "rec_yd": 19.0
     }
    }
   },
@@ -15394,9 +15405,9 @@
      "rec_yd": 15.0
     },
     "blend": {
+     "rush_yd": 4.0,
      "rec": 2.0,
-     "rec_yd": 15.0,
-     "rush_yd": 4.0
+     "rec_yd": 15.0
     }
    }
   },
@@ -15438,9 +15449,9 @@
      "rec_yd": 15.0
     },
     "blend": {
+     "rush_yd": 3.0,
      "rec": 2.0,
-     "rec_yd": 15.0,
-     "rush_yd": 3.0
+     "rec_yd": 15.0
     }
    }
   },
@@ -15461,9 +15472,9 @@
      "rec_yd": 5.0
     },
     "blend": {
+     "rush_yd": 21.0,
      "rec": 1.0,
-     "rec_yd": 5.0,
-     "rush_yd": 21.0
+     "rec_yd": 5.0
     }
    }
   },
@@ -15488,8 +15499,8 @@
      "rec_yd": 21.0
     },
     "blend": {
-     "rec": 2.0,
-     "rec_yd": 14.2
+     "rec_yd": 14.2,
+     "rec": 2.0
     }
    }
   },
@@ -15510,9 +15521,9 @@
      "rec_yd": 16.0
     },
     "blend": {
+     "rush_yd": 6.0,
      "rec": 1.0,
-     "rec_yd": 16.0,
-     "rush_yd": 6.0
+     "rec_yd": 16.0
     }
    }
   },
@@ -15533,9 +15544,9 @@
      "rec_yd": 14.0
     },
     "blend": {
+     "rush_yd": 6.0,
      "rec": 1.0,
-     "rec_yd": 14.0,
-     "rush_yd": 6.0
+     "rec_yd": 14.0
     }
    }
   },
@@ -15556,9 +15567,9 @@
      "rec_yd": 14.0
     },
     "blend": {
+     "rush_yd": 6.0,
      "rec": 1.0,
-     "rec_yd": 14.0,
-     "rush_yd": 6.0
+     "rec_yd": 14.0
     }
    }
   },
@@ -15629,10 +15640,10 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "rec_yd": 17.8,
      "fum_lost": 1.0,
      "rec": 1.0,
-     "rush_yd": 6.0
+     "rush_yd": 6.0,
+     "rec_yd": 17.8
     }
    }
   },
@@ -15777,9 +15788,9 @@
      "rec_yd": 7.0
     },
     "blend": {
+     "rush_yd": 2.0,
      "rec": 1.0,
-     "rec_yd": 7.0,
-     "rush_yd": 2.0
+     "rec_yd": 7.0
     }
    }
   },
@@ -15801,10 +15812,10 @@
      "fum_lost": 1.0
     },
     "blend": {
-     "rec": 1.0,
-     "rec_yd": 17.0,
      "rush_yd": 11.0,
-     "fum_lost": 1.0
+     "rec": 1.0,
+     "fum_lost": 1.0,
+     "rec_yd": 17.0
     }
    }
   },
