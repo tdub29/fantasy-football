@@ -192,6 +192,9 @@
         if (!item.snapshot?.league || String(item.snapshot.league.id) !== item.id) continue;
         const l = item.snapshot.league;
         const existing = win.LEAGUES.find(x => x.platform === 'espn' && String(x.id) === item.id);
+        // The built league rescores this league's custom rules; the browser link cannot,
+        // so a modeled build outranks the link and keeps every standings column.
+        if (l.projection_unavailable && existing && existing.account_source !== 'linked' && !existing.projection_unavailable && String(existing.season) === String(l.season)) continue;
         const buy_in = existing?.buy_in ?? l.buy_in;
         win.LEAGUES = win.LEAGUES.filter(x => !(x.platform === 'espn' && String(x.id) === item.id));
         win.LEAGUES.push({ ...l, buy_in, projection_unavailable:l.projection_unavailable || Number(l.season) !== Number(sharedSeason()), account_synced_at:item.snapshot.syncedAt });
