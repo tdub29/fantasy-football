@@ -9879,6 +9879,7 @@
         card.appendChild(h('div', { class:'tip' }, 'No completed trades yet.'));
         return;
       }
+      if (L.market) card.appendChild(marketPricePanel(L.market));
       card.appendChild(h('p', { class:'tip' },
         `${L.trades} trades across ${L.seasons.length} season${L.seasons.length === 1 ? '' : 's'} on today's KTC (past behavior; <3 faint).`));
       const sideB = (lg.rosters || []).find(r => r.roster_id === TRADE_STATE.sideB?.rosterId);
@@ -9898,6 +9899,48 @@
           ...T.archetypes.map(a => cell(a, m))))))));
     }).catch(() => card.appendChild(h('div', { class:'tip' }, 'Trade tendencies are unavailable right now.')));
     return card;
+  }
+
+  // How the league prices each position per KTC point, from analyze_positional_market.py.
+  // The symmetric fit leads; the model-free best-asset regression backs it up in the tooltip.
+  function marketPricePanel(M) {
+    const box = h('div', { class:'tend-market' },
+      h('div', { class:'tend-market-title' }, 'How this league prices positions'));
+    if (!M.symmetric) {
+      box.appendChild(h('div', { class:'tip' }, `Too few trades to say: ${M.note || 'not enough priceable trades.'}`));
+      return box;
+    }
+    const plural = p => p === 'PICK' ? 'Picks' : `${p}s`;
+    const est = (lab, e) => e.suppressed ? `${lab}: suppressed, ${e.suppressed}.`
+      : `${lab} ${e.value.toFixed(2)}x (80% range ${e.lo.toFixed(2)} to ${e.hi.toFixed(2)}; ${e.n[0]} ${e.a} and ${e.n[1]} ${e.b} trades).`;
+    const f2 = v => v.toFixed(2);
+    const rng = (...es) => h('span', { class:'muted' }, ` 80%: ${es.map(e => `${f2(e.lo)} to ${f2(e.hi)}`).join(' vs ')}`);
+    const rows = M.symmetric.ratios.map((s, i) => {
+      const b = M.best_asset.ratios[i], e = !s.suppressed ? s : !b.suppressed ? b : null;
+      const tip = `${est('Symmetric fit', s)} ${est('Best-asset regression', b)}`;
+      if (!e) return h('div', { class:'tend-market-row muted', title: tip },
+        `${s.a} vs ${s.b}: too few trades (${s.suppressed})`);
+      const A = plural(e.a), B = plural(e.b), off = Math.abs(e.value - 1) > 0.1;
+      // The two estimators on opposite sides of 1 (and not both near it): show both, claim neither.
+      if (!s.suppressed && !b.suppressed && (s.value - 1) * (b.value - 1) < 0 && off)
+        return h('div', { class:'tend-market-row', title: tip },
+          `${A}: estimates split (${f2(s.value)}x vs ${f2(b.value)}x ${B})`, rng(s, b));
+      // Within 10% reads level; further off with 1 still inside the 80% range only leans.
+      const inRange = e.lo <= 1 && e.hi >= 1;
+      const word = !off ? 'level with' : inRange ? (e.value < 1 ? 'a bit below' : 'a bit above')
+        : e.value < 1 ? 'cheaper than' : 'pricier than';
+      return h('div', { class:'tend-market-row', title: tip },
+        `${A}: ${word} ${B} (${f2(e.value)}x)`, rng(e));
+    });
+    const ps = M.symmetric.piece, pb = M.best_asset.piece;
+    const [lo, hi] = [pb.value, ps.value].sort((x, y) => x - y);
+    rows.push(h('div', { class:'tend-market-row', title:
+      `Each extra piece a side takes costs it this much more KTC. Symmetric fit ${f2(ps.value)}x (80% range ${f2(ps.lo)} to ${f2(ps.hi)}). Best-asset regression ${f2(pb.value)}x (80% range ${f2(pb.lo)} to ${f2(pb.hi)}).` },
+      `Packages: each extra piece needs about ${lo.toFixed(1)}x to ${hi.toFixed(1)}x KTC`,
+      rng({ lo: Math.min(ps.lo, pb.lo), hi: Math.max(ps.hi, pb.hi) })));
+    box.append(...rows);
+    box.appendChild(h('div', { class:'tip' }, `From ${M.trades} priced trades, ${M.seasons[0]} to ${M.seasons[1]}.`));
+    return box;
   }
 
   function tradePartnersStrip(lg) {
@@ -13957,17 +14000,25 @@
   // pick-only logistic (notes/prospect-research/experiments/M4.json; model card, "Displayed cut model").
   // Only the hit line is shown. The first cut is not a charter target, and QB6 (slope 0.58) and WR12
   // (0.69) fail the calibration band out of sample; RB12 (1.22, inside the band but 90% interval 1.07-1.52,
-  // under-predicting) and TE6 (1.03) are hidden with it. K0 is validated after the actual pick (population A) only, so
-  // college rows get no chance and no score: no pre-draft model on this target has passed.
+  // under-predicting) and TE6 (1.03) are hidden with it. K0 is validated after the actual pick (population A) only.
+  // College rows with a mock-consensus pick are scored on the same K0 curve at that pick (Trevor, 2026-11-28: scores
+  // for every prospect, the shortfall stated); the mock-to-actual pick error is unmeasured, so the label says so.
   const PM_CUTS = { QB:[6, 12], TE:[6, 12], RB:[12, 24], WR:[12, 24] };
   const pmPick = (r) => r.y ? r.pk : ((((window.CAPITAL_RATINGS || {}).projected || {}).players || {})[r.cid] || {}).pick;
-  // UFD: in the mocked class but in no mock, and the mocks run all seven rounds, so projected undrafted.
+  // UFD: in the mocked class but not found in any mock. Most mocks stop by pick 101 and the match needs name
+  // and school, so this is "not mocked", not a projection that he goes undrafted.
   const pmDec = (v) => Number.isInteger(+v) ? String(+v) : (+v).toFixed(1);
   const pmUfd = (r) => !r.y && !pmPick(r) && r.cls === ((window.CAPITAL_RATINGS || {}).projected || {}).class;
-  // The pick the model scores him at: his actual slot. Drafted players only.
-  const pmFitPick = (r) => r.y ? r.pk : undefined;
+  // The pick the model scores him at: his actual slot, else his mock-consensus pick. UFD and unmocked: none.
+  const pmFitPick = (r) => r.y ? r.pk : pmPick(r);
   const pmHit = (p) => (PM_CUTS[p] || [])[1];
-  const PM_NO_PREDRAFT = 'No validated pre-draft model: chances and the prospect score appear once he is drafted.';
+  const PM_NO_PREDRAFT = 'College players: score and chance read his mock-consensus pick on the drafted-player draft-slot curve. Pre-draft accuracy unvalidated: how far mocks miss the real pick has not been measured.';
+  // Why a college row has no score: the curve needs a draft slot.
+  // Mock pick and how many mocks back it.
+  const pmMockNote = (r) => { const n = (((window.CAPITAL_RATINGS || {}).projected || {}).players || {})[r.cid]?.n;
+    return `mock pick ${pmDec(pmPick(r))} (${n === 1 ? 'one mock only' : `median of ${n} mocks`})`; };
+  const pmNoPick = (r) => pmUfd(r) ? 'Not found in the mocks (most stop by pick 101; transfers can miss the name and school match), so no draft slot to score'
+    : `No mock pick: the mocks cover only the ${((window.CAPITAL_RATINGS || {}).projected || {}).class} class`;
   // Drafted players are scored by M7 where it passed the locked promotion rule (ledger-m7.md; prospect-cut-model.js
   // m7.players, frozen per player): draft-slot odds plus a ridge adjustment for the college profile (QB and RB:
   // the talent score, weighted more from round 3 on; WR: production, age and recruiting inputs; TE: the talent
@@ -14018,22 +14069,23 @@
     return i + 1 < t.length ? t[i] + (x - i) * (t[i + 1] - t[i]) : t[i];
   }
   // The one prospect score, 0-100: his hit-line chance as a percentile of every drafted player at his
-  // position in prospect-model.js (pmPoolYears) scored on the same model.
+  // position in prospect-model.js (pmPoolYears) scored on the same model. A college row has only the
+  // draft-slot curve, so it ranks against drafted players' draft-slot-only chances (same curve, real pick).
   const pmMean = (p, pk) => pmTopChance(p, pmHit(p), pk);
   let pmScoreRef = null;
   function pmScore(r) {
     const M = window.PROSPECT_MODEL;
     if (!M) return null;
     if (!pmScoreRef) {
-      pmScoreRef = {};
+      pmScoreRef = { full:{}, slot:{} };
       for (const [id, x0] of Object.entries(M.nfl)) if (x0.pk) {
         const x = { ...x0, id };
-        const mb = pmChance(x);
-        if (mb != null) (pmScoreRef[x.p] = pmScoreRef[x.p] || []).push(mb);
+        for (const [k, v] of [['full', pmChance(x)], ['slot', pmMean(x.p, x.pk)]])
+          if (v != null) (pmScoreRef[k][x.p] = pmScoreRef[k][x.p] || []).push(v);
       }
-      Object.values(pmScoreRef).forEach(a => a.sort((a1, b1) => a1 - b1));
+      for (const k in pmScoreRef) Object.values(pmScoreRef[k]).forEach(a => a.sort((a1, b1) => a1 - b1));
     }
-    const m = pmChance(r), ref = pmScoreRef[r.p];
+    const m = pmChance(r), ref = pmScoreRef[r.y ? 'full' : 'slot'][r.p];
     if (m == null || !ref) return null;
     let i = 0, j = ref.length;
     while (i < j) { const k = (i + j) >> 1; if (ref[k] < m) i = k + 1; else j = k; }
@@ -14217,20 +14269,21 @@
   // peers: same position and class, ranked by the prospect score. Drafted rows carry y.
   function pmCardHead(r, cls, peers, idSub, boxes) {
     const logo = ((window.COLLEGE_BIO || {}).schools || {})[r.sch];
-    const hit = pmHit(r.p), mine = r.y ? pmChance(r) : null, pk = pmPick(r);
-    const score = pmScore(r), mean = r.y ? pmChance(r) : null;
-    const ranked = peers.map(x => x.y ? pmChance(x) : null).filter(v => v != null);
+    const hit = pmHit(r.p), mine = pmChance(r), pk = pmPick(r);
+    const score = pmScore(r), mean = mine;
+    const ranked = peers.map(pmChance).filter(v => v != null);
     const rank = ranked.filter(v => v > mean).length + 1;
-    const how = r.y ? `pick ${r.pk}` : pk ? `mock ${pmDec(pk)}` : pmUfd(r) ? 'UFD (pick 257)' : 'profile only';
+    const how = r.y ? `pick ${r.pk}` : pk ? pmMockNote(r) : pmUfd(r) ? 'not in mocks' : 'profile only';
     return h('div', { class:'prm-head' },
       h('div', { class:'prm-id' },
         logo ? h('img', { class:'prm-logo', src:logo, alt:`${r.sch} logo`, width:40, height:40, loading:'lazy' }) : null,
         h('div', { class:'prm-id-text' },
           h('div', { class:'prm-id-school' }, r.sch || 'School unknown'),
           h('div', { class:'prm-id-sub' }, idSub))),
-      score == null ? null : pmHeroBox('Prospect score', String(score), `of 100 (vs drafted ${r.p}s)`,
+      score == null ? (r.y ? null : pmHeroBox('Prospect score', '·', pmUfd(r) ? 'not in mocks' : 'no mock', pmNoPick(r)))
+        : pmHeroBox('Prospect score', String(score), r.y ? `of 100 (vs drafted ${r.p}s)` : `of 100 (vs drafted ${r.p}s' draft-slot odds)`,
         `${r.p}${hit} chance as a percentile vs drafted ${r.p}s, ${pmPoolYears()} classes (${how})`),
-      mine == null ? null : pmHeroBox(`${r.p}${hit} chance`, pmPct(mine), how,
+      mine == null ? null : pmHeroBox(`${r.p}${hit} chance`, pmPct(mine), r.y ? how : `${how}, unvalidated`,
         `Top-${hit} ${r.p} PPR/G season (8+ G) odds in yrs ${pmWindow(r.p)}`),
       mean != null ? pmHeroBox('Class rank', `${r.p}${rank}`, `of ${ranked.length} (${cls})`,
         `Model rank in ${cls} ${r.p} class (not consensus rank)`) : null,
@@ -14394,7 +14447,7 @@
     main.appendChild(pageHeader({
       eyebrow:'PROSPECT MODEL',
       title: hist ? 'Prospects' : 'College prospects',
-      sub: 'Drafted players: 0-100 prospect score & early-career hit odds from draft slot and the college profile (production, size/speed, age, recruiting, conference). College players: profile only.',
+      sub: 'Drafted players: 0-100 prospect score & early-career hit odds from draft slot and the college profile (production, size/speed, age, recruiting, conference). College players: the same draft-slot odds at their mock pick (pre-draft accuracy unvalidated).',
     }));
     main.appendChild(h('details', { class:'source-note' }, h('summary', null, 'How the score works'),
       h('ul', { class:'source-note-list' }, ...[
@@ -14439,9 +14492,9 @@
       hist || cls === 'future' ? ['cls', 'Class', { right:true, asc:true, title:'Draft he went in, or the first one he is eligible for' }] : null,
       hist || cls === 'future' || Number(cls) === next ? ['pk', 'Pick', { right:true, asc:true, title:'Draft pick (italic = mock consensus; UFD = unmocked in next class)' }] : null,
       ['sc', 'Score', { right:true, title:`0-100 prospect score (draft-pick odds, percentile vs drafted ${pmPoolYears()})` }],
-      ['ts', 'Profile %ile', { right:true, title:'College-only profile percentile vs drafted since 2008' }],
+      ['ts', 'Profile %ile', { right:true, title:'College-only profile percentile vs drafted players in the 8 classes up to his own (college: the latest 8). A rank, not a chance' }],
       ['t1', one ? `${pos}${pmHit(pos)} %` : 'Starter %', { right:true,
-        title:`${one ? `Top-${pmHit(pos)} ${pos}` : 'QB/TE top-12, RB/WR top-24'} odds (yrs ${one ? pmWindow(pos) : '1-3; QB/TE 1-4'}), drafted players only` }],
+        title:`${one ? `Top-${pmHit(pos)} ${pos}` : 'QB/TE top-12, RB/WR top-24'} odds (yrs ${one ? pmWindow(pos) : '1-3; QB/TE 1-4'}); college players from mock pick, pre-draft accuracy unvalidated` }],
       hist ? ['best', one ? `Best, yrs ${pmWindow(pos)}` : 'Best, early yrs', { right:true, asc:true, title:'Best window PPR/G rank (8+ G)' }] : null,
       hist ? ['cb', 'Career best', { right:true, asc:true, title:'Best career PPR/G rank (display only)' }] : null,
       pos === 'QB' ? null : ['ba', 'Breakout age', { right:true, asc:true, title:'Sept 1 age at first dominator season (muted = class estimate)' }],
@@ -14449,7 +14502,7 @@
     ].filter(Boolean);
     const get = (r, k) => k.startsWith('st.') ? pmInputVal(r, k.slice(3))
       : k === 'sc' ? pmScore(r)
-      : k === 't1' ? (r.y ? pmChance(r) : null)
+      : k === 't1' ? pmChance(r)
       : k === 'best' ? (r.out ? r.out[2] || 999 : null)
       : k === 'cb' ? (r.cb ? r.cb[1] : null)
       : k === 'pk' ? (r.y ? r.pk : pmUfd(r) ? 999 : pmPick(r)) : r[k];
@@ -14466,8 +14519,13 @@
       if (k === 'ba') return r.p === 'QB' ? h('span', { class:'muted', title:'N/A for QBs' }, 'n/a') : pmAge(r, v);
       if (k === 'cb') return v == null ? '·' : h('span', { title:`${pmDec(r.cb[0])} PPR/G` }, `${r.p}${v}`);
       if (k === 'best') return v == null ? '·' : v === 999 ? h('span', { class:'muted' }, 'none') : `${r.p}${v}`;
-      if (k === 't1' || k === 'sc') return v == null ? h('span', { class:'muted', title:!r.y ? PM_NO_PREDRAFT : 'No pick on file' }, '·') : k === 't1' ? pmPct(v) : String(v);
-      if (k === 'pk' && !r.y) return v == null ? '·' : v === 999 ? h('em', { class:'muted', title:'Projected undrafted' }, 'UFD') : h('em', { title:'Median mock pick' }, pmDec(v));
+      if (k === 't1' || k === 'sc') return v == null ? (r.y ? h('span', { class:'muted', title:'No pick on file' }, '·')
+          : h('span', { class:'muted', title:pmNoPick(r) }, pmUfd(r) ? 'UFD' : 'no mock'))
+        : r.y ? (k === 't1' ? pmPct(v) : String(v))
+        : h('em', { title:`From ${pmMockNote(r)}; pre-draft accuracy unvalidated`
+            + (k === 'sc' ? `. Percentile vs drafted ${r.p}s' draft-slot odds (no college-profile adjustment)` : '') },
+          k === 't1' ? pmPct(v) : String(v));
+      if (k === 'pk' && !r.y) return v == null ? '·' : v === 999 ? h('em', { class:'muted', title:pmNoPick(r) }, 'UFD') : h('em', { title:pmMockNote(r) }, pmDec(v));
       return v == null ? '·' : String(v);
     };
     const card = h('div', { class:'card' });
@@ -14480,10 +14538,13 @@
       if (prospectSort.view === 'scatter') { card.appendChild(prospectScatter(rows, openRow, one)); return; }
       const { key, dir } = cols.some(c => c[0] === prospectSort.key) ? prospectSort : { key:'n', dir:'asc' };
       const sgn = dir === 'desc' ? -1 : 1;
+      // Blanks last both ways; ties (and blanks) fall to the pick, real or mock, so UFD and unmocked sink.
+      const byPick = (a, b) => { const x = get(a, 'pk'), y = get(b, 'pk');
+        return x == null || y == null ? (x == null) - (y == null) : x - y; };
       rows.sort((a, b) => {
         const x = get(a, key), y = get(b, key);
-        if (x == null || y == null) return (x == null) - (y == null);   // blanks last both ways
-        return (typeof x === 'string' ? x.localeCompare(y) : x - y) * sgn;
+        if (x == null || y == null) return (x == null) - (y == null) || byPick(a, b);
+        return (typeof x === 'string' ? x.localeCompare(y) : x - y) * sgn || byPick(a, b);
       });
       if (!rows.length) {
         card.appendChild(h('div', { class:'empty' }, q ? 'No prospects match that search.'

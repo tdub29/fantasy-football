@@ -1,6 +1,7 @@
 """Per-manager trade tendency profile: where each manager sits, min to max, on the asset
 archetypes they actually trade for or away. Built from every completed trade in each
-Sleeper league's history (not just Trevor's), valued on today's KTC 1QB board.
+Sleeper league's history (not just Trevor's), valued on today's KTC 1QB board. Each league
+also gets a `market` block: what its managers pay per position relative to KTC.
 
 It describes past behaviour. It is not a prediction of what a manager will accept.
 
@@ -183,6 +184,12 @@ def main():
         "archetypes": [{"key": k, "label": a, "low": lo, "high": hi} for k, a, lo, hi in ARCHETYPES],
         "leagues": {lid: build_league(chain, raw, ktc_players, ktc_picks, dump) for lid, chain in chains.items()},
     }
+    # How each league prices positions against KTC (projections/analyze_positional_market.py).
+    sys.path.insert(0, str(ROOT / "projections"))
+    import analyze_positional_market as pm  # noqa: E402  (imports this module; lazy to avoid a cycle)
+    for lid, (_, market) in pm.load_all().items():
+        if lid in payload["leagues"]:
+            payload["leagues"][lid]["market"] = market
     OUT.write_text("window.TRADE_TENDENCY = " + json.dumps(payload, separators=(",", ":")) + ";\n",
                    encoding="utf-8")
     print(f"wrote {OUT.name}: {OUT.stat().st_size / 1024:.1f} KB")

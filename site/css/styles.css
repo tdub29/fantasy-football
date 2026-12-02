@@ -7100,6 +7100,10 @@ table.data.prm-table td.cf-bad { background-color: color-mix(in srgb, var(--red)
 .tend-dot { position: absolute; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border: 2px solid var(--ink); border-radius: 50%; background: var(--grad-gold); }
 .tend-table tr.tend-thin td { opacity: .55; }
 .tend-table tr.tend-partner td:first-child { font-weight: 800; }
+.tend-market { margin: 0 0 10px; padding: 8px 10px; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--bg-1); box-shadow: var(--bevel-in); }
+.tend-market-title { font-weight: 800; margin-bottom: 4px; }
+.tend-market-row { padding: 3px 0; border-top: 1px dashed color-mix(in oklch, var(--ink) 25%, transparent); overflow-wrap: anywhere; }
+.tend-market-title + .tend-market-row { border-top: 0; }
 
 /* Trade Lab even-out shading: gold strength follows how close adding the row gets the trade to even. */
 .trade-pool-row.even-fit { background: color-mix(in oklch, var(--gold) calc(var(--even, 0) * 70%), transparent); box-shadow: inset 4px 0 0 color-mix(in oklch, var(--gold) calc(var(--even, 0) * 100%), transparent); }

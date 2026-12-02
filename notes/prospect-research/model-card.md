@@ -294,11 +294,20 @@ What is not shown, and why:
   forecast 0.36 against 0.20 observed. RB12 (1.22) and TE6 (1.03) sit inside the band and are hidden
   only because the cut is not a charter target; RB12's class-bootstrap 90% interval (1.07-1.52) still says
   it under-predicts. The frozen file no longer holds those tables, and the score no longer uses them.
-- **Any chance or score before the draft.** K0 is validated only for population A, at the moment after
-  the actual pick. Scoring college players at a mock pick or at pick 257 (projected undrafted) applies
-  it outside that population: no undrafted player is in its training rows and the mock-to-actual pick
-  error was never measured. Population B on this target is unscored. College cards say plainly that no
-  validated pre-draft model exists and show the profile only.
+- **Chance and score before the draft: shown since 2026-12-01, unvalidated.** Under the owner rule
+  (2026-11-28, scores for every prospect with the shortfall stated), a college player with a mock-consensus
+  pick (`capital-ratings.js` `projected`) gets the frozen K0 hit-line chance read at that pick, and a
+  prospect score ranking it against drafted players' draft-slot-only K0 chances. No new fit. The shortfall: K0 is validated only
+  for population A after the actual pick, and the mock-to-actual pick error was never measured, so the
+  pre-draft accuracy of these numbers is unknown; every such number carries "from mock pick, pre-draft
+  accuracy unvalidated" and the number of mocks behind the pick. Rows not found in the mocks and unmocked rows get no number and say why; pick 257
+  is not used. Population B on this target is still unscored. The default table sorts by this score, then
+  mock pick, so rows without a mock pick sit last (ledger-m4.md, 2026-12-01).
+- **Profile percentile (ts) is era-relative since 2026-12-01.** It ranks the college-only talent logit
+  against drafted players in the 8 draft classes ending at his own (college players: the latest 8), not
+  every class since 2008. Against the full pool drafted QBs drifted from a median 23 (2012-15) to 72
+  (2024+), mostly rushing yards a game, and 46% of current college QBs read 80+. Display only: the tiers
+  and their hit rates below still use the full out-of-sample pool, and no fit changed.
 
 - **The hit-rate ladder** (the share of drafted players within 8 score points who reached each cut)
   is removed. It drew its neighbors from `prospect-model.js`, which drops draftees with no Sleeper id
@@ -394,7 +403,7 @@ the card still shows the stat as posted.
 - **Tiers** (our names): Blue Chip >= 90th talent percentile, Plus Starter >= 70, Contributor >= 45,
   Project >= 20, Long Shot below. Percentiles are against every drafted player at the position since
   2008, on out-of-sample talent scores (development leave-one-class-out, holdout walk-forward), so the
-  tier hit rates below are honest ones.
+  tier hit rates below are honest ones. Tiers stay on this full-pool percentile; the shown profile percentile (ts) is era-relative (2026-12-01).
 - **Comps**: the three nearest historical draftees on the standardized features, each weighted by
   its absolute coefficient. NFL players are matched in the full-model space (capital included);
   college players in the talent space.

@@ -56,6 +56,7 @@ CACHE = pathlib.Path(os.environ.get("NFLVERSE_CACHE") or ROOT / "projections" / 
 CFB = CACHE / "cfb"
 SDV = "https://github.com/sportsdataverse/sportsdataverse-data/releases/download"
 OUT = ROOT / "site" / "data" / "prospect-model.js"
+MOCK = ROOT / "site" / "data" / "mock-consensus.js"   # the site scores college rows at this pick
 DOB_CSV = ROOT / "projections" / "college-dob.csv"   # fetch_college_dob.py
 CARD = ROOT / "notes" / "prospect-research" / "model-card.md"
 SLEEPER_DUMP = ROOT / "players-nfl.json"
@@ -195,6 +196,12 @@ NEXT_STAGE: set[str] = set(NEXT_MODEL)
 # rule still decides every other position.
 BLEND: set[str] = set()
 ROUNDS = {"R1": (1, 32), "R2": (33, 64), "R3": (65, 100), "D3": (101, 257)}
+# The shown talent percentile (ts) compares a player with the drafted classes of his own era: the
+# ERA_WINDOW drafted classes ending at his class (college players: the latest drafted ones). Against
+# every class since 2008 it drifted with the game: drafted QBs' median ts ran 23 (2012-15) to 72 (2024+),
+# mostly rushing yards a game rising from about 22 to 40, so nearly every current QB read 80+ (2026-12-01).
+# Tiers (tr) stay cut on the full-pool percentile, the basis of the documented tier hit rates.
+ERA_WINDOW = 8
 # Our tier names, cut on the talent percentile vs every drafted player at the position.
 TIERS = [("Blue Chip", 90), ("Plus Starter", 70), ("Contributor", 45), ("Project", 20), ("Long Shot", 0)]
 # Bakery-style ladder: share of each tier with a #1/#2/#3 season (WR1/WR2/WR3 = top 12/24/36) inside the window.
@@ -800,6 +807,22 @@ def pctile(ref: np.ndarray, v):
     return float(np.searchsorted(ref, v, side="right") / len(ref) * 100) if len(ref) and not np.isnan(v) else None
 
 
+def era_ref(t, fin, pos):
+    """(draft year, talent logit) for every drafted player at pos: out-of-sample where he trained the
+    model, else the final fit. The reference pool for era_pctile."""
+    rows = t[(t.pos == pos) & (t.draft_year >= FIRST_CLASS)]
+    tal = fin["talent"].predict_proba(rows[fin["cols"]].to_numpy(float))[:, 1]
+    oos = [fin["oos"].get(sid, (None,))[0] for sid in rows.sid]
+    p = np.array([o if o is not None else v for o, v in zip(oos, tal)], float)
+    return rows.draft_year.to_numpy(int), logit(p)
+
+
+def era_pctile(fin, cls, v):
+    yrs, lg = fin["era"]
+    hi = min(int(cls), int(yrs.max()))
+    return pctile(lg[(yrs <= hi) & (yrs > hi - ERA_WINDOW)], v)
+
+
 def logit(p):
     p = np.clip(p, 1e-6, 1 - 1e-6)
     return np.log(p / (1 - p))
@@ -987,6 +1010,7 @@ def build(verbose=True):
         results[pos] = res
         final[pos] = {"cols": cols, "talent": m_t, "full": m_f, "draft": m_b, "gbm": m_g, "blend": Blend(m_b, m_f), "shipped": shipped,
                       "ref": ref, "train": tp, "oos": dict(zip(tp.sid, zip(oos["talent"], oos[shipped])))}
+        final[pos]["era"] = era_ref(t, final[pos], pos)
         if set(cols) & SHARE_FEATS:
             res["ceiling"] = low_volume_ceiling(final[pos], pos, age0, ps)
             assert res["ceiling"] < TIERS[0][1], (
@@ -1214,10 +1238,10 @@ def score_nfl(t, d, final):
                 continue
             oos = fin["oos"].get(r.sid)
             t_p, h_p = (oos if oos is not None else (tal[i], hp[i]))
-            ts = pctile(fin["ref"], float(logit(t_p)))
+            ts = era_pctile(fin, r.draft_year, float(logit(t_p)))
             st, line = key_stats(r)
             row = {"n": r.pfr_player_name, "p": pos, "y": int(r.draft_year), "pk": int(r.pick),
-                   "ts": round(ts), "tr": tier_of(ts), "hp": round(float(h_p), 3), "tp": round(float(t_p), 3),
+                   "ts": round(ts), "tr": tier_of(pctile(fin["ref"], float(logit(t_p)))), "hp": round(float(h_p), 3), "tp": round(float(t_p), 3),
                    "ba": None if pd.isna(r.ba_disp) else round(float(r.ba_disp), 1),
                    "sch": r.pos_team_final if isinstance(r.pos_team_final, str) else r.college,
                    "st": st, "ln": line, "cp": comp_rows(fin, Xf[i], "full", r.sid), "oos": int(oos is not None)}
@@ -1259,6 +1283,15 @@ def censor_breakout(s: pd.DataFrame, med: float) -> pd.DataFrame:
     s.loc[open_, "breakout_age"] = np.maximum(s.loc[open_, "age_final"], med)
     s["ba_show"] = s.breakout_age.where(~open_)
     return s
+
+
+def mocked_ids() -> set:
+    """College ids in the next class's mock consensus. Always listed: the site scores them at their mock pick."""
+    if not MOCK.exists():
+        return set()
+    raw = MOCK.read_text(encoding="utf-8")
+    m = json.loads(raw[raw.index("{"):raw.rindex("}") + 1])
+    return {int(c) for c in m.get("players", {})} if m.get("class") == SEASON + 1 else set()
 
 
 def score_college(ps, bio, final, age0, top_n=60):
@@ -1322,7 +1355,8 @@ def score_college(ps, bio, final, age0, top_n=60):
                              lat[lat._pd.isna()].head(top_n // 2)])
         else:
             lat = lat.head(top_n // 2)
-        s = pd.concat([nxt.head(top_n), lat])
+        mk = mocked_ids()
+        s = pd.concat([nxt.head(top_n), nxt.iloc[top_n:][nxt.iloc[top_n:].player_id.isin(mk)], lat])
         X = s[fin["cols"]].to_numpy(float)
         # Display only, after every score is in: real ages where college-dob.csv has his birth date.
         s["dob"] = pd.to_datetime(s.player_id.astype(int).map(dobs.dob))
@@ -1337,11 +1371,11 @@ def score_college(ps, bio, final, age0, top_n=60):
                 else:
                     Xs = lp.reshape(-1, 1)
                 scen.append(round(float(fin[fin["shipped"]].predict_proba(Xs)[:, 1].mean()), 3))
-            ts = pctile(fin["ref"], float(logit(r._tp)))
+            ts = era_pctile(fin, r.cls, float(logit(r._tp)))
             st, line = key_stats(r)
             rows.append({"n": r["name_final"], "p": pos, "cid": int(r.player_id), "sch": cur.pos_team.get(r.player_id, r.pos_team_final),
                          "cls": int(r.cls), "ex": int(r.draft_year - r.hs_class),
-                         "ts": round(ts), "tr": tier_of(ts), "tp": round(float(r._tp), 3),
+                         "ts": round(ts), "tr": tier_of(pctile(fin["ref"], float(logit(r._tp)))), "tp": round(float(r._tp), 3),
                          "ba": None if pd.isna(r.ba_show) else round(float(r.ba_show), 1),
                          "age": None if pd.isna(r.draft_age) else round(float(r.draft_age), 1),
                          "st": st, "ln": line, "r": scen, "cp": comp_rows(fin, X[i], "talent"),
@@ -1443,8 +1477,8 @@ def predraft_score(s, done, pre, age0, season=SEASON, exits=(3, 4)) -> pd.DataFr
 # ----------------------------------------------------------------------------- output
 
 FIELDS = {
-    "ts": "Talent score 0-100: percentile of the no-draft-capital model among drafted players at the position since 2008",
-    "tr": "Tier index into tiers[] (cut on the talent score)",
+    "ts": "Talent score 0-100: percentile of the no-draft-capital model among drafted players at the position in the 8 draft classes ending at his own (college players: the latest 8)",
+    "tr": "Tier index into tiers[] (cut on the talent percentile vs every drafted player since 2008, the tier hit rates' basis; not the era-relative ts)",
     "hp": "Hit probability with actual draft capital (shipped model, see pos[].shipped)",
     "tp": "Talent-only hit probability, as if drafted, with no draft capital",
     "ba": "Breakout age: age on Sept 1 of the first college season at the dominator line (drafted and never broke out = "
