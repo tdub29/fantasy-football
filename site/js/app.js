@@ -3468,10 +3468,15 @@
       ] : []),
     ];
     const tableBody = h('tbody');
+    const scenFor = playoffScenarios(lg, forecast);
+    const tableSpan = 2 + (lgDynasty ? 1 : 0) + tableCols.length + 1;
     const sortHeaders = [];
     let chartSortBtn = null;
     let activeChartSortKey = forecast.ok ? 'title' : 'pv';
     const applyStandingsSort = () => {
+      // Open scenario rows sit out the sort and the rank count, then go back under their team.
+      const open = [...tableBody.querySelectorAll('.scen-row')];
+      open.forEach(x => x.remove());
       const update = (rows, parent) => {
         const ordered = sortStandingRows(rows, sortState.key, sortState.dir);
         for (const row of ordered) {
@@ -3484,6 +3489,7 @@
       };
       update(standings.querySelectorAll('.strength-row'),standings);
       update(tableBody.children,tableBody);
+      open.forEach(x => x.teamRow.after(x));
       const arrow = sortState.dir === 'desc' ? '▼' : '▲';
       for (const sh of sortHeaders) {
         const on = sh.key === sortState.key;
@@ -3517,10 +3523,8 @@
       h('p', { class:'standings-swipe' }, 'Swipe sideways for more columns ›'),
       h('a', { href:'#methodology', class:'standings-method-link' }, 'Methodology & ROS basis →')));
     standings.appendChild(h('div', { class:'standings-table-wrap' }, h('table', { class:'standings-table' },
-      h('thead', null, h('tr', null, h('th', null, '#'), h('th', { class:'team' }, 'Team'), lgDynasty ? h('th', { class:'standings-chart-head', title:'Selected chart metric, now through five years out' }, 'Trend') : null, ...tableCols.map(([label, , sortKey]) => makeSortTh(label, sortKey)))),
+      h('thead', null, h('tr', null, h('th', null, '#'), h('th', { class:'team' }, 'Team'), lgDynasty ? h('th', { class:'standings-chart-head', title:'Selected chart metric, now through five years out' }, 'Trend') : null, ...tableCols.map(([label, , sortKey]) => makeSortTh(label, sortKey)), scenFor ? h('th', null, 'Scenarios') : null)),
       tableBody)));
-    const scenTable = playoffScenarioTable(lg, forecast);
-    if (scenTable) standings.appendChild(scenTable);
     computed.forEach((row, i) => {
       const r = row.r, s = row.s, st = row.st;
       const isMe = r.is_me;
@@ -3631,11 +3635,23 @@
               h('div', { title }, h('span', { class:'forecast-label' }, label), h('span', { class:'forecast-value tnum' }, value))))
       );
       standings.appendChild(strengthRow);
-      tableBody.appendChild(h('tr', { class: isMe ? 'you' : '', dataset: strengthRow.dataset, onclick: () => navigate(`#roster/${lg.id}/${r.roster_id}`) },
+      // The expansion row is built on first open and kept, so a reopen is free.
+      let scenRow = null;
+      const scenToggle = scenFor && h('button', { type:'button', class:'scen-toggle', 'aria-expanded':'false', onclick: e => {
+        e.stopPropagation();
+        const opening = scenToggle.getAttribute('aria-expanded') !== 'true';
+        scenToggle.setAttribute('aria-expanded', String(opening));
+        if (!opening) { scenRow?.remove(); return; }
+        if (!scenRow) { scenRow = h('tr', { class:'scen-row' }, h('td', { colspan: tableSpan }, scenFor(r))); scenRow.teamRow = teamRow; }
+        teamRow.after(scenRow);
+      } }, 'Scenarios');
+      const teamRow = h('tr', { class: isMe ? 'you' : '', dataset: strengthRow.dataset, onclick: () => navigate(`#roster/${lg.id}/${r.roster_id}`) },
         h('td', { class:'rank' }), h('td', { class:'team' }, r.team_name),
         // Same bars as the card; it has no listeners, so a clone is safe.
         lgDynasty ? h('td', { class:'trend' }, spark.cloneNode(true)) : null,
-        ...tableCols.map(([, value]) => h('td', { class:'tnum' }, value(r, st, { fv: row.fv, pvShare, fvShare, pvCls, fvCls, tLabel, tColor })))));
+        ...tableCols.map(([, value]) => h('td', { class:'tnum' }, value(r, st, { fv: row.fv, pvShare, fvShare, pvCls, fvCls, tLabel, tColor }))),
+        scenToggle ? h('td', { class:'scen-cell' }, scenToggle) : null);
+      tableBody.appendChild(teamRow);
     });
     main.appendChild(standings);
     if (lgDynasty) {
@@ -16928,80 +16944,59 @@
       weeks: remaining.map(w => ({ week: w, games: games.filter(([gw, i, j]) => gw === w && (bub.has(i) || bub.has(j))).map(([, i, j]) => [name(i), name(j)]) })),
     };
   }
-  // The exact write-up above the odds table: who is in, what is open, then each bubble team's paths.
-  function playoffScenarioWriteup(lg, forecast) {
-    const sched = window.FANTASY_SCHEDULE?.leagues?.[String(lg.id)];
-    const res = forecast.remaining.length <= 3 ? playoffScenarioMath(lg, sched, forecast.remaining, forecast.median) : null;
-    if (!res) return null;
-    const names = a => a.length ? a.join(', ') : 'none';
-    const tag = c => [c.div ? `Division ${c.div}` : '', c.bye ? 'bye' : ''].filter(Boolean).join(', ');
-    const joined = p => [...(p.conds.length ? p.conds.flatMap((c, i) => i ? [h('strong', null, ' and '), c.text] : [c.text]) : ['any other results']), p.note ? ` (${p.note})` : ''];
-    const group = (label, paths) => paths.length
-      ? [h('p', null, h('strong', null, label)), h('ul', null, ...paths.map((p, i) => h('li', null, i ? h('strong', null, 'or ') : null, ...joined(p))))]
-      : h('p', null, h('strong', null, `${label} `), 'none');
-    const odds = id => forecast.rows?.get(id)?.playoff;
-    // Exact status by own remaining record. It adds what the odds table cannot: a sure In or
-    // Out per record, and teams whose paths are too many to list read from it instead.
-    const T = res.T, recHead = g => g === T ? 'Win out' : g === 0 ? 'Lose out' : `${g}-${T - g}`;
-    const recTable = !!res.bubble.length && h('div', { class:'standings-table-wrap' }, h('table', { class:'standings-table' },
-      h('thead', null, h('tr', null, h('th', { class:'team' }, 'Team'), h('th', null, 'Plays'), ...res.bubble[0].byRecord.map((_, i) => h('th', null, recHead(T - i))))),
-      h('tbody', null, ...res.bubble.map(b => h('tr', null, h('td', { class:'team' }, b.name),
-        h('td', null, b.plays.map(p => p.opp).join(', ') + (res.median ? ', median' : '')),
-        ...b.byRecord.map(s => h('td', null, s)))))));
-    return h('div', { class:'pm-owned-body playoff-writeup' },
-      h('div', { class:'source-note' },
-        h('p', null, h('strong', null, 'Clinched: '), names(res.clinched.map(c => tag(c) ? `${c.name} (${tag(c)})` : c.name))),
-        h('p', null, h('strong', null, 'Open: '), `${res.open} of ${res.P} berths, ${res.bubble.length} teams alive.`),
-        h('p', null, h('strong', null, 'Eliminated: '), names(res.eliminated)),
-        h('p', null, h('strong', null, 'Games that matter'), res.median ? ' (every team also plays the median):' : ':'),
-        h('ul', null, ...res.weeks.map(w => h('li', null, `Week ${w.week}: `, names(w.games.map(([a, b]) => `${a} vs ${b}`)))))),
-      ...res.bubble.map(b => h('div', { class:'source-note' },
-        h('p', null, h('strong', null, `${b.name} (${b.record})`)),
-        h('p', null, h('strong', null, 'Plays: '), b.plays.map(p => `${p.opp} (Wk ${p.week})`).join(', '), res.median ? ', plus the median' : ''),
-        h('p', null, `Simulated playoff odds ${forecastPct(odds(b.id))}; the paths below are exact.`),
-        b.compact ? h('p', null, 'Too many paths to list; see its row in the table below.') : [
-          group('Clinches with', b.clinch),
-          group('In if', b.inIf),
-          group('Points tiebreaker', b.tie),
-          group('Eliminated if', b.elim)].flat())),
-      recTable && h('p', { class:'source-note' }, 'By own remaining record: In and Out hold whatever else happens, Help needs other results, Points needs the points tiebreaker.'),
-      recTable);
-  }
-  // "See playoff scenarios": playoff odds by how many of the remaining results each team
-  // wins, read off the same sims as the Playoff column. Late season only (week 13 on),
-  // when the outcomes left are few enough to read.
-  function playoffScenarioTable(lg, forecast) {
-    if (!forecast?.ok || !(Number(lg.week) >= 13) || !forecast.remaining?.length) return null;
-    const rows = lg.rosters.map(r => ({ r, f: forecast.rows.get(r.roster_id) })).filter(x => x.f?.scenarios?.length);
-    if (rows.length !== lg.rosters.length) return null;
-    const games = forecast.remaining.length * forecast.perWeek;
+  // One team's playoff scenarios, for its standings expansion row: simulated odds by its own
+  // remaining record, then its exact status or paths. res is playoffScenarioMath's result or null.
+  function playoffScenarioDetail(r, forecast, res) {
+    const f = forecast.rows.get(r.roster_id), games = forecast.remaining.length * forecast.perWeek;
+    const head = (g, n) => g === n ? 'Win out' : g === 0 ? 'Lose out' : `${g}-${n - g}`;
     const gains = []; for (let g = games; g >= 0; g--) gains.push(g);
-    const head = g => g === games ? 'Win out' : g === 0 ? 'Lose out' : `${g}-${games - g}`;
-    const cell = (f, g) => {
+    const cell = g => {
       const b = f.scenarios.find(x => x.gain === g);
       if (!b || b.p < 0.002) return h('td', { class:'tnum', title:'Not a simulated outcome' }, '-');
       const bye = forecast.byes ? ` (bye ${forecastPct(b.bye)})` : '';
       return h('td', { class:'tnum', title:`${forecastPct(b.p)} of sims end here` }, forecastPct(b.playoff) + bye);
     };
-    rows.sort((a, b) => b.f.playoff - a.f.playoff);
-    // The exact write-up is built on first open, so a closed panel costs nothing.
-    let built = false;
-    const onToggle = e => {
-      const d = e.currentTarget;
-      if (!d.open || built) return;
-      built = true;
-      const w = playoffScenarioWriteup(lg, forecast);
-      if (w) d.insertBefore(w, d.querySelector('summary').nextSibling);
+    const mini = (heads, cells) => h('div', { class:'scen-scroll' }, h('table', { class:'scen-mini' },
+      h('thead', null, h('tr', null, ...heads.map(x => h('th', null, x)))), h('tbody', null, h('tr', null, ...cells))));
+    const out = [
+      h('p', null, h('strong', null, 'Simulated playoff odds'), ` by record over the ${games} remaining results${forecast.byes ? ', bye odds in brackets' : ''}:`),
+      mini(gains.map(g => head(g, games)), gains.map(cell)),
+    ];
+    if (!res) return h('div', { class:'scen-detail' }, out);
+    const me = res.bubble.find(b => b.id === r.roster_id), c = res.clinched.find(x => x.id === r.roster_id);
+    const alive = res.bubble.filter(b => b !== me).map(b => b.name);
+    out.push(h('p', null, res.open ? `${res.open} of ${res.P} berths open. ${me ? 'Also alive' : 'Alive'}: ${alive.length ? alive.join(', ') : 'none'}.` : `All ${res.P} berths are clinched.`));
+    if (c) {
+      const tag = [c.div ? `Division ${c.div}` : '', c.bye ? 'bye' : ''].filter(Boolean).join(', ');
+      out.push(h('p', null, h('strong', null, tag ? `Clinched (${tag})` : 'Clinched')));
+    } else if (!me) out.push(h('p', null, h('strong', null, 'Eliminated')));
+    else {
+      const joined = p => [...(p.conds.length ? p.conds.flatMap((x, i) => i ? [h('strong', null, ' and '), x.text] : [x.text]) : ['any other results']), p.note ? ` (${p.note})` : ''];
+      const group = (label, paths) => paths.length
+        ? [h('p', null, h('strong', null, label)), h('ul', null, ...paths.map((p, i) => h('li', null, i ? h('strong', null, 'or ') : null, ...joined(p))))]
+        : h('p', null, h('strong', null, `${label} `), 'none');
+      out.push(h('p', null, h('strong', null, 'Plays: '), me.plays.map(p => `${p.opp} (Wk ${p.week})`).join(', '), res.median ? ', plus the median' : ''));
+      // Too many paths to list: the exact status by its own remaining record instead.
+      if (me.compact) out.push(
+        h('p', null, 'Exact status by own remaining record. In and Out hold whatever else happens, Help needs other results, Points needs the points tiebreaker.'),
+        mini(me.byRecord.map((_, i) => head(res.T - i, res.T)), me.byRecord.map(s => h('td', null, s))));
+      else out.push(...[group('Clinches with', me.clinch), group('In if', me.inIf), group('Points tiebreaker', me.tie), group('Eliminated if', me.elim)].flat());
+    }
+    return h('div', { class:'scen-detail' }, out);
+  }
+  // Inline "Scenarios" on each standings row, week 13 on, when the outcomes left are few
+  // enough to read. Returns a builder per team; the exact math runs once, on the first open.
+  function playoffScenarios(lg, forecast) {
+    if (!forecast?.ok || !(Number(lg.week) >= 13) || !forecast.remaining?.length) return null;
+    if (!lg.rosters.every(r => forecast.rows.get(r.roster_id)?.scenarios?.length)) return null;
+    let res;
+    return r => {
+      if (res === undefined) {
+        const sched = window.FANTASY_SCHEDULE?.leagues?.[String(lg.id)];
+        res = forecast.remaining.length <= 3 ? playoffScenarioMath(lg, sched, forecast.remaining, forecast.median) : null;
+      }
+      return playoffScenarioDetail(r, forecast, res);
     };
-    return h('details', { class:'pm-owned-drop playoff-scenarios', ontoggle: onToggle },
-      h('summary', { class:'pm-owned-summary' }, h('span', { class:'pm-owned-title' }, 'See playoff scenarios')),
-      h('p', { class:'source-note' }, `Playoff odds by record over the ${games} remaining results${forecast.byes ? ', with bye odds in brackets' : ''}. Ties and points tiebreaks come from the same simulation as the Playoff column.`),
-      h('div', { class:'standings-table-wrap' }, h('table', { class:'standings-table' },
-        h('thead', null, h('tr', null, h('th', { class:'team' }, 'Team'), h('th', null, 'W-L'), ...gains.map(g => h('th', { class:'right' }, head(g))))),
-        h('tbody', null, ...rows.map(({ r, f }) => h('tr', { class: r.is_me ? 'you' : '' },
-          h('td', { class:'team' }, r.team_name),
-          h('td', { class:'tnum' }, `${r.wins ?? 0}-${r.losses ?? 0}${r.ties ? `-${r.ties}` : ''}`),
-          ...gains.map(g => cell(f, g))))))));
   }
   function forecastPct(p) {
     if (!Number.isFinite(p)) return 'Unavailable';

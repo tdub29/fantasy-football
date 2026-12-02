@@ -1,4 +1,4 @@
-// Exact playoff scenarios (Standings, "See playoff scenarios"). The write-up claims
+// Exact playoff scenarios (Standings, the "Scenarios" button on each row). The write-up claims
 // clinches and eliminations, so every claim is checked against a brute force that
 // enumerates every game and every weekly median split, seeding with a full sort.
 //   node site/js/playoff-scenarios.test.js
@@ -16,8 +16,8 @@ const cut = (a, b) => {
   assert(i >= 0 && j > i, `slice failed: ${a}`);
   return app.slice(i, j);
 };
-const math = new Function(`${cut('  // Exact playoff paths', '  // The exact write-up above')} return playoffScenarioMath;`)();
-// The write-up with the real h() from app.js on a minimal DOM, read back as text.
+const math = new Function(`${cut('  // Exact playoff paths', "  // One team's playoff scenarios")} return playoffScenarioMath;`)();
+// One team's expansion with the real h() from app.js on a minimal DOM, read back as text.
 function fakeDocument() {
   const el = tag => ({ tag, nodeType: 1, children: [], dataset: {}, style: { setProperty() {} }, attrs: {},
     setAttribute(k, v) { this.attrs[k] = v; }, hasAttribute(k) { return k in this.attrs; }, addEventListener() {},
@@ -27,14 +27,15 @@ function fakeDocument() {
 }
 const writeup = new Function('window', 'document',
   `${cut('  const h = (tag, props={}, ...children) => {', '  // A data file that failed to load')}
-   ${cut('  // Exact playoff paths', '  // "See playoff scenarios"')}
+   ${cut('  // Exact playoff paths', '  function forecastPct')}
    ${cut('  function forecastPct', '  function projPosGroup')}
-   return playoffScenarioWriteup;`);
-const renderText = (lg, sched, remaining, median) => {
+   return playoffScenarios;`);
+const renderText = (lg, sched, remaining, median, team) => {
   const win = { FANTASY_SCHEDULE: { leagues: { [lg.id]: sched } } };
-  const rows = new Map(lg.rosters.map(r => [r.roster_id, { playoff: 0.5 }]));
-  const node = writeup(win, fakeDocument())(lg, { remaining, median, rows });
-  return node && node.textContent;
+  const perWeek = median ? 2 : 1, scenarios = Array.from({ length: remaining.length * perWeek + 1 }, (_, gain) => ({ gain, p: 0.1, playoff: 0.5, bye: 0 }));
+  const rows = new Map(lg.rosters.map(r => [r.roster_id, { playoff: 0.5, scenarios }]));
+  const build = writeup(win, fakeDocument())({ ...lg, week: 13 }, { ok: true, remaining, median, perWeek, byes: 0, rows });
+  return build(lg.rosters.find(r => r.team_name.trim() === team)).textContent;
 };
 
 // ---- brute force: every head-to-head result, every median split, full-sort seeding ----
@@ -161,9 +162,14 @@ const league = name => {
   assert.deepEqual(ins.tie.map(said), ['wins all four and Give Rome Dome loses all four and Boutte Hunter loses all four (needs the points tiebreaker)']);
   // Hand check of the relative paths on the worlds the math itself enumerated for Boutte.
   for (const b of [bh, grd]) assert(!b.compact);
-  const page = renderText(lg, sched, remaining, true);
+  const page = renderText(lg, sched, remaining, true, 'Boutte Hunter');
   assert(page && !page.includes('[object'), 'write-up renders elements, not "[object ...]" strings');
   assert(page.includes('finishes with a better record than Give Rome Dome') && page.includes('Win out'), 'sections and table render');
+  assert(/1 of 6 berths open\. Also alive: (Give Rome Dome, Captain Insano|Captain Insano, Give Rome Dome)\./.test(page), 'league context line');
+  assert(renderText(lg, sched, remaining, true, 'Mahomies').includes('Clinched'), 'clinched team says so');
+  assert(renderText(lg, sched, remaining, true, 'What Pieces').includes('Eliminated'), 'eliminated team says so');
+  console.log(`Boutte Hunter expansion:${page}
+`);
   console.log(`${[bh, grd, ins].map(text).join('\n\n')}\n(Password is taco solved in ${ms.toFixed(0)} ms)\n`);
 }
 
@@ -179,7 +185,7 @@ const league = name => {
   const drf = res.bubble.find(b => b.name === 'Dr.F');
   assert(drf, 'Dr.F is still on the bubble');
   assert.deepEqual(drf.clinch.map(said), ['wins both']);
-  const page = renderText(lg, sched, remaining, false);
+  const page = renderText(lg, sched, remaining, false, 'Dr.F');
   assert(page && !page.includes('[object'), 'yuH write-up renders cleanly');
   console.log(`${text(drf)}\n`);
 }
@@ -224,8 +230,8 @@ const league = name => {
   const sched = { weeks: { 6: { 1: 3, 3: 1, 2: 4, 4: 2 } } };
   const res = crossCheck('settled', lg, sched, [6], false);
   assert.equal(res.bubble.length, 0);
-  const page = renderText(lg, sched, [6], false);
-  assert(page.includes('Clinched: A, B') && !page.includes('Win out') && !page.includes('[object'), 'no table without bubble teams');
+  const page = renderText(lg, sched, [6], false, 'A');
+  assert(page.includes('All 2 berths are clinched.') && page.includes('Clinched') && !page.includes('[object'), 'settled league reads clinched');
 }
 
 console.log('playoff-scenarios: all checks passed');

@@ -7023,11 +7023,28 @@ table.data.prm-table .name-cell > * { display: block; max-width: 100%; overflow:
 }
 .source-note > summary { cursor: pointer; font-weight: 700; color: var(--fg-0); min-height: 24px; }
 .source-note > p { margin: 8px 0 0; }
-/* Playoff scenario write-up: team cards stack in the panel, paths as short bullets. */
-.playoff-writeup .source-note { margin: 0 0 8px; }
-.playoff-writeup .source-note > p:first-child { margin-top: 0; }
-.playoff-writeup .source-note > p { margin-top: 4px; }
-.playoff-writeup ul { margin: 2px 0 0; padding-left: 18px; }
+/* Playoff scenarios inline on a standings row: a toggle in the last column opens a row under it.
+   The wrap is a size container so the detail can pin to its visible width and wrap there,
+   instead of stretching to the full scrolled table width on a phone. */
+.standings-table-wrap { container-type: inline-size; }
+.scen-toggle { padding: 3px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; }
+.scen-toggle[aria-expanded="true"] { background: var(--grad-gold); color: var(--ink); border-color: var(--ink); }
+.standings-table td.scen-cell { text-align: center; }
+.standings-table tbody tr.scen-row { cursor: default; background: var(--bg-1); }
+.standings-table tbody tr.scen-row:hover td { box-shadow: none; }
+.standings-table > tbody > tr:not(.you):nth-child(odd of :not(.scen-row)) { background: oklch(88% 0.04 285); }
+.standings-table > tbody > tr:not(.you):nth-child(even of :not(.scen-row)) { background: var(--bg-1); }
+.standings-table tr.scen-row > td { height: auto; padding: 8px; text-align: left; white-space: normal; font-weight: 500; border-bottom: 2px solid var(--ink); }
+.scen-detail { position: sticky; left: 8px; box-sizing: border-box; width: calc(100cqw - 16px); max-width: 72ch; font-size: 0.82rem; line-height: 1.45; overflow-wrap: anywhere; }
+.scen-detail > p { margin: 6px 0 0; }
+.scen-detail > p:first-child { margin-top: 0; }
+.scen-detail ul { margin: 2px 0 0; padding-left: 18px; }
+.scen-scroll { overflow-x: auto; margin-top: 4px; }
+.scen-mini { border-collapse: collapse; font-size: 0.78rem; }
+.scen-mini th, .scen-mini td { padding: 3px 8px; text-align: right; white-space: nowrap; border: 1px solid var(--border); }
+.standings-table .scen-mini tbody tr { background: transparent; cursor: default; }
+.standings-table .scen-mini tbody tr td { height: auto; box-shadow: none; }
+.scen-mini th { font-size: 0.62rem; text-transform: uppercase; letter-spacing: .04em; color: var(--fg-2); }
 /* SOS grid: rank and BYE labels were 9px at 85% opacity, under 4.5:1 and below a readable size. */
 .sos-cell-note { font-size: 0.75rem; font-weight: 600; color: var(--fg-0); }
 td.sos-out { background-color: color-mix(in srgb, var(--fg-3) 14%, transparent); }
