@@ -16,6 +16,10 @@ Inputs:
   nflverse current-season weekly player stats, with local-file fallback
   site/data/sos.js and site/data/weekly-rankings.js
 
+DEF (team defense) is the mirror: the opponent is an offense, rated by the DST fantasy
+points defenses score against it (sacks, takeaways, return and defensive TDs, safeties,
+blocks, points-allowed tiers), with the same leave-one-out opponent adjustment.
+
 Emits site/data/sos-grid.js (window.SOS_GRID).
 """
 import csv
@@ -151,6 +155,63 @@ def compute_season_paoe(rows, season, through_week):
     return def_deltas, pos_league_avg, len(team_games)
 
 
+# Sleeper default DST scoring. Points-allowed tiers by the opponent's final score.
+PA_TIERS = ((0, 10), (6, 7), (13, 4), (20, 1), (27, 0), (34, -1))
+
+
+def dst_points(row, pa):
+    """DST fantasy points for one team-game from an nflverse stats_team_week row."""
+    f = lambda k: float(row.get(k) or 0)
+    pts = (f("def_sacks") + 2 * f("def_interceptions") + 2 * f("fumble_recovery_opp")
+           + 6 * (f("def_tds") + f("special_teams_tds")) + 2 * f("def_safeties")
+           + 2 * (f("def_punt_blocks") + f("def_fg_blocks") + f("def_pat_blocks")))
+    return pts + next((v for cap, v in PA_TIERS if pa <= cap), -4)
+
+
+def dst_paoe(season, through_week):
+    """(offense, 'DEF') -> per-game list of DST points scored against that offense minus
+    the defense's own leave-one-out average. Positive = offense is generous to DSTs."""
+    sys.path.insert(0, str(HERE))
+    import build_split_cube as cube
+    t = cube.read("stats_team", f"stats_team_week_{season}.parquet")
+    g = cube.read("schedules", "games.parquet")
+    t = t[(t["season"] == season) & (t["season_type"] == "REG") & (t["week"] <= through_week)]
+    g = g[(g["season"] == season) & g["home_score"].notna()]
+    allowed = {}
+    for r in g.itertuples():
+        allowed[(r.home_team, int(r.week))] = float(r.away_score)
+        allowed[(r.away_team, int(r.week))] = float(r.home_score)
+    games = []  # (defense, offense, pts)
+    for r in t.to_dict("records"):
+        pa = allowed.get((r["team"], int(r["week"])))
+        if pa is None:
+            continue
+        games.append((NFLVERSE_TO_ENV.get(r["team"], r["team"]),
+                      NFLVERSE_TO_ENV.get(r["opponent_team"], r["opponent_team"]), dst_points(r, pa)))
+    by_def = defaultdict(list)
+    for d, _, p in games:
+        by_def[d].append(p)
+    league = sum(p for _, _, p in games) / len(games) if games else 0.0
+    deltas = defaultdict(list)
+    for d, o, p in games:
+        n = len(by_def[d])
+        expected = (sum(by_def[d]) - p) / (n - 1) if n > 1 else league
+        deltas[(o, "DEF")].append(p - expected)
+    return deltas, league, len(games)
+
+
+def pooled_dst(season, through_week):
+    prior, prior_avg, _ = dst_paoe(season - 1, 18)
+    curr, curr_avg, n_curr = dst_paoe(season, through_week) if through_week else ({}, 0.0, 0)
+    base = curr_avg if n_curr else prior_avg
+    fpa, paoe = {}, {}
+    for key in set(prior) | set(curr):
+        d = prior.get(key, []) + curr.get(key, [])
+        paoe[key] = sum(d) / len(d)
+        fpa[key] = base + paoe[key]
+    return fpa, paoe
+
+
 def pooled_dvp(history_rows, live_rows, season, through_week):
     prior_years = sorted({
         int(row["season"]) for row in history_rows
@@ -203,12 +264,16 @@ def pooled_dvp(history_rows, live_rows, season, through_week):
     return pooled_fpa, pooled_paoe, prior_season, current_team_games
 
 
-def build_payload(schedule, history_rows, live_rows, season, through_week, source):
+def build_payload(schedule, history_rows, live_rows, season, through_week, source, dst=None):
     fpa, paoe, prior_season, current_team_games = pooled_dvp(
         history_rows, live_rows, season, through_week
     )
+    if dst is not None:
+        fpa.update(dst[0])
+        paoe.update(dst[1])
+    positions = POSITIONS + (["DEF"] if dst is not None else [])
     rank = {}
-    for pos in POSITIONS:
+    for pos in positions:
         teams = sorted(
             {team for team, player_pos in fpa if player_pos == pos},
             key=lambda team: (fpa[(team, pos)], team),
@@ -226,8 +291,8 @@ def build_payload(schedule, history_rows, live_rows, season, through_week, sourc
         return r, val, delta
 
     teams_sorted = sorted(schedule)
-    grid = {pos: {} for pos in POSITIONS}
-    for pos in POSITIONS:
+    grid = {pos: {} for pos in positions}
+    for pos in positions:
         for team in teams_sorted:
             games = []
             for game in schedule[team]["schedule"]:
@@ -258,7 +323,7 @@ def build_payload(schedule, history_rows, live_rows, season, through_week, sourc
 
     return {
         "season": season_label,
-        "positions": POSITIONS,
+        "positions": positions,
         "n_def": n_def,
         "note": note,
         "source": source,
@@ -302,6 +367,9 @@ def self_check():
     assert ("BBB", "RB") in fpa
     _, _, _, no_games = pooled_dvp(history, current, 2026, 0)
     assert no_games == 0
+    # DST tiers: a shutout with 2 sacks and an INT is 2 + 2 + 10; 35 allowed is -4.
+    assert dst_points({"def_sacks": 2, "def_interceptions": 1}, 0) == 14
+    assert dst_points({}, 35) == -4 and dst_points({}, 21) == 0 and dst_points({}, 20) == 1
     print("build_sos_grid self-check ok")
 
 
@@ -313,8 +381,13 @@ def main():
     with DVP.open(encoding="utf-8") as source:
         history_rows = list(csv.DictReader(source))
     live_rows, source = current_rows(season)
+    try:
+        dst = pooled_dst(season, through_week)
+    except Exception as exc:  # DST is additive; the four positions still ship without it
+        print(f"DEF column skipped: {exc}")
+        dst = None
     payload = build_payload(
-        schedule, history_rows, live_rows, season, through_week, source
+        schedule, history_rows, live_rows, season, through_week, source, dst
     )
     SITE.mkdir(parents=True, exist_ok=True)
     (SITE / "sos-grid.js").write_text(
@@ -325,7 +398,7 @@ def main():
     )
     basis = payload["basis"]
     print(
-        f"wrote sos-grid.js: {len(payload['teams'])} teams x {POSITIONS}; "
+        f"wrote sos-grid.js: {len(payload['teams'])} teams x {payload['positions']}; "
         f"{basis['prior_season']} plus {basis['current_team_games']} "
         f"team-games through {basis['current_season']} Week "
         f"{basis['current_through_week']} ({source})"
