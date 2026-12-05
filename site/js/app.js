@@ -16643,7 +16643,11 @@
       const pool = simPool({ ...r, reserve: [], taxi: r.taxi || [] }, lg, src);
       const eligible = pool.filter(a => a.weekly && a.weekly.length >= fw.regularWeeks
         && fw.remaining.some(w => a.weekly[w - 1] != null));
+      // A player whose full-season weekly row is blank from here on is not playing (Butker after KC
+      // signed Tucker, 2026-12-04): his slot scores 0, as in the sims. Only a missing row is a data gap.
+      const rows = new Map((window.WEEKLY_RANKINGS?.players || []).map(p => [String(p.id), p.sleeper]));
       const bodies = startableIds({ ...r, reserve: [] }).filter(pid => window.PLAYERS?.[pid])
+        .filter(pid => !(rows.get(String(pid))?.length >= fw.regularWeeks && fw.remaining.every(w => rows.get(String(pid))[w - 1] == null)))
         .map(pid => ({ pos: projPosGroup(window.PLAYERS?.[pid]?.pos), v: 0 }));
       if (fillLineup(eligible, slots).length < fillLineup(bodies, slots).length)
         return { ...fw, ok: false, reason: 'Weekly lineup coverage is incomplete.' };
