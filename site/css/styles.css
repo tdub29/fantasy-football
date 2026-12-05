@@ -500,6 +500,9 @@ table.data .expert-rank-col { width: 76px; white-space: nowrap; }
    900, not 480: a 402px iPhone at 75% page zoom is 536px wide, and between
    480 and 900 a wide table was clipped with no way to reach its columns. */
 .tbl-scroll { min-width: 0; }
+.sos-scroll { overflow-x: auto; }
+.sos-pin { position: sticky; z-index: 1; background: var(--bg-1); }
+thead .sos-pin { z-index: 3; }
 @media (max-width: 900px) {
   .tbl-scroll {
     overflow: auto;

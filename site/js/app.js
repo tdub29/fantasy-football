@@ -19848,7 +19848,25 @@
         }))
       ))
     );
-    main.appendChild(h('div', { class:'tbl-scroll' }, tbl));
+    const scroller = h('div', { class:'tbl-scroll sos-scroll' }, tbl);
+    main.appendChild(scroller);
+    // Pin #, Team and SOS, then open scrolled to the window's first week, so weeks outside
+    // the window sit behind the pinned columns until scrolled back (Trevor, 2026-12-04).
+    // Measured right after insertion (offsetWidth forces layout); rAF never fires in a hidden tab.
+    (() => {
+      const head = tbl.tHead.rows[0].cells, lefts = [0, head[0].offsetWidth, head[0].offsetWidth + head[1].offsetWidth];
+      for (const row of tbl.rows) for (let i = 0; i < 3; i++) {
+        const c = row.cells[i]; if (!c) continue;
+        c.classList.add('sos-pin'); c.style.left = lefts[i] + 'px';
+      }
+      const first = head[3 + Math.min(...win.weeks) - 1];
+      if (!first) return;
+      const target = first.offsetLeft - lefts[2] - head[2].offsetWidth;
+      // A late window (Remaining from W13) can sit past the scroll limit; pad the end so it reaches the pins.
+      const short = target - (scroller.scrollWidth - scroller.clientWidth);
+      if (short > 0) tbl.style.marginRight = short + 'px';
+      scroller.scrollLeft = Math.max(0, target);
+    })();
     main.appendChild(h('div', { class: 'tip', style: { marginTop: '10px' } },
       `Matchup colors: ${pos === 'DEF' ? `opponent offense vs team defenses: DST fantasy points (sacks, takeaways, TDs, safeties, blocks, points-allowed tiers) defenses score against it over expected, ${G.season}` : G.note || `${G.season} PPR allowed`}. SOS rank #1 = easiest selected window. SOS = average opponent rank over ${win.label}, higher = easier for ${pos}s; byes and unavailable games are left out. Rankings use opponent-adjusted points over expected, pooled 2025 plus 2026. Faded weeks are outside the window.`));
     // The defender's mirror of this grid: which offences feed IDP starters, in the
