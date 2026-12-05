@@ -138,6 +138,24 @@ FEATS = {
     "RB": ["ryptpa_final", "scrim_ypg", "weight", "speed_score", "stars"],
     "QB": ["rush_ypg_best", "comp_final", "draft_age", "power"],
 }
+# College profile model (2026-12-02, owner decision): the read a CURRENT college player gets is fit on
+# population B, every FBS exit at the position drafted or not, undrafted counted as a miss. The drafted
+# talent model above answers "hit, given drafted", which put Devon Dampier (103 rush yds a game, 3 stars,
+# unmocked) at 47% and in the 98th percentile. Same columns, except speed score (no college player has a
+# combine) and, at QB, the shrunk rates. Drafted players' cards keep the drafted model.
+PROFILE_FEATS = {
+    "WR": ["ryptpa_career", "early", "stars"],
+    "TE": ["ryptpa_best", "power"],
+    "RB": ["ryptpa_final", "scrim_ypg", "weight", "stars"],
+    "QB": ["rush_over_best", "comp_over_final", "draft_age", "power"],
+}
+# FBS passer-season means 2004-2019 (5+ passes a team game, qualifying; development seasons only, so no
+# holdout season sets the prior): completion 0.613, rush yds a game 29.7. Sample-size shrinkage of the QB rates toward these means, weight k pseudo attempts / games,
+# was graded on the development classes only (2008-2019 exits, forward and leave-one-class-out log loss,
+# population B): log loss fell at every step from k = 0 (0.1129 / 0.1324) to k = 1e7 (0.1074 / 0.1262)
+# and never turned up, so the chosen setting is the limit, which is the volume-above-mean form
+# (comp_over_final, rush_over_best). Aaron Philo's 0.715 on 193 attempts is the case it exists for.
+QB_PRIOR = (0.613, 29.7)
 # Anything that only exists after the draft. The talent model may never see these.
 POST_DRAFT = {"log_pick", "pick", "round", "drafted_by", "team", "hit", "best_ppg", "best_rank"}
 # Sign each feature is allowed to take in the LightGBM challenger (0 = free).
@@ -447,6 +465,11 @@ def career_features(subj: pd.DataFrame, ps: pd.DataFrame, age0: float) -> pd.Dat
     out["qb_rush_yds_final"] = qfin["rush_yds"]
     out["qb_season_final"] = qfin["season"]
     out["rush_ypg_best"] = qb.groupby("sid")["rush_ypg"].max()
+    # College profile model only (PROFILE_FEATS): completions and rush yards ABOVE the FBS passer mean
+    # over the season's own attempts and games, the limit of shrinking each rate toward that mean as the
+    # prior's weight grows (QB_PRIOR). One short season cannot carry it. The drafted talent model keeps rates.
+    out["comp_over_final"] = qfin["pass_comp"] - QB_PRIOR[0] * qfin["pass_att"]
+    out["rush_over_best"] = (qb.rush_yds - QB_PRIOR[1] * qb.games).groupby(qb.sid).max()
     out["starts"] = f.groupby("sid")["started"].sum()
     s = subj.set_index("sid")
     # A JUCO or FCS transfer reaches FBS 2+ years after his recruit class (a redshirt is 1), so
@@ -1022,6 +1045,11 @@ def build(verbose=True):
             f"gbm {res['hold']['gbm']['logloss']:.4f} -> {shipped}")
 
     nfl = score_nfl(t, d, final)
+    import prospect_population as pp
+    prof_m, prof_r = fit_profile(pp.build(ps, bio, d, t, age0, _CON, say=say), t, say)
+    for pos in POS:
+        final[pos]["profile"] = prof_m[pos]
+        results[pos]["profile"] = prof_r[pos]
     for pos, m in fit_predraft(ps, bio, d, t, age0).items():
         final[pos]["predraft"] = m
         results[pos]["predraft"] = m["meta"]
@@ -1071,6 +1099,52 @@ def fit_predraft(ps, bio, d, t, age0) -> dict:
             "auc": round(fw["cand"]["auc"], 3), "base_auc": round(fw["base"]["auc"], 3), "baseline": r["baseline"],
             "classes": f"{min(c['class'] for c in fw['per_class'])}-{max(c['class'] for c in fw['per_class'])}"}}
     return out
+
+
+def fit_profile(e, t, say=print) -> tuple[dict, dict]:
+    """College profile model per position (PROFILE_FEATS), fit on population B `e`: every mature FBS
+    exit, drafted or not, undrafted a miss. Validation on those same rows, walk-forward embargoed by
+    the outcome window from 2013 (development 2013-2019, holdout HOLD on), against the drafted-only
+    talent model it replaces (refit walk-forward on drafted rows, scored on all of them) and the
+    walk-forward base rate. Returns (models, results)."""
+    out, res = {}, {}
+    for pos in POS:
+        cols, win, last = PROFILE_FEATS[pos], TARGET[pos][1], LAST_CLASS[pos]
+        b = e[(e.cpos == pos) & e.draft_year.between(FIRST_CLASS, last) & e.hit.notna()]
+        X, y, g = b[cols].to_numpy(float), b.hit.to_numpy(float), b.draft_year.to_numpy(int)
+        dr = t[(t.pos == pos) & t.draft_year.between(FIRST_CLASS, last) & t.hit.notna() & t.gsis_id.notna()]
+        start = FIRST_CLASS + 5
+        before, base = np.full(len(y), np.nan), np.full(len(y), np.nan)
+        for c in np.unique(g[g >= start]):
+            tr = dr[dr.draft_year <= c - win]
+            k = g == c
+            if tr.hit.sum() < 3:
+                continue
+            before[k] = fit_talent(tr[FEATS[pos]].to_numpy(float), tr.hit.to_numpy(float), None).predict_proba(
+                b.loc[k].reindex(columns=FEATS[pos]).to_numpy(float))[:, 1]   # no combine in B: imputed, as college rows were
+            base[k] = y[g <= c - win].mean()
+        after = cv_predict(X, y, g, fit_talent, forward=True, start=start, embargo=win)
+        r = {"n": int(len(y)), "hits": int(y.sum()), "drafted": int(b.drafted.sum()), "cols": cols}
+        ok = ~(np.isnan(before) | np.isnan(after))   # both models scored the row
+        for part, m_ in (("dev", ok & (g < HOLD)), ("hold", ok & (g >= HOLD))):
+            r[part] = {k: metrics(y[m_], v[m_]) for k, v in (("before", before), ("after", after))}
+            r[part]["base"] = {"logloss": ll(y[m_], base[m_])}
+            r[part]["classes"] = [int(g[m_].min()), int(g[m_].max())]
+        hk = ok & (g >= HOLD)
+        r["calibration"] = {k: calibration(y[hk], v[hk]) for k, v in (("before", before), ("after", after))}
+        m = fit_talent(X, y, g)
+        r["coef"] = dict(zip(cols, m[-1].coef_[0].round(3).tolist()))
+        # Reference pool for the profile percentile: the DRAFTED players among those exits since 2008 (coordinator
+        # call 2026-12-02), scored on this model's final fit, the fit current players get. "Profile %ile" keeps
+        # meaning "his profile against players who got drafted"; against every exit 20 of 60 listed QBs read 90+.
+        allp = e[(e.cpos == pos) & (e.draft_year >= FIRST_CLASS) & (e.drafted == 1)]
+        lg = logit(m.predict_proba(allp[cols].to_numpy(float))[:, 1])
+        out[pos] = {"cols": cols, "model": m, "era": (allp.draft_year.to_numpy(int), lg), "ref": lg}
+        res[pos] = r
+        say(f"{pos} profile (population B): n={len(y)} hits={int(y.sum())} | hold logloss drafted-fit "
+            f"{r['hold']['before']['logloss']:.4f} -> B-fit {r['hold']['after']['logloss']:.4f} (base "
+            f"{r['hold']['base']['logloss']:.4f}), AUC {r['hold']['before']['auc']:.3f} -> {r['hold']['after']['auc']:.3f}")
+    return out, res
 
 
 def fit_stage(ps, bio, d, t, age0) -> tuple[dict, dict]:
@@ -1332,7 +1406,8 @@ def score_college(ps, bio, final, age0, top_n=60):
         else:
             s["ba_show"] = np.nan
         s = exit_scenario(s, 3, age0)
-        s["_tp"] = fin["talent"].predict_proba(s[fin["cols"]].to_numpy(float))[:, 1]
+        prof = fin["profile"]   # population B: drafted or not (fit_profile), never the drafted-only model
+        s["_tp"] = prof["model"].predict_proba(s[prof["cols"]].to_numpy(float))[:, 1]
         s["_pd"], s["_pdx"] = np.nan, np.nan
         pre = fin.get("predraft")
         if pre:
@@ -1371,11 +1446,11 @@ def score_college(ps, bio, final, age0, top_n=60):
                 else:
                     Xs = lp.reshape(-1, 1)
                 scen.append(round(float(fin[fin["shipped"]].predict_proba(Xs)[:, 1].mean()), 3))
-            ts = era_pctile(fin, r.cls, float(logit(r._tp)))
+            ts = era_pctile(prof, r.cls, float(logit(r._tp)))
             st, line = key_stats(r)
             rows.append({"n": r["name_final"], "p": pos, "cid": int(r.player_id), "sch": cur.pos_team.get(r.player_id, r.pos_team_final),
                          "cls": int(r.cls), "ex": int(r.draft_year - r.hs_class),
-                         "ts": round(ts), "tr": tier_of(pctile(fin["ref"], float(logit(r._tp)))), "tp": round(float(r._tp), 3),
+                         "ts": round(ts), "tr": tier_of(pctile(prof["ref"], float(logit(r._tp)))), "tp": round(float(r._tp), 3),
                          "ba": None if pd.isna(r.ba_show) else round(float(r.ba_show), 1),
                          "age": None if pd.isna(r.draft_age) else round(float(r.draft_age), 1),
                          "st": st, "ln": line, "r": scen, "cp": comp_rows(fin, X[i], "talent"),
@@ -1477,10 +1552,10 @@ def predraft_score(s, done, pre, age0, season=SEASON, exits=(3, 4)) -> pd.DataFr
 # ----------------------------------------------------------------------------- output
 
 FIELDS = {
-    "ts": "Talent score 0-100: percentile of the no-draft-capital model among drafted players at the position in the 8 draft classes ending at his own (college players: the latest 8)",
-    "tr": "Tier index into tiers[] (cut on the talent percentile vs every drafted player since 2008, the tier hit rates' basis; not the era-relative ts)",
+    "ts": "Profile score 0-100. Drafted players: percentile of the no-draft-capital model among drafted players at the position in the 8 draft classes ending at his own. College players: percentile of the college profile model (fit on every FBS exit, drafted or not) among drafted players at the position in the latest 8 classes, scored on that same model",
+    "tr": "Tier index into tiers[]. Drafted players: cut on the talent percentile vs every drafted player since 2008, the tier hit rates' basis. College players: cut on the profile percentile vs every drafted player since 2008, scored on the college profile model (the tier hit rates do not apply)",
     "hp": "Hit probability with actual draft capital (shipped model, see pos[].shipped)",
-    "tp": "Talent-only hit probability, as if drafted, with no draft capital",
+    "tp": "Drafted players: talent-only hit probability, as if drafted, with no draft capital. College players: college profile model hit probability counting the chance he goes undrafted (undrafted = miss), with no draft capital",
     "ba": "Breakout age: age on Sept 1 of the first college season at the dominator line (drafted and never broke out = "
           "his age a year after his final season; a current player who has not broken out yet is blank). On his real "
           "birth date where dob is set, else estimated from class year. Display only: the models use the class-year "
@@ -1569,7 +1644,13 @@ def write_payload(res, run_id=None):
                          "holdout": f"{r['hold_classes'][0]}-{r['hold_classes'][1]}",
                          "auc": {k: round(r["hold"][k]["auc"], 3) for k in ("draft", "talent", "full")},
                          "logloss": {k: round(r["hold"][k]["logloss"], 4) for k in ("draft", "talent", "full")},
-                         "predraft": r.get("predraft"), "stage": r.get("stage")}
+                         "predraft": r.get("predraft"), "stage": r.get("stage"),
+                         # College rows' tp/ts: population B profile model, holdout on every FBS exit.
+                         "profile": {"cols": r["profile"]["cols"], "n": r["profile"]["n"], "hits": r["profile"]["hits"],
+                                     "holdout": "{}-{}".format(*r["profile"]["hold"]["classes"]),
+                                     "auc": round(r["profile"]["hold"]["after"]["auc"], 3),
+                                     "logloss": round(r["profile"]["hold"]["after"]["logloss"], 4),
+                                     "base_logloss": round(r["profile"]["hold"]["base"]["logloss"], 4)}}
     payload = {"generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "season": SEASON, "db_run": run_id,
                "source": "sportsdataverse-data (ESPN college PBP seasons, rosters, recruits) + nflverse-data "
                          "(draft picks, players, combine, season stats); see notes/prospect-research/data-sources.md",
@@ -1616,6 +1697,30 @@ def write_card(res):
              "the first build were (model card, \"Read these\", item 1).")
     L.append("")
     table(lambda r: r["hold"], lambda r: ("base rate, walk-forward (no model)", r["hold"]["base"]))
+    L.append("### College profile model (current college players' tp and ts), population B")
+    L.append("")
+    L.append("Every mature FBS exit at the position since 2008 that the college board's filter keeps, drafted or not, "
+             "undrafted a miss. Walk-forward, embargoed by the outcome window. Before = the drafted-only talent model "
+             "(the college read until 2026-12-02), refit on drafted rows the same way and scored on these rows.")
+    L.append("")
+    L.append("| Pos | Classes | n / hits | Model | AUC | Brier | Log loss |")
+    L.append("|---|---|---|---|---|---|---|")
+    for pos, r in res["results"].items():
+        pr = r["profile"]
+        for part in ("hold", "dev"):
+            q = pr[part]
+            for k, lab in (("before", "drafted-only talent (before)"), ("after", "population B profile (after)")):
+                L.append(f"| {pos} | {part} {q['classes'][0]}-{q['classes'][1]} | {q[k]['n']} / {q[k]['events']} | {lab} | "
+                         f"{q[k]['auc']:.3f} | {q[k]['brier']:.4f} | {q[k]['logloss']:.4f} |")
+            L.append(f"| {pos} | {part} | | base rate, walk-forward | 0.500 | | {q['base']['logloss']:.4f} |")
+    L.append("")
+    L.append("Holdout calibration by decile of the forecast, predicted / observed (before; after):")
+    L.append("")
+    for pos, r in res["results"].items():
+        c = r["profile"]["calibration"]
+        L.append(f"- {pos} before: " + ", ".join(f"{x['pred']:.3f}/{x['obs']:.3f}" for x in c["before"]))
+        L.append(f"- {pos} after: " + ", ".join(f"{x['pred']:.3f}/{x['obs']:.3f}" for x in c["after"]))
+    L.append("")
     L.append(f"### Development classes {FIRST_CLASS}-{HOLD - 1}: leave-one-draft-class-out")
     L.append("")
     table(lambda r: r, lambda r: (f"base rate (no model)", r["base_rate"]))
@@ -1926,6 +2031,11 @@ def main():
     res = build()
     write_payload(res, record_build(res))
     write_card(res)
+    # Experiment record for the college profile model (ledger-m4.md, 2026-12-02).
+    rec = {"id": "PB1", "qb_prior": QB_PRIOR,
+           "results": {p: res["results"][p]["profile"] for p in POS}}
+    (ROOT / "notes" / "prospect-research" / "experiments" / "PB1.json").write_text(
+        json.dumps(rec, indent=1, default=lambda o: o.item()), encoding="utf-8")   # full precision, not clean()
 
 
 if __name__ == "__main__":

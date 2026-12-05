@@ -308,6 +308,19 @@ What is not shown, and why:
   every class since 2008. Against the full pool drafted QBs drifted from a median 23 (2012-15) to 72
   (2024+), mostly rushing yards a game, and 46% of current college QBs read 80+. Display only: the tiers
   and their hit rates below still use the full out-of-sample pool, and no fit changed.
+- **College profile model on population B since 2026-12-02 (PB1, owner decision).** A current college
+  player's profile chance (tp) and percentile (ts) come from a model fit on every FBS exit at the position
+  since 2008, drafted or not, undrafted a miss (`fit_profile`, `PROFILE_FEATS`), not from the drafted-only
+  talent model, which answers "hit, given drafted". Walk-forward on population B the drafted-only model
+  predicted 6% to 20% in QB deciles 1 to 9 where 0% to 4% hit; Devon Dampier read 47% and the 98th
+  percentile. ts for college rows ranks his profile chance against drafted players at the position in the
+  latest 8 classes, all scored on this same model, so it still reads "his profile against players who got
+  drafted" (against every exit instead, 20 of the 60 listed 2027 QBs read 90+; against drafted players none does). QB completion % and rush yards a
+  game are replaced by completions and rush yards above the FBS passer mean (0.613, 29.7 a game, 2004-2019
+  seasons) over the season's own attempts and games: shrinking the rates toward that mean improved development log loss at
+  every weight tried and never turned up, and this form is the limit. Speed score is dropped (no college
+  player has a combine). Drafted rows keep the drafted model. The served score and chance still read the
+  mock pick on the K0 curve; no profile number enters them. Numbers in the section above.
 
 - **The hit-rate ladder** (the share of drafted players within 8 score points who reached each cut)
   is removed. It drew its neighbors from `prospect-model.js`, which drops draftees with no Sleeper id
@@ -636,6 +649,48 @@ Each class is scored by a fit on the classes whose outcome window had closed by 
 | TE | top-12, yrs 1-4 | 39 / 6 | monotone LightGBM (challenger) | 0.894 | 0.0921 | 0.3009 | 0.57 |
 | TE | top-12, yrs 1-4 | 39 / 6 | draft only, linear (old baseline) | 0.899 | 0.0807 | 0.2869 | 0.52 |
 | TE | | | base rate, walk-forward (no model) | 0.500 | 0.1323 | 0.4362 | |
+
+### College profile model (current college players' tp and ts), population B
+
+Every mature FBS exit at the position since 2008 that the college board's filter keeps, drafted or not, undrafted a miss. Walk-forward, embargoed by the outcome window. Before = the drafted-only talent model (the college read until 2026-12-02), refit on drafted rows the same way and scored on these rows.
+
+| Pos | Classes | n / hits | Model | AUC | Brier | Log loss |
+|---|---|---|---|---|---|---|
+| QB | hold 2020-2022 | 136 / 8 | drafted-only talent (before) | 0.912 | 0.0488 | 0.2034 |
+| QB | hold 2020-2022 | 136 / 8 | population B profile (after) | 0.909 | 0.0465 | 0.1630 |
+| QB | hold | | base rate, walk-forward | 0.500 | | 0.2328 |
+| QB | dev 2013-2019 | 419 / 12 | drafted-only talent (before) | 0.748 | 0.0391 | 0.1949 |
+| QB | dev 2013-2019 | 419 / 12 | population B profile (after) | 0.776 | 0.0249 | 0.1074 |
+| QB | dev | | base rate, walk-forward | 0.500 | | 0.1293 |
+| RB | hold 2020-2023 | 526 / 19 | drafted-only talent (before) | 0.922 | 0.0325 | 0.1386 |
+| RB | hold 2020-2023 | 526 / 19 | population B profile (after) | 0.920 | 0.0270 | 0.1012 |
+| RB | hold | | base rate, walk-forward | 0.500 | | 0.1558 |
+| RB | dev 2013-2019 | 1098 / 48 | drafted-only talent (before) | 0.937 | 0.0387 | 0.1648 |
+| RB | dev 2013-2019 | 1098 / 48 | population B profile (after) | 0.944 | 0.0300 | 0.1058 |
+| RB | dev | | base rate, walk-forward | 0.500 | | 0.1797 |
+| WR | hold 2020-2023 | 864 / 23 | drafted-only talent (before) | 0.908 | 0.0236 | 0.1061 |
+| WR | hold 2020-2023 | 864 / 23 | population B profile (after) | 0.937 | 0.0222 | 0.0824 |
+| WR | hold | | base rate, walk-forward | 0.500 | | 0.1246 |
+| WR | dev 2013-2019 | 1757 / 33 | drafted-only talent (before) | 0.900 | 0.0192 | 0.1045 |
+| WR | dev 2013-2019 | 1757 / 33 | population B profile (after) | 0.923 | 0.0146 | 0.0599 |
+| WR | dev | | base rate, walk-forward | 0.500 | | 0.0933 |
+| TE | hold 2020-2022 | 217 / 6 | drafted-only talent (before) | 0.954 | 0.0308 | 0.1542 |
+| TE | hold 2020-2022 | 217 / 6 | population B profile (after) | 0.945 | 0.0224 | 0.0856 |
+| TE | hold | | base rate, walk-forward | 0.500 | | 0.1273 |
+| TE | dev 2013-2019 | 550 / 20 | drafted-only talent (before) | 0.865 | 0.0429 | 0.1985 |
+| TE | dev 2013-2019 | 550 / 20 | population B profile (after) | 0.907 | 0.0279 | 0.1089 |
+| TE | dev | | base rate, walk-forward | 0.500 | | 0.1584 |
+
+Holdout calibration by decile of the forecast, predicted / observed (before; after):
+
+- QB before: 0.044/0.000, 0.061/0.000, 0.078/0.000, 0.092/0.000, 0.111/0.000, 0.124/0.071, 0.141/0.000, 0.159/0.000, 0.200/0.077, 0.320/0.429
+- QB after: 0.006/0.000, 0.008/0.000, 0.011/0.000, 0.015/0.000, 0.018/0.077, 0.023/0.000, 0.030/0.000, 0.040/0.000, 0.057/0.154, 0.165/0.357
+- RB before: 0.015/0.000, 0.023/0.000, 0.030/0.000, 0.038/0.000, 0.048/0.000, 0.062/0.019, 0.086/0.000, 0.116/0.038, 0.180/0.058, 0.385/0.245
+- RB after: 0.001/0.000, 0.002/0.000, 0.002/0.000, 0.004/0.000, 0.006/0.000, 0.009/0.000, 0.015/0.019, 0.027/0.038, 0.059/0.096, 0.277/0.208
+- WR before: 0.013/0.000, 0.019/0.000, 0.024/0.000, 0.030/0.000, 0.036/0.000, 0.042/0.012, 0.051/0.011, 0.065/0.035, 0.099/0.023, 0.244/0.184
+- WR after: 0.001/0.000, 0.002/0.000, 0.002/0.000, 0.003/0.000, 0.004/0.000, 0.005/0.000, 0.006/0.000, 0.010/0.023, 0.022/0.047, 0.138/0.195
+- TE before: 0.041/0.000, 0.050/0.000, 0.064/0.000, 0.077/0.000, 0.090/0.000, 0.105/0.000, 0.122/0.000, 0.147/0.000, 0.186/0.045, 0.323/0.227
+- TE after: 0.003/0.000, 0.004/0.000, 0.006/0.000, 0.009/0.000, 0.012/0.000, 0.017/0.000, 0.025/0.000, 0.040/0.000, 0.076/0.045, 0.281/0.227
 
 ### Development classes 2008-2019: leave-one-draft-class-out
 

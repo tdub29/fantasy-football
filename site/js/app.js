@@ -14004,8 +14004,9 @@
   // notes/prospect-research/model-card.md. Draft capital is most of the signal, so
   // where college stats did not add to it in validation (every position since
   // 2026-09-28) a drafted player's hit chance is the draft-only model. Before the draft
-  // there is no slot, so a college player's own read is the college-only model (tp),
-  // shown with its holdout accuracy.
+  // there is no slot: a college player's score and chance read his mock pick on the draft-slot
+  // curve. His profile percentile (ts) comes from a separate college profile model fit on every
+  // FBS exit at his position, drafted or not, undrafted counted as a miss; it never enters the score.
   const pmPct = (p) => p == null ? '·' : `${Math.round(p * 100)}%`;
   const pmNum = (d) => (v) => v == null ? '·' : Number(v).toFixed(d);
   // The one prospect target everywhere: chance of at least one PPR-per-game season inside these
@@ -14126,9 +14127,11 @@
         : ['share', 'Yds share', pmPct, 'Best team receiving yds share'],
     ];
   }
-  // The table's stat columns: only the college inputs that build each position's profile percentile
-  // (FEATS in build_prospect_model.py). The card keeps the wider pmStatCols. Power conference, early
-  // declare and draft age feed the profile too but are not in the client data.
+  // The table's stat columns: the college inputs behind each position's profile percentile (drafted
+  // rows: FEATS, college rows: PROFILE_FEATS in build_prospect_model.py). The card keeps the wider
+  // pmStatCols. Power conference, early declare and draft age feed the profile too but are not in the
+  // client data. College QBs are profiled on completions and rush yards above the FBS passer mean over
+  // their own attempts and games, so a short season counts for less than the rates shown here.
   const pmVal = (v) => v == null || !Number.isFinite(+v) ? '·' : pmDec(v);
   function pmInputCols(pos, hist) {
     const thin = ' (skips <15 pass att/g teams)';
@@ -14508,7 +14511,7 @@
       hist || cls === 'future' ? ['cls', 'Class', { right:true, asc:true, title:'Draft he went in, or the first one he is eligible for' }] : null,
       hist || cls === 'future' || Number(cls) === next ? ['pk', 'Pick', { right:true, asc:true, title:'Draft pick (italic = mock consensus; UFD = unmocked in next class)' }] : null,
       ['sc', 'Score', { right:true, title:`0-100 prospect score (draft-pick odds, percentile vs drafted ${pmPoolYears()})` }],
-      ['ts', 'Profile %ile', { right:true, title:'College-only profile percentile vs drafted players in the 8 classes up to his own (college: the latest 8). A rank, not a chance' }],
+      ['ts', 'Profile %ile', { right:true, title:'Profile percentile from college stats only. Drafted players: vs drafted players in the 8 classes up to his own. College players: vs drafted players in the latest 8 classes, all scored on a model fit on every FBS exit at his position, drafted or not, undrafted counted as a miss. A rank, not a chance' }],
       ['t1', one ? `${pos}${pmHit(pos)} %` : 'Starter %', { right:true,
         title:`${one ? `Top-${pmHit(pos)} ${pos}` : 'QB/TE top-12, RB/WR top-24'} odds (yrs ${one ? pmWindow(pos) : '1-3; QB/TE 1-4'}); college players from mock pick, pre-draft accuracy unvalidated` }],
       hist ? ['best', one ? `Best, yrs ${pmWindow(pos)}` : 'Best, early yrs', { right:true, asc:true, title:'Best window PPR/G rank (8+ G)' }] : null,
