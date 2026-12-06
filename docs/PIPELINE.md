@@ -8,12 +8,12 @@ Run from the repository root:
 python -m http.server 8000 --directory site
 ```
 
-Open http://localhost:8000. Preview uses the checked-in data and needs no API keys.
+Open http://localhost:8000/?demo. The checked-in fictional league needs no login or API keys.
 
 ## Refresh data
 
 ```bash
-python projections/build_all.py
+python projections/analysis_refresh.py --quiet
 ```
 
 The pipeline runs builders in dependency order and writes static bundles to
@@ -24,8 +24,7 @@ can prevent individual steps from completing. Inspect the per-step results.
 `players-nfl.json`, `Leagues/`, `historical/`, FAAB inputs under `notes/`, and
 curated source inputs under `site/data/` are retained because builders read them.
 See [historical data setup](../historical/README.md) for source acquisition.
-League snapshots currently reflect three configured leagues; a reusable demo
-dataset remains work in progress.
+The account-free preview uses the checked-in demo league and separate browser storage.
 
 ## Optional inputs and integrations
 
