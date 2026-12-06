@@ -1,70 +1,41 @@
 # Fantasy Football Dynasty Hub
 
-> **What works now:** Prospect scoring, roster evaluation, multi-year aging projections and Monte Carlo trade simulation run on data from three Sleeper dynasty leagues (1QB, Superflex and IDP). The app previews locally with no credentials or build step; see [Local Preview](#local-preview).
+I built a web app and data pipeline for dynasty fantasy football. It brings roster planning, weekly lineup decisions, playoff paths, trades, and college scouting into one place, using each league's lineup slots, scoring, and supported playoff rules.
 
-A static vanilla JavaScript web application and Python data pipeline for dynasty fantasy football roster evaluation, multi-year aging projections, and Monte Carlo trade simulations.
+[Run the demo](#run-the-demo) · [Model and engineering evidence](docs/PROJECT-EVIDENCE.md) · [Data pipeline](docs/PIPELINE.md)
 
-## App preview
+![Fantasy Football Dynasty Hub screenshot showing league standings and roster analytics](docs/images/fantasy-football-01.webp)
 
-![Dynasty league hub and roster analysis interface](docs/images/fantasy-football-01.webp)
+## What you can do
 
-The league hub brings roster evaluation and multi-year projections into one view.
+| Decision | What the app gives you |
+| --- | --- |
+| **Set a lineup** | Compare Sleeper, market-derived projections, and analyst ranks. The weekly check surfaces injuries, legal swaps, and close calls with each source's points. |
+| **Work out a playoff path** | See projected records, playoff and bye odds, and late-season scenarios tied to actual matchups and league tiebreakers. |
+| **Evaluate a trade** | Compare both teams' legal lineups and title odds before and after a proposed deal, alongside dynasty market value, age, and future picks. |
+| **Scout a prospect** | Review college production grades, position-specific NFL hit odds, historical comparisons, and draft-slot scenarios based on dated mock drafts. |
+| **Investigate a matchup** | Explore expected fantasy points, opponent strength, coverage and alignment splits, game logs, and kickoff weather. |
 
-![Dynasty trade simulator comparing packages and championship odds](docs/images/fantasy-football-02.webp)
+The app also includes a live Sleeper draft room and a waiver bidding tool that draws on historical claims. The [evidence index](docs/PROJECT-EVIDENCE.md) links each major feature to its code, validation, and limits.
 
-Trade Finder compares candidate deals and simulated title-odds changes for both teams.
+## What I built
 
-## College-to-NFL prospect modeling
+- **League-aware simulation.** The browser simulator carries forward completed results and uses live points where available. Trade comparisons reuse the same random draws before and after the deal so the two outcomes are easier to compare. [Trade simulator](site/js/trade-sim.js) · [Forecast evidence](docs/PROJECT-EVIDENCE.md#league-forecasting-and-trades)
+- **Prospect research and scoring.** I joined college, recruiting, draft, and NFL outcomes in SQLite, tested models on chronological draft classes, and published the baseline comparisons and calibration results. The app distinguishes a college profile from hit odds evaluated at a projected draft slot. [Model card](notes/prospect-research/model-card.md) · [Validation charter](notes/prospect-research/validation-charter-v2.md)
+- **Football data engineering.** Python builders reconcile player IDs across feeds and publish compact static bundles for the JavaScript app. I audited individual-defender scoring against recorded matchup totals and traced a double count to overlapping team-defense weights. [Pipeline](docs/PIPELINE.md) · [Scoring audit](notes/idp-scoring-audit-2026-11-26/VERDICT.md)
 
-The Prospects board combines NFL fantasy-success estimates with historical player comparisons and college production grades.
+## Run the demo
 
-- The Python pipeline links college careers with recruiting, draft and NFL performance data in SQLite.
-- The research compares position-specific regularized logistic models using college-production features, draft pick, or both. Pre-draft career-stage models use only the information available at that point in a player's college career.
-- Evaluation uses forward-chained backtests with an outcome-window embargo, alongside calibration checks and draft-class bootstrap comparisons. The serving backtest replays the same scoring path used by the app.
-
-[Model specification and results](notes/prospect-research/model-card.md) · [Scoring pipeline](projections/build_prospect_model.py) · [Serving backtest](projections/prospect_serving_backtest.py)
-
-## Local Preview
-
-The frontend in `site/` is a static single-page application with no npm build step:
+From the repository root, with Python 3:
 
 ```bash
 python -m http.server 8000 --directory site
 ```
 
-Then open `http://localhost:8000` in a browser.
+Open [localhost:8000/?demo](http://localhost:8000/?demo). The checked-in demo uses real NFL players in a fictional league with its own browser storage. It needs no login, API keys, or npm build. Full feed refreshes have separate source requirements. [Refresh instructions](docs/PIPELINE.md)
 
-## Repository Layout
+## Sources and credits
 
-| Directory | Contents |
-| --- | --- |
-| [site/](site/) | Static app, generated data bundles, and JavaScript tests. |
-| [projections/](projections/) | Data builders, model inputs, and evaluation scripts. |
-| [historical/](historical/README.md) | Historical source datasets and reproducible feature builders. |
-| [Leagues/](Leagues/) | Sleeper league snapshots and roster-cache builder. |
-| [notes/](notes/README.md) | Model evidence, experiment results, and FAAB analysis inputs. |
-| [docs/](docs/README.md) | Architecture, valuation methodology, and refresh instructions. |
-| [cloudflare/](cloudflare/) | Optional account-profile API. |
+I maintain the app, data integration, decision tools, and evaluation code. Sleeper and supported ESPN leagues supply league data. KeepTradeCut supplies dynasty market values. BettingPros, PrizePicks, FantasyPros, and credited analysts provide market lines and rankings where available. nflverse and ffopportunity provide football data and expected-points inputs. See the [source and method details](docs/PROJECT-EVIDENCE.md#data-and-source-credit).
 
-The checked-in data supports local preview. Rebuilding every feed also needs the
-optional inputs described in [the pipeline guide](docs/PIPELINE.md). Historical
-data is retained because current builders read it; it is not part of the static
-page download.
-
-## Implemented vs. In-Progress Scope
-
-- **Implemented in code:** Roster comparison tables, KeepTradeCut market value integration, multi-source ranking aggregation (with half-PPR to full-PPR conversion), five-year aging curves, and Monte Carlo championship equity simulations (`site/js/trade-sim.js`).
-- **Work in progress:** Replacing hardcoded Sleeper league snapshots with a clean sample dataset for standalone public use, and modeling exact league-specific draft-lottery and Max PF draft-order rules in `originSlot` (currently approximated by starter strength).
-
-## Data Sources and Limitations
-
-- **External feeds:** Data generation scripts read public endpoints from the Sleeper API, KeepTradeCut, FantasyPros, and nflverse. Upstream schemas and availability can change without notice.
-- **Manual inputs:** Certain analyst tier boards require local CSV inputs that are not fetched automatically by `projections/build_all.py`.
-
-## License
-
-[MIT](LICENSE)
-
-## More projects
-
-More of my work and contact details are at [twhite.dev](https://twhite.dev).
+[MIT License](LICENSE) · [Trevor White's portfolio](https://twhite.dev)
