@@ -20,7 +20,7 @@ The app also includes a live Sleeper draft room and a waiver bidding tool that d
 
 ## What I built
 
-- **League-aware simulation.** The browser simulator carries forward completed results and uses live points where available. Trade comparisons reuse the same random draws before and after the deal so the two outcomes are easier to compare. [Trade simulator](site/js/trade-sim.js) · [Forecast evidence](docs/PROJECT-EVIDENCE.md#league-forecasting-and-trades)
+- **League-aware simulation.** The browser simulator carries forward completed results and uses live points where available. Trade comparisons reuse the same random draws before and after the deal so the two outcomes are easier to compare. [Browser simulation](site/js/app.js) · [Simulation CLI](site/js/trade-sim.js) · [Forecast evidence](docs/PROJECT-EVIDENCE.md#league-forecasting-and-trades)
 - **Prospect research and scoring.** I joined college, recruiting, draft, and NFL outcomes in SQLite, tested models on chronological draft classes, and published the baseline comparisons and calibration results. The app distinguishes a college profile from hit odds evaluated at a projected draft slot. [Model card](notes/prospect-research/model-card.md) · [Validation charter](notes/prospect-research/validation-charter-v2.md)
 - **Football data engineering.** Python builders reconcile player IDs across feeds and publish compact static bundles for the JavaScript app. I audited individual-defender scoring against recorded matchup totals and traced a double count to overlapping team-defense weights. [Pipeline](docs/PIPELINE.md) · [Scoring audit](notes/idp-scoring-audit-2026-11-26/VERDICT.md)
 
