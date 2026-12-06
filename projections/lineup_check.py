@@ -1,4 +1,4 @@
-"""Flag glaring problems in Trevor's starting lineups for the current week.
+"""Flag problems and close decisions in Trevor's starting lineups for the current week.
 
 Reads what the build already pulled (leagues.js, weekly-rankings.js,
 fantasypros-experts.js, kickers.js) and a live Sleeper read for this week's
@@ -9,6 +9,7 @@ projections and injury tags, then checks every league where Trevor has a team:
   BYE       a starter whose team does not play this week
   ZERO      a healthy starter Sleeper projects for 0 (inactive or buried)
   UPGRADE   a bench player who beats a starter on most sources AND by points
+  CLOSE     an eligible swap with a small points gap or conflicting projections
   WATCH     a Questionable starter, with the best bench pivot if he sits
   IR        an active or Questionable player sitting in an IR/reserve slot
 
@@ -164,10 +165,13 @@ def compare(board: Board, a: dict, b: dict, scoring: dict | None = None) -> dict
             total += 1
             # Unranked by a source means below that source's list.
             votes += y is not None and (x is None or y < x)
-    gaps = [pb[k] - pa[k] for k in ("sleeper", "vegas", "kicker model") if k in pa and k in pb]
+    point_pairs = {k: (pa[k], pb[k]) for k in ("sleeper", "vegas", "kicker model")
+                   if k in pa and k in pb}
+    gaps = [bench - starter for starter, bench in point_pairs.values()]
     gap = sum(gaps) / len(gaps) if gaps else None
     return {"votes": votes, "total": total, "gap": gap,
-            "a_pts": pa.get("sleeper"), "b_pts": pb.get("sleeper")}
+            "a_pts": pa.get("sleeper"), "b_pts": pb.get("sleeper"),
+            "point_pairs": point_pairs}
 
 
 def glaring(c: dict, same_pos: bool) -> bool:
@@ -176,6 +180,16 @@ def glaring(c: dict, same_pos: bool) -> bool:
     need = MIN_SOURCES if same_pos else 2
     return (c["total"] >= need and c["votes"] / c["total"] >= MIN_AGREE
             and c["gap"] >= (MIN_GAP if same_pos else FLEX_MIN_GAP))
+
+
+def close_call(c: dict, same_pos: bool) -> bool:
+    pairs = c["point_pairs"].values()
+    if c["gap"] is None or not any(bench > 0 for _, bench in pairs):
+        return False
+    limit = MIN_GAP if same_pos else FLEX_MIN_GAP
+    return abs(c["gap"]) <= limit or (
+        any(bench > starter for starter, bench in pairs)
+        and any(bench < starter for starter, bench in pairs))
 
 
 def check_league(lg: dict, board: Board, players: dict, now: dt.datetime) -> list[str]:
@@ -205,16 +219,17 @@ def check_league(lg: dict, board: Board, players: dict, now: dt.datetime) -> lis
     positions = [s["pos"] for s in crew]
     scoring = lg.get("scoring") or {}
 
-    def best_swap(s: dict, i: int):
-        best = None
+    def eligible_swaps(s: dict, i: int):
         for b in bench:
             trial = positions[:i] + [b["pos"]] + positions[i + 1:]
             if not can_fill(slots, trial):
                 continue
             c = compare(board, s, b, scoring)
-            if c["gap"] is not None and (best is None or c["gap"] > best[1]["gap"]):
-                best = (b, c)
-        return best
+            if c["gap"] is not None:
+                yield b, c
+
+    def best_swap(s: dict, i: int):
+        return max(eligible_swaps(s, i), key=lambda swap: swap[1]["gap"], default=None)
 
     def use(swap, i: int) -> str:
         # A bench player covers one hole: take him out of the pool and into the lineup.
@@ -240,17 +255,31 @@ def check_league(lg: dict, board: Board, players: dict, now: dt.datetime) -> lis
             flags.append(f"ZERO     {tag(s)} projects 0 (inactive or buried){use(best_swap(s, i), i)}")
         else:
             rest.append((i, s))
+    unchanged = []
     for i, s in rest:
-        swap = best_swap(s, i)
-        if swap and glaring(swap[1], swap[0]["pos"] == s["pos"]):
+        upgrades = (swap for swap in eligible_swaps(s, i)
+                    if glaring(swap[1], swap[0]["pos"] == s["pos"]))
+        swap = max(upgrades, key=lambda candidate: candidate[1]["gap"], default=None)
+        if swap:
             b, c = swap
             use(swap, i)
             flags.append(f"UPGRADE  bench {b['name']} ({b['pos']}) over {tag(s)}: "
                          f"{c['votes']}/{c['total']} sources prefer him, +{c['gap']:.1f} pts "
                          f"({c['a_pts']} vs {c['b_pts']} Sleeper)")
-        elif s["inj"] == "Questionable":
+        else:
+            unchanged.append((i, s))
+    for i, s in unchanged:
+        if s["inj"] == "Questionable":
+            swap = best_swap(s, i)
             pivot = f"; pivot {swap[0]['name']} ({swap[1]['b_pts']} pts) if he sits" if swap else "; no healthy bench pivot"
             flags.append(f"WATCH    {tag(s)} is Questionable{pivot}")
+        for b, c in eligible_swaps(s, i):
+            if not close_call(c, b["pos"] == s["pos"]):
+                continue
+            points = ", ".join(f"{source.title()} {starter:.1f} vs {bench_pts:.1f}"
+                               for source, (starter, bench_pts) in c["point_pairs"].items())
+            votes = f"; {c['votes']}/{c['total']} sources prefer {b['name']}" if c["total"] else ""
+            flags.append(f"CLOSE    {tag(s)} vs bench {b['name']} ({b['pos']}): {points}{votes}")
     for pid in me.get("reserve") or []:
         pid = str(pid)
         if not pid or pid == "0":
