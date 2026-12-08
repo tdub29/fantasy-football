@@ -4759,7 +4759,7 @@
   const HISTORY_TTL = 6 * 3600 * 1000;
   const HISTORY_STATE = new Map(); // league id -> selected season ('all' or 'YYYY')
   async function loadLeagueHistory(lg) {
-    const ckey = `tier-sheet-history-v6::${lg.id}`;
+    const ckey = `tier-sheet-history-v7::${lg.id}`;
     try {
       const hit = JSON.parse(localStorage.getItem(ckey) || 'null');
       if (hit && Date.now() - hit.fetchedAt < HISTORY_TTL) return hit.seasons;
@@ -4811,7 +4811,7 @@
         return { r: m.r, m: m.m, wk: roundWeeks(m.r).join('-'), t1: m.t1 ?? null, t2: m.t2 ?? null, w: m.w ?? null, p: m.p ?? null,
           t1From: m.t1_from || null, t2From: m.t2_from || null, s1: sc(m.t1), s2: sc(m.t2) };
       });
-      const wk = new Map(), trades = new Map(), seenTx = new Set();
+      const wk = new Map(), trades = new Map(), seenTx = new Set(), tradeLog = [];
       weeks.forEach((ms, i) => (ms || []).forEach(m => {
         if (m.matchup_id == null) return;
         const a = wk.get(m.roster_id) || wk.set(m.roster_id, []).get(m.roster_id);
@@ -4820,6 +4820,7 @@
       txns.flat().forEach(x => {
         if (!x || x.type !== 'trade' || x.status !== 'complete' || seenTx.has(x.transaction_id)) return;
         seenTx.add(x.transaction_id);
+        if (x.adds || x.drops) tradeLog.push({ tid: x.transaction_id, at: Number(x.status_updated || x.created || 0), wk: x.leg || null, adds: x.adds || {}, drops: x.drops || {} });
         (x.roster_ids || []).forEach(r => trades.set(r, (trades.get(r) || 0) + 1));
       });
       const name = new Map((users || []).map(u => [String(u.user_id), (u.metadata && u.metadata.team_name) || u.display_name || 'Team']));
@@ -4843,6 +4844,8 @@
         // would miss a division winner with a worse record.
         field: [...new Set((bracket || []).flatMap(m => [m.t1, m.t2]).filter(t => typeof t === 'number'))],
         brackets: { winners: slim(bracket), losers: slim(losers) },
+        // Every completed trade's player moves, so a player card can show trades between two other teams.
+        tradeLog,
         winnerRid: Number(((meta.metadata || {}).latest_league_winner_roster_id)) || null,
         drafts: done.map((d, k) => ({ type: d.type, rounds: (d.settings || {}).rounds || 0,
           teams: (d.settings || {}).teams || 0, order: d.draft_order || {},
@@ -13334,8 +13337,32 @@
           });
         }
       }
+      // 4) Every season's trades from the league history, including trades between two
+      //    other teams, which TRADE_HISTORY (your own trades only) never holds.
+      for (const lg of [activeLg]) {
+        const hist = histByLg.get(String(lg.id));
+        if (!hist) continue;
+        for (const s of hist) {
+          const team = new Map(s.teams.map(t => [t.rid, t.team]));
+          for (const t of s.tradeLog || []) {
+            if (!t.adds[pid] && !t.drops[pid]) continue;
+            const k = `sl:${lg.id}:${t.tid}`;
+            if (seen.has(k)) continue;
+            if ([...seen].some(x => x.startsWith(`tr:${lg.id}:`) && Math.abs(Number(x.split(':').pop()) - t.at) < 5000)) continue;
+            seen.add(k);
+            const to = team.get(Number(t.adds[pid])), from = team.get(Number(t.drops[pid]));
+            evs.push({
+              at: t.at, badge: 'TRADE', badgeCls: 'badge', league: lg.short_name || lg.name,
+              when: `${s.season}${t.wk ? ` W${t.wk}` : ''}${t.at ? ` · ${fmtDate(t.at)}` : ''}`,
+              summary: to ? `Traded to ${to}${from ? ` (from ${from})` : ''}` : `Traded away by ${from || 'a manager'}`,
+              detail: null,
+            });
+          }
+        }
+      }
       return evs.sort((a, b) => (b.at || 0) - (a.at || 0));
     };
+    const histByLg = new Map();
 
     const body = h('div', { class:'tx-hist-body' });
     const titleEl = h('div', { class:'card-title', style:{ margin:0 } }, `Transactions & Trade History · ${activeLg.short_name || activeLg.name}`);
@@ -13388,7 +13415,7 @@
         draftStale = !raw || (Date.now() - (raw.fetchedAt || 0) >= 24 * 60 * 60 * 1000);
       } catch {}
       renderList(txStale || draftStale);
-      if (!txStale && !draftStale) return;
+      if (!txStale && !draftStale && histByLg.has(String(lg.id))) return;
       const curWk = Math.min(18, Math.max(1, Number(window.WEEKLY_RANKINGS?.liveWeek || window.WEEKLY_RANKINGS?.currentWeek || 11)));
       const weeks = Array.from({ length: curWk }, (_, i) => i + 1);
       const jobs = [];
@@ -13448,6 +13475,7 @@
           } catch {}
         })());
       }
+      if (!histByLg.has(String(lg.id))) jobs.push(loadLeagueHistory(lg).then(h => { if (h && h.length) histByLg.set(String(lg.id), h); }, () => {}));
       Promise.all(jobs).then(() => { if (card.isConnected && activeLg.id === lg.id) renderList(false); });
     };
 
