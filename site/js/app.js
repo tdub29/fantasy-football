@@ -3336,7 +3336,11 @@
           // Trade Lab moved into the tab bar beside Standings / Players /
           // Transactions, so it is not also a header button.
           h('a', { href:lg.external_url || `https://sleeper.com/leagues/${lg.id}/standings`, target:'_blank', rel:'noopener' },
-            h('button', { class:'ghost' }, `Open in ${lg.platform === 'espn' ? 'ESPN' : 'Sleeper'} ↗`)),
+            // The platform's own icon, loaded from its site, stands in for the label.
+            h('button', { class:'ghost platform-link', title:`Open in ${lg.platform === 'espn' ? 'ESPN' : 'Sleeper'}`,
+              'aria-label':`Open in ${lg.platform === 'espn' ? 'ESPN' : 'Sleeper'}` },
+              h('img', { src: lg.platform === 'espn' ? 'https://a.espncdn.com/favicon.ico' : 'https://sleeper.com/favicon.ico',
+                alt:'', width:20, height:20, loading:'lazy' }), h('span', { 'aria-hidden':'true' }, '↗'))),
         )
       )
     ));
@@ -4890,6 +4894,21 @@
   function historyFinalOrder(s) {
     const placed = new Map();
     for (const m of s.places) { placed.set(m.w, m.p); placed.set(m.l, m.p + 1); }
+    // The consolation bracket decides the places below the playoff field. A normal one
+    // counts on from the field (p=1 is 7th); a toilet bowl's w is the game's loser and its
+    // p=1 decides last place, so it is read from the scores (see bracketBlock).
+    const nField = (s.field || []).length, nTeams = s.teams.length;
+    const cons = ((s.brackets || {}).losers || []).filter(m => m.p && m.w != null && m.t1 != null && m.t2 != null);
+    const scored = cons.filter(m => m.s1 != null && m.s2 != null && m.s1 !== m.s2);
+    const toilet = scored.length && scored.filter(m => m.w === (m.s1 < m.s2 ? m.t1 : m.t2)).length * 2 > scored.length;
+    if (nField) for (const m of cons) {
+      const lo = m.w === m.t1 ? m.t2 : m.t1;
+      if (!toilet) { placed.set(m.w, m.p + nField); placed.set(lo, m.p + nField + 1); }
+      else if (m.s1 != null && m.s2 != null && m.s1 !== m.s2) {
+        const hi = m.s1 > m.s2 ? m.t1 : m.t2, low = hi === m.t1 ? m.t2 : m.t1;
+        placed.set(hi, nTeams - m.p); placed.set(low, nTeams - m.p + 1);
+      }
+    }
     const byRecord = (a, b) => (b.w + b.t / 2) - (a.w + a.t / 2) || b.pf - a.pf;
     const regRank = new Map(s.teams.slice().sort(byRecord).map((t, i) => [t.rid, i + 1]));
     const rows = s.teams.map(t => ({ ...t, place: placed.get(t.rid) || null, reg: regRank.get(t.rid) }));
@@ -18816,7 +18835,9 @@
     };
     const tiles = [];
     let curTier = null;
-    for (const slice of ['cur', 'prior']) {
+    // Last season only stands in while this season's sample is thin (first three weeks).
+    const slices = t.cur && Number(D.throughWeek) >= 4 ? ['cur'] : ['cur', 'prior'];
+    for (const slice of slices) {
       const v = t[slice];
       if (!v) continue;
       const tag = slice === 'cur' ? `${D.season} W1-${D.throughWeek}` : `${D.prior} Season`;

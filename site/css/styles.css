@@ -7542,3 +7542,41 @@ table.data.history-table td > div { overflow: hidden; text-overflow: ellipsis; w
   background: var(--bg-1); border-bottom: 2px solid var(--ink);
 }
 .modal > .close-btn { position: sticky; top: 0; z-index: 6; margin: -12px -12px -32px auto; }
+/* Season picker: one row that always fits the card, never wrapping or scrolling.
+   Buttons share the width; All-time gets a little more for its longer label. */
+.toggle-group.history-seasons { flex-wrap: nowrap; gap: 4px; width: 100%; overflow: hidden; }
+.toggle-group.history-seasons .toggle { flex: 1 1 0; min-width: 0; padding: 4px 2px; white-space: nowrap;
+  overflow: hidden; text-overflow: clip; text-align: center; justify-content: center; }
+.toggle-group.history-seasons .toggle:first-child { flex-grow: 1.5; }
+@media (max-width: 720px) { .toggle-group.history-seasons .toggle { font-size: 0.72rem; } }
+/* Critique fixes. Your team is an ink rail, never gold (gold = the winner or the selection). */
+.br-team.you { box-shadow: inset 4px 0 0 var(--ink); }
+.br-team.you .br-name { text-decoration: none; }
+.br-team.lost { opacity: 1; color: var(--fg-2); }
+.br-seed { opacity: 1; color: var(--fg-2); }
+.br-team.won .br-seed { color: var(--ink); }
+table.data.history-table th.sortable[aria-sort="ascending"],
+table.data.history-table th.sortable[aria-sort="descending"] { color: var(--ink); }
+/* Phone: the bracket fits the card (no sideways scroll) and the team column stays put. */
+@media (max-width: 720px) {
+  .bracket { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)) !important; gap: 6px; }
+  .br-team .draft-head-avatar { display: none; }
+  .br-seed { min-width: 1.1em; margin-right: 2px; }
+  table.data.history-table td:first-child, table.data.history-table th:first-child {
+    position: sticky; left: 0; z-index: 1; max-width: 38vw; box-shadow: 2px 0 0 var(--ink); }
+  table.data.history-table td:first-child { background: var(--bg-1); }
+  table.data.history-table tr.you td:first-child { background: var(--gold); }
+}
+.platform-link { display: inline-flex; align-items: center; gap: 4px; padding-inline: 10px; }
+.platform-link img { width: 20px; height: 20px; border-radius: 4px; display: block; }
+/* League header on a phone: two rows instead of three. The league picker already names
+   the page, so the LEAGUE kicker goes and its format chip sits beside the league name. */
+@media (max-width: 720px) {
+  .page-header > div:first-child:has(.league-title-wrap) { align-items: center; row-gap: 4px; }
+  .page-header > div:first-child:has(.league-title-wrap) > .league-title-wrap { order: 1; min-width: 0; }
+  .page-header > div:first-child:has(.league-title-wrap) > .page-eyebrow { order: 2; font-size: 0 !important; letter-spacing: 0 !important; gap: 0; padding: 0; width: auto; min-width: 0; min-height: 0; height: auto; flex: 0 0 auto; }
+  .page-header > div:first-child:has(.league-title-wrap) > .page-eyebrow .page-eyebrow-tag { font-size: 0.68rem; margin: 0; }
+  .page-header > div:first-child:has(.league-title-wrap) > .page-sub { order: 3; flex-basis: 100%; }
+  .page-actions { flex-wrap: nowrap; }
+  .page-actions > * { flex: 0 1 auto; min-width: 0; }
+}
