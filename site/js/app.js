@@ -5000,7 +5000,7 @@
           };
           // Sleeper's p is the place the game decides; the consolation side counts on from the playoff field.
           const tag = (m) => !m.p ? null : winnersSide ? (m.p === 1 ? 'Championship' : `${ord(m.p)} place`) : toilet ? `${ord(nTeams - m.p)} place` : `${ord(m.p + nField)} place`;
-          const game = (m) => h('div', { class:'br-game' }, tag(m) ? h('div', { class:'br-tag' }, tag(m)) : null,
+          const game = (m) => h('div', { class:`br-game ${winnersSide && m.p > 1 ? 'placement' : ''}` }, tag(m) ? h('div', { class:'br-tag' }, tag(m)) : null,
             side(m, m.t1, m.s1, m.t1From), side(m, m.t2, m.s2, m.t2From));
           const bye = (rid) => { const t = byRid.get(rid); return h('div', { class:'br-game bye' },
             h('div', { class:`br-team ${t.uid === myUid ? 'you' : ''}` }, ava(t.uid),

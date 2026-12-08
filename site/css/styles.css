@@ -7524,3 +7524,5 @@ table.data.history-table td > div { overflow: hidden; text-overflow: ellipsis; w
   .br-name { font-size: 0.72rem; }
   .br-score { font-size: 0.78rem; }
 }
+/* Placement games (3rd, 5th) sit apart from the title path, as on Sleeper. */
+.br-game.placement { margin-top: 26px; }
