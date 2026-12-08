@@ -3160,7 +3160,8 @@ textarea { resize: vertical; min-height: 80px; }
 /* History boards read like Sleeper's: a solid position fill per pick, short name and
    pick number on top, position and team, then snake arrow and traded-to pill. */
 .history-board .draft-cell { min-height: 58px; padding: 5px 7px 4px; gap: 1px; }
-.history-board .draft-cell.filled { background: var(--c); border: 2px solid var(--ink); color: var(--ink); }
+/* Tinted toward white so ink text stays readable on the dark hues (WR blue, QB red). */
+.history-board .draft-cell.filled { background: color-mix(in oklab, var(--c) 50%, white); border: 2px solid var(--ink); color: var(--ink); }
 .history-board .draft-cell.mine { box-shadow: 0 0 0 2px var(--gold), inset 0 0 0 1px var(--ink); }
 .history-board .draft-head { padding: 4px 2px 6px; }
 .hb-top { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; }
