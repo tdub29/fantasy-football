@@ -10,7 +10,7 @@
    Bump the -vN suffix after a real change to force-refresh installed clients. */
 // The origin is shared with other apps, so only this prefix is ours to delete.
 const PREFIX = "fantasyhub-shell-";
-const CACHE = `${PREFIX}v31`;
+const CACHE = `${PREFIX}v32`;
 
 self.addEventListener("install", () => self.skipWaiting());
 

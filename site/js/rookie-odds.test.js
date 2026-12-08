@@ -17,7 +17,8 @@ const H = new Function('window',
   `${cut('  const CURRENT_SEASON', '  // Position aging curves')}
    function rosterOwnedPicks() { return []; }
    ${cut('function isDynastyLeague(lg)', '  // The league whose format defines VOR replacement')}
-   ${cut('  let _rosPts = null;', '  // Replacement level on the SAME rest-of-season basis')}
+   function rosSettings() { return {}; }
+   ${cut('  function rosCacheKey(lg) {', '  // Replacement level on the SAME rest-of-season basis')}
    ${cut('function offenseStarterCount', '  // Starting-lineup strength')}
    ${cut('  const ODDS_CACHE', '  const PROJ_SRC_LABEL')}
    ${cut('function projUnitData()', 'function buildWhatIfTray')}
@@ -27,7 +28,7 @@ ctx.window.PLAYERS = ctx.window.PLAYERS || {};
 const byName = name => ctx.window.LEAGUES.find(l => l.short_name === name);
 const sum = (rows, k) => rows.reduce((s, o) => s + o[k], 0);
 
-const expected = { 'The League': 'maxpf', 'Password is taco': 'lottery', yuH: 'record' };
+const expected = { 'The League': 'maxpf', 'Password is taco': 'lottery', yuH: 'toiletbowl' };
 for (const [name, rule] of Object.entries(expected)) {
   const lg = byName(name);
   assert.equal(H.rookieOrderRule(lg), rule, `${name} rookie rule`);
@@ -38,6 +39,15 @@ for (const [name, rule] of Object.entries(expected)) {
   // 1.01 never goes to a team that made the playoffs in that season.
   for (const o of res) assert(o.first <= 1 - o.playoff + 1e-9, `${name} ${o.teamName}: 1.01 ${o.first} vs playoff ${o.playoff}`);
   if (rule === 'lottery') assert(res.every(o => o.first <= 0.4 + 1e-9), 'no taco team beats the top lottery weight');
+  if (rule === 'toiletbowl') {
+    // Every slot filled once per sim; a team that misses the playoffs lands in 1-4 only.
+    for (let k = 0; k < res.length; k++) assert(Math.abs(sum(res.map(o => ({ p: o.slotDist[k] })), 'p') - 1) < 1e-9, `yuH slot ${k + 1} sums to 1`);
+    for (const o of res) {
+      assert(Math.abs(o.slotDist.reduce((t, p) => t + p, 0) - 1) < 1e-9, `${o.teamName} slots sum to 1`);
+      assert(Math.abs(o.slotDist.slice(0, 4).reduce((t, p) => t + p, 0) - (1 - o.playoff)) < 1e-9, `${o.teamName} 1.01-1.04 equals miss-playoff odds`);
+      assert(Math.abs(o.slotDist[0] - o.first) < 1e-9, `${o.teamName} 1.01 matches slot 1`);
+    }
+  }
   const fc = H.standingsForecast(lg, { sims: 1500 });
   if (fc.ok) {
     assert.equal(fc.rookie, rule);
@@ -64,7 +74,7 @@ for (const o of tlOdds) {
 // average projects at exactly that pace over the full regular season.
 const m = tlOdds.meta, avg = f => tlOdds.reduce((s, o) => s + f(o), 0) / tlOdds.length;
 assert(Math.abs(avg(o => o.expMaxPf) / m.regularWeeks - avg(o => o.roster.ppts) / m.played) < 1e-6, 'league projects at its Max PF pace');
-assert.match(H.rookieOrderNote(tl, tl.rosters[0], false), /Max PF is missing/);
+assert.match(H.rookieOrderNote(tl, tl.rosters[0], false), /Max PF missing/);
 
 // Redraft has no rookie draft.
 const redraft = byName('Phi Kap Fantasy');

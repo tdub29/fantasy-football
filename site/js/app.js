@@ -382,6 +382,7 @@
     _rosPts = null;
     _rosRankCache.clear();
     if (typeof ODDS_CACHE !== 'undefined' && ODDS_CACHE) ODDS_CACHE.clear();
+    if (typeof _bracketSlots !== 'undefined') _bracketSlots.clear();
   }
 
   // Mispricing: within each position, compare a player's SEASON-projection rank to
@@ -1073,7 +1074,7 @@
     const apply = live => {
       if (!applyLive(live, window.WEEKLY_RANKINGS, window.PLAYERS || {}, leagues)) return false;
       _rosPts = null;
-      ODDS_CACHE.clear();
+      ODDS_CACHE.clear(); _bracketSlots.clear();
       return true;
     };
     let cached = null;
@@ -10526,7 +10527,7 @@
   }
   function draftPickSlot(season, round, originRosterId, league) {
     return knownDraftSlot(season, round, originRosterId, league)
-      ?? originSlot(originRosterId, league, pickYearsOut(season));
+      ?? (bracketSlot(originRosterId, league, season) ?? originSlot(originRosterId, league, pickYearsOut(season)));
   }
   function draftPickLabel(season, round, originRosterId, league, includeOrigin=false) {
     const knownSlot = knownDraftSlot(season, round, originRosterId, league);
@@ -10583,6 +10584,28 @@
     const pull = Math.min(1, Math.max(0, (yearsOut || 0) - 1) / 2), mid = (1 + N) / 2;
     return idx + 1 + (mid - idx - 1) * pull;
   }
+  // yuH's next draft is set by its two brackets (toilet bowl 1.01-1.04, playoffs
+  // 1.05-1.10, winners earlier), not by roster strength, so its slot odds come off
+  // the season sim. Busy flag: a sim that prices picks falls back to the proxy.
+  const _bracketSlots = new Map(); let _bracketBusy = false;
+  function bracketSlotDist(originRosterId, league, season) {
+    if (_bracketBusy || !league || typeof championshipOdds !== 'function') return null;
+    if (rookieOrderRule(league) !== 'toiletbowl' || String(season) !== String(Number(league.season) + 1)) return null;
+    let byId = _bracketSlots.get(league);
+    if (byId === undefined) {
+      _bracketBusy = true;
+      try {
+        const res = championshipOdds(league, { sims: 2000 });
+        byId = res.meta?.rookie === 'toiletbowl' ? new Map(res.map(o => [o.rosterId, o.slotDist])) : null;
+      } catch (e) { byId = null; } finally { _bracketBusy = false; }
+      _bracketSlots.set(league, byId);
+    }
+    return byId?.get(Number(originRosterId)) || null;
+  }
+  function bracketSlot(originRosterId, league, season) {
+    const d = bracketSlotDist(originRosterId, league, season);
+    return d ? d.reduce((t, p, k) => t + p * (k + 1), 0) : null;
+  }
   function pickYearsOut(season) {
     const cur = new Date().getFullYear();
     const n = parseInt(season, 10);
@@ -10619,7 +10642,7 @@
     if (originRosterId == null) return null;
     if (knownDraftSlot(season, round, originRosterId, league) != null) return null;
     const N = league?.total_rosters || 12;
-    const slot = originSlot(originRosterId, league, pickYearsOut(season));
+    const slot = (bracketSlot(originRosterId, league, season) ?? originSlot(originRosterId, league, pickYearsOut(season)));
     const rounded = Math.round(slot);
     const origin = (league?.rosters || []).find(r => r.roster_id === Number(originRosterId));
     const team = origin?.team_name || `R${originRosterId}`;
@@ -10627,12 +10650,12 @@
     const earlier = slot <= (1 + N) / 2;
     return {
       chip: `proj ${round}.${String(rounded).padStart(2, '0')}`,
-      title: `Proj ${round}.${String(rounded).padStart(2, '0')} (${team}, ${strength} roster)`,
+      title: `Proj ${round}.${String(rounded).padStart(2, '0')} (${team}, ${bracketSlotDist(originRosterId, league, season) ? 'expected slot from toilet bowl and playoff odds' : `${strength} roster`})`,
     };
   }
   function pickValue(season, round, originRosterId, league) {
     const knownSlot = knownDraftSlot(season, round, originRosterId, league);
-    const slot = knownSlot ?? originSlot(originRosterId, league, pickYearsOut(season));
+    const slot = knownSlot ?? (bracketSlot(originRosterId, league, season) ?? originSlot(originRosterId, league, pickYearsOut(season)));
     const bucket = slotToBucket(slot, league?.total_rosters);
 
     // PRIMARY: KTC published pick values, bucketed by season + early/mid/late
@@ -10646,6 +10669,12 @@
     // "early" value. Interpolate between the KTC anchors by exact projected slot
     // instead, incorporating team strength (FV) at slot granularity.
     if (knownSlot == null) {
+      // A bracket-decided slot is a distribution: price sum P(slot) * KTC(slot).
+      const dist = bracketSlotDist(originRosterId, league, season);
+      if (dist) {
+        const vals = dist.map((p, k) => p ? p * (interpPickValue(ktcMap, season, round, k + 1, league?.total_rosters) ?? NaN) : 0);
+        if (vals.every(Number.isFinite)) return Math.round(vals.reduce((t, v) => t + v, 0) * 10) / 10;
+      }
       const interp = interpPickValue(ktcMap, season, round, slot, league?.total_rosters);
       if (interp != null) return interp;
     }
@@ -16394,7 +16423,7 @@
   // Rookie-draft 1.01 rule per league (Trevor confirmed 2026-09-30, docs/FRAMEWORKS.md).
   // Keyed by this season's Sleeper id, so roll the ids forward with LEAGUES in
   // build_site_data.py. Any other dynasty league gets the record default, labelled as such.
-  const ROOKIE_ORDER = { '1314860638501076992': 'maxpf', '1341184676601028608': 'lottery' };
+  const ROOKIE_ORDER = { '1314860638501076992': 'maxpf', '1341184676601028608': 'lottery', '1312276370583220224': 'toiletbowl' };
   const LOTTERY_WEIGHTS = [0.4, 0.3, 0.2, 0.1];
   function rookieOrderRule(lg) {
     return isDynastyLeague(lg) ? (ROOKIE_ORDER[String(lg.id)] || 'record') : null;
@@ -16440,7 +16469,7 @@
       return simPool(base, lg, src, wi?.add, yearsOut, extraPoints.get(r.roster_id));
     });
     const scen = rosters.map(() => new Map());
-    const stat = rosters.map(() => ({ playoff: 0, bye: 0, final: 0, title: 0, first: 0, wins: 0, ties: 0, pts: 0, maxPf: 0, wk: 0 }));
+    const stat = rosters.map(() => ({ playoff: 0, bye: 0, final: 0, title: 0, first: 0, wins: 0, ties: 0, pts: 0, maxPf: 0, wk: 0, slots: new Array(rosters.length).fill(0) }));
     const rnd = mulberry32(seed);   // the fallback random schedule only
     // Origin-keyed rookies retain the same individual draws when traded.
     pools.forEach(pool => { for (const a of pool) a.key = simKey(seed, a.pid); });
@@ -16511,6 +16540,7 @@
     let rookie = rookieOrderRule(lg);
     if (rookie === 'maxpf' && !hasMaxPf) rookie = null;
     if (rookie === 'lottery' && n - cfg.teams !== LOTTERY_WEIGHTS.length) rookie = null;
+    if (rookie === 'toiletbowl' && n - cfg.teams !== 4) rookie = null;
     const idxOf = new Map(rosters.map((r, i) => [r.roster_id, i]));
     const pairsByWeek = [];
     for (let w = first; w <= cfg.regularWeeks && !yearsOut; w++) {
@@ -16572,7 +16602,17 @@
       // 1.01 goes to a non-playoff team (playoff order is not overridden).
       const out = seeded.slice(cfg.teams);
       if (rookie === 'lottery') out.reverse().forEach((i, k) => { stat[i].first += LOTTERY_WEIGHTS[k]; });
-      else if (rookie === 'maxpf') { outs.push(out); futs.push(maxFut); } else if (rookie && out.length) stat[out[out.length - 1]].first++;
+      else if (rookie === 'maxpf') { outs.push(out); futs.push(maxFut); }
+      else if (rookie === 'toiletbowl') {
+        // yuH: winners pick earlier, so the toilet bowl champion takes 1.01.
+        // shortcut: assumes 7v10 and 8v9 seeding, winners meet the next week; confirm seeding with Trevor.
+        // Every slot: champ 1, runner-up 2, first-round losers 3-4 (better seed first, assumed).
+        const tb = (a, b, wk) => simWeek(pools[a], slots, wk, s, teamKeys[a], 1, null, live[a]) >= simWeek(pools[b], slots, wk, s, teamKeys[b], 1, null, live[b]) ? a : b;
+        const w1 = tb(out[0], out[3], cfg.startWeek), w2 = tb(out[1], out[2], cfg.startWeek), champ = tb(w1, w2, cfg.startWeek + 1);
+        const losers1 = out.filter(i => i !== w1 && i !== w2);
+        [champ, champ === w1 ? w2 : w1, ...losers1].forEach((i, k) => { stat[i].slots[k]++; });
+        stat[champ].first++;
+      } else if (rookie && out.length) stat[out[out.length - 1]].first++;
 
       // Bracket: byes to the seeds above the nearest power of two, then single
       // elimination, one week per round. A fixed bracket keeps the slots: top seed
@@ -16582,6 +16622,7 @@
       for (let i = 0; i < byes; i++) stat[field[i]].bye++;
       let alive = field.slice();
       let week = cfg.startWeek;
+      const reach = new Map(field.map(i => [i, 0]));
       if (byes > 0) {
         const playIn = alive.slice(byes);
         const winners = [];
@@ -16590,6 +16631,7 @@
           winners.push(simWeek(pools[a], slots, week, s, teamKeys[a], 1, null, live[a]) >= simWeek(pools[b], slots, week, s, teamKeys[b], 1, null, live[b]) ? a : b);
         }
         alive = alive.slice(0, byes).concat(winners);
+        for (const t of alive) reach.set(t, 1);
         week++;
       }
       while (alive.length > 1) {
@@ -16600,8 +16642,13 @@
           next.push(simWeek(pools[a], slots, week, s, teamKeys[a], 1, null, live[a]) >= simWeek(pools[b], slots, week, s, teamKeys[b], 1, null, live[b]) ? a : b);
         }
         if (alive.length === 2) for (const t of alive) stat[t].final++;
+        for (const t of next) reach.set(t, reach.get(t) + 1);
         alive = next; week++;
       }
+      // yuH playoff slots follow the toilet bowl's: deeper run, earlier pick, so the
+      // champion takes the first playoff slot. Same-round exits order by seed (assumed).
+      if (rookie === 'toiletbowl') field.slice().sort((a, b) => (reach.get(b) - reach.get(a)) || (field.indexOf(a) - field.indexOf(b)))
+        .forEach((i, k) => { stat[i].slots[out.length + k]++; });
       stat[alive[0]].title++;
       if (champions) champions.push(rosters[alive[0]].roster_id);
     }
@@ -16617,6 +16664,7 @@
       roster: r, rosterId: r.roster_id, teamName: r.team_name, isMe: !!r.is_me,
       playoff: stat[i].playoff / sims, bye: stat[i].bye / sims,
       final: stat[i].final / sims, title: stat[i].title / sims, first: rookie ? stat[i].first / sims : null,
+      slotDist: rookie === 'toiletbowl' ? stat[i].slots.map(c => c / sims) : null,
       expWins: stat[i].wins / sims, expTies: stat[i].ties / sims, expPts: stat[i].pts / sims,
       expMaxPf: hasMaxPf ? maxPf(i, stat[i].maxPf / sims) : null,
       // Head-to-head win chance in the week being played (or next up), blended mid-week.
@@ -16677,10 +16725,11 @@
     const base = {
       maxpf: 'Lowest Max PF among non-playoff teams picks first (season total plus projected optimal remaining weeks).',
       lottery: 'Bottom-4 40/30/20/10 lottery weighted by worst record.',
+      toiletbowl: 'Toilet bowl: the 4 non-playoff teams play it out (seeding assumed 7v10, 8v9) and the winner picks 1.01.',
       record: 'Default rule: worst non-playoff record, then lowest PF.',
     }[rule];
     const why = modeled ? '' : rule === 'maxpf' ? ' Unavailable: Max PF missing.'
-      : rule === 'lottery' ? ' Unavailable: needs 4 non-playoff teams.' : '';
+      : rule === 'lottery' || rule === 'toiletbowl' ? ' Unavailable: needs 4 non-playoff teams.' : '';
     const next = String(Number(lg.season) + 1);
     const tp = (lg.traded_picks || []).find(p => String(p.season) === next && p.round === 1 && p.roster_id === r.roster_id && p.owner_id !== r.roster_id);
     const holder = tp && (lg.rosters.find(x => x.roster_id === tp.owner_id)?.team_name || `Roster ${tp.owner_id}`);
@@ -21929,7 +21978,7 @@
       state.settings = loadSettings();
       invalidateRankIndex();
       _vorLevelCache.clear(); _rosBoardCache.clear(); _rosRankCache.clear();
-      _sosCache.clear(); ODDS_CACHE.clear(); FINDER_RESULTS.clear();
+      _sosCache.clear(); ODDS_CACHE.clear(); _bracketSlots.clear(); FINDER_RESULTS.clear();
       _rosPts = null; _marks = null;
       _myRanks = null; _myRanksUndo = []; _myDrafts = null; _myDraftsPromise = null;
       partnerCache.clear(); partnerPending.clear();
