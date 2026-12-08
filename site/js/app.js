@@ -4758,7 +4758,7 @@
   const HISTORY_TTL = 6 * 3600 * 1000;
   const HISTORY_STATE = new Map(); // league id -> selected season ('all' or 'YYYY')
   async function loadLeagueHistory(lg) {
-    const ckey = `tier-sheet-history-v2::${lg.id}`;
+    const ckey = `tier-sheet-history-v3::${lg.id}`;
     try {
       const hit = JSON.parse(localStorage.getItem(ckey) || 'null');
       if (hit && Date.now() - hit.fetchedAt < HISTORY_TTL) return hit.seasons;
@@ -4797,6 +4797,10 @@
         }),
         // p marks a placement game: p=1 is the final, p=3 the third-place game, and so on.
         places: (bracket || []).filter(m => m.p && m.w && m.l).map(m => ({ p: m.p, w: m.w, l: m.l })),
+        // The playoff field is whoever is in the winners bracket; seeding by record alone
+        // would miss a division winner with a worse record.
+        field: [...new Set((bracket || []).flatMap(m => [m.t1, m.t2]).filter(t => typeof t === 'number'))],
+        winnerRid: Number(((meta.metadata || {}).latest_league_winner_roster_id)) || null,
         drafts: done.map((d, k) => ({ type: d.type, rounds: (d.settings || {}).rounds || 0,
           teams: (d.settings || {}).teams || 0, order: d.draft_order || {},
           picks: (picks[k] || []).map(p => ({ no: p.pick_no, r: p.round, slot: p.draft_slot, by: String(p.picked_by || ''),
@@ -4865,14 +4869,14 @@
             a.seasons++; a.w += t.w; a.l += t.l; a.t += t.t; a.pf += t.pf;
             if (done && t.place === 1) a.titles++;
             if (done && t.place && t.place <= 2) a.finals++;
-            if (done && s.playoffTeams && t.reg <= s.playoffTeams) a.playoffs++;
+            if (done && (s.field || []).includes(t.rid)) a.playoffs++;
           }
         }
         const pct = (a) => (a.w + a.t / 2) / Math.max(1, a.w + a.l + a.t);
         const rows = [...agg.entries()].map(([uid, a]) => ({ uid, ...a })).sort((a, b) => b.titles - a.titles || pct(b) - pct(a));
         wrap.appendChild(h('div', { class:'card-title', style:{ marginTop:'16px' } }, `All-time standings, ${seasons.length} season${seasons.length === 1 ? '' : 's'}`));
         wrap.appendChild(table([['Manager'], ['Titles', true], ['Finals', true],
-          ['Playoffs', true, 'Regular-season finish inside the playoff field, finished seasons only'],
+          ['Playoffs', true, 'Seasons in the winners bracket, finished seasons only'],
           ['Record', true], ['Win %', true], ['PF / season', true]], rows.map(a => h('tr', { class: a.uid === myUid ? 'you' : '' },
           teamCell(a), h('td', { class:'num' }, String(a.titles)), h('td', { class:'num' }, String(a.finals)),
           h('td', { class:'num' }, String(a.playoffs)), h('td', { class:'num' }, rec(a)),
@@ -4896,32 +4900,35 @@
           const at = new Map(d.picks.map(p => [`${p.r}|${p.slot}`, p]));
           wrap.appendChild(h('div', { class:'card-title', style:{ marginTop:'16px' } },
             `${s.season} draft, ${rounds} round${rounds === 1 ? '' : 's'}${d.type === 'snake' ? ', snake' : ''}`));
-          const grid = h('div', { class:'draft-board history-board', style:{ gridTemplateColumns:`repeat(${teams}, minmax(108px, 1fr))` } });
+          const grid = h('div', { class:'draft-board history-board', style:{ gridTemplateColumns:`repeat(${teams}, minmax(112px, 1fr))` } });
           for (let slot = 1; slot <= teams; slot++) {
             const uid = slotUser.get(slot);
             grid.appendChild(h('div', { class:`draft-head${uid === myUid ? ' mine' : ''}` },
               avatarOf.get(uid) ? h('img', { class:'draft-head-avatar', src:`https://sleepercdn.com/avatars/thumbs/${avatarOf.get(uid)}`, alt:'', loading:'lazy' }) : null,
-              h('div', { class:'draft-head-slot' }, `SLOT ${slot}`),
-              h('div', { class:'draft-head-name', title: teamOf.get(uid) || '' }, teamOf.get(uid) || '')));
+              h('div', { class:'draft-head-name', title: teamOf.get(uid) || '' }, teamOf.get(uid) || `Slot ${slot}`)));
           }
           for (let r = 1; r <= rounds; r++) for (let slot = 1; slot <= teams; slot++) {
             const p = at.get(`${r}|${slot}`);
             // A pick made by someone other than the slot's owner changed hands.
             const traded = p && slotUser.get(slot) && p.by && p.by !== slotUser.get(slot);
+            const fwd = d.type !== 'snake' || r % 2 === 1, turn = fwd ? slot === teams : slot === 1;
             grid.appendChild(h('div', {
               class: ['draft-cell', p ? `filled ${p.pos}` : '', p && p.by === myUid ? 'mine' : '', traded ? 'traded' : ''].join(' ').trim(),
               title: p ? `#${p.no} ${p.first} ${p.last}${traded ? `, picked by ${teamOf.get(p.by) || 'another team'}` : ''}` : '',
               onclick: p ? () => openPlayerDetail(`${p.first} ${p.last}`.trim(), p.pid) : null,
             },
-              h('div', { class:'draft-cell-top' }, h('span', { class:'draft-cell-abs' }, p ? `#${p.no}` : ''),
-                p ? headshot(p.pid, 22) : null,
-                h('span', null, `${r}.${p ? ((p.no - 1) % teams) + 1 : slot}`)),
-              p ? h('div', { class:'draft-cell-first' }, p.first) : null,
-              p ? h('div', { class:'draft-cell-name' }, p.last) : null,
-              p ? h('div', { class:'draft-cell-meta' }, `${p.pos}-${p.nfl || 'FA'}`) : null,
-              traded ? h('div', { class:'draft-cell-trade' }, `⇄ ${teamOf.get(p.by) || 'traded'}`) : null));
+              // Sleeper's cell: short name and pick number, position and team, then the
+              // snake direction and either the team that made a traded pick or a headshot.
+              h('div', { class:'hb-top' },
+                h('span', { class:'hb-name' }, p ? `${p.first ? `${p.first[0]}. ` : ''}${p.last}` : ''),
+                h('span', { class:'hb-no' }, `${r}.${p ? ((p.no - 1) % teams) + 1 : slot}`)),
+              p ? h('div', { class:'hb-meta' }, `${p.pos} - ${p.nfl || 'FA'}`) : null,
+              h('div', { class:'hb-foot' },
+                h('span', { class:'hb-arrow', 'aria-hidden':'true' }, turn ? '↓' : fwd ? '→' : '←'),
+                traded ? h('span', { class:'hb-trade' }, `➔ ${teamOf.get(p.by) || 'traded'}`)
+                  : p ? h('span', { class:'hb-shot' }, headshot(p.pid, 26)) : null)));
           }
-          wrap.appendChild(h('div', { class:'draft-board-wrap' }, grid));
+          wrap.appendChild(h('div', { class:'draft-board-wrap history-wrap' }, grid));
         }
       };
       paint();
