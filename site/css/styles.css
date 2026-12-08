@@ -7526,3 +7526,12 @@ table.data.history-table td > div { overflow: hidden; text-overflow: ellipsis; w
 }
 /* Placement games (3rd, 5th) sit apart from the title path, as on Sleeper. */
 .br-game.placement { margin-top: 26px; }
+/* Desktop: the league bar holds six tabs. They shrink to fit the row instead of
+   growing a scrollbar; the phone keeps its swipe strip (max-width: 720px above). */
+@media (min-width: 721px) {
+  .tab-bar { scrollbar-width: none; }
+  .tab-bar::-webkit-scrollbar { display: none; }
+  .tab-bar .tab { flex: 0 1 auto; min-width: 0; padding-inline: 10px; gap: 6px; letter-spacing: 0.04em; }
+  .tab-bar .tab > * { flex-shrink: 0; }
+  .tab-bar .tab-label { flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
