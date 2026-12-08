@@ -3229,7 +3229,7 @@
     const me = lg.rosters.find(r => r.is_me);
 
     // 'timeline' kept as an alias so old bookmarks still resolve to Transactions.
-    const validTabs = lg.platform === 'espn' ? ['standings','players','faab'] : ['standings','players','transactions','faab'];
+    const validTabs = lg.platform === 'espn' ? ['standings','players','faab'] : ['standings','players','transactions','history','faab'];
     const requestedTab = tabArg === 'timeline' ? 'transactions' : tabArg;
     const tab = validTabs.includes(requestedTab) ? requestedTab : 'standings';
 
@@ -3345,7 +3345,7 @@
       { key:'standings', label:'Standings', icon:'⚑', count: lg.total_rosters },
       { key:'players',   label:'Players',   icon:'★' },
     ];
-    if (lg.platform !== 'espn') leagueTabs.push({ key:'transactions', label:'Transactions', icon:'⇄' });
+    if (lg.platform !== 'espn') leagueTabs.push({ key:'transactions', label:'Transactions', icon:'⇄' }, { key:'history', label:'History', icon:'⏳' });
     // FAAB prices are a league view like the others. Buried in the Transactions feed
     // and behind a collapsed panel in the Action Center, it read as unimplemented.
     // Claim history is league-specific. A format-wide fallback makes a local
@@ -3724,6 +3724,7 @@
 
     if (tab === 'players') renderLeaguePlayers(main, lg);
     if (tab === 'transactions') renderLeagueTimeline(main, lg);
+    if (tab === 'history') renderLeagueHistory(main, lg);
     if (tab === 'faab') {
       // This week's board first, because it is the live decision; the archetype
       // tables underneath are the reference it is priced against.
@@ -4749,6 +4750,184 @@
   // vertical feed of trades, waivers, free-agent moves, and the draft.
   // Cached in localStorage keyed by leagueId for 30 min.
   // ============================================================
+  // ============================================================
+  // History: every season this league has existed, Sleeper-app style
+  // ============================================================
+  // Read live from Sleeper like the Transactions tab. Finished seasons never change,
+  // so the whole chain caches for 6 h; the season in progress refreshes with it.
+  const HISTORY_TTL = 6 * 3600 * 1000;
+  const HISTORY_STATE = new Map(); // league id -> selected season ('all' or 'YYYY')
+  async function loadLeagueHistory(lg) {
+    const ckey = `tier-sheet-history-v2::${lg.id}`;
+    try {
+      const hit = JSON.parse(localStorage.getItem(ckey) || 'null');
+      if (hit && Date.now() - hit.fetchedAt < HISTORY_TTL) return hit.seasons;
+    } catch {}
+    const getJSON = async (u) => {
+      try { const r = await fetch(u); return r.ok ? await r.json() : null; } catch { return null; }
+    };
+    // Same chain walk (and the same yuH bridge) as the trade-partner history.
+    const BRIDGES = { '1043796251647221760': '922047920113897472' };
+    const metas = [];
+    let id = lg.id;
+    for (let i = 0; i < 10 && id && id !== '0'; i++) {
+      const meta = await getJSON(`https://api.sleeper.app/v1/league/${id}`);
+      if (!meta) break;
+      metas.push(meta);
+      const prev = meta.previous_league_id;
+      id = (prev && prev !== '0') ? prev : BRIDGES[String(id)];
+    }
+    const seasons = await Promise.all(metas.map(async meta => {
+      const base = `https://api.sleeper.app/v1/league/${meta.league_id}`;
+      const [rosters, users, bracket, drafts] = await Promise.all(
+        ['/rosters', '/users', '/winners_bracket', '/drafts'].map(p => getJSON(base + p)));
+      const done = (drafts || []).filter(d => d.status === 'complete');
+      const picks = await Promise.all(done.map(d => getJSON(`https://api.sleeper.app/v1/draft/${d.draft_id}/picks`)));
+      const name = new Map((users || []).map(u => [String(u.user_id), (u.metadata && u.metadata.team_name) || u.display_name || 'Team']));
+      const owner = new Map((users || []).map(u => [String(u.user_id), u.display_name || '']));
+      const avatar = (users || []).filter(u => u.avatar).map(u => [String(u.user_id), u.avatar]);
+      return {
+        id: meta.league_id, season: String(meta.season), status: meta.status,
+        playoffTeams: (meta.settings || {}).playoff_teams || null,
+        teams: (rosters || []).map(r => {
+          const s = r.settings || {};
+          return { rid: r.roster_id, uid: String(r.owner_id || ''), team: name.get(String(r.owner_id)) || `Roster ${r.roster_id}`,
+            owner: owner.get(String(r.owner_id)) || '', w: s.wins || 0, l: s.losses || 0, t: s.ties || 0,
+            pf: (s.fpts || 0) + (s.fpts_decimal || 0) / 100, pa: (s.fpts_against || 0) + (s.fpts_against_decimal || 0) / 100 };
+        }),
+        // p marks a placement game: p=1 is the final, p=3 the third-place game, and so on.
+        places: (bracket || []).filter(m => m.p && m.w && m.l).map(m => ({ p: m.p, w: m.w, l: m.l })),
+        drafts: done.map((d, k) => ({ type: d.type, rounds: (d.settings || {}).rounds || 0,
+          teams: (d.settings || {}).teams || 0, order: d.draft_order || {},
+          picks: (picks[k] || []).map(p => ({ no: p.pick_no, r: p.round, slot: p.draft_slot, by: String(p.picked_by || ''),
+            pid: String(p.player_id), first: (p.metadata || {}).first_name || '', last: (p.metadata || {}).last_name || '',
+            pos: (p.metadata || {}).position || '', nfl: (p.metadata || {}).team || '' })) })),
+        nameOf: [...name], avatarOf: avatar,
+      };
+    }));
+    try { localStorage.setItem(ckey, JSON.stringify({ fetchedAt: Date.now(), seasons })); } catch {}
+    return seasons;
+  }
+  // Final order: bracket placements first (champion, runner-up, ...), the rest by
+  // record then points for, which is Sleeper's own standings sort.
+  function historyFinalOrder(s) {
+    const placed = new Map();
+    for (const m of s.places) { placed.set(m.w, m.p); placed.set(m.l, m.p + 1); }
+    const byRecord = (a, b) => (b.w + b.t / 2) - (a.w + a.t / 2) || b.pf - a.pf;
+    const regRank = new Map(s.teams.slice().sort(byRecord).map((t, i) => [t.rid, i + 1]));
+    const rows = s.teams.map(t => ({ ...t, place: placed.get(t.rid) || null, reg: regRank.get(t.rid) }));
+    rows.sort((a, b) => (a.place || 99) - (b.place || 99) || a.reg - b.reg);
+    return rows;
+  }
+  function renderLeagueHistory(main, lg) {
+    main.appendChild(h('h2', { class:'page-title', style:{ fontSize:'1.2rem', margin:'8px 0 0' } }, 'League history'));
+    const wrap = h('div', { class:'card league-history' },
+      h('div', { class:'tip' }, 'Loading every season of this league from Sleeper…'));
+    main.appendChild(wrap);
+    const myUid = String(leagueUserId(lg));
+    const fmt = (n) => n.toFixed(1);
+    const rec = (t) => `${t.w}-${t.l}${t.t ? `-${t.t}` : ''}`;
+    const ord = (n) => `${n}${[, 'st', 'nd', 'rd'][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] || 'th'}`;
+    const teamCell = (t) => h('td', null, h('div', null, t.team), t.owner ? h('div', { class:'tip' }, t.owner) : null);
+    const table = (heads, rows) => h('div', { class:'table-wrap' }, h('table', { class:'data history-table' },
+      h('thead', null, h('tr', null, ...heads.map(([label, num, title]) => h('th', { class: num ? 'num' : '', title: title || null }, label)))),
+      h('tbody', null, ...rows)));
+    loadLeagueHistory(lg).then(seasons => {
+      // An offseason shell (yuH 2023 has one) has rosters but no games: skip it, keep the live season.
+      seasons = (seasons || []).filter(s => s.teams.length && (s.id === lg.id || s.teams.some(t => t.w + t.l + t.t))).sort((a, b) => b.season.localeCompare(a.season));
+      if (!seasons.length) { wrap.innerHTML = ''; wrap.appendChild(h('div', { class:'tip' }, 'Sleeper returned no seasons for this league.')); return; }
+      const paint = () => {
+        const pick = HISTORY_STATE.get(lg.id) || 'all';
+        wrap.innerHTML = '';
+        wrap.appendChild(h('div', { class:'toggle-group history-seasons' },
+          ...['all', ...seasons.map(s => s.season)].map(k => h('button', {
+            class:`toggle ${pick === k ? 'active' : ''}`, 'aria-pressed': String(pick === k),
+            onclick: () => { HISTORY_STATE.set(lg.id, k); paint(); } }, k === 'all' ? 'All-time' : k))));
+        if (pick === 'all') paintAll(); else paintSeason(seasons.find(s => s.season === pick));
+      };
+      const paintAll = () => {
+        wrap.appendChild(h('div', { class:'card-title', style:{ marginTop:'12px' } }, 'Champions by season'));
+        wrap.appendChild(table([['Season'], ['Champion'], ['Runner-up'], ['Record', true]], seasons.map(s => {
+          const fin = historyFinalOrder(s);
+          const done = s.status === 'complete' && fin[0] && fin[0].place === 1;
+          return h('tr', { class: done && fin[0].uid === myUid ? 'you' : '' },
+            h('td', null, s.season), h('td', null, done ? fin[0].team : 'In progress'),
+            h('td', null, done && fin[1] && fin[1].place === 2 ? fin[1].team : ''),
+            h('td', { class:'num' }, done ? rec(fin[0]) : ''));
+        })));
+        // Keyed by owner: roster ids renumber between seasons, user ids do not.
+        const agg = new Map();
+        for (const s of seasons) {
+          const done = s.status === 'complete';
+          for (const t of historyFinalOrder(s)) {
+            if (!t.uid) continue;
+            const a = agg.get(t.uid) || agg.set(t.uid, { team: t.team, owner: t.owner, seasons: 0, w: 0, l: 0, t: 0, pf: 0, titles: 0, finals: 0, playoffs: 0 }).get(t.uid);
+            a.seasons++; a.w += t.w; a.l += t.l; a.t += t.t; a.pf += t.pf;
+            if (done && t.place === 1) a.titles++;
+            if (done && t.place && t.place <= 2) a.finals++;
+            if (done && s.playoffTeams && t.reg <= s.playoffTeams) a.playoffs++;
+          }
+        }
+        const pct = (a) => (a.w + a.t / 2) / Math.max(1, a.w + a.l + a.t);
+        const rows = [...agg.entries()].map(([uid, a]) => ({ uid, ...a })).sort((a, b) => b.titles - a.titles || pct(b) - pct(a));
+        wrap.appendChild(h('div', { class:'card-title', style:{ marginTop:'16px' } }, `All-time standings, ${seasons.length} season${seasons.length === 1 ? '' : 's'}`));
+        wrap.appendChild(table([['Manager'], ['Titles', true], ['Finals', true],
+          ['Playoffs', true, 'Regular-season finish inside the playoff field, finished seasons only'],
+          ['Record', true], ['Win %', true], ['PF / season', true]], rows.map(a => h('tr', { class: a.uid === myUid ? 'you' : '' },
+          teamCell(a), h('td', { class:'num' }, String(a.titles)), h('td', { class:'num' }, String(a.finals)),
+          h('td', { class:'num' }, String(a.playoffs)), h('td', { class:'num' }, rec(a)),
+          h('td', { class:'num' }, `${Math.round(100 * pct(a))}%`), h('td', { class:'num' }, fmt(a.pf / a.seasons))))));
+      };
+      const paintSeason = (s) => {
+        const done = s.status === 'complete';
+        const fin = done ? historyFinalOrder(s) : historyFinalOrder(s).sort((a, b) => a.reg - b.reg);
+        const finish = (t) => t.place === 1 ? 'Champion' : t.place === 2 ? 'Runner-up' : t.place ? ord(t.place) : `${ord(t.reg)} in regular season`;
+        wrap.appendChild(h('div', { class:'card-title', style:{ marginTop:'12px' } },
+          `${s.season} ${done ? 'final standings' : 'standings, season in progress'}`));
+        wrap.appendChild(table([['#', true], ['Team'], ['Finish'], ['Record', true], ['PF', true], ['PA', true]],
+          fin.map((t, i) => h('tr', { class: t.uid === myUid ? 'you' : '' },
+            h('td', { class:'num' }, String(i + 1)), teamCell(t), h('td', null, done ? finish(t) : ''),
+            h('td', { class:'num' }, rec(t)), h('td', { class:'num' }, fmt(t.pf)), h('td', { class:'num' }, fmt(t.pa))))));
+        const teamOf = new Map(s.nameOf), avatarOf = new Map(s.avatarOf || []);
+        for (const d of s.drafts) {
+          const teams = d.teams || s.teams.length, rounds = d.rounds || Math.max(0, ...d.picks.map(p => p.r));
+          if (!teams || !rounds || !d.picks.length) continue;
+          const slotUser = new Map(Object.entries(d.order).map(([uid, slot]) => [Number(slot), uid]));
+          const at = new Map(d.picks.map(p => [`${p.r}|${p.slot}`, p]));
+          wrap.appendChild(h('div', { class:'card-title', style:{ marginTop:'16px' } },
+            `${s.season} draft, ${rounds} round${rounds === 1 ? '' : 's'}${d.type === 'snake' ? ', snake' : ''}`));
+          const grid = h('div', { class:'draft-board history-board', style:{ gridTemplateColumns:`repeat(${teams}, minmax(108px, 1fr))` } });
+          for (let slot = 1; slot <= teams; slot++) {
+            const uid = slotUser.get(slot);
+            grid.appendChild(h('div', { class:`draft-head${uid === myUid ? ' mine' : ''}` },
+              avatarOf.get(uid) ? h('img', { class:'draft-head-avatar', src:`https://sleepercdn.com/avatars/thumbs/${avatarOf.get(uid)}`, alt:'', loading:'lazy' }) : null,
+              h('div', { class:'draft-head-slot' }, `SLOT ${slot}`),
+              h('div', { class:'draft-head-name', title: teamOf.get(uid) || '' }, teamOf.get(uid) || '')));
+          }
+          for (let r = 1; r <= rounds; r++) for (let slot = 1; slot <= teams; slot++) {
+            const p = at.get(`${r}|${slot}`);
+            // A pick made by someone other than the slot's owner changed hands.
+            const traded = p && slotUser.get(slot) && p.by && p.by !== slotUser.get(slot);
+            grid.appendChild(h('div', {
+              class: ['draft-cell', p ? `filled ${p.pos}` : '', p && p.by === myUid ? 'mine' : '', traded ? 'traded' : ''].join(' ').trim(),
+              title: p ? `#${p.no} ${p.first} ${p.last}${traded ? `, picked by ${teamOf.get(p.by) || 'another team'}` : ''}` : '',
+              onclick: p ? () => openPlayerDetail(`${p.first} ${p.last}`.trim(), p.pid) : null,
+            },
+              h('div', { class:'draft-cell-top' }, h('span', { class:'draft-cell-abs' }, p ? `#${p.no}` : ''),
+                p ? headshot(p.pid, 22) : null,
+                h('span', null, `${r}.${p ? ((p.no - 1) % teams) + 1 : slot}`)),
+              p ? h('div', { class:'draft-cell-first' }, p.first) : null,
+              p ? h('div', { class:'draft-cell-name' }, p.last) : null,
+              p ? h('div', { class:'draft-cell-meta' }, `${p.pos}-${p.nfl || 'FA'}`) : null,
+              traded ? h('div', { class:'draft-cell-trade' }, `⇄ ${teamOf.get(p.by) || 'traded'}`) : null));
+          }
+          wrap.appendChild(h('div', { class:'draft-board-wrap' }, grid));
+        }
+      };
+      paint();
+    }).catch(() => { wrap.innerHTML = ''; wrap.appendChild(h('div', { class:'tip' }, 'Could not load league history from Sleeper.')); });
+  }
+
   function renderLeagueTimeline(main, lg) {
     // Filter state per league.
     const fkey = `tier-sheet-timeline-filter::${lg.id}`;

@@ -3133,6 +3133,7 @@ textarea { resize: vertical; min-height: 80px; }
   border-radius: var(--radius-sm);
 }
 .draft-head.mine { background: color-mix(in oklab, var(--accent) 18%, var(--bg-1)); }
+.draft-head-avatar { display: block; width: 28px; height: 28px; margin: 0 auto 3px; border-radius: 50%; border: 2px solid var(--ink); }
 .draft-head-slot { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.08em; color: var(--fg-3); }
 .draft-head-name {
   font-size: 0.72rem; font-weight: 700; color: var(--fg-1);
@@ -3154,6 +3155,11 @@ textarea { resize: vertical; min-height: 80px; }
   border-color: color-mix(in oklab, var(--c) 40%, transparent);
   cursor: pointer;
 }
+/* A pick made by someone other than the slot's owner: name the team that made it. */
+.draft-cell-trade { margin-top: auto; padding: 1px 4px; border-radius: 3px; background: var(--ink); color: var(--gold, #f5c542); font-size: 0.6rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* History boards read like Sleeper's: a solid position fill per pick. */
+.history-board .draft-cell.filled { background: color-mix(in oklab, var(--c) 62%, var(--bg-1)); border: 2px solid var(--ink); color: var(--ink); }
+.history-board .draft-cell.filled .draft-cell-first { color: var(--ink); }
 .draft-cell.mine { box-shadow: inset 0 0 0 1.5px var(--accent); }
 .draft-cell.onclock { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .draft-cell-top {
