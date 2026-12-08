@@ -4758,6 +4758,7 @@
   // so the whole chain caches for 6 h; the season in progress refreshes with it.
   const HISTORY_TTL = 6 * 3600 * 1000;
   const HISTORY_STATE = new Map(); // league id -> selected season ('all' or 'YYYY')
+  const HISTORY_SORT = new Map();  // league id -> { col, dir } for the all-time table
   async function loadLeagueHistory(lg) {
     const ckey = `tier-sheet-history-v7::${lg.id}`;
     try {
@@ -4950,20 +4951,41 @@
           }
         }
         const pct = (a) => (a.w + a.t / 2) / Math.max(1, a.w + a.l + a.t);
-        const rows = [...agg.values()].sort((a, b) => b.titles - a.titles || pct(b) - pct(a));
         const weekCell = (x) => h('td', { class:'num', title: x ? `${x.season} week ${x.wk}` : null }, x ? fmt(x.pts) : '');
         const franchiseCell = (a) => h('td', null, h('div', null, a.team), a.owner ? h('div', { class:'tip' }, a.owner) : null,
           ...a.was.map(x => h('div', { class:'tip' }, `Took over ${x.team} (${x.season})`)));
+        const num = (v) => h('td', { class:'num' }, v);
+        // [label, title, sort value, cell]. Click a header to sort; click again to flip.
+        const cols = [
+          ['Team', null, a => a.team.toLowerCase(), franchiseCell],
+          ['Titles', null, a => a.titles, a => num(String(a.titles))],
+          ['Finals', null, a => a.finals, a => num(String(a.finals))],
+          ['Playoffs', 'Seasons in the winners bracket, finished seasons only', a => a.playoffs, a => num(String(a.playoffs))],
+          ['Record', null, a => a.w + a.t / 2, a => num(rec(a))],
+          ['Win %', null, pct, a => num(`${Math.round(100 * pct(a))}%`)],
+          ['PF', 'Total regular-season points', a => a.pf, a => num(fmt(a.pf))],
+          ['PF/yr', 'Regular-season points per season', a => a.pf / a.seasons, a => num(fmt(a.pf / a.seasons))],
+          ['Best week', 'Most points in one regular-season week', a => a.hi ? a.hi.pts : -Infinity, a => weekCell(a.hi)],
+          ['Worst week', 'Fewest points in one regular-season week', a => a.lo ? a.lo.pts : Infinity, a => weekCell(a.lo)],
+          ['Trades', null, a => a.trades, a => num(String(a.trades))],
+        ];
+        const sort = HISTORY_SORT.get(lg.id) || { col: 1, dir: -1 };
+        const key = cols[sort.col][2];
+        const rows = [...agg.values()].sort((a, b) => {
+          const x = key(a), y = key(b);
+          return (x < y ? -1 : x > y ? 1 : 0) * sort.dir || b.titles - a.titles || pct(b) - pct(a);
+        });
         wrap.appendChild(h('div', { class:'card-title', style:{ marginTop:'16px' } }, `All-time standings, ${seasons.length} season${seasons.length === 1 ? '' : 's'}`));
-        wrap.appendChild(table([['Team'], ['Titles', true], ['Finals', true],
-          ['Playoffs', true, 'Seasons in the winners bracket, finished seasons only'],
-          ['Record', true], ['Win %', true], ['PF', true, 'Total regular-season points'], ['PF/yr', true, 'Regular-season points per season'],
-          ['Best week', true, 'Most points in one regular-season week'], ['Worst week', true, 'Fewest points in one regular-season week'], ['Trades', true]],
-          rows.map(a => h('tr', { class: a.uid === myUid ? 'you' : '' },
-          franchiseCell(a), h('td', { class:'num' }, String(a.titles)), h('td', { class:'num' }, String(a.finals)),
-          h('td', { class:'num' }, String(a.playoffs)), h('td', { class:'num' }, rec(a)),
-          h('td', { class:'num' }, `${Math.round(100 * pct(a))}%`), h('td', { class:'num' }, fmt(a.pf)),
-          h('td', { class:'num' }, fmt(a.pf / a.seasons)), weekCell(a.hi), weekCell(a.lo), h('td', { class:'num' }, String(a.trades))))));
+        wrap.appendChild(h('div', { class:'table-wrap' }, h('table', { class:'data history-table' },
+          h('thead', null, h('tr', null, ...cols.map(([label, title], k) => {
+            const on = sort.col === k;
+            return h('th', { class:`sortable ${k ? 'num' : ''}`, title, tabindex:'0',
+              'aria-sort': on ? (sort.dir > 0 ? 'ascending' : 'descending') : 'none',
+              onclick: () => { HISTORY_SORT.set(lg.id, { col: k, dir: on ? -sort.dir : (k ? -1 : 1) }); paint(); },
+              onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.currentTarget.click(); } } },
+              label, on ? (sort.dir > 0 ? ' ▲' : ' ▼') : '');
+          }))),
+          h('tbody', null, ...rows.map(a => h('tr', { class: a.uid === myUid ? 'you' : '' }, ...cols.map(c => c[3](a))))))));
       };
       const paintSeason = (s) => {
         const done = s.status === 'complete';
