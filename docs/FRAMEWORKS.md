@@ -49,6 +49,13 @@ the slot distribution as `sum(P(slot) * KTC(slot))`, not value at the mean slot;
 derive that distribution only from confirmed draw mechanics. Preserve shared
 lottery outcomes when modeling multiple picks from the same draft.
 
+**yuH: toilet bowl, winners pick earlier (Trevor confirmed, 2026-12-07).** The
+non-playoff teams' rookie slots are decided by toilet bowl matchups, and winning a
+matchup earns a better pick. Losing out does NOT earn the top pick, so a bad record
+never establishes 1.01 here. Each non-playoff origin team carries a slot range until
+the bracket is played. Bracket seeding and how playoff teams' slots are set are not
+confirmed yet.
+
 **Origin team and ownership are separate.** Recompute each origin team's draft
 outcomes after a proposed trade using its league's rule. Improvements to your
 draft priority benefit only picks you retain; acquired picks follow the team
