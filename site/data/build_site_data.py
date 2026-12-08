@@ -191,6 +191,29 @@ def build_espn_league(config):
                 last_scored = max(last_scored, period)
         if period == espn_period:
             espn_opponents[home], espn_opponents[away] = away, home
+    # ESPN stamps winners overnight. Once every NFL game this week is final, its live
+    # totals are the final score, so count the week now instead of waiting a day.
+    final_week = {}
+    week_over = espn_period < NFL_WEEK or (espn_period == NFL_WEEK and NFL_GAMES
+                                           and all(g[3] for g in NFL_GAMES.values()))
+    if last_scored < espn_period <= regular_periods and week_over:
+        try:
+            live = fetch_json(url.split("?")[0] + f"?view=mMatchupScore&scoringPeriodId={espn_period}", timeout=40)
+            for game in live.get("schedule") or []:
+                if game.get("matchupPeriodId") != espn_period:
+                    continue
+                h, a = game.get("home") or {}, game.get("away") or {}
+                hp, ap = h.get("totalPointsLive"), a.get("totalPointsLive")
+                if hp is None or ap is None:
+                    raise ValueError("missing live total")
+                final_week[h["teamId"]] = (hp, ap)
+                final_week[a["teamId"]] = (ap, hp)
+            if final_week:
+                last_scored = espn_period
+                print(f"  ESPN week {espn_period}: all NFL games final, counted from live totals")
+        except Exception as e:
+            final_week = {}
+            print(f"  ESPN week {espn_period} live totals unavailable ({e}); left as ESPN stamped")
     # ESPN's playoff rules in the Sleeper settings vocabulary the forecast reads.
     # Seeding is record then points for; only TOTAL_POINTS_SCORED matches that tiebreak.
     divisions = schedule_settings.get("divisions") or []
@@ -222,7 +245,13 @@ def build_espn_league(config):
                 reserve.append(pid)
             elif slot_id != 20:
                 starters.append(pid)
-        record = ((team.get("record") or {}).get("overall") or {})
+        record = dict((team.get("record") or {}).get("overall") or {})
+        if team.get("id") in final_week:
+            mine, theirs = final_week[team["id"]]
+            key = "wins" if mine > theirs else "losses" if mine < theirs else "ties"
+            record[key] = record.get(key, 0) + 1
+            record["pointsFor"] = record.get("pointsFor", 0) + mine
+            record["pointsAgainst"] = record.get("pointsAgainst", 0) + theirs
         out_rosters.append({
             "roster_id": team.get("id"), "owner_id": owner_id,
             "owner_name": owner.get("displayName") or owner.get("firstName") or "ESPN owner",
