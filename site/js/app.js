@@ -3345,7 +3345,7 @@
       { key:'standings', label:'Standings', icon:'⚑', count: lg.total_rosters },
       { key:'players',   label:'Players',   icon:'★' },
     ];
-    if (lg.platform !== 'espn') leagueTabs.push({ key:'transactions', label:'Transactions', icon:'⇄' }, { key:'history', label:'History', icon:'⏳' });
+    if (lg.platform !== 'espn') leagueTabs.push({ key:'transactions', label:'Transactions', icon:'⇄' });
     // FAAB prices are a league view like the others. Buried in the Transactions feed
     // and behind a collapsed panel in the Action Center, it read as unimplemented.
     // Claim history is league-specific. A format-wide fallback makes a local
@@ -3357,6 +3357,7 @@
     // Trade Lab has its own route; the tab links out to it rather than duplicating
     // the view, so it sits beside its siblings without a second implementation.
     leagueTabs.push({ key:'trade', label:'Trade Lab', icon:'⇄', href:`#trade/${lg.id}` });
+    if (lg.platform !== 'espn') leagueTabs.push({ key:'history', label:'History', icon:'⏳' });
     const leagueTabBar = tabBar(leagueTabs, tab, (k) => {
       const t = leagueTabs.find(x => x.key === k);
       if (t && t.href) return t.href;
