@@ -4759,13 +4759,15 @@
   const HISTORY_TTL = 6 * 3600 * 1000;
   const HISTORY_STATE = new Map(); // league id -> selected season ('all' or 'YYYY')
   async function loadLeagueHistory(lg) {
-    const ckey = `tier-sheet-history-v3::${lg.id}`;
+    const ckey = `tier-sheet-history-v6::${lg.id}`;
     try {
       const hit = JSON.parse(localStorage.getItem(ckey) || 'null');
       if (hit && Date.now() - hit.fetchedAt < HISTORY_TTL) return hit.seasons;
     } catch {}
+    let failed = false;
     const getJSON = async (u) => {
-      try { const r = await fetch(u); return r.ok ? await r.json() : null; } catch { return null; }
+      try { const r = await fetch(u); if (r.ok) return await r.json(); } catch {}
+      failed = true; return null;
     };
     // Same chain walk (and the same yuH bridge) as the trade-partner history.
     const BRIDGES = { '1043796251647221760': '922047920113897472' };
@@ -4778,12 +4780,48 @@
       const prev = meta.previous_league_id;
       id = (prev && prev !== '0') ? prev : BRIDGES[String(id)];
     }
-    const seasons = await Promise.all(metas.map(async meta => {
+    const rosterSets = [];
+    const seasons = await Promise.all(metas.map(async (meta, mi) => {
       const base = `https://api.sleeper.app/v1/league/${meta.league_id}`;
-      const [rosters, users, bracket, drafts] = await Promise.all(
-        ['/rosters', '/users', '/winners_bracket', '/drafts'].map(p => getJSON(base + p)));
+      const [rosters, users, bracket, drafts, losers] = await Promise.all(
+        ['/rosters', '/users', '/winners_bracket', '/drafts', '/losers_bracket'].map(p => getJSON(base + p)));
+      rosterSets[mi] = (rosters || []).map(r => [r.roster_id, new Set(r.players || [])]);
       const done = (drafts || []).filter(d => d.status === 'complete');
-      const picks = await Promise.all(done.map(d => getJSON(`https://api.sleeper.app/v1/draft/${d.draft_id}/picks`)));
+      const set = meta.settings || {};
+      // Regular-season weeks only, the same span Sleeper's PF covers.
+      const pws = set.playoff_week_start || 15;
+      const regWeeks = Math.max(0, Math.min(pws - 1, set.last_scored_leg || 0));
+      const range = (n, from = 1) => Array.from({ length: n }, (_, i) => i + from);
+      // Bracket round r spans these weeks. playoff_round_type 1 makes the final two
+      // weeks, 2 makes every round two weeks.
+      const nRounds = Math.max(0, ...[...(bracket || []), ...(losers || [])].map(m => m.r || 0));
+      const rt = set.playoff_round_type || 0;
+      const roundWeeks = (r) => rt === 2 ? [pws + 2 * (r - 1), pws + 2 * (r - 1) + 1]
+        : rt === 1 && r === nRounds ? [pws + r - 1, pws + r] : [pws + r - 1];
+      const poWeeks = [...new Set(range(nRounds).flatMap(roundWeeks))].filter(w => w <= (set.last_scored_leg || 0));
+      const [picks, weeks, txns, poPts] = await Promise.all([
+        Promise.all(done.map(d => getJSON(`https://api.sleeper.app/v1/draft/${d.draft_id}/picks`))),
+        Promise.all(range(regWeeks).map(w => getJSON(`${base}/matchups/${w}`))),
+        Promise.all(range(19, 0).map(w => getJSON(`${base}/transactions/${w}`))),
+        Promise.all(poWeeks.map(w => getJSON(`${base}/matchups/${w}`)))]);
+      const ptsAt = new Map(poWeeks.map((w, i) => [w, new Map((poPts[i] || []).map(m => [m.roster_id, Number(m.points) || 0]))]));
+      const slim = (ms) => (ms || []).map(m => {
+        const wks = roundWeeks(m.r).filter(w => ptsAt.has(w));
+        const sc = (rid) => rid == null || !wks.length ? null : wks.reduce((s, w) => s + (ptsAt.get(w).get(rid) || 0), 0);
+        return { r: m.r, m: m.m, wk: roundWeeks(m.r).join('-'), t1: m.t1 ?? null, t2: m.t2 ?? null, w: m.w ?? null, p: m.p ?? null,
+          t1From: m.t1_from || null, t2From: m.t2_from || null, s1: sc(m.t1), s2: sc(m.t2) };
+      });
+      const wk = new Map(), trades = new Map(), seenTx = new Set();
+      weeks.forEach((ms, i) => (ms || []).forEach(m => {
+        if (m.matchup_id == null) return;
+        const a = wk.get(m.roster_id) || wk.set(m.roster_id, []).get(m.roster_id);
+        a.push([i + 1, Number(m.points) || 0]);
+      }));
+      txns.flat().forEach(x => {
+        if (!x || x.type !== 'trade' || x.status !== 'complete' || seenTx.has(x.transaction_id)) return;
+        seenTx.add(x.transaction_id);
+        (x.roster_ids || []).forEach(r => trades.set(r, (trades.get(r) || 0) + 1));
+      });
       const name = new Map((users || []).map(u => [String(u.user_id), (u.metadata && u.metadata.team_name) || u.display_name || 'Team']));
       const owner = new Map((users || []).map(u => [String(u.user_id), u.display_name || '']));
       const avatar = (users || []).filter(u => u.avatar).map(u => [String(u.user_id), u.avatar]);
@@ -4792,15 +4830,19 @@
         playoffTeams: (meta.settings || {}).playoff_teams || null,
         teams: (rosters || []).map(r => {
           const s = r.settings || {};
+          const ws = wk.get(r.roster_id) || [];
+          const hi = ws.reduce((b, x) => !b || x[1] > b[1] ? x : b, null), lo = ws.reduce((b, x) => !b || x[1] < b[1] ? x : b, null);
           return { rid: r.roster_id, uid: String(r.owner_id || ''), team: name.get(String(r.owner_id)) || `Roster ${r.roster_id}`,
             owner: owner.get(String(r.owner_id)) || '', w: s.wins || 0, l: s.losses || 0, t: s.ties || 0,
-            pf: (s.fpts || 0) + (s.fpts_decimal || 0) / 100, pa: (s.fpts_against || 0) + (s.fpts_against_decimal || 0) / 100 };
+            pf: (s.fpts || 0) + (s.fpts_decimal || 0) / 100, pa: (s.fpts_against || 0) + (s.fpts_against_decimal || 0) / 100,
+            hi, lo, trades: trades.get(r.roster_id) || 0 };
         }),
         // p marks a placement game: p=1 is the final, p=3 the third-place game, and so on.
         places: (bracket || []).filter(m => m.p && m.w && m.l).map(m => ({ p: m.p, w: m.w, l: m.l })),
         // The playoff field is whoever is in the winners bracket; seeding by record alone
         // would miss a division winner with a worse record.
         field: [...new Set((bracket || []).flatMap(m => [m.t1, m.t2]).filter(t => typeof t === 'number'))],
+        brackets: { winners: slim(bracket), losers: slim(losers) },
         winnerRid: Number(((meta.metadata || {}).latest_league_winner_roster_id)) || null,
         drafts: done.map((d, k) => ({ type: d.type, rounds: (d.settings || {}).rounds || 0,
           teams: (d.settings || {}).teams || 0, order: d.draft_order || {},
@@ -4810,7 +4852,31 @@
         nameOf: [...name], avatarOf: avatar,
       };
     }));
-    try { localStorage.setItem(ckey, JSON.stringify({ fetchedAt: Date.now(), seasons })); } catch {}
+    // Franchise id: the roster id in the newest season. A Sleeper renewal keeps roster
+    // ids, so it carries back unchanged. A bridged league (yuH 2023) renumbered, so its
+    // rosters are matched to the oldest renewal that has players, by shared players.
+    // That is how a team someone took over inherits its predecessor's history.
+    let ref = 0;
+    seasons.forEach((s, i) => {
+      if (i === 0) { s.teams.forEach(t => { t.fid = t.rid; }); return; }
+      const p = metas[i - 1].previous_league_id, viaBridge = !p || String(p) === '0';
+      if (!viaBridge) {
+        const prev = new Map(seasons[i - 1].teams.map(t => [t.rid, t.fid]));
+        s.teams.forEach(t => { t.fid = prev.get(t.rid) ?? t.rid; });
+      } else {
+        const refFid = new Map(seasons[ref].teams.map(t => [t.rid, t.fid]));
+        const taken = new Set();
+        const cand = rosterSets[i].flatMap(([rid, ps]) => rosterSets[ref].map(([rr, qs]) =>
+          [rid, rr, [...ps].filter(p => qs.has(p)).length])).sort((a, b) => b[2] - a[2]);
+        const m = new Map();
+        for (const [rid, rr, n] of cand) if (n && !m.has(rid) && !taken.has(rr)) { m.set(rid, rr); taken.add(rr); }
+        s.teams.forEach(t => { t.fid = m.has(t.rid) ? refFid.get(m.get(t.rid)) : `x${i}-${t.rid}`; });
+      }
+      // The yuH shell holds a stray player or two; only a populated league can be the reference.
+      if (rosterSets[i].filter(([, ps]) => ps.size >= 5).length * 2 >= rosterSets[i].length && rosterSets[i].length) ref = i;
+    });
+    // A failed fetch must not pin "no seasons" for the whole TTL.
+    if (seasons.length && !failed) try { localStorage.setItem(ckey, JSON.stringify({ fetchedAt: Date.now(), seasons })); } catch {}
     return seasons;
   }
   // Final order: bracket placements first (champion, runner-up, ...), the rest by
@@ -4860,28 +4926,41 @@
             h('td', null, done && fin[1] && fin[1].place === 2 ? fin[1].team : ''),
             h('td', { class:'num' }, done ? rec(fin[0]) : ''));
         })));
-        // Keyed by owner: roster ids renumber between seasons, user ids do not.
+        // Keyed by franchise (see loadLeagueHistory), so a team someone took over keeps
+        // its predecessor's titles and record. Seasons run newest first, so the first
+        // row seen names the current team.
         const agg = new Map();
         for (const s of seasons) {
           const done = s.status === 'complete';
           for (const t of historyFinalOrder(s)) {
-            if (!t.uid) continue;
-            const a = agg.get(t.uid) || agg.set(t.uid, { team: t.team, owner: t.owner, seasons: 0, w: 0, l: 0, t: 0, pf: 0, titles: 0, finals: 0, playoffs: 0 }).get(t.uid);
-            a.seasons++; a.w += t.w; a.l += t.l; a.t += t.t; a.pf += t.pf;
+            const key = t.fid ?? t.uid;
+            if (key == null || key === '') continue;
+            const a = agg.get(key) || agg.set(key, { uid: t.uid, team: t.team, owner: t.owner, was: [], seasons: 0, w: 0, l: 0, t: 0, pf: 0,
+              titles: 0, finals: 0, playoffs: 0, trades: 0, hi: null, lo: null }).get(key);
+            if (t.uid !== a.uid && t.uid && !a.was.some(x => x.uid === t.uid)) a.was.push({ uid: t.uid, team: t.team, season: s.season });
+            a.seasons++; a.w += t.w; a.l += t.l; a.t += t.t; a.pf += t.pf; a.trades += t.trades || 0;
+            if (t.hi && (!a.hi || t.hi[1] > a.hi.pts)) a.hi = { pts: t.hi[1], wk: t.hi[0], season: s.season };
+            if (t.lo && (!a.lo || t.lo[1] < a.lo.pts)) a.lo = { pts: t.lo[1], wk: t.lo[0], season: s.season };
             if (done && t.place === 1) a.titles++;
             if (done && t.place && t.place <= 2) a.finals++;
             if (done && (s.field || []).includes(t.rid)) a.playoffs++;
           }
         }
         const pct = (a) => (a.w + a.t / 2) / Math.max(1, a.w + a.l + a.t);
-        const rows = [...agg.entries()].map(([uid, a]) => ({ uid, ...a })).sort((a, b) => b.titles - a.titles || pct(b) - pct(a));
+        const rows = [...agg.values()].sort((a, b) => b.titles - a.titles || pct(b) - pct(a));
+        const weekCell = (x) => h('td', { class:'num', title: x ? `${x.season} week ${x.wk}` : null }, x ? fmt(x.pts) : '');
+        const franchiseCell = (a) => h('td', null, h('div', null, a.team), a.owner ? h('div', { class:'tip' }, a.owner) : null,
+          ...a.was.map(x => h('div', { class:'tip' }, `Took over ${x.team} (${x.season})`)));
         wrap.appendChild(h('div', { class:'card-title', style:{ marginTop:'16px' } }, `All-time standings, ${seasons.length} season${seasons.length === 1 ? '' : 's'}`));
-        wrap.appendChild(table([['Manager'], ['Titles', true], ['Finals', true],
+        wrap.appendChild(table([['Team'], ['Titles', true], ['Finals', true],
           ['Playoffs', true, 'Seasons in the winners bracket, finished seasons only'],
-          ['Record', true], ['Win %', true], ['PF / season', true]], rows.map(a => h('tr', { class: a.uid === myUid ? 'you' : '' },
-          teamCell(a), h('td', { class:'num' }, String(a.titles)), h('td', { class:'num' }, String(a.finals)),
+          ['Record', true], ['Win %', true], ['PF', true, 'Total regular-season points'], ['PF/yr', true, 'Regular-season points per season'],
+          ['Best week', true, 'Most points in one regular-season week'], ['Worst week', true, 'Fewest points in one regular-season week'], ['Trades', true]],
+          rows.map(a => h('tr', { class: a.uid === myUid ? 'you' : '' },
+          franchiseCell(a), h('td', { class:'num' }, String(a.titles)), h('td', { class:'num' }, String(a.finals)),
           h('td', { class:'num' }, String(a.playoffs)), h('td', { class:'num' }, rec(a)),
-          h('td', { class:'num' }, `${Math.round(100 * pct(a))}%`), h('td', { class:'num' }, fmt(a.pf / a.seasons))))));
+          h('td', { class:'num' }, `${Math.round(100 * pct(a))}%`), h('td', { class:'num' }, fmt(a.pf)),
+          h('td', { class:'num' }, fmt(a.pf / a.seasons)), weekCell(a.hi), weekCell(a.lo), h('td', { class:'num' }, String(a.trades))))));
       };
       const paintSeason = (s) => {
         const done = s.status === 'complete';
@@ -4889,11 +4968,63 @@
         const finish = (t) => t.place === 1 ? 'Champion' : t.place === 2 ? 'Runner-up' : t.place ? ord(t.place) : `${ord(t.reg)} in regular season`;
         wrap.appendChild(h('div', { class:'card-title', style:{ marginTop:'12px' } },
           `${s.season} ${done ? 'final standings' : 'standings, season in progress'}`));
-        wrap.appendChild(table([['#', true], ['Team'], ['Finish'], ['Record', true], ['PF', true], ['PA', true]],
+        const wkCell = (x) => h('td', { class:'num', title: x ? `Week ${x[0]}` : null }, x ? fmt(x[1]) : '');
+        wrap.appendChild(table([['#', true], ['Team'], ['Finish'], ['Record', true], ['PF', true], ['PA', true],
+          ['Best week', true, 'Most points in one regular-season week'], ['Worst week', true, 'Fewest points in one regular-season week'], ['Trades', true]],
           fin.map((t, i) => h('tr', { class: t.uid === myUid ? 'you' : '' },
             h('td', { class:'num' }, String(i + 1)), teamCell(t), h('td', null, done ? finish(t) : ''),
-            h('td', { class:'num' }, rec(t)), h('td', { class:'num' }, fmt(t.pf)), h('td', { class:'num' }, fmt(t.pa))))));
+            h('td', { class:'num' }, rec(t)), h('td', { class:'num' }, fmt(t.pf)), h('td', { class:'num' }, fmt(t.pa)),
+            wkCell(t.hi), wkCell(t.lo), h('td', { class:'num' }, String(t.trades || 0))))));
         const teamOf = new Map(s.nameOf), avatarOf = new Map(s.avatarOf || []);
+        const byRid = new Map(fin.map(t => [t.rid, t]));
+        const ava = (uid) => avatarOf.get(uid) ? h('img', { class:'draft-head-avatar', alt:'', loading:'lazy',
+          src:`https://sleepercdn.com/avatars/thumbs/${avatarOf.get(uid)}` }) : h('span', { class:'draft-head-avatar' });
+        const bracketBlock = (title, ms, winnersSide) => {
+          if (!ms || !ms.length) return;
+          const rounds = Math.max(...ms.map(m => m.r));
+          const label = (r) => winnersSide && r === rounds ? 'Finals' : `Round ${r}`;
+          const nField = (s.field || []).length, nTeams = s.teams.length;
+          // A toilet bowl (yuH) sends the LOWER scorer on, and Sleeper's w follows: there w
+          // is the game's loser and p=1 decides last place. Detect it from the scores.
+          const decided = ms.filter(m => m.w != null && m.s1 != null && m.s2 != null && m.s1 !== m.s2);
+          const toilet = !winnersSide && decided.length && decided.filter(m => m.w === (m.s1 < m.s2 ? m.t1 : m.t2)).length * 2 > decided.length;
+          const winnerOf = (m) => !toilet ? m.w : m.s1 == null || m.s2 == null || m.s1 === m.s2 ? null : m.s1 > m.s2 ? m.t1 : m.t2;
+          const side = (m, rid, sc, from) => {
+            const t = byRid.get(rid);
+            if (!t) return h('div', { class:'br-team tbd' }, h('span', { class:'br-name' },
+              from ? `${from.w ? 'Winner' : 'Loser'} of game ${from.w || from.l}` : 'TBD'));
+            const win = winnerOf(m), won = win != null && win === rid;
+            return h('div', { class:`br-team ${won ? 'won' : win != null ? 'lost' : ''} ${t.uid === myUid ? 'you' : ''}` },
+              ava(t.uid), h('span', { class:'br-name' }, h('span', { class:'br-seed', title:'Regular-season finish' }, String(t.reg)), t.team),
+              h('span', { class:'br-score' }, sc == null ? '' : fmt(sc)));
+          };
+          // Sleeper's p is the place the game decides; the consolation side counts on from the playoff field.
+          const tag = (m) => !m.p ? null : winnersSide ? (m.p === 1 ? 'Championship' : `${ord(m.p)} place`) : toilet ? `${ord(nTeams - m.p)} place` : `${ord(m.p + nField)} place`;
+          const game = (m) => h('div', { class:'br-game' }, tag(m) ? h('div', { class:'br-tag' }, tag(m)) : null,
+            side(m, m.t1, m.s1, m.t1From), side(m, m.t2, m.s2, m.t2From));
+          const bye = (rid) => { const t = byRid.get(rid); return h('div', { class:'br-game bye' },
+            h('div', { class:`br-team ${t.uid === myUid ? 'you' : ''}` }, ava(t.uid),
+              h('span', { class:'br-name' }, h('span', { class:'br-seed' }, String(t.reg)), t.team)), h('div', { class:'br-bye' }, 'BYE')); };
+          // Round 1 runs in the order its winners meet in round 2, with byes in their slots, as Sleeper draws it.
+          const inRound = (r) => ms.filter(m => m.r === r).sort((a, b) => (a.p || 0) - (b.p || 0) || a.m - b.m);
+          const col1 = [], used = new Set();
+          for (const g of inRound(2)) for (const [rid, from] of [[g.t1, g.t1From], [g.t2, g.t2From]]) {
+            const src = from && ms.find(x => x.r === 1 && x.m === (from.w || from.l));
+            if (src && !used.has(src.m)) { used.add(src.m); col1.push(game(src)); }
+            else if (!from && rid != null && byRid.has(rid)) col1.push(bye(rid));
+          }
+          inRound(1).filter(m => !used.has(m.m)).forEach(m => col1.push(game(m)));
+          const wkOf = (r) => (ms.find(m => m.r === r) || {}).wk;
+          wrap.appendChild(h('div', { class:'card-title', style:{ marginTop:'16px' } }, toilet ? title.replace('consolation bracket', 'toilet bowl') : title));
+          wrap.appendChild(h('div', { class:'bracket-wrap' }, h('div', { class:'bracket', style:{ gridTemplateColumns:`repeat(${rounds}, minmax(150px, 1fr))` } },
+            ...Array.from({ length: rounds }, (_, i) => i + 1).map(r => h('div', { class:'br-round' },
+              h('div', { class:'br-round-title' }, label(r), wkOf(r) ? h('div', { class:'tip' }, `Week ${wkOf(r)}`) : null),
+              h('div', { class:'br-games' }, ...(r === 1 ? col1 : inRound(r).map(game))))))));
+        };
+        if (s.brackets) {
+          bracketBlock(`${s.season} playoff bracket`, s.brackets.winners, true);
+          bracketBlock(`${s.season} consolation bracket`, s.brackets.losers, false);
+        }
         for (const d of s.drafts) {
           const teams = d.teams || s.teams.length, rounds = d.rounds || Math.max(0, ...d.picks.map(p => p.r));
           if (!teams || !rounds || !d.picks.length) continue;

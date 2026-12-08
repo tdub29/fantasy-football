@@ -3173,6 +3173,28 @@ textarea { resize: vertical; min-height: 80px; }
 .hb-trade { padding: 1px 5px; border-radius: 4px; background: var(--ink); color: var(--gold); font-size: 0.6rem; font-weight: 700;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 80%; }
 .hb-shot { line-height: 0; margin: -6px -4px -2px 0; }
+/* Playoff bracket, drawn like Sleeper's: a column per round, later games centered
+   between the games that feed them, byes as their own plate in round 1. */
+.bracket-wrap { overflow-x: auto; padding-bottom: 4px; }
+.bracket { display: grid; gap: 10px; }
+.br-round { display: flex; flex-direction: column; }
+.br-round-title { text-align: center; font-weight: 800; font-size: 0.8rem; margin-bottom: 6px; }
+.br-games { flex: 1; display: flex; flex-direction: column; justify-content: space-around; gap: 10px; }
+.br-game { border: 2px solid var(--ink); border-radius: 8px; background: var(--grad-panel); box-shadow: var(--bevel), 2px 2px 0 var(--ink);
+  padding: 4px 6px; display: flex; flex-direction: column; gap: 2px; }
+.br-tag { font-size: 0.68rem; font-weight: 800; color: var(--ink); }
+.br-team { display: flex; align-items: center; gap: 6px; padding: 2px 4px; border-radius: 4px; min-height: 30px; }
+.br-team .draft-head-avatar { width: 22px; height: 22px; flex: none; }
+.br-team.won { background: var(--gold); color: var(--ink); }
+.br-team.won .br-score { font-weight: 900; }
+.br-team.lost { opacity: 0.72; }
+.br-team.you .br-name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 2px; }
+.br-team.tbd { font-style: italic; font-size: 0.72rem; opacity: 0.75; }
+.br-name { flex: 1; min-width: 0; font-weight: 700; font-size: 0.8rem; line-height: 1.15; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.br-seed { display: inline-block; min-width: 1.4em; margin-right: 4px; font-size: 0.66rem; font-weight: 800; opacity: 0.7; }
+.br-score { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 0.85rem; }
+.br-bye { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; text-align: center; opacity: 0.7; }
 .draft-cell.mine { box-shadow: inset 0 0 0 1.5px var(--accent); }
 .draft-cell.onclock { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .draft-cell-top {
@@ -7486,3 +7508,19 @@ table.data.prm-table td.cf-bad { background-color: color-mix(in srgb, var(--red)
 .adv-log .gl-line-pill.is-veg { background: var(--bg-3); color: var(--fg-0); }
 .adv-log .gl-line-pill.is-proj { background: transparent; color: var(--fg-3); border: 1px solid var(--border); }
 .adv-log .gl-bye-cell, .adv-log .gl-dnp-cell { text-align: left; font-size: 0.78rem; color: var(--fg-3); }
+/* History tables carry up to eleven columns: compact cells, wrapping headers and a
+   team column that truncates, so the table fits its card instead of spilling past it. */
+table.data.history-table { width: 100%; table-layout: auto; }
+table.data.history-table th { white-space: normal; line-height: 1.1; padding-inline: 6px; font-size: 0.66rem; }
+table.data.history-table td { padding-inline: 6px; font-size: 0.8rem; }
+table.data.history-table td:first-child, table.data.history-table th:first-child { max-width: 190px; }
+table.data.history-table td > div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.league-history .table-wrap { overflow-x: auto; }
+/* Phone: tighter plates so two-line team names fit beside the score. */
+@media (max-width: 560px) {
+  .br-game { padding: 3px 4px; }
+  .br-team { gap: 4px; padding: 2px; }
+  .br-team .draft-head-avatar { width: 18px; height: 18px; }
+  .br-name { font-size: 0.72rem; }
+  .br-score { font-size: 0.78rem; }
+}
