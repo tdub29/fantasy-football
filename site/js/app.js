@@ -4760,7 +4760,7 @@
   const HISTORY_STATE = new Map(); // league id -> selected season ('all' or 'YYYY')
   const HISTORY_SORT = new Map();  // league id -> { col, dir } for the all-time table
   async function loadLeagueHistory(lg) {
-    const ckey = `tier-sheet-history-v7::${lg.id}`;
+    const ckey = `tier-sheet-history-v8::${lg.id}`;
     try {
       const hit = JSON.parse(localStorage.getItem(ckey) || 'null');
       if (hit && Date.now() - hit.fetchedAt < HISTORY_TTL) return hit.seasons;
@@ -4819,9 +4819,11 @@
         a.push([i + 1, Number(m.points) || 0]);
       }));
       txns.flat().forEach(x => {
-        if (!x || x.type !== 'trade' || x.status !== 'complete' || seenTx.has(x.transaction_id)) return;
+        if (!x || x.status !== 'complete' || seenTx.has(x.transaction_id)) return;
         seenTx.add(x.transaction_id);
-        if (x.adds || x.drops) tradeLog.push({ tid: x.transaction_id, at: Number(x.status_updated || x.created || 0), wk: x.leg || null, adds: x.adds || {}, drops: x.drops || {} });
+        if (x.adds || x.drops) tradeLog.push({ tid: x.transaction_id, type: x.type, at: Number(x.status_updated || x.created || 0), wk: x.leg || null,
+          adds: x.adds || {}, drops: x.drops || {}, bid: x.settings?.waiver_bid ?? null });
+        if (x.type !== 'trade') return;
         (x.roster_ids || []).forEach(r => trades.set(r, (trades.get(r) || 0) + 1));
       });
       const name = new Map((users || []).map(u => [String(u.user_id), (u.metadata && u.metadata.team_name) || u.display_name || 'Team']));
@@ -4845,7 +4847,7 @@
         // would miss a division winner with a worse record.
         field: [...new Set((bracket || []).flatMap(m => [m.t1, m.t2]).filter(t => typeof t === 'number'))],
         brackets: { winners: slim(bracket), losers: slim(losers) },
-        // Every completed trade's player moves, so a player card can show trades between two other teams.
+        // Every completed transaction's player moves (trades, waivers, adds, drops), for player cards.
         tradeLog,
         winnerRid: Number(((meta.metadata || {}).latest_league_winner_roster_id)) || null,
         drafts: done.map((d, k) => ({ type: d.type, rounds: (d.settings || {}).rounds || 0,
@@ -13359,7 +13361,7 @@
           });
         }
       }
-      // 4) Every season's trades from the league history, including trades between two
+      // 4) Every season's transactions from the league history, including trades between two
       //    other teams, which TRADE_HISTORY (your own trades only) never holds.
       for (const lg of [activeLg]) {
         const hist = histByLg.get(String(lg.id));
@@ -13373,11 +13375,16 @@
             if ([...seen].some(x => x.startsWith(`tr:${lg.id}:`) && Math.abs(Number(x.split(':').pop()) - t.at) < 5000)) continue;
             seen.add(k);
             const to = team.get(Number(t.adds[pid])), from = team.get(Number(t.drops[pid]));
+            const type = t.type || 'trade';
+            const badge = type === 'trade' ? 'TRADE' : type === 'commissioner' ? 'COMMISH'
+              : !t.adds[pid] ? 'DROP' : type === 'waiver' ? `WAIVER${t.bid != null ? ` $${t.bid}` : ''}` : 'ADD';
+            const summary = type === 'trade' ? (to ? `Traded to ${to}${from ? ` (from ${from})` : ''}` : `Traded away by ${from || 'a manager'}`)
+              : type === 'commissioner' ? (to ? `Commissioner moved him to ${to}` : `Commissioner took him off ${from || 'a roster'}`)
+              : t.adds[pid] ? `Added by ${to || 'a manager'}` : `Dropped by ${from || 'a manager'}`;
             evs.push({
-              at: t.at, badge: 'TRADE', badgeCls: 'badge', league: lg.short_name || lg.name,
+              at: t.at, badge, badgeCls: 'badge', league: lg.short_name || lg.name,
               when: `${s.season}${t.wk ? ` W${t.wk}` : ''}${t.at ? ` · ${fmtDate(t.at)}` : ''}`,
-              summary: to ? `Traded to ${to}${from ? ` (from ${from})` : ''}` : `Traded away by ${from || 'a manager'}`,
-              detail: null,
+              summary, detail: null,
             });
           }
         }
