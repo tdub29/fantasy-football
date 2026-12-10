@@ -1,5 +1,5 @@
 window.BUILD_INFO = {
-  "generated": "2026-12-09T17:52:46",
+  "generated": "2026-12-09T18:07:08",
   "files": {
     "ktc.js": "2026-11-22T09:00:20",
     "players.js": "2026-12-08T06:05:16",
@@ -29,7 +29,7 @@ window.BUILD_INFO = {
     "contracts.js": "2026-12-08T06:58:28",
     "weather.js": "2026-12-08T07:45:26",
     "defense.js": "2026-12-08T07:47:42",
-    "defense-weekly.js": "2026-12-09T17:52:35",
+    "defense-weekly.js": "2026-12-09T18:07:08",
     "usage-weekly.js": "2026-12-08T07:52:16",
     "idp-advanced.js": "2026-12-06T09:23:53",
     "fumbles.js": "2026-12-06T09:24:20",

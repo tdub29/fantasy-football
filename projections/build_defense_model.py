@@ -45,34 +45,89 @@ def detect_season_week() -> tuple[int, int]:
     return 2026, 12
 
 
-def load_week_games(season: int, week: int, cache_dir: pathlib.Path) -> pd.DataFrame:
-    """Load target-week Vegas lines, preferring live nflverse games.csv over cached."""
-    frames: list[pd.DataFrame] = []
+def load_all_games(season: int, cache_dir: pathlib.Path) -> pd.DataFrame:
+    """Load season games from live nflverse games.csv, falling back to cached games.parquet."""
     try:
         req = urllib.request.Request(LIVE_GAMES_URL, headers={"User-Agent": "Mozilla/5.0 FantasyHub/1.0"})
         txt = urllib.request.urlopen(req, timeout=20).read().decode("utf-8")
         g_live = pd.read_csv(io.StringIO(txt))
-        g_live = g_live[(g_live["season"] == season) & (g_live["game_type"] == "REG") & (g_live["week"] == week)].copy()
-        if len(g_live) and int(g_live["spread_line"].isna().sum()) == 0 and int(g_live["total_line"].isna().sum()) == 0:
-            frames.append(g_live)
+        g_live = g_live[(g_live["season"] == season) & (g_live["game_type"] == "REG")].copy()
+        if len(g_live):
+            return g_live
     except Exception:
         pass
 
-    if not frames:
-        cached = cache_dir / "games.csv"
+    for fname, reader in (("games.parquet", pd.read_parquet), ("games.csv", pd.read_csv)):
+        cached = cache_dir / fname
         if cached.exists():
-            g_loc = pd.read_csv(cached)
-            g_loc = g_loc[(g_loc["season"] == season) & (g_loc["game_type"] == "REG") & (g_loc["week"] == week)].copy()
+            g_loc = reader(cached)
+            g_loc = g_loc[(g_loc["season"] == season) & (g_loc["game_type"] == "REG")].copy()
             if len(g_loc):
-                frames.append(g_loc)
+                return g_loc
+    raise RuntimeError(f"No games found for season={season}")
 
-    if not frames:
+
+def load_week_games(season: int, week: int, cache_dir: pathlib.Path, all_games: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Load target-week Vegas lines, preferring live nflverse games.csv over cached."""
+    g_src = all_games if all_games is not None else load_all_games(season, cache_dir)
+    g_wk = g_src[g_src["week"] == week].copy()
+    if not len(g_wk):
         raise RuntimeError(f"No games found for season={season} week={week}")
-
-    g_wk = frames[0].copy()
     assert int(g_wk["spread_line"].isna().sum()) == 0, f"Missing spread_line for {season} W{week}"
     assert int(g_wk["total_line"].isna().sum()) == 0, f"Missing total_line for {season} W{week}"
     return g_wk
+
+
+PA_TIERS = ((0, 10), (6, 7), (13, 4), (20, 1), (27, 0), (34, -1))
+
+
+def dst_fantasy_points(row: dict[str, Any], pa: float) -> float:
+    """Sleeper default DST fantasy points for one team-game."""
+    f = lambda k: float(row.get(k) or 0)
+    pts = (f("def_sacks") + 2.0 * f("def_interceptions") + 2.0 * f("fumble_recovery_opp")
+           + 6.0 * (f("def_tds") + f("special_teams_tds")) + 2.0 * f("def_safeties")
+           + 2.0 * (f("def_punt_blocks") + f("def_fg_blocks") + f("def_pat_blocks")))
+    return round(pts + next((v for cap, v in PA_TIERS if pa <= cap), -4), 1)
+
+
+def compute_dst_game_logs(season: int, target_week: int, cache_dir: pathlib.Path, all_games: pd.DataFrame) -> dict[str, list[dict[str, Any]]]:
+    """Per-team completed-week DST box scores and Sleeper default DST points (< target_week)."""
+    tw_path = cache_dir / f"stats_team_week_{season}.parquet"
+    if not tw_path.exists():
+        return {}
+    t = pd.read_parquet(tw_path)
+    t = t[(t["season"] == season) & (t["season_type"] == "REG") & (t["week"] < target_week)].copy()
+    g_fin = all_games[all_games["home_score"].notna() & all_games["away_score"].notna()]
+    allowed: dict[tuple[str, int], tuple[int, int]] = {}
+    for r in g_fin.itertuples(index=False):
+        ht, at, wk = norm_team(r.home_team), norm_team(r.away_team), int(r.week)
+        allowed[(ht, wk)] = (int(r.away_score), 1)
+        allowed[(at, wk)] = (int(r.home_score), 0)
+
+    logs: dict[str, list[dict[str, Any]]] = {}
+    for r in t.to_dict("records"):
+        tm = norm_team(r.get("team"))
+        opp = norm_team(r.get("opponent_team"))
+        wk = int(r.get("week") or 0)
+        info = allowed.get((tm, wk))
+        if info is None:
+            continue
+        pa, is_home = info
+        sacks = round(float(r.get("def_sacks") or 0), 1)
+        ints = int(round(float(r.get("def_interceptions") or 0)))
+        fr = int(round(float(r.get("fumble_recovery_opp") or 0)))
+        td = int(round(float(r.get("def_tds") or 0) + float(r.get("special_teams_tds") or 0)))
+        safe = int(round(float(r.get("def_safeties") or 0)))
+        blk = int(round(float(r.get("def_punt_blocks") or 0) + float(r.get("def_fg_blocks") or 0) + float(r.get("def_pat_blocks") or 0)))
+        pts = dst_fantasy_points(r, pa)
+        logs.setdefault(tm, []).append({
+            "wk": wk, "opp": opp, "home": is_home, "pa": pa,
+            "sacks": int(sacks) if sacks.is_integer() else sacks,
+            "int": ints, "fr": fr, "td": td, "safe": safe, "blk": blk, "pts": pts,
+        })
+    for tm in logs:
+        logs[tm].sort(key=lambda x: x["wk"])
+    return logs
 
 
 def compute_ytd_defense_rates(season: int, target_week: int, cache_dir: pathlib.Path) -> tuple[dict[str, dict[str, float]], int, int]:
@@ -125,8 +180,10 @@ def compute_ytd_defense_rates(season: int, target_week: int, cache_dir: pathlib.
 
 
 def build(season: int, week: int, cache_dir: pathlib.Path, self_check: bool = False) -> dict[str, Any]:
-    g_wk = load_week_games(season, week, cache_dir)
+    all_games = load_all_games(season, cache_dir)
+    g_wk = load_week_games(season, week, cache_dir, all_games=all_games)
     rates, pbp_season, through_week = compute_ytd_defense_rates(season, week, cache_dir)
+    game_logs = compute_dst_game_logs(season, week, cache_dir, all_games)
 
     defenses: list[dict[str, Any]] = []
     for g in g_wk.itertuples(index=False):
@@ -166,6 +223,7 @@ def build(season: int, week: int, cache_dir: pathlib.Path, self_check: bool = Fa
         "generated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "source": f"nflverse Vegas spread/total + YTD < W{week} defense PBP rates",
         "defenses": defenses,
+        "gameLogs": game_logs,
     }
 
     if self_check:
@@ -177,6 +235,12 @@ def build(season: int, week: int, cache_dir: pathlib.Path, self_check: bool = Fa
         for d in defenses:
             for k in ("opp_implied", "team_implied", "pressure_rate", "sack_rate", "sacks_pg", "to_pg"):
                 assert d[k] is not None and pd.notna(d[k]), f"NaN {k} on {d['team']}"
+        if game_logs:
+            assert len(game_logs) >= 28, f"Expected >=28 teams in gameLogs, got {len(game_logs)}"
+            for tm, rows in game_logs.items():
+                for row in rows:
+                    assert row["wk"] < week, f"Leakage in gameLogs {tm} W{row['wk']} >= W{week}"
+                    assert row["pts"] is not None and row["pa"] is not None
         print(f"build_defense_model self-check ok: {len(defenses)} teams, season={season} W{week}, throughWeek={through_week}")
 
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)

@@ -14074,6 +14074,9 @@
     const sos = sleeper && teamSos(sleeper.team);
     const schedList = (sos && sos.schedule) || [];
     const schedByWk = new Map(schedList.map(g => [g.week, g]));
+    if (sleeper && (sleeper.pos === 'DEF' || sleeper.pos === 'DST')) {
+      return dstGameLogBlock(sleeper, schedByWk) || (schedList.length ? scheduleStrip(sleeper) : null);
+    }
     if (!me) return schedList.length ? scheduleStrip(sleeper) : null;
     const pos = me.p, keys = CARD_STAT_KEYS[pos] || [];
     const byKey = Object.fromEntries(A.columns.map(c => [c.key, c]));
@@ -16069,10 +16072,70 @@
     const r = e.pa_rank;
     return r <= 8 ? 'var(--red)' : r <= 16 ? 'var(--amber)' : r <= 24 ? 'var(--accent)' : 'var(--green)';
   }
+  function dstGameLogBlock(sleeper, schedByWk) {
+    const DW = window.DEFENSE_WEEKLY;
+    const rawTeam = String(sleeper?.team || sleeper?.id || '').toUpperCase();
+    const team = rawTeam === 'LA' ? 'LAR' : rawTeam;
+    const logs = DW?.gameLogs?.[team] || DW?.gameLogs?.[rawTeam];
+    if (!logs || !logs.length) return null;
+    const byWk = new Map(logs.map(r => [r.wk, r]));
+    const throughWk = DW.throughWeek || Math.max(...logs.map(r => r.wk));
+    const hasSched = schedByWk && schedByWk.size > 0;
+    const weeks = hasSched ? Array.from({ length: 18 }, (_, i) => i + 1) : [...byWk.keys()].sort((a, b) => a - b);
+    const rows = [];
+    for (const wk of weeks) {
+      const r = byWk.get(wk);
+      const g = hasSched ? schedByWk.get(wk) : null;
+      if (r) {
+        rows.push(h('tr', null,
+          h('td', { class: 'tnum' }, `W${wk}`),
+          h('td', null,
+            h('span', { class: 'muted', style: { fontSize: '10px' } }, r.home ? 'vs ' : '@ '),
+            teamChip(r.opp, true)),
+          h('td', { class: 'right tnum' }, String(r.pa)),
+          h('td', { class: 'right tnum' }, String(r.sacks)),
+          h('td', { class: 'right tnum' }, String(r.int)),
+          h('td', { class: 'right tnum' }, String(r.fr)),
+          h('td', { class: 'right tnum' }, String(r.td)),
+          h('td', { class: 'right tnum', style: { fontWeight: 700 } }, fmt.decimal(r.pts, 1))));
+      } else if (hasSched && !g) {
+        rows.push(h('tr', { class: 'gl-bye' },
+          h('td', { class: 'tnum muted' }, `W${wk}`),
+          h('td', { class: 'muted' }, 'BYE'),
+          h('td', { class: 'gl-bye-cell', colspan: '6' }, 'Bye week')));
+      } else if (g && wk > throughWk) {
+        const ou = (g.implied_pf != null && g.implied_pa != null) ? (g.implied_pf + g.implied_pa).toFixed(1) : null;
+        rows.push(h('tr', { class: 'gl-future' },
+          h('td', { class: 'tnum muted' }, `W${wk}`),
+          h('td', null,
+            h('span', { class: 'muted', style: { fontSize: '10px' } }, g.home ? 'vs ' : '@ '),
+            teamChip(g.opp, true)),
+          h('td', { class: 'gl-sched-cell tnum', colspan: '6' },
+            h('span', { class: 'gl-sched-imp' }, `Opp imp ${g.implied_pa ?? '·'}`),
+            ou ? h('span', { class: 'gl-sched-meta' }, `O/U ${ou}`) : null,
+            h('span', { class: `gl-line-pill ${g.posted ? 'is-veg' : 'is-proj'}` }, g.posted ? 'VEG' : 'proj'))));
+      }
+    }
+    return h('div', { class: 'card adv-card' },
+      h('div', { class: 'card-title' }, `${DW.season} DST Game log & Schedule`),
+      h('div', { class: 'tip', style: { marginBottom: '6px' } },
+        `Weeks 1-18 · Sleeper default DST scoring through W${throughWk} · Vegas opp implied points after.`),
+      h('div', { class: 'tbl-scroll' },
+        h('table', { class: 'data adv-log' },
+          h('thead', null, h('tr', null,
+            h('th', null, 'Wk'), h('th', null, 'Opp'),
+            h('th', { class: 'right', title: 'Points allowed' }, 'PA'),
+            h('th', { class: 'right' }, 'Sack'), h('th', { class: 'right' }, 'INT'),
+            h('th', { class: 'right', title: 'Fumble recoveries' }, 'FR'),
+            h('th', { class: 'right', title: 'Defensive + special teams TDs' }, 'TD'),
+            h('th', { class: 'right', title: 'Sleeper default DST fantasy points' }, 'Pts'))),
+          h('tbody', null, ...rows))));
+  }
   // Game log: week-by-week schedule, opponent acronym colored by the strength of the
   // defense faced, with Vegas (or projected) implied points for/against.
   function scheduleStrip(sleeper) {
     const s = sleeper && teamSos(sleeper.team); if (!s || !s.schedule?.length) return null;
+    const isDef = sleeper && (sleeper.pos === 'DEF' || sleeper.pos === 'DST');
     const row = (g) => {
       const e = teamEnv(g.opp);
       return h('tr', { title: e ? `${g.opp} defense: allows ${e.implied_pa}/g (#${e.pa_rank} of 32)` : '' },
@@ -16080,8 +16143,8 @@
         h('td', null,
           h('span', { class: 'muted', style: { fontSize: '10px' } }, g.home ? 'vs ' : '@ '),
           h('span', { style: { fontWeight: 700, color: defColor(g.opp) } }, teamChip(g.opp, true))),
-        h('td', { class: 'tnum', style: { textAlign: 'right' } }, g.implied_pf ?? '·'),
-        h('td', { class: 'tnum', style: { textAlign: 'right', color: 'var(--fg-3)' } }, g.implied_pa ?? '·'),
+        h('td', { class: 'tnum', style: { textAlign: 'right' } }, (isDef ? g.implied_pa : g.implied_pf) ?? '·'),
+        h('td', { class: 'tnum', style: { textAlign: 'right', color: 'var(--fg-3)' } }, (isDef ? g.implied_pf : g.implied_pa) ?? '·'),
         h('td', null, h('span', { class: 'muted', style: { fontSize: '9px' } }, g.posted ? 'VEG' : 'proj')));
     };
     return h('div', { class: 'card', style: { background: 'var(--bg-2)', marginBottom: '12px' } },
@@ -16092,7 +16155,8 @@
         h('table', { class: 'data snug', style: { fontSize: '12px' } },
           h('thead', null, h('tr', null,
             h('th', null, 'Wk'), h('th', null, 'Opp'),
-            h('th', { style: { textAlign: 'right' } }, 'Pts'), h('th', { style: { textAlign: 'right' } }, 'vs'),
+            h('th', { style: { textAlign: 'right' } }, isDef ? 'Opp Imp' : 'Pts'),
+            h('th', { style: { textAlign: 'right' } }, isDef ? 'Team Imp' : 'vs'),
             h('th', null, 'Line'))),
           h('tbody', null, ...s.schedule.map(row)))));
   }
