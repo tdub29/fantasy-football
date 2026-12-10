@@ -1,10 +1,10 @@
 window.BUILD_INFO = {
-  "generated": "2026-12-09T18:07:08",
+  "generated": "2026-12-09T22:06:54",
   "files": {
     "ktc.js": "2026-11-22T09:00:20",
     "players.js": "2026-12-08T06:05:16",
     "leagues.js": "2026-12-08T06:05:13",
-    "projections.js": "2026-12-08T06:17:59",
+    "projections.js": "2026-12-09T22:06:54",
     "categories.js": "2026-12-06T09:26:52",
     "environment.js": "2026-12-06T09:26:23",
     "sos.js": "2026-12-06T09:26:25",
@@ -16,7 +16,7 @@ window.BUILD_INFO = {
     "fantasypros-experts.js": "2026-12-09T17:52:40",
     "alexandria.js": "2026-12-09T17:52:45",
     "idp-dvp.js": "2026-12-06T09:24:32",
-    "idp-xstats.js": "2026-12-01T08:00:50",
+    "idp-xstats.js": "2026-12-09T22:06:54",
     "kickers.js": "2026-12-06T09:26:22",
     "gibbs-week.js": "2026-12-06T09:04:50",
     "gibbs-ros.js": "2026-12-08T06:22:37",
