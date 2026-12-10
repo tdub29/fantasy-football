@@ -250,7 +250,7 @@ window.LEAGUES = [
         "ties": 0,
         "fpts": 2198.06,
         "fpts_against": 1383.76,
-        "ppts": 2401.78,
+        "ppts": 2592.9,
         "waiver_budget_used": 107,
         "waiver_position": 7,
         "division": null
@@ -317,7 +317,7 @@ window.LEAGUES = [
         "ties": 0,
         "fpts": 2087.44,
         "fpts_against": 1694.9,
-        "ppts": 2296.78,
+        "ppts": 2419.98,
         "waiver_budget_used": 0,
         "waiver_position": 2,
         "division": null
@@ -382,7 +382,7 @@ window.LEAGUES = [
         "ties": 0,
         "fpts": 1138.14,
         "fpts_against": 1716.82,
-        "ppts": 1219.0,
+        "ppts": 1341.62,
         "waiver_budget_used": 45,
         "waiver_position": 1,
         "division": null
@@ -456,7 +456,7 @@ window.LEAGUES = [
         "ties": 0,
         "fpts": 1529.26,
         "fpts_against": 1919.1,
-        "ppts": 1843.54,
+        "ppts": 1940.06,
         "waiver_budget_used": 52,
         "waiver_position": 3,
         "division": null
@@ -523,7 +523,7 @@ window.LEAGUES = [
         "ties": 0,
         "fpts": 1924.0,
         "fpts_against": 1822.48,
-        "ppts": 2106.06,
+        "ppts": 2248.22,
         "waiver_budget_used": 113,
         "waiver_position": 10,
         "division": null
@@ -597,7 +597,7 @@ window.LEAGUES = [
         "ties": 0,
         "fpts": 1966.14,
         "fpts_against": 1647.06,
-        "ppts": 2205.54,
+        "ppts": 2371.62,
         "waiver_budget_used": 40,
         "waiver_position": 8,
         "division": null
@@ -669,7 +669,7 @@ window.LEAGUES = [
         "ties": 0,
         "fpts": 1581.16,
         "fpts_against": 1437.84,
-        "ppts": 1689.32,
+        "ppts": 1861.64,
         "waiver_budget_used": 71,
         "waiver_position": 5,
         "division": null
@@ -741,7 +741,7 @@ window.LEAGUES = [
         "ties": 0,
         "fpts": 989.22,
         "fpts_against": 1751.24,
-        "ppts": 1287.6,
+        "ppts": 1389.86,
         "waiver_budget_used": 117,
         "waiver_position": 6,
         "division": null
@@ -812,7 +812,7 @@ window.LEAGUES = [
         "ties": 0,
         "fpts": 1845.54,
         "fpts_against": 1842.5,
-        "ppts": 2044.1,
+        "ppts": 2216.9,
         "waiver_budget_used": 0,
         "waiver_position": 4,
         "division": null
@@ -886,7 +886,7 @@ window.LEAGUES = [
         "ties": 0,
         "fpts": 1548.36,
         "fpts_against": 1591.62,
-        "ppts": 1748.96,
+        "ppts": 1873.72,
         "waiver_budget_used": 199,
         "waiver_position": 9,
         "division": null
@@ -2006,8 +2006,7 @@ window.LEAGUES = [
         "owner_id": 8,
         "previous_owner_id": 10
       }
-    ],
-    "live_scored_week": 13
+    ]
   },
   {
     "id": "1389722402430136320",
@@ -2143,7 +2142,7 @@ window.LEAGUES = [
         "ties": 0,
         "fpts": 1507.24,
         "fpts_against": 1789.26,
-        "ppts": 1523.54,
+        "ppts": 1650.44,
         "waiver_budget_used": 100,
         "waiver_position": 3,
         "division": 1
@@ -2196,7 +2195,7 @@ window.LEAGUES = [
         "ties": 0,
         "fpts": 1515.18,
         "fpts_against": 1762.66,
-        "ppts": 1601.7,
+        "ppts": 1723.88,
         "waiver_budget_used": 98,
         "waiver_position": 8,
         "division": 2
@@ -2246,7 +2245,7 @@ window.LEAGUES = [
         "ties": 0,
         "fpts": 1695.04,
         "fpts_against": 1417.14,
-        "ppts": 1825.82,
+        "ppts": 1935.54,
         "waiver_budget_used": 90,
         "waiver_position": 5,
         "division": 1
@@ -2299,7 +2298,7 @@ window.LEAGUES = [
         "ties": 0,
         "fpts": 1526.46,
         "fpts_against": 1647.54,
-        "ppts": 1607.34,
+        "ppts": 1749.26,
         "waiver_budget_used": 0,
         "waiver_position": 1,
         "division": 2
@@ -2352,7 +2351,7 @@ window.LEAGUES = [
         "ties": 0,
         "fpts": 1581.3,
         "fpts_against": 1699.52,
-        "ppts": 1595.88,
+        "ppts": 1729.66,
         "waiver_budget_used": 95,
         "waiver_position": 11,
         "division": 1
@@ -2404,7 +2403,7 @@ window.LEAGUES = [
         "ties": 0,
         "fpts": 1579.74,
         "fpts_against": 1659.54,
-        "ppts": 1731.42,
+        "ppts": 1827.14,
         "waiver_budget_used": 35,
         "waiver_position": 9,
         "division": 2
@@ -2413,7 +2412,7 @@ window.LEAGUES = [
         "roster_id": 7,
         "owner_id": "726629031964975104",
         "owner_name": "tdub1329",
-        "team_name": "The burden of aj brown🏆",
+        "team_name": "The burden of aj brown\ud83c\udfc6",
         "is_me": true,
         "opponent_roster_id": 9,
         "starters": [
@@ -2457,7 +2456,7 @@ window.LEAGUES = [
         "ties": 0,
         "fpts": 1640.12,
         "fpts_against": 1649.66,
-        "ppts": 1712.32,
+        "ppts": 1851.52,
         "waiver_budget_used": 63,
         "waiver_position": 7,
         "division": 1
@@ -2507,7 +2506,7 @@ window.LEAGUES = [
         "ties": 0,
         "fpts": 1611.22,
         "fpts_against": 1589.74,
-        "ppts": 1631.46,
+        "ppts": 1768.72,
         "waiver_budget_used": 33,
         "waiver_position": 12,
         "division": 2
@@ -2560,7 +2559,7 @@ window.LEAGUES = [
         "ties": 0,
         "fpts": 1767.02,
         "fpts_against": 1607.3,
-        "ppts": 1865.24,
+        "ppts": 2024.16,
         "waiver_budget_used": 36,
         "waiver_position": 10,
         "division": 1
@@ -2612,8 +2611,8 @@ window.LEAGUES = [
         "losses": 7,
         "ties": 0,
         "fpts": 1705.18,
-        "fpts_against": 1777.21,
-        "ppts": 1723.52,
+        "fpts_against": 1777.22,
+        "ppts": 1878.08,
         "waiver_budget_used": 15,
         "waiver_position": 4,
         "division": 2
@@ -2666,7 +2665,7 @@ window.LEAGUES = [
         "ties": 0,
         "fpts": 1855.82,
         "fpts_against": 1542.76,
-        "ppts": 1890.7,
+        "ppts": 2023.7,
         "waiver_budget_used": 0,
         "waiver_position": 2,
         "division": 1
@@ -2719,7 +2718,7 @@ window.LEAGUES = [
         "ties": 0,
         "fpts": 1679.02,
         "fpts_against": 1521.0,
-        "ppts": 1769.52,
+        "ppts": 1907.34,
         "waiver_budget_used": 43,
         "waiver_position": 6,
         "division": 2
@@ -3324,7 +3323,7 @@ window.LEAGUES = [
       {
         "user_id": "726629031964975104",
         "display_name": "tdub1329",
-        "team_name": "The burden of aj brown🏆"
+        "team_name": "The burden of aj brown\ud83c\udfc6"
       },
       {
         "user_id": "1015040901544095744",
@@ -3433,8 +3432,7 @@ window.LEAGUES = [
         }
       }
     ],
-    "traded_picks": [],
-    "live_scored_week": 13
+    "traded_picks": []
   },
   {
     "id": "1314860638501076992",
@@ -3549,12 +3547,12 @@ window.LEAGUES = [
           "11586",
           "6790",
           "7547",
-          "6786",
-          "8130",
-          "5967",
           "13279",
-          "3214",
           "10236",
+          "5967",
+          "12490",
+          "3214",
+          "11576",
           "7523"
         ],
         "players": [
@@ -3602,7 +3600,7 @@ window.LEAGUES = [
         "ties": 0,
         "fpts": 2234.88,
         "fpts_against": 1913.06,
-        "ppts": 2286.56,
+        "ppts": 2446.32,
         "waiver_budget_used": 81,
         "waiver_position": 3,
         "division": null
@@ -3674,7 +3672,7 @@ window.LEAGUES = [
         "ties": 0,
         "fpts": 2233.62,
         "fpts_against": 1995.72,
-        "ppts": 2567.54,
+        "ppts": 2780.64,
         "waiver_budget_used": 200,
         "waiver_position": 9,
         "division": null
@@ -3683,7 +3681,7 @@ window.LEAGUES = [
         "roster_id": 3,
         "owner_id": "999197164704350208",
         "owner_name": "GPaduke11",
-        "team_name": "Mother Shough’ers",
+        "team_name": "Mother Shough\u2019ers",
         "is_me": false,
         "opponent_roster_id": 1,
         "starters": [
@@ -3750,7 +3748,7 @@ window.LEAGUES = [
         "ties": 0,
         "fpts": 1796.18,
         "fpts_against": 1926.14,
-        "ppts": 2003.98,
+        "ppts": 2175.2,
         "waiver_budget_used": 82,
         "waiver_position": 10,
         "division": null
@@ -3824,7 +3822,7 @@ window.LEAGUES = [
         "ties": 0,
         "fpts": 1599.3,
         "fpts_against": 2034.1,
-        "ppts": 1906.52,
+        "ppts": 2051.68,
         "waiver_budget_used": 200,
         "waiver_position": 6,
         "division": null
@@ -3891,7 +3889,7 @@ window.LEAGUES = [
         "ties": 0,
         "fpts": 2055.78,
         "fpts_against": 1857.22,
-        "ppts": 2147.34,
+        "ppts": 2316.78,
         "waiver_budget_used": 12,
         "waiver_position": 5,
         "division": null
@@ -3958,7 +3956,7 @@ window.LEAGUES = [
         "ties": 0,
         "fpts": 2143.96,
         "fpts_against": 1859.52,
-        "ppts": 2276.94,
+        "ppts": 2442.84,
         "waiver_budget_used": 110,
         "waiver_position": 8,
         "division": null
@@ -4022,7 +4020,7 @@ window.LEAGUES = [
         "ties": 0,
         "fpts": 1726.7,
         "fpts_against": 1865.42,
-        "ppts": 1826.26,
+        "ppts": 1946.54,
         "waiver_budget_used": 200,
         "waiver_position": 2,
         "division": null
@@ -4083,7 +4081,7 @@ window.LEAGUES = [
         "ties": 0,
         "fpts": 1480.96,
         "fpts_against": 2029.26,
-        "ppts": 1698.46,
+        "ppts": 1807.04,
         "waiver_budget_used": 10,
         "waiver_position": 1,
         "division": null
@@ -4146,7 +4144,7 @@ window.LEAGUES = [
         "ties": 0,
         "fpts": 2165.24,
         "fpts_against": 1989.88,
-        "ppts": 2290.98,
+        "ppts": 2453.52,
         "waiver_budget_used": 85,
         "waiver_position": 7,
         "division": null
@@ -4216,7 +4214,7 @@ window.LEAGUES = [
         "ties": 0,
         "fpts": 1841.88,
         "fpts_against": 1808.18,
-        "ppts": 1932.92,
+        "ppts": 2100.7,
         "waiver_budget_used": 15,
         "waiver_position": 4,
         "division": null
@@ -4413,12 +4411,12 @@ window.LEAGUES = [
             "11586",
             "6790",
             "7547",
-            "6786",
-            "8130",
-            "5967",
             "13279",
-            "3214",
             "10236",
+            "5967",
+            "12490",
+            "3214",
+            "11576",
             "7523"
           ],
           "pts": {
@@ -4916,7 +4914,7 @@ window.LEAGUES = [
       {
         "user_id": "999197164704350208",
         "display_name": "GPaduke11",
-        "team_name": "Mother Shough’ers"
+        "team_name": "Mother Shough\u2019ers"
       },
       {
         "user_id": "999414407622897664",
@@ -5412,8 +5410,7 @@ window.LEAGUES = [
         "owner_id": 2,
         "previous_owner_id": 9
       }
-    ],
-    "live_scored_week": 13
+    ]
   },
   {
     "id": "1312276370583220224",
@@ -5608,7 +5605,7 @@ window.LEAGUES = [
         "ties": 0,
         "fpts": 2030.93,
         "fpts_against": 1517.29,
-        "ppts": 2280.4,
+        "ppts": 2444.92,
         "waiver_budget_used": 35,
         "waiver_position": 7,
         "division": 1
@@ -5693,7 +5690,7 @@ window.LEAGUES = [
         "ties": 0,
         "fpts": 1558.19,
         "fpts_against": 1609.84,
-        "ppts": 1767.23,
+        "ppts": 1884.69,
         "waiver_budget_used": 20,
         "waiver_position": 10,
         "division": 2
@@ -5768,7 +5765,7 @@ window.LEAGUES = [
         "ties": 0,
         "fpts": 1780.26,
         "fpts_against": 1535.39,
-        "ppts": 2063.85,
+        "ppts": 2209.27,
         "waiver_budget_used": 10,
         "waiver_position": 8,
         "division": 2
@@ -5840,7 +5837,7 @@ window.LEAGUES = [
         "ties": 0,
         "fpts": 1695.52,
         "fpts_against": 1726.13,
-        "ppts": 1951.84,
+        "ppts": 2118.14,
         "waiver_budget_used": 15,
         "waiver_position": 3,
         "division": 2
@@ -5927,7 +5924,7 @@ window.LEAGUES = [
         "ties": 0,
         "fpts": 2051.4,
         "fpts_against": 1669.21,
-        "ppts": 2298.24,
+        "ppts": 2466.36,
         "waiver_budget_used": 150,
         "waiver_position": 9,
         "division": 1
@@ -6001,7 +5998,7 @@ window.LEAGUES = [
         "ties": 0,
         "fpts": 1711.58,
         "fpts_against": 1732.74,
-        "ppts": 2054.96,
+        "ppts": 2193.84,
         "waiver_budget_used": 40,
         "waiver_position": 6,
         "division": 1
@@ -6078,7 +6075,7 @@ window.LEAGUES = [
         "ties": 0,
         "fpts": 1661.44,
         "fpts_against": 1744.71,
-        "ppts": 1973.72,
+        "ppts": 2132.13,
         "waiver_budget_used": 20,
         "waiver_position": 5,
         "division": 2
@@ -6137,7 +6134,7 @@ window.LEAGUES = [
         "ties": 0,
         "fpts": 1242.54,
         "fpts_against": 1722.26,
-        "ppts": 1645.18,
+        "ppts": 1828.44,
         "waiver_budget_used": 0,
         "waiver_position": 1,
         "division": 1
@@ -6201,7 +6198,7 @@ window.LEAGUES = [
         "ties": 0,
         "fpts": 1802.28,
         "fpts_against": 1682.18,
-        "ppts": 1970.33,
+        "ppts": 2124.65,
         "waiver_budget_used": 0,
         "waiver_position": 2,
         "division": 2
@@ -6269,7 +6266,7 @@ window.LEAGUES = [
         "ties": 0,
         "fpts": 1350.1,
         "fpts_against": 1944.49,
-        "ppts": 1637.69,
+        "ppts": 1722.11,
         "waiver_budget_used": 0,
         "waiver_position": 4,
         "division": 1
@@ -7332,8 +7329,7 @@ window.LEAGUES = [
         "owner_id": 10,
         "previous_owner_id": 5
       }
-    ],
-    "live_scored_week": 13
+    ]
   },
   {
     "id": "1532688686",
@@ -7341,7 +7337,7 @@ window.LEAGUES = [
     "short_name": "Washington Football League",
     "season": "2026",
     "buy_in": 30,
-    "week": 13,
+    "week": 14,
     "status": "in_season",
     "total_rosters": 12,
     "roster_positions": [
@@ -7618,16 +7614,16 @@ window.LEAGUES = [
         "owner_name": "espn30782061",
         "team_name": "Hash Slinging Slashers",
         "is_me": false,
-        "opponent_roster_id": 12,
+        "opponent_roster_id": 2,
         "starters": [
           "7547",
-          "8150",
+          "12527",
           "1466",
           "3163",
+          "JAX",
           "11792",
-          "DEN",
+          "6813",
           "12533",
-          "11834",
           "13394"
         ],
         "players": [
@@ -7666,7 +7662,7 @@ window.LEAGUES = [
         "owner_name": "leitrim65",
         "team_name": "Lord of Flatbush",
         "is_me": false,
-        "opponent_roster_id": 11,
+        "opponent_roster_id": 1,
         "starters": [
           "8144",
           "7588",
@@ -7714,7 +7710,7 @@ window.LEAGUES = [
         "owner_name": "ESPNfan1299424352",
         "team_name": "Joshsdawgs",
         "is_me": false,
-        "opponent_roster_id": 5,
+        "opponent_roster_id": 10,
         "starters": [
           "8138",
           "12507",
@@ -7759,7 +7755,7 @@ window.LEAGUES = [
         "owner_name": "ESPNFAN5512399465",
         "team_name": "Ratnam Finn Abrams",
         "is_me": false,
-        "opponent_roster_id": 13,
+        "opponent_roster_id": 6,
         "starters": [
           "4034",
           "6801",
@@ -7807,7 +7803,7 @@ window.LEAGUES = [
         "owner_name": "ESPNFAN9093367607",
         "team_name": "Carter's Competitive Team",
         "is_me": false,
-        "opponent_roster_id": 3,
+        "opponent_roster_id": 12,
         "starters": [
           "9221",
           "8112",
@@ -7852,7 +7848,7 @@ window.LEAGUES = [
         "owner_name": "bdpardo",
         "team_name": "Dix Drive-In",
         "is_me": false,
-        "opponent_roster_id": 9,
+        "opponent_roster_id": 4,
         "starters": [
           "7569",
           "12512",
@@ -7897,7 +7893,7 @@ window.LEAGUES = [
         "owner_name": "ESPNfan8462081535",
         "team_name": "Matthew's Magnificent Team",
         "is_me": false,
-        "opponent_roster_id": 10,
+        "opponent_roster_id": 13,
         "starters": [
           "6786",
           "4984",
@@ -7945,13 +7941,13 @@ window.LEAGUES = [
         "owner_name": "tdub1329",
         "team_name": "Daaaa bears",
         "is_me": true,
-        "opponent_roster_id": 6,
+        "opponent_roster_id": 11,
         "starters": [
           "9509",
           "8151",
-          "8137",
           "12519",
           "11560",
+          "9500",
           "9753",
           "TB",
           "11603",
@@ -7993,7 +7989,7 @@ window.LEAGUES = [
         "owner_name": "IcyLatinoHellmund",
         "team_name": "Pretty Sure",
         "is_me": false,
-        "opponent_roster_id": 8,
+        "opponent_roster_id": 3,
         "starters": [
           "9224",
           "12526",
@@ -8041,7 +8037,7 @@ window.LEAGUES = [
         "owner_name": "ESPNFAN1288689340",
         "team_name": "Seirin High School",
         "is_me": false,
-        "opponent_roster_id": 2,
+        "opponent_roster_id": 9,
         "starters": [
           "4866",
           "8148",
@@ -8085,7 +8081,7 @@ window.LEAGUES = [
         "owner_name": "TheLukeHunt",
         "team_name": "Chewie Chicken Pants",
         "is_me": false,
-        "opponent_roster_id": 1,
+        "opponent_roster_id": 5,
         "starters": [
           "9488",
           "11632",
@@ -8133,7 +8129,7 @@ window.LEAGUES = [
         "owner_name": "espnfan4679401506",
         "team_name": "Damier's Dangerous Team",
         "is_me": false,
-        "opponent_roster_id": 4,
+        "opponent_roster_id": 8,
         "starters": [
           "7543",
           "2216",
