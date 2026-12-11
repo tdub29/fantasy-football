@@ -11938,17 +11938,18 @@
 
   // A third-party game counts once it moves my playoff odds by this much (3 points).
   const PLAYOFF_SWING_MIN = 0.03;
+  const SWING_STAKE = { playoff: 'playoff odds', bye: 'bye odds', seed1: '1 seed odds' };
   // The cached standings run's swing table, or null. A miss starts the run in the
   // background and repaints What to Look For when it lands.
   function watchSwing(lg) {
-    if (lg.platform === 'espn' || lg.status !== 'in_season' || typeof oddsFor !== 'function') return null;
+    if (lg.status !== 'in_season' || typeof oddsFor !== 'function') return null;
     let res;
     try { res = oddsFor(lg, seasonSrc(lg), [], 4000, true); } catch { return null; }
     if (res && typeof res.then === 'function') {
       res.then(() => { if (/^#watch/.test(location.hash)) viewWatch(); }, () => {});
       return null;
     }
-    return res?.meta?.swing ? { swing: res.meta.swing, week: res.meta.swingWeek } : null;
+    return res?.meta?.swing?.playoff ? { swing: res.meta.swing, week: res.meta.swingWeek } : null;
   }
 
   // The board itself. Pure over window.LEAGUES + window.WEEKLY_RANKINGS so the
@@ -11995,24 +11996,35 @@
       };
       for (const pid of (me.starters || [])) add(pid, 1);
       if (opp) for (const pid of (opp.starters || [])) add(pid, -1);
-      // Third parties: a team whose win this week moves my playoff odds by PLAYOFF_SWING_MIN
-      // or more is watched too, its starters weighted by its swing relative to my own game's.
+      // Third parties: a team whose win this week moves my odds of a playoff spot, a bye or
+      // the 1 seed by PLAYOFF_SWING_MIN or more is watched too. Each team counts on the stake
+      // its game moves most, weighted by that swing over my own game's swing on the same stake.
       // Rooting for a team that helps me, hate-watching one that hurts me.
       const sw = watchSwing(lg);
-      const mine = sw && sw.swing[me.roster_id];
       const L = leagues[leagues.length - 1];
       L.alsoWatch = [];
-      if (mine > 0) for (const r of lg.rosters || []) {
-        const x = sw.swing[r.roster_id];
-        if (r.is_me || r.roster_id === oppId || x == null || Math.abs(x) < PLAYOFF_SWING_MIN) continue;
-        const share = Math.min(1, Math.abs(x) / mine), name = r.team_name || r.owner_name;
-        for (const pid of (r.starters || [])) add(pid, Math.sign(x) * share, { via: name, swing: x });
+      const pick = (rid) => {
+        let best = null;
+        for (const [stake, tab] of Object.entries(sw?.swing || {})) {
+          const mine = tab[me.roster_id], x = tab[rid];
+          if (!(mine > 0) || x == null || Math.abs(x) < PLAYOFF_SWING_MIN) continue;
+          const share = Math.min(1, Math.abs(x) / mine);
+          if (!best || share > best.share) best = { stake, x, share };
+        }
+        return best;
+      };
+      for (const r of sw ? lg.rosters || [] : []) {
+        if (r.is_me || r.roster_id === oppId) continue;
+        const b = pick(r.roster_id);
+        if (!b) continue;
+        const x = b.x, name = r.team_name || r.owner_name, stakeName = SWING_STAKE[b.stake];
+        for (const pid of (r.starters || [])) add(pid, Math.sign(x) * b.share, { via: name, swing: x, stake: stakeName });
         // One line per game: the side whose win helps me, over its opponent.
         if (x > 0) {
           const o = (lg.rosters || []).find(q => q.roster_id === r.opponent_roster_id);
-          L.alsoWatch.push({ root: name, over: o ? (o.team_name || o.owner_name) : null, pts: Math.round(x * 100) });
-        } else if (!(lg.rosters || []).some(q => q.roster_id === r.opponent_roster_id && (sw.swing[q.roster_id] || 0) >= PLAYOFF_SWING_MIN)) {
-          L.alsoWatch.push({ root: null, over: name, pts: Math.round(-x * 100) });
+          L.alsoWatch.push({ root: name, over: o ? (o.team_name || o.owner_name) : null, pts: Math.round(x * 100), stake: stakeName });
+        } else if (!(pick(r.opponent_roster_id)?.x > 0)) {
+          L.alsoWatch.push({ root: null, over: name, pts: Math.round(-x * 100), stake: stakeName });
         }
       }
     }
@@ -12080,8 +12092,8 @@
         h('span', { class:'watch-key-buyin tnum' }, l.tank ? `$${l.fullBuyIn}, ${l.tank}% tank` : `$${l.buyIn}`),
         h('span', { class:'watch-key-opp' }, `vs ${l.oppName}`),
         ...(l.alsoWatch || []).map(g => h('span', { class:'watch-key-also' },
-          g.root ? `Also watching: root for ${g.root}${g.over ? ` over ${g.over}` : ''}, ${g.pts} pts of playoff odds.`
-                 : `Also watching: root against ${g.over}, ${g.pts} pts of playoff odds.`)),
+          g.root ? `Also watching: root for ${g.root}${g.over ? ` over ${g.over}` : ''}, ${g.pts} pts of ${g.stake}.`
+                 : `Also watching: root against ${g.over}, ${g.pts} pts of ${g.stake}.`)),
       ))),
       board.tanking.length ? h('p', { class:'muted watch-key-note' }, `Excluded (tanking): ${board.tanking.join(', ')}.`) : null,
       board.unknown.length ? h('p', { class:'muted watch-key-note' }, `Excluded (no buy-in): ${board.unknown.join(', ')}.`) : null,
@@ -12121,7 +12133,7 @@
               class: `watch-chip ${e.side > 0 ? 'for' : 'against'}${e.via ? ' via' : ''}`,
               style: { '--lg': e.color },
               title: e.via
-                ? `${e.league}: starts for ${e.via}, whose win this week moves your playoff odds ${e.swing > 0 ? '+' : ''}${Math.round(e.swing * 100)} pts, so it counts as $${fmt.num(Math.round(e.buyIn * Math.abs(e.side)))} of $${fmt.num(Math.round(e.buyIn))}, ${fmt.decimal(e.proj, 1)} projected`
+                ? `${e.league}: starts for ${e.via}, whose win this week moves your ${e.stake || 'playoff odds'} ${e.swing > 0 ? '+' : ''}${Math.round(e.swing * 100)} pts, so it counts as $${fmt.num(Math.round(e.buyIn * Math.abs(e.side)))} of $${fmt.num(Math.round(e.buyIn))}, ${fmt.decimal(e.proj, 1)} projected`
                 : `${e.league}: ${e.side > 0 ? 'starting for you' : 'starting against you'}, $${fmt.num(Math.round(e.buyIn))} ${e.tank ? `at ${e.tank}% tank` : 'buy-in'}, ${fmt.decimal(e.proj, 1)} projected`,
             },
               `${e.side > 0 ? '▲' : '▼'} ${e.league} `,
@@ -12165,9 +12177,9 @@
 
     // Phones get the panels as a sideways strip with a jump bar; wider screens keep the grid.
     const defs = [
-      ['root', 'Rooting for', 'Your starters, plus teams whose win this week lifts your playoff odds 3+ points.', board.rooting, 'index', 'Nobody.'],
-      ['split', 'Good and bad', 'For you in one game, against you in another, counting teams that move your playoff odds.', board.split, 'gross', 'No overlap this week.'],
-      ['hate', 'Hate watching', 'Opponents, plus teams whose win this week cuts your playoff odds 3+ points.', board.hating, 'index', 'Nobody.'],
+      ['root', 'Rooting for', 'Your starters, plus teams whose win this week lifts your playoff, bye or 1 seed odds 3+ points.', board.rooting, 'index', 'Nobody.'],
+      ['split', 'Good and bad', 'For you in one game, against you in another, counting teams that move your seeding odds.', board.split, 'gross', 'No overlap this week.'],
+      ['hate', 'Hate watching', 'Opponents, plus teams whose win this week cuts your playoff, bye or 1 seed odds 3+ points.', board.hating, 'index', 'Nobody.'],
     ];
     const panels = defs.map(d => panel(...d));
     const strip = h('div', { class:'watch-panels' }, ...panels);
@@ -12200,8 +12212,8 @@
       h('div', { class:'card-title' }, 'How the index works'),
       h('p', { class:'muted', style:{ margin:'0' } },
         'Index adds up buy-in times projected points across your leagues, divided by 100. It is positive when he starts for you and negative when he starts against you. '
-        + 'It also counts teams outside your game when their win this week moves your playoff odds 3 or more points. '
-        + 'Those players count at a share of the buy-in, their team\u2019s swing over your own game\u2019s swing, capped at the full amount, and their chips have a dashed edge. '
+        + 'It also counts teams outside your game when their win this week moves your odds of a playoff spot, a bye or the 1 seed 3 or more points. '
+        + 'Those players count at a share of the buy-in, their team\u2019s swing over your own game\u2019s swing on the same stake, capped at the full amount, and their chips have a dashed edge. '
         + 'Projections are the Vegas prop consensus where a market exists and the Sleeper model otherwise. Only starters count, because a bench player carries no money.'),
     ));
   }
@@ -16008,7 +16020,7 @@
   // Title odds cost a few seconds of Monte Carlo, so they're computed on demand
   // and cached against the exact inputs that produced them. The key includes the
   // what-if set: change the hypothetical, get a fresh number, not a stale one.
-  const ODDS_CACHE = new Map(), ODDS_STORE = 'ff-odds-v3:';
+  const ODDS_CACHE = new Map(), ODDS_STORE = 'ff-odds-v4:';
   // The base run (no what-if) also persists across reloads: 4000 sims with Max PF cost about
   // 10 s of main thread a league, and the dashboard ran five on every load. The sim is seeded,
   // so the answer only moves when an input does. The print hashes every input that can change
@@ -17059,7 +17071,8 @@
     // read off the same sims. What to Look For uses it to hate-watch third parties.
     const meIdx = rosters.findIndex(r => r.is_me);
     const swingOn = !yearsOut && meIdx >= 0 && first <= cfg.regularWeeks && !!pairsByWeek[first];
-    const swing = rosters.map(() => ({ wn: 0, wp: 0, ln: 0, lp: 0 }));
+    // Three stakes: making the field, a bye, the 1 seed.
+    const swing = rosters.map(() => ({ wn: 0, ln: 0, w: [0, 0, 0], l: [0, 0, 0] }));
     const wk1 = new Array(n).fill(null);
     for (let s = 0; s < sims; s++) {
       if (s % 50 === 49) yield;
@@ -17101,9 +17114,13 @@
       for (let i = 0; i < n; i++) { stat[i].wins += wins[i]; stat[i].ties += ties[i]; stat[i].pts += pts[i]; if (hasMaxPf) stat[i].maxPf += maxFut[i]; }
       for (const i of field) stat[i].playoff++;
       if (swingOn) {
-        const meIn = field.includes(meIdx) ? 1 : 0;
+        const at = field.indexOf(meIdx), nByes = (1 << Math.ceil(Math.log2(cfg.teams))) - cfg.teams;
+        const got = [at >= 0 ? 1 : 0, at >= 0 && at < nByes ? 1 : 0, at === 0 ? 1 : 0];
         for (let i = 0; i < n; i++) {
-          if (wk1[i] === 1) { swing[i].wn++; swing[i].wp += meIn; } else if (wk1[i] === 0) { swing[i].ln++; swing[i].lp += meIn; }
+          const x = wk1[i] === 1 ? 'w' : wk1[i] === 0 ? 'l' : null;
+          if (!x) continue;
+          swing[i][x + 'n']++;
+          for (let k = 0; k < 3; k++) swing[i][x][k] += got[k];
         }
       }
       // Playoff odds by results still to come, for the standings' scenario table.
@@ -17189,9 +17206,10 @@
     res.meta = { sims, src, played, first, rookie, liveWeek: lw ? first : null, maxPfScale, regularWeeks: cfg.regularWeeks, median, teams: cfg.teams,
       byes: (1 << Math.ceil(Math.log2(cfg.teams))) - cfg.teams,
       scheduledWeeks: pairsByWeek.filter(Boolean).length,
-      // rosterId -> P(I make the playoffs | they win this week) minus P(... | they lose).
-      swing: swingOn ? Object.fromEntries(rosters.map((r, i) => [r.roster_id,
-        swing[i].wn >= 50 && swing[i].ln >= 50 ? swing[i].wp / swing[i].wn - swing[i].lp / swing[i].ln : null])) : null,
+      // stake -> rosterId -> P(I get it | they win this week) minus P(... | they lose).
+      // Stakes: playoff (make the field), bye, seed1 (the 1 seed).
+      swing: swingOn ? Object.fromEntries(['playoff', 'bye', 'seed1'].map((stake, k) => [stake, Object.fromEntries(rosters.map((r, i) => [r.roster_id,
+        swing[i].wn >= 50 && swing[i].ln >= 50 ? swing[i].w[k] / swing[i].wn - swing[i].l[k] / swing[i].ln : null]))])) : null,
       swingWeek: swingOn ? first : null };
     return res;
   }
