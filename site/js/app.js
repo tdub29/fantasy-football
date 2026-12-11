@@ -12027,6 +12027,9 @@
       const nextSeason = String(Number(lg.season) + 1);
       const ownFrom = new Set((lg.traded_picks || []).filter(tp => String(tp.season) === nextSeason && tp.round === 1
         && tp.owner_id === me.roster_id && tp.roster_id !== me.roster_id).map(tp => tp.roster_id));
+      // My own first counts too unless I traded it away (a rival making the field can lift it).
+      if (!(lg.traded_picks || []).some(tp => String(tp.season) === nextSeason && tp.round === 1
+        && tp.roster_id === me.roster_id && tp.owner_id !== me.roster_id)) ownFrom.add(me.roster_id);
       const nameOf = (rid) => { const q = (lg.rosters || []).find(x => x.roster_id === rid); return q ? (q.team_name || q.owner_name) : `Roster ${rid}`; };
       const seen = new Set();
       for (const r of sw ? lg.rosters || [] : []) {
@@ -12040,7 +12043,7 @@
         if (Math.abs(d) < PICK_SWING_MIN) continue;
         // d > 0: their win pushes my pick later, so they are hated; d < 0: rooted for.
         const name = r.team_name || r.owner_name, share = Math.min(1, Math.abs(d) / 2);
-        const stake = `your ${nextSeason} 1st from ${nameOf(from)}`;
+        const stake = from === me.roster_id ? `your own ${nextSeason} 1st` : `your ${nextSeason} 1st from ${nameOf(from)}`;
         for (const pid of (r.starters || [])) add(pid, -Math.sign(d) * share, { via: name, slots: Math.abs(d), stake, pickWin: d < 0 });
         const opp2 = r.opponent_roster_id, key = [r.roster_id, opp2].sort().join('-');
         if (seen.has(key)) continue; seen.add(key);
