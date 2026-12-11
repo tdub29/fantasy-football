@@ -12034,21 +12034,28 @@
       const seen = new Set();
       for (const r of sw ? lg.rosters || [] : []) {
         if (r.is_me || r.roster_id === oppId || pick(r.roster_id)) continue;
-        // The owned pick this game moves most (summed if it moves two the same way).
-        let d = 0, from = null;
+        // Every owned pick this game moves, each with its own direction; the board weights
+        // the net. One game can help one pick and hurt another (CNelly in The League).
+        const parts = [];
         for (const o of ownFrom) {
           const x = sw.picks?.[o]?.[r.roster_id];
-          if (x != null && Math.abs(x) > Math.abs(d)) { d = x; from = o; }
+          if (x != null && Math.abs(x) >= PICK_SWING_MIN / 2) parts.push({ d: x, pick: o === me.roster_id ? `your own ${nextSeason} 1st` : `your ${nextSeason} 1st from ${nameOf(o)}` });
         }
-        if (Math.abs(d) < PICK_SWING_MIN) continue;
-        // d > 0: their win pushes my pick later, so they are hated; d < 0: rooted for.
+        const d = parts.reduce((t, x) => t + x.d, 0);
+        if (Math.abs(d) < PICK_SWING_MIN && !parts.some(x => Math.abs(x.d) >= PICK_SWING_MIN)) continue;
+        // d > 0: their win pushes my picks later on net, so they are hated; d < 0: rooted for.
         const name = r.team_name || r.owner_name, share = Math.min(1, Math.abs(d) / 2);
-        const stake = from === me.roster_id ? `your own ${nextSeason} 1st` : `your ${nextSeason} 1st from ${nameOf(from)}`;
-        for (const pid of (r.starters || [])) add(pid, -Math.sign(d) * share, { via: name, slots: Math.abs(d), stake, pickWin: d < 0 });
+        const say = (x) => `${x.pick} ${x.d < 0 ? 'up' : 'down'} ${fmt.decimal(Math.abs(x.d), 1)}`;
+        const stake = parts.map(say).join(', ');
+        if (share > 0) for (const pid of (r.starters || [])) add(pid, -Math.sign(d) * share, { via: name, slots: Math.abs(d), stake, pickWin: d < 0 });
         const opp2 = r.opponent_roster_id, key = [r.roster_id, opp2].sort().join('-');
         if (seen.has(key)) continue; seen.add(key);
-        L.alsoWatch.push(d < 0 ? { root: name, over: nameOf(opp2), slots: Math.abs(d), stake }
-                              : { root: opp2 != null ? nameOf(opp2) : null, over: name, slots: Math.abs(d), stake });
+        // Written from the winner I want on net; a mixed game says so.
+        const mixed = parts.some(x => Math.sign(x.d) !== Math.sign(d));
+        const winName = d < 0 ? name : (opp2 != null ? nameOf(opp2) : null), loseName = d < 0 ? nameOf(opp2) : name;
+        const flip = (x) => ({ ...x, d: d < 0 ? x.d : -x.d });   // effects of MY preferred winner winning
+        L.alsoWatch.push({ pickLine: `${winName ? `root for ${winName} over ${loseName}` : `root against ${loseName}`}${mixed ? ' (mixed)' : ''}: `
+          + parts.map(flip).map(x => `${x.pick} ${x.d < 0 ? 'up' : 'down'} ${fmt.decimal(Math.abs(x.d), 1)} slots`).join(', ') + '.' });
       }
       for (const r of sw ? lg.rosters || [] : []) {
         if (r.is_me || r.roster_id === oppId) continue;
@@ -12129,7 +12136,8 @@
         h('span', { class:'watch-key-buyin tnum' }, l.tank ? `$${l.fullBuyIn}, ${l.tank}% tank` : `$${l.buyIn}`),
         h('span', { class:'watch-key-opp' }, `vs ${l.oppName}`),
         ...(l.alsoWatch || []).map(g => h('span', { class:'watch-key-also' },
-          g.root && g.slots != null ? `Also watching: root for ${g.root}${g.over ? ` over ${g.over}` : ''}, moves ${g.stake} up ${fmt.decimal(g.slots, 1)} slots.`
+          g.pickLine ? `Also watching: ${g.pickLine}`
+          : g.root && g.slots != null ? `Also watching: root for ${g.root}${g.over ? ` over ${g.over}` : ''}, moves ${g.stake} up ${fmt.decimal(g.slots, 1)} slots.`
           : g.root ? `Also watching: root for ${g.root}${g.over ? ` over ${g.over}` : ''}, ${g.pts} pts of ${g.stake}.`
                  : g.slots != null ? `Also watching: root against ${g.over}, a loss moves ${g.stake} up ${fmt.decimal(g.slots, 1)} slots.`
                  : `Also watching: root against ${g.over}, ${g.pts} pts of ${g.stake}.`)),
@@ -12172,7 +12180,7 @@
               class: `watch-chip ${e.side > 0 ? 'for' : 'against'}${e.via ? ' via' : ''}`,
               style: { '--lg': e.color },
               title: e.via && e.slots != null
-                ? `${e.league}: starts for ${e.via}; you own ${e.stake.replace(/^your /, '')}, and a ${e.via} ${e.pickWin ? 'win' : 'loss'} this week moves it up ${fmt.decimal(e.slots, 1)} slots, so it counts as $${fmt.num(Math.round(e.buyIn * Math.abs(e.side)))} of $${fmt.num(Math.round(e.buyIn))}, ${fmt.decimal(e.proj, 1)} projected`
+                ? `${e.league}: starts for ${e.via}; a ${e.via} win this week moves ${e.stake} slots (net ${fmt.decimal(e.slots, 1)} ${e.pickWin ? 'up' : 'down'}), so it counts as $${fmt.num(Math.round(e.buyIn * Math.abs(e.side)))} of $${fmt.num(Math.round(e.buyIn))}, ${fmt.decimal(e.proj, 1)} projected`
                 : e.via
                 ? `${e.league}: starts for ${e.via}, whose win this week moves your ${e.stake || 'playoff odds'} ${e.swing > 0 ? '+' : ''}${Math.round(e.swing * 100)} pts, so it counts as $${fmt.num(Math.round(e.buyIn * Math.abs(e.side)))} of $${fmt.num(Math.round(e.buyIn))}, ${fmt.decimal(e.proj, 1)} projected`
                 : `${e.league}: ${e.side > 0 ? 'starting for you' : 'starting against you'}, $${fmt.num(Math.round(e.buyIn))} ${e.tank ? `at ${e.tank}% tank` : 'buy-in'}, ${fmt.decimal(e.proj, 1)} projected`,
