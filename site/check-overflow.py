@@ -21,6 +21,7 @@ SITE = Path(__file__).resolve().parent
 SEED = SITE.parent / ".agents" / "verify-seed.js"
 ROUTES = [
     "#dashboard",
+    "#watch",
     "#league/1341184676601028608",
     "#league/1341184676601028608/history",
     "#league/1312276370583220224/history",
@@ -52,7 +53,8 @@ PROBE = """(sel) => {
       const tops = new Set([...range.getClientRects()].filter(r => r.width > 1).map(r => Math.round(r.top)));
       if (tops.size > 1) { out.push(`label wraps: "${name(el)}"`); break; }
     }
-    if (el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).overflow !== 'visible') out.push(`text clipped: "${name(el)}"`);
+    // Content wider than the control: clipped if it hides overflow, spilling over its neighbours if not.
+    if (el.scrollWidth > el.clientWidth + 1) out.push(`${getComputedStyle(el).overflowX === 'visible' ? 'content spills out' : 'text clipped'}: "${name(el)}"`);
     const c = card(el);
     if (c) { const a = el.getBoundingClientRect(), b = c.getBoundingClientRect();
       if (a.right > b.right + 1 || a.left < b.left - 1) out.push(`sticks out of its card: "${name(el)}"`); }

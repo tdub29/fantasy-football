@@ -7580,3 +7580,17 @@ table.data.history-table th.sortable[aria-sort="descending"] { color: var(--ink)
   .page-actions { flex-wrap: nowrap; }
   .page-actions > * { flex: 0 1 auto; min-width: 0; }
 }
+.watch-chip .wc-via { font-weight: 600; opacity: 0.85; }
+/* Third-party chips (a game outside mine that moves my playoff odds): dashed edge, and the
+   team name gives way first on a narrow screen so the dollars always show. */
+.watch-chips { min-width: 0; }
+.watch-chip { display: inline-flex; align-items: baseline; gap: 4px; max-width: 100%; min-width: 0; white-space: nowrap; }
+.watch-chip.via { border-style: dashed; }
+.watch-chip .wc-via { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.watch-chip .wc-amt { flex: none; }
+.watch-key-also { flex-basis: 100%; font-size: 0.72rem; color: var(--fg-2); }
+/* Phone jump tabs: the label shrinks to fit its third of the row instead of spilling. */
+@media (max-width: 720px) {
+  .watch-tab { display: flex; align-items: center; justify-content: center; min-width: 0; overflow: hidden; font-size: 0.72rem; padding-inline: 4px; }
+  .watch-tab .watch-panel-count { margin-left: 3px; padding: 0 4px; font-size: 0.66rem; flex: none; }
+}
