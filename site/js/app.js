@@ -4764,7 +4764,7 @@
   const HISTORY_STATE = new Map(); // league id -> selected season ('all' or 'YYYY')
   const HISTORY_SORT = new Map();  // league id -> { col, dir } for the all-time table
   async function loadLeagueHistory(lg) {
-    const ckey = `tier-sheet-history-v8::${lg.id}`;
+    const ckey = `tier-sheet-history-v9::${lg.id}`;
     try {
       const hit = JSON.parse(localStorage.getItem(ckey) || 'null');
       if (hit && Date.now() - hit.fetchedAt < HISTORY_TTL) return hit.seasons;
@@ -4816,7 +4816,7 @@
         return { r: m.r, m: m.m, wk: roundWeeks(m.r).join('-'), t1: m.t1 ?? null, t2: m.t2 ?? null, w: m.w ?? null, p: m.p ?? null,
           t1From: m.t1_from || null, t2From: m.t2_from || null, s1: sc(m.t1), s2: sc(m.t2) };
       });
-      const wk = new Map(), trades = new Map(), seenTx = new Set(), tradeLog = [];
+      const wk = new Map(), trades = new Map(), moves = new Map(), seenTx = new Set(), tradeLog = [];
       weeks.forEach((ms, i) => (ms || []).forEach(m => {
         if (m.matchup_id == null) return;
         const a = wk.get(m.roster_id) || wk.set(m.roster_id, []).get(m.roster_id);
@@ -4827,6 +4827,11 @@
         seenTx.add(x.transaction_id);
         if (x.adds || x.drops) tradeLog.push({ tid: x.transaction_id, type: x.type, at: Number(x.status_updated || x.created || 0), wk: x.leg || null,
           adds: x.adds || {}, drops: x.drops || {}, bid: x.settings?.waiver_bid ?? null });
+        if (x.type === 'waiver' || x.type === 'free_agent') {
+          const rids = new Set([...Object.values(x.adds || {}), ...Object.values(x.drops || {})].map(Number));
+          if (!rids.size) (x.roster_ids || []).forEach(r => rids.add(Number(r)));
+          rids.forEach(r => moves.set(r, (moves.get(r) || 0) + 1));
+        }
         if (x.type !== 'trade') return;
         (x.roster_ids || []).forEach(r => trades.set(r, (trades.get(r) || 0) + 1));
       });
@@ -4843,7 +4848,7 @@
           return { rid: r.roster_id, uid: String(r.owner_id || ''), team: name.get(String(r.owner_id)) || `Roster ${r.roster_id}`,
             owner: owner.get(String(r.owner_id)) || '', w: s.wins || 0, l: s.losses || 0, t: s.ties || 0,
             pf: (s.fpts || 0) + (s.fpts_decimal || 0) / 100, pa: (s.fpts_against || 0) + (s.fpts_against_decimal || 0) / 100,
-            hi, lo, trades: trades.get(r.roster_id) || 0 };
+            hi, lo, trades: trades.get(r.roster_id) || 0, moves: moves.get(r.roster_id) || 0 };
         }),
         // p marks a placement game: p=1 is the final, p=3 the third-place game, and so on.
         places: (bracket || []).filter(m => m.p && m.w && m.l).map(m => ({ p: m.p, w: m.w, l: m.l })),
@@ -4961,9 +4966,9 @@
             const key = t.fid ?? t.uid;
             if (key == null || key === '') continue;
             const a = agg.get(key) || agg.set(key, { uid: t.uid, team: t.team, owner: t.owner, was: [], seasons: 0, w: 0, l: 0, t: 0, pf: 0,
-              titles: 0, finals: 0, playoffs: 0, trades: 0, hi: null, lo: null }).get(key);
+              titles: 0, finals: 0, playoffs: 0, trades: 0, moves: 0, hi: null, lo: null }).get(key);
             if (t.uid !== a.uid && t.uid && !a.was.some(x => x.uid === t.uid)) a.was.push({ uid: t.uid, team: t.team, season: s.season });
-            a.seasons++; a.w += t.w; a.l += t.l; a.t += t.t; a.pf += t.pf; a.trades += t.trades || 0;
+            a.seasons++; a.w += t.w; a.l += t.l; a.t += t.t; a.pf += t.pf; a.trades += t.trades || 0; a.moves += t.moves || 0;
             if (t.hi && (!a.hi || t.hi[1] > a.hi.pts)) a.hi = { pts: t.hi[1], wk: t.hi[0], season: s.season };
             if (t.lo && (!a.lo || t.lo[1] < a.lo.pts)) a.lo = { pts: t.lo[1], wk: t.lo[0], season: s.season };
             if (done && t.place === 1) a.titles++;
@@ -4989,6 +4994,7 @@
           ['Best week', 'Most points in one regular-season week', a => a.hi ? a.hi.pts : -Infinity, a => weekCell(a.hi)],
           ['Worst week', 'Fewest points in one regular-season week', a => a.lo ? a.lo.pts : Infinity, a => weekCell(a.lo)],
           ['Trades', null, a => a.trades, a => num(String(a.trades))],
+          ['Moves', 'Waiver claims and free-agent adds or drops', a => a.moves, a => num(String(a.moves))],
         ];
         const sort = HISTORY_SORT.get(lg.id) || { col: 1, dir: -1 };
         const key = cols[sort.col][2];
@@ -5016,11 +5022,12 @@
           `${s.season} ${done ? 'final standings' : 'standings, season in progress'}`));
         const wkCell = (x) => h('td', { class:'num', title: x ? `Week ${x[0]}` : null }, x ? fmt(x[1]) : '');
         wrap.appendChild(table([['#', true], ['Team'], ['Finish'], ['Record', true], ['PF', true], ['PA', true],
-          ['Best week', true, 'Most points in one regular-season week'], ['Worst week', true, 'Fewest points in one regular-season week'], ['Trades', true]],
+          ['Best week', true, 'Most points in one regular-season week'], ['Worst week', true, 'Fewest points in one regular-season week'], ['Trades', true],
+          ['Moves', true, 'Waiver claims and free-agent adds or drops']],
           fin.map((t, i) => h('tr', { class: t.uid === myUid ? 'you' : '' },
             h('td', { class:'num' }, String(i + 1)), teamCell(t), h('td', null, done ? finish(t) : ''),
             h('td', { class:'num' }, rec(t)), h('td', { class:'num' }, fmt(t.pf)), h('td', { class:'num' }, fmt(t.pa)),
-            wkCell(t.hi), wkCell(t.lo), h('td', { class:'num' }, String(t.trades || 0))))));
+            wkCell(t.hi), wkCell(t.lo), h('td', { class:'num' }, String(t.trades || 0)), h('td', { class:'num' }, String(t.moves || 0))))));
         const teamOf = new Map(s.nameOf), avatarOf = new Map(s.avatarOf || []);
         const byRid = new Map(fin.map(t => [t.rid, t]));
         const ava = (uid) => avatarOf.get(uid) ? h('img', { class:'draft-head-avatar', alt:'', loading:'lazy',
