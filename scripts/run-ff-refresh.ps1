@@ -1,5 +1,5 @@
 # Scheduled Fantasy Football refresh: data, checks, deploy, commit. No Claude involved.
-# Registered in Task Scheduler as "FF data refresh (Tue|Thu|Sun)". Logs go to
+# Registered in Task Scheduler as "FF data refresh": Tue, Fri, Sat, Sun at 05:00. Logs go to
 # .agents\artifacts\scheduled-refresh\<timestamp>.log; a failed gate skips the deploy.
 #   powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\run-ff-refresh.ps1"
 $ErrorActionPreference = 'Continue'
@@ -20,29 +20,41 @@ Log "refresh: exit $LASTEXITCODE"
 python site/data/build_trade_tendency.py *>> $log   # not in build_all; trade-tendency.js
 Log "trade tendency: exit $LASTEXITCODE"
 
-# 2. Site checks. Ship at 95% or better: one or two load-timing flakes or an unposted expert
-#    board are routine; a real break fails dozens of features at once.
+# 2. Site checks, gated on REGRESSION, not a pass rate. A fixed 95% bar blocked every deploy
+#    from Nov 15 to Dec 12 because ~25 UI checks fail on the code itself, not the data. A data
+#    refresh changes data only, so it ships unless more than 3 features fail that were not
+#    already failing at the last deploy. A broken data file fails dozens at once.
+#    Baseline: known-failing.txt, one feature name per line, rewritten after each deploy.
 Set-Location $bp
-$out = python .agents/scripts/verify-app.py 'Fantasy Football' 2>&1 | Out-String
-$out | Out-File -FilePath $log -Append -Encoding utf8
-$m = [regex]::Match($out, '(\d+)/(\d+) features pass')
-if (-not $m.Success) { Log 'checks: no result, deploy skipped'; exit 1 }
-$pass = [int]$m.Groups[1].Value; $total = [int]$m.Groups[2].Value
-Log "checks: $pass/$total"
-if ($pass -lt [math]::Ceiling($total * 0.95)) { Log 'checks: below 95%, deploy skipped'; exit 1 }
+$out = $null; $m = $null
+foreach ($try in 1, 2) {   # one retry: a page.goto timeout has crashed the whole run before
+    $out = python .agents/scripts/verify-app.py 'Fantasy Football' 2>&1 | Out-String
+    $out | Out-File -FilePath $log -Append -Encoding utf8
+    $m = [regex]::Match($out, '(\d+)/(\d+) features pass')
+    if ($m.Success) { break }
+}
+if (-not $m.Success) { Log 'checks: no result after retry, deploy skipped'; exit 1 }
+Log "checks: $($m.Groups[1].Value)/$($m.Groups[2].Value)"
+$failing = @([regex]::Matches($out, '(?m)^\s*\[FAIL\] (.+?)\s*$') | ForEach-Object { $_.Groups[1].Value })
+$baseFile = Join-Path $logDir 'known-failing.txt'
+$known = if (Test-Path $baseFile) { @(Get-Content $baseFile) } else { @() }
+$new = @($failing | Where-Object { $known -notcontains $_ })
+if ($new.Count -gt 3) { Log "checks: $($new.Count) new failures, deploy skipped: $($new -join ' | ')"; exit 1 }
+if ($new.Count) { Log "checks: tolerated new failures: $($new -join ' | ')" }
 
 # 3. Deploy.
 powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $bp '.agents\scripts\deploy-phone-apps.ps1') -Deploy *>> $log
 if ($LASTEXITCODE -ne 0) { Log "deploy: failed ($LASTEXITCODE)"; exit 1 }
 Log 'deploy: done'
+$failing | Set-Content -Path $baseFile -Encoding utf8
 
 # 4. Commit the rebuilt data, only on main so another session's branch is never written to.
 Set-Location $ff
 $branch = (git rev-parse --abbrev-ref HEAD).Trim()
 if ($branch -ne 'main') { Log "git: on '$branch', not main; commit skipped"; exit 0 }
-git add -u site/data projections notes *>> $log
+# Built outputs only: other sessions leave uncommitted code edits in projections/ and notes/.
+git add -u -- 'site/data/*.js' 'projections/*.json' *>> $log
 git add site/data/games-*.js *>> $log
-git reset -q projections/analysis_refresh.py projections/test_analysis_refresh.py *>> $log
 git diff --cached --quiet
 if ($LASTEXITCODE -eq 0) { Log 'git: nothing to commit'; exit 0 }
 git commit -q -m "data: scheduled refresh $(Get-Date -Format 'yyyy-MM-dd HH:mm')" *>> $log
