@@ -58,6 +58,21 @@ git add site/data/games-*.js *>> $log
 git diff --cached --quiet
 if ($LASTEXITCODE -eq 0) { Log 'git: nothing to commit'; exit 0 }
 git commit -q -m "data: scheduled refresh $(Get-Date -Format 'yyyy-MM-dd HH:mm')" *>> $log
-git pull -q --no-rebase --no-edit *>> $log
-git push -q *>> $log
-Log "git: push exit $LASTEXITCODE"
+# Local main is usually diverged and dirty from other sessions, so a pull here fails. Replay the
+# data commit onto origin/main in a throwaway worktree; a data-file conflict takes this run's build.
+$sha = (git rev-parse HEAD).Trim()
+$wt = Join-Path $env:TEMP ('ff-sched-push-' + (Get-Date -Format 'yyyyMMddHHmmss'))
+git fetch -q origin *>> $log
+git worktree add -q --detach $wt origin/main *>> $log
+Push-Location $wt
+git cherry-pick $sha *>> $log
+if ($LASTEXITCODE -ne 0) {
+    git checkout --theirs -- site/data projections *>> $log
+    git add -A site/data projections *>> $log
+    $env:GIT_EDITOR = 'true'; git cherry-pick --continue *>> $log
+}
+git push -q origin HEAD:main *>> $log
+$pushExit = $LASTEXITCODE
+Pop-Location
+git worktree remove --force $wt *>> $log
+Log "git: push exit $pushExit"
