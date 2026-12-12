@@ -71,19 +71,8 @@
     "fum_lost": 3.0,
     "pass_2pt": 1.0
    },
-   "pp_stats": {
-    "pass_yd": 2971.39,
-    "pass_td": 13.0,
-    "pass_int": 8.0,
-    "rush_yd": 94.0,
-    "rush_td": 1.0
-   },
-   "pp_borrowed": [
-    "pass_td",
-    "pass_int",
-    "rush_yd",
-    "rush_td"
-   ]
+   "pp_stats": null,
+   "pp_borrowed": []
   },
   {
    "sleeper_id": "11560",
@@ -164,14 +153,16 @@
     "pass_2pt": 1.0
    },
    "pp_stats": {
-    "pass_yd": 3775.99,
-    "rush_yd": 423.38,
-    "pass_td": 27.02,
-    "rush_td": 3.6,
-    "pass_int": 11.0
+    "pass_yd": 225.5,
+    "rush_yd": 25.5,
+    "pass_td": 29.0,
+    "pass_int": 11.0,
+    "rush_td": 4.0
    },
    "pp_borrowed": [
-    "pass_int"
+    "pass_td",
+    "pass_int",
+    "rush_td"
    ]
   },
   {
@@ -371,8 +362,19 @@
     "rush_td": 2.0,
     "fum_lost": 2.0
    },
-   "pp_stats": null,
-   "pp_borrowed": []
+   "pp_stats": {
+    "pass_td": 17.51,
+    "pass_yd": 1433.0,
+    "pass_int": 5.0,
+    "rush_yd": 88.0,
+    "rush_td": 2.0
+   },
+   "pp_borrowed": [
+    "pass_yd",
+    "pass_int",
+    "rush_yd",
+    "rush_td"
+   ]
   },
   {
    "sleeper_id": "12545",
@@ -857,7 +859,7 @@
   {
    "sleeper_id": "4464",
    "name": "Nick Mullens",
-   "team": "JAX",
+   "team": "SEA",
    "pos": "QB",
    "sleeper_stats": {
     "pass_yd": 211.0,
@@ -883,16 +885,14 @@
     "pass_2pt": 1.0
    },
    "pp_stats": {
-    "pass_yd": 213.5,
-    "rush_yd": 40.5,
-    "pass_td": 27.0,
-    "pass_int": 8.0,
-    "rush_td": 5.0
+    "pass_yd": 3213.66,
+    "rush_yd": 565.98,
+    "pass_td": 24.63,
+    "rush_td": 3.72,
+    "pass_int": 8.0
    },
    "pp_borrowed": [
-    "pass_td",
-    "pass_int",
-    "rush_td"
+    "pass_int"
    ]
   },
   {
@@ -1310,16 +1310,14 @@
     "fum_lost": 2.0
    },
    "pp_stats": {
-    "pass_yd": 181.5,
-    "rush_yd": 36.5,
-    "pass_td": 17.0,
-    "pass_int": 9.0,
-    "rush_td": 5.0
+    "pass_yd": 2895.3,
+    "rush_yd": 549.5,
+    "pass_td": 14.54,
+    "rush_td": 4.1,
+    "pass_int": 9.0
    },
    "pp_borrowed": [
-    "pass_td",
-    "pass_int",
-    "rush_td"
+    "pass_int"
    ]
   },
   {
@@ -2020,7 +2018,7 @@
   {
    "sleeper_id": "12457",
    "name": "Jaydon Blue",
-   "team": "PHI",
+   "team": null,
    "pos": "RB",
    "sleeper_stats": {
     "rush_yd": 289.0,
@@ -2108,7 +2106,7 @@
     "fum_lost": 1.0
    },
    "pp_stats": {
-    "rush_yd": 680.11,
+    "rush_yd": 28.5,
     "rec_yd": 10.5,
     "rush_td": 4.71,
     "rec": 19.0,
@@ -2174,7 +2172,7 @@
    "pp_stats": {
     "rush_yd": 27.5,
     "rec_yd": 19.5,
-    "rush_td": 4.35,
+    "rush_td": 4.42,
     "rec": 37.0,
     "rec_td": 2.0
    },
@@ -2274,13 +2272,14 @@
     "fum_lost": 1.0
    },
    "pp_stats": {
-    "rush_yd": 874.5,
+    "rush_yd": 47.5,
     "rec_yd": 9.5,
     "rec": 2,
-    "rush_td": 6.59,
+    "rush_td": 6.0,
     "rec_td": 1.0
    },
    "pp_borrowed": [
+    "rush_td",
     "rec_td"
    ]
   },
@@ -2385,7 +2384,7 @@
    "pp_stats": {
     "rush_yd": 607.09,
     "rec_yd": 2.5,
-    "rush_td": 6.95,
+    "rush_td": 8.37,
     "rec": 19.0,
     "rec_td": 1.0
    },
@@ -2514,13 +2513,14 @@
     "fum_lost": 1.0
    },
    "pp_stats": {
-    "rush_yd": 747.4,
+    "rush_yd": 60.5,
     "rec_yd": 8.5,
     "rec": 1.5,
-    "rush_td": 6.6,
+    "rush_td": 7.0,
     "rec_td": 1.0
    },
    "pp_borrowed": [
+    "rush_td",
     "rec_td"
    ]
   },
@@ -2671,7 +2671,7 @@
     "fum_lost": 1.0
    },
    "pp_stats": {
-    "rush_td": 6.63,
+    "rush_td": 9.53,
     "rush_yd": 304.0,
     "rec": 10.0,
     "rec_yd": 75.0,
@@ -3024,7 +3024,7 @@
     "rush_yd": 477.87,
     "rec_yd": 15.5,
     "rec": 2.5,
-    "rush_td": 4.54,
+    "rush_td": 7.14,
     "rec_td": 1.0
    },
    "pp_borrowed": [
@@ -3060,7 +3060,7 @@
   {
    "sleeper_id": "4718",
    "name": "Dare Ogunbowale",
-   "team": null,
+   "team": "HOU",
    "pos": "RB",
    "sleeper_stats": {
     "rush_yd": 24.0,
@@ -3132,10 +3132,10 @@
     "fum_lost": 1.0
    },
    "pp_stats": {
-    "rush_yd": 823.82,
+    "rush_yd": 63.5,
     "rec_yd": 11.5,
     "rec": 2,
-    "rush_td": 7.63,
+    "rush_td": 0.5,
     "rec_td": 1.0
    },
    "pp_borrowed": [
@@ -3223,7 +3223,7 @@
   {
    "sleeper_id": "6659",
    "name": "Craig Reynolds",
-   "team": null,
+   "team": "TB",
    "pos": "RB",
    "sleeper_stats": {
     "rush_yd": 8.0,
@@ -3261,7 +3261,7 @@
   {
    "sleeper_id": "6806",
    "name": "J.K. Dobbins",
-   "team": "DEN",
+   "team": "JAX",
    "pos": "RB",
    "sleeper_stats": {
     "rush_yd": 732.0,
@@ -3420,7 +3420,7 @@
   {
    "sleeper_id": "7561",
    "name": "Elijah Mitchell",
-   "team": "PHI",
+   "team": null,
    "pos": "RB",
    "sleeper_stats": {
     "rush_yd": 59.0,
@@ -4109,7 +4109,7 @@
     "fum_lost": 1.0
    },
    "pp_stats": {
-    "rush_td": 6.17,
+    "rush_td": 4.61,
     "rush_yd": 264.0,
     "rec": 11.0,
     "rec_yd": 78.0,
@@ -4534,7 +4534,7 @@
     "rec_td": 3.0
    },
    "pp_stats": {
-    "rec_yd": 34.5,
+    "rec_yd": 706.38,
     "rush_yd": 10.0,
     "rec": 35.0,
     "rec_td": 3.0
@@ -5306,7 +5306,7 @@
   {
    "sleeper_id": "12699",
    "name": "LaJohntay Wester",
-   "team": null,
+   "team": "NYG",
    "pos": "WR",
    "sleeper_stats": {
     "rush_yd": 6.0,
@@ -6046,7 +6046,7 @@
    },
    "pp_stats": {
     "rec_yd": 5.5,
-    "rec_td": 0.5,
+    "rec_td": 0.53,
     "rec": 10.0
    },
    "pp_borrowed": [
@@ -6487,7 +6487,7 @@
   {
    "sleeper_id": "5086",
    "name": "Marquez Valdes-Scantling",
-   "team": null,
+   "team": "DAL",
    "pos": "WR",
    "sleeper_stats": {
     "rush_yd": 6.0,
@@ -6634,7 +6634,7 @@
   {
    "sleeper_id": "5938",
    "name": "Lil'Jordan Humphrey",
-   "team": "DEN",
+   "team": null,
    "pos": "WR",
    "sleeper_stats": {
     "rec": 8.0,
@@ -6870,7 +6870,7 @@
   {
    "sleeper_id": "6847",
    "name": "Devin Duvernay",
-   "team": "ARI",
+   "team": "BAL",
    "pos": "WR",
    "sleeper_stats": {
     "rush_yd": 6.0,
@@ -6906,7 +6906,7 @@
   {
    "sleeper_id": "6957",
    "name": "James Proche II",
-   "team": null,
+   "team": "TEN",
    "pos": "WR",
    "sleeper_stats": {
     "rush_yd": 6.0
@@ -6941,7 +6941,7 @@
   {
    "sleeper_id": "7049",
    "name": "Jauan Jennings",
-   "team": "MIN",
+   "team": null,
    "pos": "WR",
    "sleeper_stats": {
     "rec": 39.0,
@@ -7628,13 +7628,14 @@
     "rec_2pt": 1.0
    },
    "pp_stats": {
-    "rec_yd": 824.5,
+    "rec_yd": 59.5,
     "rec": 4.5,
-    "rec_td": 4.7,
-    "rush_yd": 58.0
+    "rush_yd": 58.0,
+    "rec_td": 7.0
    },
    "pp_borrowed": [
-    "rush_yd"
+    "rush_yd",
+    "rec_td"
    ]
   },
   {
@@ -7731,7 +7732,7 @@
     "rec_td": 2.0
    },
    "pp_stats": {
-    "rec_yd": 755.38,
+    "rec_yd": 697.54,
     "rec": 3,
     "rush_yd": 34.0,
     "rec_td": 2.0
@@ -7766,7 +7767,7 @@
     "rec_td": 4.0
    },
    "pp_stats": {
-    "rec_yd": 499.5,
+    "rec_yd": 35.5,
     "rec": 3,
     "rec_td": 4.0
    },
