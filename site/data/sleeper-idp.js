@@ -13,7 +13,7 @@
       "id": "sleeper-idp-2026",
       "title": "Sleeper IDP Usage Rankings (2026)",
       "url": "https://sleeper.com/research",
-      "publishedAt": "2026-12-12",
+      "publishedAt": "2026-12-13",
       "format": "idp",
       "defaultEnabled": true,
       "players": [
@@ -164,7 +164,7 @@
           "name": "Nakobe Dean",
           "pos": "LB",
           "team": "LV",
-          "age": 25,
+          "age": 26,
           "category": "cornerstone",
           "tier": "B",
           "ktcValue": 5032,

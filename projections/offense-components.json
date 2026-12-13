@@ -363,7 +363,7 @@
     "fum_lost": 2.0
    },
    "pp_stats": {
-    "pass_td": 17.51,
+    "pass_td": 17.54,
     "pass_yd": 1433.0,
     "pass_int": 5.0,
     "rush_yd": 88.0,
@@ -391,14 +391,16 @@
     "pass_2pt": 1.0
    },
    "pp_stats": {
-    "pass_yd": 3438.04,
+    "pass_yd": 231.5,
     "rush_yd": 14.5,
-    "pass_td": 20.73,
-    "rush_td": 4.67,
-    "pass_int": 12.0
+    "pass_td": 22.0,
+    "pass_int": 12.0,
+    "rush_td": 3.0
    },
    "pp_borrowed": [
-    "pass_int"
+    "pass_td",
+    "pass_int",
+    "rush_td"
    ]
   },
   {
@@ -1310,14 +1312,16 @@
     "fum_lost": 2.0
    },
    "pp_stats": {
-    "pass_yd": 2895.3,
-    "rush_yd": 549.5,
-    "pass_td": 14.54,
-    "rush_td": 4.1,
-    "pass_int": 9.0
+    "pass_yd": 181.5,
+    "rush_yd": 36.5,
+    "pass_td": 17.0,
+    "pass_int": 9.0,
+    "rush_td": 5.0
    },
    "pp_borrowed": [
-    "pass_int"
+    "pass_td",
+    "pass_int",
+    "rush_td"
    ]
   },
   {
@@ -2172,7 +2176,7 @@
    "pp_stats": {
     "rush_yd": 27.5,
     "rec_yd": 19.5,
-    "rush_td": 4.42,
+    "rush_td": 4.29,
     "rec": 37.0,
     "rec_td": 2.0
    },
@@ -2384,7 +2388,7 @@
    "pp_stats": {
     "rush_yd": 607.09,
     "rec_yd": 2.5,
-    "rush_td": 8.37,
+    "rush_td": 8.35,
     "rec": 19.0,
     "rec_td": 1.0
    },
@@ -3247,9 +3251,9 @@
     "fum_lost": 1.0
    },
    "pp_stats": {
-    "rush_yd": 824.5,
+    "rush_yd": 61.5,
     "rec_yd": 11.5,
-    "rush_td": 6.77,
+    "rush_td": 0.5,
     "rec": 37.0,
     "rec_td": 1.0
    },
@@ -3911,14 +3915,16 @@
     "rush_2pt": 1.0
    },
    "pp_stats": {
-    "rush_yd": 1211.57,
-    "rec_yd": 473.32,
-    "rush_td": 12.36,
-    "rec_td": 3.71,
-    "rec": 63.0
+    "rush_yd": 92.5,
+    "rec_yd": 30.5,
+    "rush_td": 12.0,
+    "rec": 63.0,
+    "rec_td": 3.0
    },
    "pp_borrowed": [
-    "rec"
+    "rush_td",
+    "rec",
+    "rec_td"
    ]
   },
   {
@@ -6046,7 +6052,7 @@
    },
    "pp_stats": {
     "rec_yd": 5.5,
-    "rec_td": 0.53,
+    "rec_td": 1.67,
     "rec": 10.0
    },
    "pp_borrowed": [
@@ -6251,13 +6257,14 @@
     "rec_td": 5.0
    },
    "pp_stats": {
-    "rec_yd": 669.76,
+    "rec_yd": 43.5,
     "rec": 4,
-    "rec_td": 4.79,
-    "rush_yd": 6.0
+    "rush_yd": 6.0,
+    "rec_td": 5.0
    },
    "pp_borrowed": [
-    "rush_yd"
+    "rush_yd",
+    "rec_td"
    ]
   },
   {
@@ -6634,7 +6641,7 @@
   {
    "sleeper_id": "5938",
    "name": "Lil'Jordan Humphrey",
-   "team": null,
+   "team": "DEN",
    "pos": "WR",
    "sleeper_stats": {
     "rec": 8.0,
@@ -7113,7 +7120,7 @@
     "rec_td": 3.0
    },
    "pp_stats": {
-    "rec_yd": 442.47,
+    "rec_yd": 35.5,
     "rec": 36.0,
     "rec_td": 3.0
    },
@@ -8289,13 +8296,14 @@
     "rec_td": 6.0
    },
    "pp_stats": {
-    "rec_yd": 825.5,
+    "rec_yd": 52.5,
     "rec": 4.5,
-    "rec_td": 6.08,
-    "rush_yd": 4.0
+    "rush_yd": 4.0,
+    "rec_td": 6.0
    },
    "pp_borrowed": [
-    "rush_yd"
+    "rush_yd",
+    "rec_td"
    ]
   },
   {
@@ -9017,11 +9025,13 @@
     "rec_td": 4.0
    },
    "pp_stats": {
-    "rec_yd": 569.68,
+    "rec_yd": 37.5,
     "rec": 3.5,
-    "rec_td": 4.85
+    "rec_td": 4.0
    },
-   "pp_borrowed": []
+   "pp_borrowed": [
+    "rec_td"
+   ]
   },
   {
    "sleeper_id": "5133",
