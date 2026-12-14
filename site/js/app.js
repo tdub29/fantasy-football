@@ -2848,24 +2848,31 @@
       // ponytail: the sims (Max PF included) are the slow part, so the table paints first and
       // each league fills on its own tick. oddsFor caches, so the league pages reuse them.
       // One league at a time, each run sliced (championshipOddsAsync), so the page stays live.
-      (async () => { for (const d of rowsData) {
-        let f;
-        try { f = d.lg.projection_unavailable ? { ok: false, reason: 'Projections unavailable.' } : await standingsForecast(d.lg, { async: true }); }
-        catch (e) { console.error(e); f = { ok: false, reason: 'Forecast failed.' }; }
-        const o = f.ok && f.rows.get(d.me.roster_id);
-        for (const [k, el] of Object.entries(d.odds)) {
-          const notApplicable = o && ((k === 'first' && !rookieOrderRule(d.lg)) || (k === 'bye' && !f.byes));
-          let value = 'Unavailable';
-          if (notApplicable) value = 'N/A';
-          else if (o && k === 'record' && [o.expW, o.expL, o.expT].every(Number.isFinite))
-            value = [o.expW, o.expL, o.expT].map(x => x.toFixed(1)).join('-');
-          else if (o && k === 'ppw' && Number.isFinite(o.ppw)) value = fmt.decimal(o.ppw, 1);
-          else if (o && ['playoff', 'title', 'bye', 'first'].includes(k)) value = forecastPct(o[k]);
-          el.textContent = value;
-          el.title = notApplicable ? (k === 'bye' ? 'No playoff byes' : 'Rookie order not modeled')
-            : value === 'Unavailable' ? f.reason || 'Forecast data unavailable for this metric.' : '';
+      const at = location.hash;
+      (async () => {
+        await afterForecastPaint();
+        for (const d of rowsData) {
+          const isCurrent = () => location.hash === at && d.odds.title.isConnected;
+          if (!isCurrent()) return;
+          let f;
+          try { f = d.lg.projection_unavailable ? { ok: false, reason: 'Projections unavailable.' } : await standingsForecast(d.lg, { async: true, isCurrent }); }
+          catch (e) { console.error(e); f = { ok: false, reason: 'Forecast failed.' }; }
+          if (!f || !isCurrent()) return;
+          const o = f.ok && f.rows.get(d.me.roster_id);
+          for (const [k, el] of Object.entries(d.odds)) {
+            const notApplicable = o && ((k === 'first' && !rookieOrderRule(d.lg)) || (k === 'bye' && !f.byes));
+            let value = 'Unavailable';
+            if (notApplicable) value = 'N/A';
+            else if (o && k === 'record' && [o.expW, o.expL, o.expT].every(Number.isFinite))
+              value = [o.expW, o.expL, o.expT].map(x => x.toFixed(1)).join('-');
+            else if (o && k === 'ppw' && Number.isFinite(o.ppw)) value = fmt.decimal(o.ppw, 1);
+            else if (o && ['playoff', 'title', 'bye', 'first'].includes(k)) value = forecastPct(o[k]);
+            el.textContent = value;
+            el.title = notApplicable ? (k === 'bye' ? 'No playoff byes' : 'Rookie order not modeled')
+              : value === 'Unavailable' ? f.reason || 'Forecast data unavailable for this metric.' : '';
+          }
         }
-      } })();
+      })();
     }
     if (hiddenLgs.length) main.appendChild(h('p', { class:'source-note' }, 'Hidden: ',
       ...hiddenLgs.map(lg => h('button', { class:'ghost', title:'Show this league again', onclick:() => toggleLeagueHidden(lg) }, `${lg.name.trim()} ↺`))));
@@ -3222,7 +3229,7 @@
     _stanceCache.set(cacheKey, stance);
     return stance;
   }
-  function viewLeague(leagueId, tabArg) {
+  function viewLeague(leagueId, tabArg, readyForecast = null) {
     const main = $('#main');
     const lg = (window.LEAGUES || []).find(l => l.id === leagueId);
     if (!lg) { main.innerHTML = ''; main.appendChild(h('div', { class:'empty' }, 'League not found.')); return; }
@@ -3419,12 +3426,7 @@
     // Redraft has no asset value to rank, so its strength is the season sims' points
     // per remaining week (ROS weekly lines, byes, injuries) whenever the forecast runs.
     // A cold run paints the table without odds and re-renders once the sims land.
-    let forecast = standingsForecast(lg, { async: true });
-    if (forecast instanceof Promise) {
-      const at = location.hash;
-      forecast.then(() => { if (location.hash === at) viewLeague(leagueId, tabArg); }, e => console.error(e));
-      forecast = { ok: false, reason: 'still simulating, fills in shortly' };
-    }
+    const forecast = readyForecast || { ok: false, reason: 'still simulating, fills in shortly' };
     const ppwOf = id => forecast.ok ? forecast.rows.get(id).ppw : null;
     const byPts = !lgDynasty && computed.every(c => Number.isFinite(ppwOf(c.r.roster_id)));
     computed.sort((a,b) => lgDynasty && forecast.ok ? forecast.rows.get(b.r.roster_id).title - forecast.rows.get(a.r.roster_id).title : byPts ? ppwOf(b.r.roster_id) - ppwOf(a.r.roster_id) : b.st - a.st);
@@ -3444,6 +3446,17 @@
     // caption that explains the panel belongs inside it rather than floating on
     // the turf above it.
     const standings = h('div', { class:'card standings-list' });
+    if (!readyForecast) {
+      const at = location.hash;
+      const isCurrent = () => location.hash === at && standings.isConnected;
+      afterForecastPaint()
+        .then(() => isCurrent() ? standingsForecast(lg, { async: true, isCurrent }) : null)
+        .catch(e => {
+          console.error(e);
+          return { ok: false, reason: 'Forecast failed.' };
+        })
+        .then(result => { if (result && isCurrent()) viewLeague(leagueId, tabArg, result); });
+    }
     const sortState = { key: lgDynasty && forecast.ok ? 'title' : byPts ? 'ppw' : 'pv', dir:'desc' };
     // Redraft has no future lineup, so "future" would sort by the same number.
     // Max PF only matters where it sets the rookie draft order, so redraft hides it.
@@ -16086,7 +16099,7 @@
   }
   // `async` runs a miss on championshipOddsAsync and returns a promise; a hit stays sync.
   // ponytail: a sync caller landing mid async run computes its own copy, add a pending map if that shows up.
-  function oddsFor(lg, src, whatIf, sims, async = false) {
+  function oddsFor(lg, src, whatIf, sims, async = false, isCurrent = null) {
     const basisSuffix = !isDynastyLeague(lg) ? `|${rosBasisMode()}` : '';
     const key = `${lg.id}|${src}|${sims}|${[...whatIf].sort().join(',')}${basisSuffix}`;
     if (ODDS_CACHE.has(key)) return ODDS_CACHE.get(key);
@@ -16102,13 +16115,14 @@
       }
     } catch {}
     const done = res => {
+      if (res == null || (isCurrent && !isCurrent())) return null;
       if (print) try { localStorage.setItem(ODDS_STORE + key, JSON.stringify({ print, rows: res.map(({ roster, ...o }) => o), meta: res.meta })); } catch {}
       ODDS_CACHE.set(key, res);
       return res;
     };
     if (res) { ODDS_CACHE.set(key, res); return res; }
     const opts = { sims, src, whatIf: wi, withMaxPf: isDynastyLeague(lg) };
-    return async ? championshipOddsAsync(lg, opts).then(done) : done(championshipOdds(lg, opts));
+    return async ? championshipOddsAsync(lg, opts, isCurrent).then(done) : done(championshipOdds(lg, opts));
   }
   const PROJ_SRC_LABEL = { blend: 'Blended', pp: 'PrizePicks', sleeper: 'Sleeper', clay: 'Clay' };
   const STAT_LABEL = {
@@ -17004,13 +17018,23 @@
     let r; while (!(r = run.next()).done);
     return r.value;
   }
-  // The same run handed back to the browser every ~30 ms. A cold run with Max PF is
-  // 5 to 18 s a league, and blocking that long froze every click on the page.
-  async function championshipOddsAsync(lg, opts) {
+  function afterForecastPaint() {
+    return new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
+  }
+
+  // Yield between seasons when a slice runs long so navigation can interrupt it.
+  async function championshipOddsAsync(lg, opts, isCurrent) {
     const run = championshipRun(lg, opts);
-    let r, t = performance.now();
-    while (!(r = run.next()).done) if (performance.now() - t > 30) { await new Promise(res => setTimeout(res)); t = performance.now(); }
-    return r.value;
+    let started = performance.now();
+    while (!isCurrent || isCurrent()) {
+      const step = run.next();
+      if (step.done) return step.value;
+      if (performance.now() - started >= 8) {
+        await new Promise(resolve => setTimeout(resolve, 0));
+        started = performance.now();
+      }
+    }
+    return null;
   }
   function* championshipRun(lg, { sims = 4000, src = null, whatIf = null, seed = 20260807, yearsOut = 0, strengthRanks = null, champions = null, withMaxPf = false } = {}) {
     const rosters = lg.rosters || [];
@@ -17126,7 +17150,7 @@
     const wk1 = new Array(n).fill(null);
     const lastSlots = rosters.map(() => []), simSlots = [];
     for (let s = 0; s < sims; s++) {
-      if (s % 50 === 49) yield;
+      yield;
       const wins = rosters.map(r => played ? (r.wins || 0) + (r.ties || 0) / 2 : 0);
       const ties = rosters.map(r => played ? (r.ties || 0) : 0);
       const pts = rosters.map(r => played ? (r.fpts || 0) : 0);
@@ -17298,7 +17322,7 @@
   // Reuse the same cached run as Projections. Ties remain a separate record term.
   // `async: true` returns a promise when the sims still have to run, so a page can
   // paint first and fill the forecast in without freezing.
-  function standingsForecast(lg, { sims = 4000, async = false } = {}) {
+  function standingsForecast(lg, { sims = 4000, async = false, isCurrent = null } = {}) {
     const fw = forecastWeeks(lg);
     if (!fw.ok) return fw;
     const src = seasonSrc(lg);
@@ -17319,21 +17343,25 @@
       if (fillLineup(eligible, slots).length < fillLineup(bodies, slots).length)
         return { ...fw, ok: false, reason: 'Weekly lineup coverage is incomplete.' };
     }
-    const res = oddsFor(lg, src, [], sims, async);
-    if (res instanceof Promise) return res.then(() => standingsForecast(lg, { sims }));
-    const meta = res.meta || {};
-    if (meta.played !== fw.completed || meta.teams !== fw.teams)
-      return { ...fw, ok: false, reason: 'Simulation and completed records do not match.' };
-    const rows = new Map();
-    for (const o of res) {
-      const ties = o.expTies;
-      rows.set(o.rosterId, { expW: o.expWins - ties / 2,
-        expL: fw.regularWeeks * fw.perWeek - o.expWins - ties / 2, expT: ties,
-        playoff: o.playoff, bye: meta.byes ? o.bye : null, title: o.title, first: o.first, maxPf: o.expMaxPf, scenarios: o.scenarios || null,
-        // Simulated points per remaining week: expPts carries the accrued PF once weeks are played.
-        ppw: fw.remaining.length ? (o.expPts - (meta.played ? o.roster.fpts || 0 : 0)) / fw.remaining.length : null });
+    const res = oddsFor(lg, src, [], sims, async, isCurrent);
+    return res instanceof Promise ? res.then(finish) : finish(res);
+
+    function finish(res) {
+      if (res == null) return null;
+      const meta = res.meta || {};
+      if (meta.played !== fw.completed || meta.teams !== fw.teams)
+        return { ...fw, ok: false, reason: 'Simulation and completed records do not match.' };
+      const rows = new Map();
+      for (const o of res) {
+        const ties = o.expTies;
+        rows.set(o.rosterId, { expW: o.expWins - ties / 2,
+          expL: fw.regularWeeks * fw.perWeek - o.expWins - ties / 2, expT: ties,
+          playoff: o.playoff, bye: meta.byes ? o.bye : null, title: o.title, first: o.first, maxPf: o.expMaxPf, scenarios: o.scenarios || null,
+          // Simulated points per remaining week: expPts carries the accrued PF once weeks are played.
+          ppw: fw.remaining.length ? (o.expPts - (meta.played ? o.roster.fpts || 0 : 0)) / fw.remaining.length : null });
+      }
+      return { ...fw, sims, src, byes: meta.byes, rookie: meta.rookie, rows };
     }
-    return { ...fw, sims, src, byes: meta.byes, rookie: meta.rookie, rows };
   }
   // Tooltip for the 1.01 column: the rule, its unconfirmed parts, and who holds the pick.
   function rookieOrderNote(lg, r, modeled) {
