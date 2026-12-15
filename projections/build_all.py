@@ -42,12 +42,7 @@ STEPS = [
     ("season props (9-book market)", PROJ / "fetch_season_props.py",      True),
     ("offense components",         PROJ / "build_offense_components.py",  True),
     ("score offense",              PROJ / "score_offense.py",             True),
-    ("IDP xStats (yuH)",           PROJ / "build_idp_xstats.py",          True),
-    ("IDP xStats self-check",      PROJ / "build_idp_xstats.py",          True, ["--self-check"]),
-    ("score defense",              PROJ / "score_defense.py",             True),
     ("weekly rankings",            PROJ / "build_weekly_rankings.py",     True),
-    ("D/ST weekly model",          PROJ / "build_defense_model.py",       True),
-    ("D/ST weekly self-check",     PROJ / "build_defense_model.py",       True, ["--self-check"]),
     ("FantasyPros expert boards",  PROJ / "build_fantasypros_experts.py", True),
     # Six-source weekly ranks + points (Draft Sharks, CBS, FFToday, FFC, StartWho,
     # FantasyData) and their spread, for the player card. Current week only.
@@ -78,8 +73,15 @@ STEPS = [
     ("Gibbs PPR adjustment",       SITE_DATA / "build_gibbs_ppr.py",      True),
     # Advanced stats for every skill player and team, all from nflverse:
     # play-by-play, snap counts, Next Gen Stats, PFR advanced, QBR, injuries,
-    # depth charts. The one builder that owns site/data/advanced.js.
+    # depth charts. The one builder that owns site/data/advanced.js and refreshes nflverse-cache.
     ("nflverse advanced stats",    PROJ / "build_nflverse_suite.py",      True, ["--all"]),
+    # IDP xStats and D/ST weekly model read weekly-rankings.js (currentWeek) AND nflverse-cache,
+    # so they must run AFTER weekly rankings + nflverse advanced stats refresh both.
+    ("IDP xStats (yuH)",           PROJ / "build_idp_xstats.py",          True),
+    ("IDP xStats self-check",      PROJ / "build_idp_xstats.py",          True, ["--self-check"]),
+    ("score defense",              PROJ / "score_defense.py",             True),
+    ("D/ST weekly model",          PROJ / "build_defense_model.py",       True),
+    ("D/ST weekly self-check",     PROJ / "build_defense_model.py",       True, ["--self-check"]),
     # Stats Lab split cube (seasons x weeks x situations), from the pbp and FTN
     # files the suite just refreshed, then proven against the advanced.js it wrote.
     ("Stats Lab split cube",       PROJ / "build_split_cube.py",          True),
