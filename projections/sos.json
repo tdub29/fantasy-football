@@ -1526,8 +1526,8 @@
    "games": 17,
    "off_sos": 22.84,
    "def_sos": 22.71,
-   "actual_pf": 20.7,
-   "actual_pa": 23.59,
+   "actual_pf": 20.8,
+   "actual_pa": 23.48,
    "posted_games": 14,
    "schedule": [
     {
@@ -1639,8 +1639,8 @@
      "opp": "TEN",
      "home": false,
      "posted": true,
-     "implied_pf": 23.5,
-     "implied_pa": 25.0
+     "implied_pf": 25.0,
+     "implied_pa": 23.5
     },
     {
      "week": 16,
@@ -3476,8 +3476,8 @@
    "games": 17,
    "off_sos": 22.95,
    "def_sos": 22.93,
-   "actual_pf": 18.84,
-   "actual_pa": 25.45,
+   "actual_pf": 18.73,
+   "actual_pa": 25.55,
    "posted_games": 14,
    "schedule": [
     {
@@ -3589,8 +3589,8 @@
      "opp": "IND",
      "home": true,
      "posted": true,
-     "implied_pf": 25.0,
-     "implied_pa": 23.5
+     "implied_pf": 23.5,
+     "implied_pa": 25.0
     },
     {
      "week": 16,
