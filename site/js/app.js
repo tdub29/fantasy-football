@@ -4929,7 +4929,8 @@
     }
     const byRecord = (a, b) => (b.w + b.t / 2) - (a.w + a.t / 2) || b.pf - a.pf;
     const regRank = new Map(s.teams.slice().sort(byRecord).map((t, i) => [t.rid, i + 1]));
-    const rows = s.teams.map(t => ({ ...t, place: placed.get(t.rid) || null, reg: regRank.get(t.rid) }));
+    // ESPN seasons carry no bracket, only ESPN's own final rank in t.place.
+    const rows = s.teams.map(t => ({ ...t, place: placed.get(t.rid) || t.place || null, reg: regRank.get(t.rid) }));
     rows.sort((a, b) => (a.place || 99) - (b.place || 99) || a.reg - b.reg);
     return rows;
   }
@@ -4946,17 +4947,30 @@
     const table = (heads, rows) => h('div', { class:'table-wrap' }, h('table', { class:'data history-table' },
       h('thead', null, h('tr', null, ...heads.map(([label, num, title]) => h('th', { class: num ? 'num' : '', title: title || null }, label)))),
       h('tbody', null, ...rows)));
-    loadLeagueHistory(lg).then(seasons => {
+    loadLeagueHistory(lg).then(async seasons => {
+      seasons = seasons || [];
+      // Seasons this league played on ESPN before moving to Sleeper (data/espn-league-history.js).
+      // An ESPN manager matched to a Sleeper user joins that user's franchise row.
+      await loadSeasonScript('espn-league-history.js', () => window.ESPN_LEAGUE_HISTORY).catch(() => {});
+      const espn = ((window.ESPN_LEAGUE_HISTORY || {})[String(lg.name || '').trim()] || [])
+        .filter(e => !seasons.some(s => s.season === e.season));
+      if (espn.length) {
+        const fidOf = new Map();
+        for (const s of seasons.slice().sort((a, b) => b.season.localeCompare(a.season))) for (const t of s.teams) if (t.uid) fidOf.set(t.uid, t.fid ?? t.uid);
+        seasons = [...seasons, ...espn.map(e => ({ ...e, teams: e.teams.map(t => ({ ...t, fid: fidOf.get(t.uid) ?? t.uid })) }))];
+      }
       // An offseason shell (yuH 2023 has one) has rosters but no games: skip it, keep the live season.
-      seasons = (seasons || []).filter(s => s.teams.length && (s.id === lg.id || s.teams.some(t => t.w + t.l + t.t))).sort((a, b) => b.season.localeCompare(a.season));
+      seasons = seasons.filter(s => s.teams.length && (s.id === lg.id || s.stub || s.teams.some(t => t.w + t.l + t.t))).sort((a, b) => b.season.localeCompare(a.season));
       if (!seasons.length) { wrap.innerHTML = ''; wrap.appendChild(h('div', { class:'tip' }, 'Sleeper returned no seasons for this league.')); return; }
       const paint = () => {
         const pick = HISTORY_STATE.get(lg.id) || 'all';
         wrap.innerHTML = '';
-        wrap.appendChild(h('div', { class:'toggle-group history-seasons' },
+        // Past six seasons a phone shows '19 instead of 2019 so the row still fits.
+        wrap.appendChild(h('div', { class:`toggle-group history-seasons ${seasons.length > 6 ? 'many' : ''}` },
           ...['all', ...seasons.map(s => s.season)].map(k => h('button', {
-            class:`toggle ${pick === k ? 'active' : ''}`, 'aria-pressed': String(pick === k),
-            onclick: () => { HISTORY_STATE.set(lg.id, k); paint(); } }, k === 'all' ? 'All-time' : k))));
+            class:`toggle ${pick === k ? 'active' : ''}`, 'aria-pressed': String(pick === k), title: k === 'all' ? null : k,
+            onclick: () => { HISTORY_STATE.set(lg.id, k); paint(); } }, k === 'all' ? 'All-time'
+              : [h('span', { class:'yr-full' }, k), h('span', { class:'yr-short' }, `'${k.slice(2)}`)]))));
         if (pick === 'all') paintAll(); else paintSeason(seasons.find(s => s.season === pick));
       };
       const paintAll = () => {
@@ -4967,7 +4981,7 @@
           return h('tr', { class: done && fin[0].uid === myUid ? 'you' : '' },
             h('td', null, s.season), h('td', null, done ? fin[0].team : 'In progress'),
             h('td', null, done && fin[1] && fin[1].place === 2 ? fin[1].team : ''),
-            h('td', { class:'num' }, done ? rec(fin[0]) : ''));
+            h('td', { class:'num' }, done && !s.stub ? rec(fin[0]) : ''));
         })));
         // Keyed by franchise (see loadLeagueHistory), so a team someone took over keeps
         // its predecessor's titles and record. Seasons run newest first, so the first
@@ -4980,6 +4994,8 @@
             if (key == null || key === '') continue;
             const a = agg.get(key) || agg.set(key, { uid: t.uid, team: t.team, owner: t.owner, was: [], seasons: 0, w: 0, l: 0, t: 0, pf: 0,
               titles: 0, finals: 0, playoffs: 0, trades: 0, moves: 0, hi: null, lo: null }).get(key);
+            // A champion-only season counts the title and nothing else.
+            if (s.stub) { if (t.place === 1) { a.titles++; a.finals++; } continue; }
             if (t.uid !== a.uid && t.uid && !a.was.some(x => x.uid === t.uid)) a.was.push({ uid: t.uid, team: t.team, season: s.season });
             a.seasons++; a.w += t.w; a.l += t.l; a.t += t.t; a.pf += t.pf; a.trades += t.trades || 0; a.moves += t.moves || 0;
             if (t.hi && (!a.hi || t.hi[1] > a.hi.pts)) a.hi = { pts: t.hi[1], wk: t.hi[0], season: s.season };
@@ -5031,8 +5047,14 @@
         const done = s.status === 'complete';
         const fin = done ? historyFinalOrder(s) : historyFinalOrder(s).sort((a, b) => a.reg - b.reg);
         const finish = (t) => t.place === 1 ? 'Champion' : t.place === 2 ? 'Runner-up' : t.place ? ord(t.place) : `${ord(t.reg)} in regular season`;
+        if (s.stub) {
+          wrap.appendChild(h('div', { class:'card-title', style:{ marginTop:'12px' } }, `${s.season} champion: ${fin[0].team}`));
+          wrap.appendChild(h('div', { class:'tip' }, 'Only the champion of this season is on record.'));
+          return;
+        }
         wrap.appendChild(h('div', { class:'card-title', style:{ marginTop:'12px' } },
           `${s.season} ${done ? 'final standings' : 'standings, season in progress'}`));
+        if (s.platform === 'espn') wrap.appendChild(h('div', { class:'tip' }, `Played on ESPN as ${s.name}. Final places are ESPN's; no bracket or draft data.`));
         const wkCell = (x) => h('td', { class:'num', title: x ? `Week ${x[0]}` : null }, x ? fmt(x[1]) : '');
         wrap.appendChild(table([['#', true], ['Team'], ['Finish'], ['Record', true], ['PF', true], ['PA', true],
           ['Best week', true, 'Most points in one regular-season week'], ['Worst week', true, 'Fewest points in one regular-season week'], ['Trades', true],

@@ -7549,6 +7549,8 @@ table.data.history-table td > div { overflow: hidden; text-overflow: ellipsis; w
   overflow: hidden; text-overflow: clip; text-align: center; justify-content: center; }
 .toggle-group.history-seasons .toggle:first-child { flex-grow: 1.5; }
 @media (max-width: 720px) { .toggle-group.history-seasons .toggle { font-size: 0.72rem; } }
+.toggle-group.history-seasons .yr-short { display: none; }
+@media (max-width: 720px) { .toggle-group.history-seasons.many .yr-full { display: none; } .toggle-group.history-seasons.many .yr-short { display: inline; } .toggle-group.history-seasons.many .toggle:first-child { flex-grow: 2.6; } }
 /* Critique fixes. Your team is an ink rail, never gold (gold = the winner or the selection). */
 .br-team.you { box-shadow: inset 4px 0 0 var(--ink); }
 .br-team.you .br-name { text-decoration: none; }
