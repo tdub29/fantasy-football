@@ -19,6 +19,26 @@ def run(*args, capture=False):
                           stdout=subprocess.PIPE if capture else None).stdout
 
 
+def publish(sha):
+    """Replay the data commit onto origin/main in a temp worktree; local main can drift from origin."""
+    import tempfile
+    run("git", "fetch", "-q", "origin")
+    wt = Path(tempfile.mkdtemp(prefix="vegas-push-"))
+    run("git", "worktree", "add", "-q", "--detach", str(wt), "origin/main")
+    try:
+        g = lambda *a, **k: subprocess.run(("git", "-C", str(wt)) + a, check=k.get("check", True),
+                                           text=True, capture_output=True)
+        if g("cherry-pick", sha, check=False).returncode:
+            g("checkout", "--theirs", "--", TARGET)
+            g("add", "--", TARGET)
+            subprocess.run(("git", "-C", str(wt), "cherry-pick", "--continue"), check=True,
+                           env={**__import__("os").environ, "GIT_EDITOR": "true"})
+        g("push", "-q", "origin", "HEAD:main")
+        return g("rev-parse", "HEAD").stdout.strip()
+    finally:
+        run("git", "worktree", "remove", "--force", str(wt))
+
+
 def main():
     STATE.mkdir(parents=True, exist_ok=True)
     # ponytail: one local writer; the existing deployment command also locks its bundle.
@@ -44,10 +64,12 @@ def main():
         staged = run("git", "diff", "--cached", "--name-only", capture=True).splitlines()
         if any(path != TARGET for path in staged):
             raise RuntimeError("Another writer staged files during refresh; publish stopped")
-        if run("git", "diff", "--cached", "--name-only", capture=True).strip():
-            run("git", "commit", "-m", "Refresh current week Vegas player projections", "--", TARGET)
-        run("git", "push", "origin", "main")
-        revision = run("git", "rev-parse", "HEAD", capture=True).strip()
+        if not run("git", "diff", "--cached", "--name-only", capture=True).strip():
+            (STATE / "status.json").write_text(json.dumps({
+                "status": "unchanged", "time": dt.datetime.now(dt.timezone.utc).isoformat()}), encoding="utf-8")
+            return
+        run("git", "commit", "-m", "Refresh current week Vegas player projections", "--", TARGET)
+        revision = publish(run("git", "rev-parse", "HEAD", capture=True).strip())
         evidence = STATE / dt.datetime.now().strftime("deploy-%Y%m%d-%H%M%S")
         run("powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
             str(ROOT.parent / ".agents/scripts/deploy-phone-apps.ps1"),
