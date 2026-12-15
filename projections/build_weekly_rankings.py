@@ -326,6 +326,51 @@ def bettingpros_props(season, week):
     return props
 
 
+VEGAS_SOURCE = "BettingPros"
+ODDS_API_MARKETS = {"player_pass_interceptions": 101, "player_pass_tds": 102, "player_pass_yds": 103,
+                    "player_receptions": 104, "player_reception_yds": 105, "player_rush_yds": 107}
+
+
+def odds_api_props(week):
+    """BettingPros shape from The Odds API, for days its feed lags the books (week 15: 0 props
+    while 9 books had lines). Median line across books, median odds at that line.
+    Cached per week for 36h: one pull costs ~190 of the 500 monthly free credits."""
+    import statistics
+    from fetch_odds_api import KEYFILE
+    cache = ROOT / ".agents" / "artifacts" / "vegas-refresh" / f"odds-api-props-w{week}.json"
+    if cache.exists() and time.time() - cache.stat().st_mtime < 36 * 3600:
+        return json.loads(cache.read_text(encoding="utf-8"))
+    key = os.environ.get("ODDS_API_KEY") or (KEYFILE.read_text(encoding="utf-8").strip() if KEYFILE.exists() else "")
+    if not key:
+        return []
+    base = "https://api.the-odds-api.com/v4/sports/americanfootball_nfl"
+    horizon = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(days=8)).isoformat()
+    lines = {}
+    for event in get_json(f"{base}/events?apiKey={key}"):
+        if event["commence_time"] > horizon:
+            continue
+        odds = get_json(f"{base}/events/{event['id']}/odds?apiKey={key}&regions=us,us_dfs"
+                        f"&markets={','.join(ODDS_API_MARKETS)}&oddsFormat=american")
+        for book in odds.get("bookmakers", []):
+            for market in book["markets"]:
+                pair = {}
+                for o in market["outcomes"]:
+                    pair.setdefault((o["description"], o.get("point")), {})[o["name"]] = o["price"]
+                for (name, point), sides in pair.items():
+                    if point is not None and "Over" in sides and "Under" in sides:
+                        lines.setdefault((name, market["key"]), []).append((point, sides["Over"], sides["Under"]))
+    props = []
+    for (name, market), rows in lines.items():
+        line = statistics.median_low([r[0] for r in rows])
+        at = [r for r in rows if r[0] == line]
+        props.append({"market_id": ODDS_API_MARKETS[market], "participant": {"name": name},
+                      "over": {"consensus_line": line, "consensus_odds": statistics.median_low([r[1] for r in at])},
+                      "under": {"consensus_line": line, "consensus_odds": statistics.median_low([r[2] for r in at])}})
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    cache.write_text(json.dumps(props), encoding="utf-8")
+    return props
+
+
 def prizepicks_weekly(players, games, from_file=None):
     """Import a full-game board; never carry a prior game's props into this week."""
     path = pathlib.Path(from_file) if from_file else PRIZEPICKS_PATH
@@ -450,7 +495,7 @@ def vegas_projection(props, players, sleeper_stats, week, pp_stats=None, compone
     projections, borrowed, borrowed_share, components = {}, {}, {}, {}
     for pid, stats in market_stats.items():
         filled = dict(stats)
-        origins = {key: "BettingPros" for key in stats}
+        origins = {key: VEGAS_SOURCE for key in stats}
         fills = []
         pp = (pp_stats or {}).get(pid) or {}
         for key in SCORE_KEYS:
@@ -739,6 +784,10 @@ def main():
 
     print(f"BettingPros props: week {current_week}")
     props = bettingpros_props(season, current_week)
+    if not props:
+        global VEGAS_SOURCE
+        props, VEGAS_SOURCE = odds_api_props(current_week), "Sportsbooks"
+        print(f"  BettingPros empty; The Odds API books: {len(props)} props")
     pp_stats, pp_fantasy, pp_meta = prizepicks_weekly(players, games, args.prizepicks_file)
     vegas_sources = {}
     vegas, vegas_borrowed, vegas_borrowed_share, vegas_components = vegas_projection(

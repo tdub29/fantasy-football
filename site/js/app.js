@@ -4371,7 +4371,7 @@
         return h('td', { class:'right tnum', style: filled ? { color:'var(--fg-3)' } : null,
           title: filled
             ? `${c.label} ${fmt.decimal(v, c.dp)} (Sleeper fill)`
-            : `${c.label} ${fmt.decimal(v, c.dp)} (${source === 'PrizePicks' ? 'PrizePicks' : 'BettingPros'})` },
+            : `${c.label} ${fmt.decimal(v, c.dp)} (${source === 'Sleeper' ? 'BettingPros' : source})` },
           fmt.decimal(v, c.dp));
       };
       const pointCell = (value, title) => h('td', { class:'right tnum', title },
