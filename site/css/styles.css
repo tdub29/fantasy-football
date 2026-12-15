@@ -7596,3 +7596,7 @@ table.data.history-table th.sortable[aria-sort="descending"] { color: var(--ink)
   .watch-tab { display: flex; align-items: center; justify-content: center; min-width: 0; overflow: hidden; font-size: 0.72rem; padding-inline: 4px; }
   .watch-tab .watch-panel-count { margin-left: 3px; padding: 0 4px; font-size: 0.66rem; flex: none; }
 }
+
+/* Save image row under any table, bracket or draft card (js/export-image.js). */
+.export-img-row { display: flex; justify-content: flex-end; margin-top: 8px; }
+.export-img-row .toggle { flex: 0 0 auto; font-size: 0.78rem; padding: 4px 10px; white-space: nowrap; }

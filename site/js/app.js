@@ -2053,7 +2053,7 @@
     const myRosters = [];
     for (const lg of window.LEAGUES || []) {
       const me = lg.rosters.find(r => r.is_me);
-      if (!me || lg.projection_unavailable) continue;
+      if (!me || lg.projection_unavailable || isLeagueHidden(lg)) continue;
       myRosters.push({ league: lg, roster: me });
     }
 
