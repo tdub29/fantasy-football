@@ -13,7 +13,7 @@ not actually started in real leagues stay at their honest tier.
 Run:
     python site/data/build_ktc.py
 """
-import json, pathlib, re, urllib.request, sys, datetime
+import http.cookiejar, json, pathlib, re, urllib.request, sys, datetime
 
 URL = "https://keeptradecut.com/dynasty-rankings"
 SITE_DATA = pathlib.Path(__file__).parent
@@ -112,21 +112,37 @@ def map_tier(ktc_tier, ktc_rank, ktc_adp=None, started_pct=None):
     return ("short_term", "S")
 
 
-def fetch_html():
-    req = urllib.request.Request(URL, headers={
-        "User-Agent": "Mozilla/5.0 (compatible; DynastyDomain/1.0)"
+def fetch_ktc_pool():
+    """Fetch KTC's dynasty player pool, supporting both the versioned /player-pool
+    endpoint (with affinity cookie + Referer) and the legacy <script id="ktc-players"> tag."""
+    cj = http.cookiejar.CookieJar()
+    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
+    opener.addheaders = [
+        ("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"),
+        ("Accept", "text/html,application/xhtml+xml,application/json,*/*"),
+        ("Accept-Language", "en-US,en;q=0.9"),
+    ]
+    with opener.open(URL, timeout=20) as r:
+        html = r.read().decode("utf-8", errors="replace")
+
+    m_tag = re.search(r"<script[^>]*id=[\"']ktc-players[\"'][^>]*>(.*?)</script>", html, re.DOTALL)
+    if m_tag:
+        return json.loads(m_tag.group(1))
+
+    m_ver = re.search(r"var\s+playersVersion\s*=\s*['\"]([^'\"]+)['\"]", html)
+    pool_url = (
+        f"https://keeptradecut.com/dynasty-rankings/player-pool?v={m_ver.group(1)}&sr=2"
+        if m_ver else "https://keeptradecut.com/dynasty-rankings/player-pool"
+    )
+    req = urllib.request.Request(pool_url, headers={
+        "Referer": URL,
+        "Accept": "application/json",
     })
-    with urllib.request.urlopen(req, timeout=20) as r:
-        return r.read().decode("utf-8")
-
-
-def extract_players(html):
-    # KTC moved the board out of an inline `playersArray = [...]` literal and into
-    # a JSON <script id="ktc-players"> tag that the page parses on load.
-    m = re.search(r"<script[^>]*id=[\"']ktc-players[\"'][^>]*>(.*?)</script>", html, re.DOTALL)
-    if not m:
-        sys.exit("ktc-players JSON script tag not found in KTC HTML")
-    return json.loads(m.group(1))
+    with opener.open(req, timeout=25) as r:
+        pool = json.loads(r.read().decode("utf-8"))
+    if not isinstance(pool, list) or not pool:
+        sys.exit("KTC player-pool endpoint returned an empty payload")
+    return pool
 
 
 def parse_pick_name(name):
@@ -230,8 +246,7 @@ def build_ranking(players, key, label, format_str, default_enabled, max_n=350, s
 
 def main():
     print("Fetching", URL)
-    html = fetch_html()
-    players = extract_players(html)
+    players = fetch_ktc_pool()
     print(f"Got {len(players)} KTC players")
     print("Fetching Sleeper started% for tier-promotion gating")
     started_lookup = load_sleeper_started_pct()

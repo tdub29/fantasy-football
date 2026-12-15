@@ -1,6 +1,6 @@
 {
  "scoring": "yuH IDP, per-source best-est completion + yuh-idp-xstats-v1",
- "count": 956,
+ "count": 957,
  "sources": [
   "xstats",
   "blend",
@@ -873,63 +873,6 @@
    }
   },
   {
-   "id": "5332",
-   "name": "Foyesade Oluokun",
-   "pos": "LB",
-   "team": "JAX",
-   "xstats": 155.0,
-   "clay": null,
-   "sleeper": 143.2,
-   "blend": 143.2,
-   "stats": {
-    "xstats": {
-     "solo": 70.21,
-     "ast": 59.16,
-     "sack": 2.58,
-     "tfl": 7.14,
-     "int": 1.33,
-     "ff": 1.05,
-     "pass_def": 6.29,
-     "qb_hit": 5.95,
-     "fum_rec": 0.58,
-     "sack_yd": 15.81,
-     "int_ret_yd": 17.68,
-     "fum_ret_yd": 2.04,
-     "def_td": 0.09,
-     "safe": 0.0,
-     "blk_kick": 0.01
-    },
-    "sleeper": {
-     "solo": 73.0,
-     "ast": 71.0,
-     "sack": 1.0,
-     "tfl": 2.3,
-     "int": 1.0,
-     "ff": 1.0,
-     "pass_def": 5.1,
-     "qb_hit": 0.6,
-     "fum_rec": 1.0,
-     "sack_yd": 6.5,
-     "int_ret_yd": 12.0,
-     "fum_ret_yd": 6.0
-    },
-    "blend": {
-     "ast": 71.0,
-     "ff": 1.0,
-     "fum_rec": 1.0,
-     "fum_ret_yd": 6.0,
-     "int": 1.0,
-     "int_ret_yd": 12.0,
-     "pass_def": 5.1,
-     "qb_hit": 0.6,
-     "sack": 1.0,
-     "sack_yd": 6.5,
-     "solo": 73.0,
-     "tfl": 2.3
-    }
-   }
-  },
-  {
    "id": "11685",
    "name": "Kamari Lassiter",
    "pos": "CB",
@@ -997,6 +940,63 @@
      "sack_yd": 0.7,
      "solo": 58.5,
      "tfl": 4.0
+    }
+   }
+  },
+  {
+   "id": "5332",
+   "name": "Foyesade Oluokun",
+   "pos": "LB",
+   "team": "JAX",
+   "xstats": 154.9,
+   "clay": null,
+   "sleeper": 143.2,
+   "blend": 143.2,
+   "stats": {
+    "xstats": {
+     "solo": 69.53,
+     "ast": 60.52,
+     "sack": 2.57,
+     "tfl": 6.8,
+     "int": 1.33,
+     "ff": 1.04,
+     "pass_def": 6.29,
+     "qb_hit": 5.95,
+     "fum_rec": 0.58,
+     "sack_yd": 15.64,
+     "int_ret_yd": 17.68,
+     "fum_ret_yd": 2.04,
+     "def_td": 0.09,
+     "safe": 0.0,
+     "blk_kick": 0.01
+    },
+    "sleeper": {
+     "solo": 73.0,
+     "ast": 71.0,
+     "sack": 1.0,
+     "tfl": 2.3,
+     "int": 1.0,
+     "ff": 1.0,
+     "pass_def": 5.1,
+     "qb_hit": 0.6,
+     "fum_rec": 1.0,
+     "sack_yd": 6.5,
+     "int_ret_yd": 12.0,
+     "fum_ret_yd": 6.0
+    },
+    "blend": {
+     "ast": 71.0,
+     "ff": 1.0,
+     "fum_rec": 1.0,
+     "fum_ret_yd": 6.0,
+     "int": 1.0,
+     "int_ret_yd": 12.0,
+     "pass_def": 5.1,
+     "qb_hit": 0.6,
+     "sack": 1.0,
+     "sack_yd": 6.5,
+     "solo": 73.0,
+     "tfl": 2.3
     }
    }
   },
@@ -2464,77 +2464,6 @@
    }
   },
   {
-   "id": "4070",
-   "name": "T.J. Watt",
-   "pos": "EDGE",
-   "team": "PIT",
-   "xstats": 144.0,
-   "clay": 125.4,
-   "sleeper": 129.3,
-   "blend": 127.4,
-   "stats": {
-    "xstats": {
-     "solo": 28.05,
-     "ast": 23.12,
-     "sack": 10.05,
-     "tfl": 14.79,
-     "int": 0.75,
-     "ff": 1.67,
-     "pass_def": 4.93,
-     "qb_hit": 20.57,
-     "fum_rec": 1.19,
-     "sack_yd": 66.13,
-     "int_ret_yd": 9.86,
-     "fum_ret_yd": 3.74,
-     "def_td": 0.56,
-     "safe": 0.03,
-     "blk_kick": 0.05
-    },
-    "clay": {
-     "solo": 36,
-     "ast": 27,
-     "sack": 7.6,
-     "tfl": 11,
-     "int": 0.4,
-     "ff": 2.6,
-     "pass_def": 2.8,
-     "qb_hit": 15.2,
-     "fum_rec": 0.9,
-     "sack_yd": 49.4,
-     "int_ret_yd": 4.8,
-     "fum_ret_yd": 5.4
-    },
-    "sleeper": {
-     "solo": 25.0,
-     "ast": 23.0,
-     "sack": 9.0,
-     "tfl": 12.7,
-     "int": 1.0,
-     "ff": 3.0,
-     "pass_def": 2.3,
-     "qb_hit": 18.0,
-     "fum_rec": 2.0,
-     "sack_yd": 58.5,
-     "int_ret_yd": 12.0,
-     "fum_ret_yd": 12.0
-    },
-    "blend": {
-     "ast": 25.0,
-     "ff": 2.8,
-     "fum_rec": 1.4,
-     "fum_ret_yd": 8.7,
-     "int": 0.7,
-     "int_ret_yd": 8.4,
-     "pass_def": 2.5,
-     "qb_hit": 16.6,
-     "sack": 8.3,
-     "sack_yd": 54.0,
-     "solo": 30.5,
-     "tfl": 11.8
-    }
-   }
-  },
-  {
    "id": "8289",
    "name": "Aidan Hutchinson",
    "pos": "EDGE",
@@ -2777,6 +2706,148 @@
    }
   },
   {
+   "id": "4070",
+   "name": "T.J. Watt",
+   "pos": "EDGE",
+   "team": "PIT",
+   "xstats": 142.3,
+   "clay": 125.4,
+   "sleeper": 129.3,
+   "blend": 127.4,
+   "stats": {
+    "xstats": {
+     "solo": 27.88,
+     "ast": 23.29,
+     "sack": 9.91,
+     "tfl": 14.79,
+     "int": 0.73,
+     "ff": 1.63,
+     "pass_def": 4.76,
+     "qb_hit": 20.4,
+     "fum_rec": 1.17,
+     "sack_yd": 65.28,
+     "int_ret_yd": 9.52,
+     "fum_ret_yd": 3.57,
+     "def_td": 0.56,
+     "safe": 0.03,
+     "blk_kick": 0.05
+    },
+    "clay": {
+     "solo": 36,
+     "ast": 27,
+     "sack": 7.6,
+     "tfl": 11,
+     "int": 0.4,
+     "ff": 2.6,
+     "pass_def": 2.8,
+     "qb_hit": 15.2,
+     "fum_rec": 0.9,
+     "sack_yd": 49.4,
+     "int_ret_yd": 4.8,
+     "fum_ret_yd": 5.4
+    },
+    "sleeper": {
+     "solo": 25.0,
+     "ast": 23.0,
+     "sack": 9.0,
+     "tfl": 12.7,
+     "int": 1.0,
+     "ff": 3.0,
+     "pass_def": 2.3,
+     "qb_hit": 18.0,
+     "fum_rec": 2.0,
+     "sack_yd": 58.5,
+     "int_ret_yd": 12.0,
+     "fum_ret_yd": 12.0
+    },
+    "blend": {
+     "ast": 25.0,
+     "ff": 2.8,
+     "fum_rec": 1.4,
+     "fum_ret_yd": 8.7,
+     "int": 0.7,
+     "int_ret_yd": 8.4,
+     "pass_def": 2.5,
+     "qb_hit": 16.6,
+     "sack": 8.3,
+     "sack_yd": 54.0,
+     "solo": 30.5,
+     "tfl": 11.8
+    }
+   }
+  },
+  {
+   "id": "6807",
+   "name": "Patrick Queen",
+   "pos": "LB",
+   "team": "PIT",
+   "xstats": 140.4,
+   "clay": 132.1,
+   "sleeper": 118.2,
+   "blend": 125.2,
+   "stats": {
+    "xstats": {
+     "solo": 52.7,
+     "ast": 66.13,
+     "sack": 2.89,
+     "tfl": 8.84,
+     "int": 0.85,
+     "ff": 1.16,
+     "pass_def": 5.78,
+     "qb_hit": 6.29,
+     "fum_rec": 0.66,
+     "sack_yd": 17.68,
+     "int_ret_yd": 11.22,
+     "fum_ret_yd": 2.38,
+     "def_td": 0.07,
+     "safe": 0.0,
+     "blk_kick": 0.01
+    },
+    "clay": {
+     "solo": 67,
+     "ast": 53,
+     "sack": 2.0,
+     "tfl": 7,
+     "int": 0.7,
+     "ff": 1.0,
+     "pass_def": 4.4,
+     "qb_hit": 1.2,
+     "fum_rec": 0.7,
+     "sack_yd": 13.0,
+     "int_ret_yd": 8.4,
+     "fum_ret_yd": 4.2
+    },
+    "sleeper": {
+     "solo": 57.0,
+     "ast": 59.0,
+     "sack": 1.0,
+     "tfl": 2.3,
+     "int": 1.0,
+     "ff": 1.0,
+     "pass_def": 4.1,
+     "qb_hit": 0.6,
+     "fum_rec": 1.0,
+     "sack_yd": 6.5,
+     "int_ret_yd": 12.0,
+     "fum_ret_yd": 6.0
+    },
+    "blend": {
+     "ast": 56.0,
+     "ff": 1.0,
+     "fum_rec": 0.8,
+     "fum_ret_yd": 5.1,
+     "int": 0.8,
+     "int_ret_yd": 10.2,
+     "pass_def": 4.2,
+     "qb_hit": 0.9,
+     "sack": 1.5,
+     "sack_yd": 9.8,
+     "solo": 62.0,
+     "tfl": 4.7
+    }
+   }
+  },
+  {
    "id": "7841",
    "name": "Jamien Sherwood",
    "pos": "LB",
@@ -2844,6 +2915,77 @@
      "sack_yd": 13.7,
      "solo": 74.0,
      "tfl": 5.8
+    }
+   }
+  },
+  {
+   "id": "11727",
+   "name": "Payton Wilson",
+   "pos": "LB",
+   "team": "PIT",
+   "xstats": 139.7,
+   "clay": 80.4,
+   "sleeper": 114.3,
+   "blend": 97.3,
+   "stats": {
+    "xstats": {
+     "solo": 68.51,
+     "ast": 61.54,
+     "sack": 1.41,
+     "tfl": 7.48,
+     "int": 1.09,
+     "ff": 0.6,
+     "pass_def": 4.25,
+     "qb_hit": 3.06,
+     "fum_rec": 0.77,
+     "sack_yd": 8.67,
+     "int_ret_yd": 14.62,
+     "fum_ret_yd": 2.72,
+     "def_td": 0.12,
+     "safe": 0.0,
+     "blk_kick": 0.01
+    },
+    "clay": {
+     "solo": 41,
+     "ast": 33,
+     "sack": 1.4,
+     "tfl": 4,
+     "int": 0.4,
+     "ff": 0.2,
+     "pass_def": 2.7,
+     "qb_hit": 0.8,
+     "fum_rec": 0.5,
+     "sack_yd": 9.1,
+     "int_ret_yd": 4.8,
+     "fum_ret_yd": 3.0
+    },
+    "sleeper": {
+     "solo": 59.0,
+     "ast": 44.0,
+     "sack": 2.0,
+     "tfl": 3.6,
+     "int": 1.0,
+     "ff": 0,
+     "pass_def": 3.8,
+     "qb_hit": 1.2,
+     "fum_rec": 1.0,
+     "sack_yd": 13.0,
+     "int_ret_yd": 12.0,
+     "fum_ret_yd": 6.0
+    },
+    "blend": {
+     "ast": 38.5,
+     "ff": 0.1,
+     "fum_rec": 0.8,
+     "fum_ret_yd": 4.5,
+     "int": 0.7,
+     "int_ret_yd": 8.4,
+     "pass_def": 3.2,
+     "qb_hit": 1.0,
+     "sack": 1.7,
+     "sack_yd": 11.1,
+     "solo": 50.0,
+     "tfl": 3.8
     }
    }
   },
@@ -2919,77 +3061,6 @@
    }
   },
   {
-   "id": "6807",
-   "name": "Patrick Queen",
-   "pos": "LB",
-   "team": "PIT",
-   "xstats": 139.6,
-   "clay": 132.1,
-   "sleeper": 118.2,
-   "blend": 125.2,
-   "stats": {
-    "xstats": {
-     "solo": 53.04,
-     "ast": 65.45,
-     "sack": 2.89,
-     "tfl": 7.82,
-     "int": 0.85,
-     "ff": 1.19,
-     "pass_def": 5.95,
-     "qb_hit": 6.29,
-     "fum_rec": 0.68,
-     "sack_yd": 17.68,
-     "int_ret_yd": 11.39,
-     "fum_ret_yd": 2.38,
-     "def_td": 0.07,
-     "safe": 0.0,
-     "blk_kick": 0.01
-    },
-    "clay": {
-     "solo": 67,
-     "ast": 53,
-     "sack": 2.0,
-     "tfl": 7,
-     "int": 0.7,
-     "ff": 1.0,
-     "pass_def": 4.4,
-     "qb_hit": 1.2,
-     "fum_rec": 0.7,
-     "sack_yd": 13.0,
-     "int_ret_yd": 8.4,
-     "fum_ret_yd": 4.2
-    },
-    "sleeper": {
-     "solo": 57.0,
-     "ast": 59.0,
-     "sack": 1.0,
-     "tfl": 2.3,
-     "int": 1.0,
-     "ff": 1.0,
-     "pass_def": 4.1,
-     "qb_hit": 0.6,
-     "fum_rec": 1.0,
-     "sack_yd": 6.5,
-     "int_ret_yd": 12.0,
-     "fum_ret_yd": 6.0
-    },
-    "blend": {
-     "ast": 56.0,
-     "ff": 1.0,
-     "fum_rec": 0.8,
-     "fum_ret_yd": 5.1,
-     "int": 0.8,
-     "int_ret_yd": 10.2,
-     "pass_def": 4.2,
-     "qb_hit": 0.9,
-     "sack": 1.5,
-     "sack_yd": 9.8,
-     "solo": 62.0,
-     "tfl": 4.7
-    }
-   }
-  },
-  {
    "id": "6131",
    "name": "Mack Wilson",
    "pos": "LB",
@@ -3057,77 +3128,6 @@
      "sack_yd": 10.8,
      "solo": 55.5,
      "tfl": 5.3
-    }
-   }
-  },
-  {
-   "id": "11727",
-   "name": "Payton Wilson",
-   "pos": "LB",
-   "team": "PIT",
-   "xstats": 138.9,
-   "clay": 80.4,
-   "sleeper": 114.3,
-   "blend": 97.3,
-   "stats": {
-    "xstats": {
-     "solo": 68.17,
-     "ast": 60.18,
-     "sack": 1.41,
-     "tfl": 7.82,
-     "int": 1.09,
-     "ff": 0.6,
-     "pass_def": 4.25,
-     "qb_hit": 3.06,
-     "fum_rec": 0.78,
-     "sack_yd": 8.67,
-     "int_ret_yd": 14.62,
-     "fum_ret_yd": 2.72,
-     "def_td": 0.12,
-     "safe": 0.0,
-     "blk_kick": 0.01
-    },
-    "clay": {
-     "solo": 41,
-     "ast": 33,
-     "sack": 1.4,
-     "tfl": 4,
-     "int": 0.4,
-     "ff": 0.2,
-     "pass_def": 2.7,
-     "qb_hit": 0.8,
-     "fum_rec": 0.5,
-     "sack_yd": 9.1,
-     "int_ret_yd": 4.8,
-     "fum_ret_yd": 3.0
-    },
-    "sleeper": {
-     "solo": 59.0,
-     "ast": 44.0,
-     "sack": 2.0,
-     "tfl": 3.6,
-     "int": 1.0,
-     "ff": 0,
-     "pass_def": 3.8,
-     "qb_hit": 1.2,
-     "fum_rec": 1.0,
-     "sack_yd": 13.0,
-     "int_ret_yd": 12.0,
-     "fum_ret_yd": 6.0
-    },
-    "blend": {
-     "ast": 38.5,
-     "ff": 0.1,
-     "fum_rec": 0.8,
-     "fum_ret_yd": 4.5,
-     "int": 0.7,
-     "int_ret_yd": 8.4,
-     "pass_def": 3.2,
-     "qb_hit": 1.0,
-     "sack": 1.7,
-     "sack_yd": 11.1,
-     "solo": 50.0,
-     "tfl": 3.8
     }
    }
   },
@@ -4070,58 +4070,29 @@
    }
   },
   {
-   "id": "8396",
-   "name": "Micah McFadden",
-   "pos": "LB",
-   "team": "NYG",
-   "xstats": 134.0,
-   "clay": null,
-   "sleeper": null,
-   "blend": null,
-   "stats": {
-    "xstats": {
-     "solo": 63.58,
-     "ast": 57.29,
-     "sack": 2.62,
-     "tfl": 9.69,
-     "int": 0.6,
-     "ff": 0.73,
-     "pass_def": 2.38,
-     "qb_hit": 5.78,
-     "fum_rec": 0.99,
-     "sack_yd": 15.98,
-     "int_ret_yd": 7.99,
-     "fum_ret_yd": 3.4,
-     "def_td": 0.09,
-     "safe": 0.0,
-     "blk_kick": 0.01
-    }
-   }
-  },
-  {
    "id": "5017",
    "name": "Jessie Bates",
    "pos": "S",
    "team": "ATL",
-   "xstats": 133.8,
+   "xstats": 134.1,
    "clay": 121.7,
    "sleeper": 131.1,
    "blend": 126.4,
    "stats": {
     "xstats": {
-     "solo": 61.2,
-     "ast": 37.91,
-     "sack": 0.66,
-     "tfl": 2.04,
+     "solo": 61.03,
+     "ast": 38.42,
+     "sack": 0.68,
+     "tfl": 2.55,
      "int": 2.23,
-     "ff": 2.06,
+     "ff": 2.02,
      "pass_def": 7.31,
      "qb_hit": 1.36,
-     "fum_rec": 0.68,
+     "fum_rec": 0.66,
      "sack_yd": 4.76,
      "int_ret_yd": 25.67,
-     "fum_ret_yd": 4.42,
-     "def_td": 0.6,
+     "fum_ret_yd": 4.25,
+     "def_td": 0.58,
      "safe": 0.01,
      "blk_kick": 0.02
     },
@@ -4166,6 +4137,35 @@
      "sack_yd": 1.3,
      "solo": 60.0,
      "tfl": 1.0
+    }
+   }
+  },
+  {
+   "id": "8396",
+   "name": "Micah McFadden",
+   "pos": "LB",
+   "team": "NYG",
+   "xstats": 134.0,
+   "clay": null,
+   "sleeper": null,
+   "blend": null,
+   "stats": {
+    "xstats": {
+     "solo": 63.58,
+     "ast": 57.29,
+     "sack": 2.62,
+     "tfl": 9.69,
+     "int": 0.6,
+     "ff": 0.73,
+     "pass_def": 2.38,
+     "qb_hit": 5.78,
+     "fum_rec": 0.99,
+     "sack_yd": 15.98,
+     "int_ret_yd": 7.99,
+     "fum_ret_yd": 3.4,
+     "def_td": 0.09,
+     "safe": 0.0,
+     "blk_kick": 0.01
     }
    }
   },
@@ -5335,6 +5335,63 @@
    }
   },
   {
+   "id": "5840",
+   "name": "Josh Hines-Allen",
+   "pos": "DE",
+   "team": "JAX",
+   "xstats": 128.9,
+   "clay": null,
+   "sleeper": 119.9,
+   "blend": 119.9,
+   "stats": {
+    "xstats": {
+     "solo": 28.56,
+     "ast": 28.22,
+     "sack": 8.98,
+     "tfl": 10.37,
+     "int": 0.17,
+     "ff": 1.38,
+     "pass_def": 3.74,
+     "qb_hit": 23.63,
+     "fum_rec": 0.6,
+     "sack_yd": 59.16,
+     "int_ret_yd": 2.21,
+     "fum_ret_yd": 1.87,
+     "def_td": 0.05,
+     "safe": 0.16,
+     "blk_kick": 0.05
+    },
+    "sleeper": {
+     "solo": 29.0,
+     "ast": 21.0,
+     "sack": 9.5,
+     "tfl": 13.3,
+     "int": 0,
+     "ff": 1.0,
+     "pass_def": 2.5,
+     "qb_hit": 19.0,
+     "fum_rec": 0.8,
+     "sack_yd": 61.8,
+     "int_ret_yd": 0,
+     "fum_ret_yd": 4.8
+    },
+    "blend": {
+     "ast": 21.0,
+     "ff": 1.0,
+     "fum_rec": 0.8,
+     "fum_ret_yd": 4.8,
+     "int": 0.0,
+     "int_ret_yd": 0.0,
+     "pass_def": 2.5,
+     "qb_hit": 19.0,
+     "sack": 9.5,
+     "sack_yd": 61.8,
+     "solo": 29.0,
+     "tfl": 13.3
+    }
+   }
+  },
+  {
    "id": "7669",
    "name": "Paulson Adebo",
    "pos": "CB",
@@ -5947,6 +6004,77 @@
    }
   },
   {
+   "id": "5946",
+   "name": "Jamel Dean",
+   "pos": "CB",
+   "team": "PIT",
+   "xstats": 127.5,
+   "clay": 110.6,
+   "sleeper": 90.6,
+   "blend": 100.6,
+   "stats": {
+    "xstats": {
+     "solo": 53.04,
+     "ast": 17.51,
+     "sack": 0.26,
+     "tfl": 1.7,
+     "int": 2.58,
+     "ff": 1.43,
+     "pass_def": 13.26,
+     "qb_hit": 0.51,
+     "fum_rec": 0.31,
+     "sack_yd": 1.87,
+     "int_ret_yd": 31.28,
+     "fum_ret_yd": 1.53,
+     "def_td": 0.2,
+     "safe": 0.0,
+     "blk_kick": 0.01
+    },
+    "clay": {
+     "solo": 47,
+     "ast": 18,
+     "sack": 0.2,
+     "tfl": 2,
+     "int": 1.6,
+     "ff": 1.9,
+     "pass_def": 11.2,
+     "qb_hit": 0.1,
+     "fum_rec": 0.7,
+     "sack_yd": 1.3,
+     "int_ret_yd": 19.2,
+     "fum_ret_yd": 4.2
+    },
+    "sleeper": {
+     "solo": 39.0,
+     "ast": 12.0,
+     "sack": 0,
+     "tfl": 1.0,
+     "int": 2.0,
+     "ff": 1.0,
+     "pass_def": 9.0,
+     "qb_hit": 0.0,
+     "fum_rec": 0.6,
+     "sack_yd": 0.0,
+     "int_ret_yd": 24.0,
+     "fum_ret_yd": 3.6
+    },
+    "blend": {
+     "ast": 15.0,
+     "ff": 1.4,
+     "fum_rec": 0.6,
+     "fum_ret_yd": 3.9,
+     "int": 1.8,
+     "int_ret_yd": 21.6,
+     "pass_def": 10.1,
+     "qb_hit": 0.1,
+     "sack": 0.1,
+     "sack_yd": 0.7,
+     "solo": 43.0,
+     "tfl": 1.5
+    }
+   }
+  },
+  {
    "id": "6056",
    "name": "Dre Greenlaw",
    "pos": "LB",
@@ -6085,63 +6213,6 @@
      "sack_yd": 5.5,
      "solo": 58.5,
      "tfl": 2.1
-    }
-   }
-  },
-  {
-   "id": "5840",
-   "name": "Josh Hines-Allen",
-   "pos": "DE",
-   "team": "JAX",
-   "xstats": 127.2,
-   "clay": null,
-   "sleeper": 119.9,
-   "blend": 119.9,
-   "stats": {
-    "xstats": {
-     "solo": 28.22,
-     "ast": 28.56,
-     "sack": 8.99,
-     "tfl": 10.03,
-     "int": 0.17,
-     "ff": 1.41,
-     "pass_def": 3.23,
-     "qb_hit": 23.63,
-     "fum_rec": 0.61,
-     "sack_yd": 59.33,
-     "int_ret_yd": 2.21,
-     "fum_ret_yd": 1.87,
-     "def_td": 0.05,
-     "safe": 0.16,
-     "blk_kick": 0.05
-    },
-    "sleeper": {
-     "solo": 29.0,
-     "ast": 21.0,
-     "sack": 9.5,
-     "tfl": 13.3,
-     "int": 0,
-     "ff": 1.0,
-     "pass_def": 2.5,
-     "qb_hit": 19.0,
-     "fum_rec": 0.8,
-     "sack_yd": 61.8,
-     "int_ret_yd": 0,
-     "fum_ret_yd": 4.8
-    },
-    "blend": {
-     "ast": 21.0,
-     "ff": 1.0,
-     "fum_rec": 0.8,
-     "fum_ret_yd": 4.8,
-     "int": 0.0,
-     "int_ret_yd": 0.0,
-     "pass_def": 2.5,
-     "qb_hit": 19.0,
-     "sack": 9.5,
-     "sack_yd": 61.8,
-     "solo": 29.0,
-     "tfl": 13.3
     }
    }
   },
@@ -6654,77 +6725,6 @@
      "def_td": 0.07,
      "safe": 0.01,
      "blk_kick": 0.02
-    }
-   }
-  },
-  {
-   "id": "5946",
-   "name": "Jamel Dean",
-   "pos": "CB",
-   "team": "PIT",
-   "xstats": 125.3,
-   "clay": 110.6,
-   "sleeper": 90.6,
-   "blend": 100.6,
-   "stats": {
-    "xstats": {
-     "solo": 52.36,
-     "ast": 17.0,
-     "sack": 0.26,
-     "tfl": 0.85,
-     "int": 2.58,
-     "ff": 1.45,
-     "pass_def": 13.09,
-     "qb_hit": 0.51,
-     "fum_rec": 0.31,
-     "sack_yd": 1.87,
-     "int_ret_yd": 31.28,
-     "fum_ret_yd": 1.53,
-     "def_td": 0.22,
-     "safe": 0.0,
-     "blk_kick": 0.01
-    },
-    "clay": {
-     "solo": 47,
-     "ast": 18,
-     "sack": 0.2,
-     "tfl": 2,
-     "int": 1.6,
-     "ff": 1.9,
-     "pass_def": 11.2,
-     "qb_hit": 0.1,
-     "fum_rec": 0.7,
-     "sack_yd": 1.3,
-     "int_ret_yd": 19.2,
-     "fum_ret_yd": 4.2
-    },
-    "sleeper": {
-     "solo": 39.0,
-     "ast": 12.0,
-     "sack": 0,
-     "tfl": 1.0,
-     "int": 2.0,
-     "ff": 1.0,
-     "pass_def": 9.0,
-     "qb_hit": 0.0,
-     "fum_rec": 0.6,
-     "sack_yd": 0.0,
-     "int_ret_yd": 24.0,
-     "fum_ret_yd": 3.6
-    },
-    "blend": {
-     "ast": 15.0,
-     "ff": 1.4,
-     "fum_rec": 0.6,
-     "fum_ret_yd": 3.9,
-     "int": 1.8,
-     "int_ret_yd": 21.6,
-     "pass_def": 10.1,
-     "qb_hit": 0.1,
-     "sack": 0.1,
-     "sack_yd": 0.7,
-     "solo": 43.0,
-     "tfl": 1.5
     }
    }
   },
@@ -8179,73 +8179,73 @@
    }
   },
   {
-   "id": "8323",
-   "name": "Jaquan Brisker",
-   "pos": "S",
+   "id": "7113",
+   "name": "Alex Highsmith",
+   "pos": "EDGE",
    "team": "PIT",
-   "xstats": 118.5,
-   "clay": 134.0,
-   "sleeper": 121.3,
-   "blend": 127.7,
+   "xstats": 118.3,
+   "clay": 132.8,
+   "sleeper": 89.3,
+   "blend": 111.1,
    "stats": {
     "xstats": {
-     "solo": 49.81,
-     "ast": 49.98,
-     "sack": 0.65,
-     "tfl": 1.36,
-     "int": 1.7,
-     "ff": 0.6,
-     "pass_def": 7.99,
-     "qb_hit": 1.53,
-     "fum_rec": 0.43,
-     "sack_yd": 4.59,
-     "int_ret_yd": 19.72,
-     "fum_ret_yd": 2.72,
-     "def_td": 0.09,
-     "safe": 0.01,
-     "blk_kick": 0.02
+     "solo": 26.86,
+     "ast": 20.4,
+     "sack": 8.81,
+     "tfl": 12.07,
+     "int": 0.19,
+     "ff": 1.56,
+     "pass_def": 2.89,
+     "qb_hit": 19.21,
+     "fum_rec": 0.68,
+     "sack_yd": 57.97,
+     "int_ret_yd": 2.38,
+     "fum_ret_yd": 2.04,
+     "def_td": 0.07,
+     "safe": 0.03,
+     "blk_kick": 0.05
     },
     "clay": {
-     "solo": 63,
-     "ast": 37,
-     "sack": 1.7,
-     "tfl": 2,
-     "int": 2.2,
-     "ff": 0.2,
-     "pass_def": 8.9,
-     "qb_hit": 0.5,
-     "fum_rec": 0.8,
-     "sack_yd": 11.0,
-     "int_ret_yd": 26.4,
-     "fum_ret_yd": 4.8
+     "solo": 35,
+     "ast": 26,
+     "sack": 9.1,
+     "tfl": 16,
+     "int": 0.3,
+     "ff": 1.3,
+     "pass_def": 2.8,
+     "qb_hit": 18.2,
+     "fum_rec": 0.9,
+     "sack_yd": 59.1,
+     "int_ret_yd": 3.6,
+     "fum_ret_yd": 5.4
     },
     "sleeper": {
-     "solo": 56.0,
-     "ast": 43.0,
-     "sack": 1.0,
-     "tfl": 2.3,
-     "int": 1.0,
+     "solo": 26.0,
+     "ast": 17.0,
+     "sack": 6.0,
+     "tfl": 8.8,
+     "int": 0,
      "ff": 1.0,
-     "pass_def": 8.5,
-     "qb_hit": 0.3,
-     "fum_rec": 0.8,
-     "sack_yd": 6.5,
-     "int_ret_yd": 12.0,
-     "fum_ret_yd": 4.8
+     "pass_def": 2.2,
+     "qb_hit": 12.0,
+     "fum_rec": 0.7,
+     "sack_yd": 39.0,
+     "int_ret_yd": 0,
+     "fum_ret_yd": 4.2
     },
     "blend": {
-     "ast": 40.0,
-     "ff": 0.6,
+     "ast": 21.5,
+     "ff": 1.1,
      "fum_rec": 0.8,
      "fum_ret_yd": 4.8,
-     "int": 1.6,
-     "int_ret_yd": 19.2,
-     "pass_def": 8.7,
-     "qb_hit": 0.4,
-     "sack": 1.4,
-     "sack_yd": 8.8,
-     "solo": 59.5,
-     "tfl": 2.1
+     "int": 0.1,
+     "int_ret_yd": 1.8,
+     "pass_def": 2.5,
+     "qb_hit": 15.1,
+     "sack": 7.5,
+     "sack_yd": 49.0,
+     "solo": 30.5,
+     "tfl": 12.4
     }
    }
   },
@@ -8317,6 +8317,77 @@
      "sack_yd": 5.8,
      "solo": 62.5,
      "tfl": 3.6
+    }
+   }
+  },
+  {
+   "id": "8323",
+   "name": "Jaquan Brisker",
+   "pos": "S",
+   "team": "PIT",
+   "xstats": 118.3,
+   "clay": 134.0,
+   "sleeper": 121.3,
+   "blend": 127.7,
+   "stats": {
+    "xstats": {
+     "solo": 49.81,
+     "ast": 50.15,
+     "sack": 0.65,
+     "tfl": 1.36,
+     "int": 1.68,
+     "ff": 0.58,
+     "pass_def": 7.99,
+     "qb_hit": 1.53,
+     "fum_rec": 0.41,
+     "sack_yd": 4.42,
+     "int_ret_yd": 19.55,
+     "fum_ret_yd": 2.72,
+     "def_td": 0.09,
+     "safe": 0.01,
+     "blk_kick": 0.02
+    },
+    "clay": {
+     "solo": 63,
+     "ast": 37,
+     "sack": 1.7,
+     "tfl": 2,
+     "int": 2.2,
+     "ff": 0.2,
+     "pass_def": 8.9,
+     "qb_hit": 0.5,
+     "fum_rec": 0.8,
+     "sack_yd": 11.0,
+     "int_ret_yd": 26.4,
+     "fum_ret_yd": 4.8
+    },
+    "sleeper": {
+     "solo": 56.0,
+     "ast": 43.0,
+     "sack": 1.0,
+     "tfl": 2.3,
+     "int": 1.0,
+     "ff": 1.0,
+     "pass_def": 8.5,
+     "qb_hit": 0.3,
+     "fum_rec": 0.8,
+     "sack_yd": 6.5,
+     "int_ret_yd": 12.0,
+     "fum_ret_yd": 4.8
+    },
+    "blend": {
+     "ast": 40.0,
+     "ff": 0.6,
+     "fum_rec": 0.8,
+     "fum_ret_yd": 4.8,
+     "int": 1.6,
+     "int_ret_yd": 19.2,
+     "pass_def": 8.7,
+     "qb_hit": 0.4,
+     "sack": 1.4,
+     "sack_yd": 8.8,
+     "solo": 59.5,
+     "tfl": 2.1
     }
    }
   },
@@ -8989,6 +9060,77 @@
    }
   },
   {
+   "id": "10974",
+   "name": "Antonio Johnson",
+   "pos": "S",
+   "team": "JAX",
+   "xstats": 114.4,
+   "clay": 94.9,
+   "sleeper": 111.4,
+   "blend": 103.2,
+   "stats": {
+    "xstats": {
+     "solo": 48.11,
+     "ast": 28.9,
+     "sack": 1.55,
+     "tfl": 3.57,
+     "int": 2.01,
+     "ff": 0.44,
+     "pass_def": 7.31,
+     "qb_hit": 2.72,
+     "fum_rec": 0.66,
+     "sack_yd": 10.88,
+     "int_ret_yd": 23.12,
+     "fum_ret_yd": 4.25,
+     "def_td": 0.24,
+     "safe": 0.01,
+     "blk_kick": 0.02
+    },
+    "clay": {
+     "solo": 43,
+     "ast": 25,
+     "sack": 1.0,
+     "tfl": 2,
+     "int": 2.0,
+     "ff": 0.2,
+     "pass_def": 6.1,
+     "qb_hit": 0.3,
+     "fum_rec": 0.6,
+     "sack_yd": 6.5,
+     "int_ret_yd": 24.0,
+     "fum_ret_yd": 3.6
+    },
+    "sleeper": {
+     "solo": 57.0,
+     "ast": 22.0,
+     "sack": 1.0,
+     "tfl": 2.3,
+     "int": 2.0,
+     "ff": 0,
+     "pass_def": 7.4,
+     "qb_hit": 0.3,
+     "fum_rec": 0.7,
+     "sack_yd": 6.5,
+     "int_ret_yd": 24.0,
+     "fum_ret_yd": 4.2
+    },
+    "blend": {
+     "ast": 23.5,
+     "ff": 0.1,
+     "fum_rec": 0.6,
+     "fum_ret_yd": 3.9,
+     "int": 2.0,
+     "int_ret_yd": 24.0,
+     "pass_def": 6.8,
+     "qb_hit": 0.3,
+     "sack": 1.0,
+     "sack_yd": 6.5,
+     "solo": 50.0,
+     "tfl": 2.1
+    }
+   }
+  },
+  {
    "id": "10930",
    "name": "Riley Moss",
    "pos": "CB",
@@ -9056,77 +9198,6 @@
      "sack_yd": 0.3,
      "solo": 48.0,
      "tfl": 1.5
-    }
-   }
-  },
-  {
-   "id": "7113",
-   "name": "Alex Highsmith",
-   "pos": "EDGE",
-   "team": "PIT",
-   "xstats": 114.2,
-   "clay": 132.8,
-   "sleeper": 89.3,
-   "blend": 111.1,
-   "stats": {
-    "xstats": {
-     "solo": 26.86,
-     "ast": 20.23,
-     "sack": 8.79,
-     "tfl": 11.9,
-     "int": 0.19,
-     "ff": 1.26,
-     "pass_def": 2.38,
-     "qb_hit": 19.21,
-     "fum_rec": 0.37,
-     "sack_yd": 57.97,
-     "int_ret_yd": 2.38,
-     "fum_ret_yd": 1.19,
-     "def_td": 0.07,
-     "safe": 0.03,
-     "blk_kick": 0.05
-    },
-    "clay": {
-     "solo": 35,
-     "ast": 26,
-     "sack": 9.1,
-     "tfl": 16,
-     "int": 0.3,
-     "ff": 1.3,
-     "pass_def": 2.8,
-     "qb_hit": 18.2,
-     "fum_rec": 0.9,
-     "sack_yd": 59.1,
-     "int_ret_yd": 3.6,
-     "fum_ret_yd": 5.4
-    },
-    "sleeper": {
-     "solo": 26.0,
-     "ast": 17.0,
-     "sack": 6.0,
-     "tfl": 8.8,
-     "int": 0,
-     "ff": 1.0,
-     "pass_def": 2.2,
-     "qb_hit": 12.0,
-     "fum_rec": 0.7,
-     "sack_yd": 39.0,
-     "int_ret_yd": 0,
-     "fum_ret_yd": 4.2
-    },
-    "blend": {
-     "ast": 21.5,
-     "ff": 1.1,
-     "fum_rec": 0.8,
-     "fum_ret_yd": 4.8,
-     "int": 0.1,
-     "int_ret_yd": 1.8,
-     "pass_def": 2.5,
-     "qb_hit": 15.1,
-     "sack": 7.5,
-     "sack_yd": 49.0,
-     "solo": 30.5,
-     "tfl": 12.4
     }
    }
   },
@@ -9868,77 +9939,6 @@
    }
   },
   {
-   "id": "10974",
-   "name": "Antonio Johnson",
-   "pos": "S",
-   "team": "JAX",
-   "xstats": 112.9,
-   "clay": 94.9,
-   "sleeper": 111.4,
-   "blend": 103.2,
-   "stats": {
-    "xstats": {
-     "solo": 46.58,
-     "ast": 29.41,
-     "sack": 1.51,
-     "tfl": 3.74,
-     "int": 1.99,
-     "ff": 0.44,
-     "pass_def": 7.31,
-     "qb_hit": 2.72,
-     "fum_rec": 0.66,
-     "sack_yd": 10.54,
-     "int_ret_yd": 22.95,
-     "fum_ret_yd": 4.25,
-     "def_td": 0.24,
-     "safe": 0.01,
-     "blk_kick": 0.02
-    },
-    "clay": {
-     "solo": 43,
-     "ast": 25,
-     "sack": 1.0,
-     "tfl": 2,
-     "int": 2.0,
-     "ff": 0.2,
-     "pass_def": 6.1,
-     "qb_hit": 0.3,
-     "fum_rec": 0.6,
-     "sack_yd": 6.5,
-     "int_ret_yd": 24.0,
-     "fum_ret_yd": 3.6
-    },
-    "sleeper": {
-     "solo": 57.0,
-     "ast": 22.0,
-     "sack": 1.0,
-     "tfl": 2.3,
-     "int": 2.0,
-     "ff": 0,
-     "pass_def": 7.4,
-     "qb_hit": 0.3,
-     "fum_rec": 0.7,
-     "sack_yd": 6.5,
-     "int_ret_yd": 24.0,
-     "fum_ret_yd": 4.2
-    },
-    "blend": {
-     "ast": 23.5,
-     "ff": 0.1,
-     "fum_rec": 0.6,
-     "fum_ret_yd": 3.9,
-     "int": 2.0,
-     "int_ret_yd": 24.0,
-     "pass_def": 6.8,
-     "qb_hit": 0.3,
-     "sack": 1.0,
-     "sack_yd": 6.5,
-     "solo": 50.0,
-     "tfl": 2.1
-    }
-   }
-  },
-  {
    "id": "7659",
    "name": "Tre'von Moehrig",
    "pos": "DB",
@@ -10167,6 +10167,77 @@
    }
   },
   {
+   "id": "3160",
+   "name": "Jalen Ramsey",
+   "pos": "CB",
+   "team": "PIT",
+   "xstats": 112.2,
+   "clay": 129.8,
+   "sleeper": 120.0,
+   "blend": 124.9,
+   "stats": {
+    "xstats": {
+     "solo": 47.43,
+     "ast": 29.92,
+     "sack": 1.51,
+     "tfl": 5.27,
+     "int": 1.12,
+     "ff": 0.97,
+     "pass_def": 7.48,
+     "qb_hit": 2.72,
+     "fum_rec": 0.27,
+     "sack_yd": 10.88,
+     "int_ret_yd": 13.6,
+     "fum_ret_yd": 1.36,
+     "def_td": 0.48,
+     "safe": 0.0,
+     "blk_kick": 0.01
+    },
+    "clay": {
+     "solo": 59,
+     "ast": 23,
+     "sack": 0.7,
+     "tfl": 4,
+     "int": 1.1,
+     "ff": 0.2,
+     "pass_def": 14.1,
+     "qb_hit": 0.2,
+     "fum_rec": 0.8,
+     "sack_yd": 4.5,
+     "int_ret_yd": 13.2,
+     "fum_ret_yd": 4.8
+    },
+    "sleeper": {
+     "solo": 46.0,
+     "ast": 25.0,
+     "sack": 2.0,
+     "tfl": 3.6,
+     "int": 2.0,
+     "ff": 0,
+     "pass_def": 11.7,
+     "qb_hit": 0.6,
+     "fum_rec": 0.7,
+     "sack_yd": 13.0,
+     "int_ret_yd": 24.0,
+     "fum_ret_yd": 4.2
+    },
+    "blend": {
+     "ast": 24.0,
+     "ff": 0.1,
+     "fum_rec": 0.8,
+     "fum_ret_yd": 4.5,
+     "int": 1.6,
+     "int_ret_yd": 18.6,
+     "pass_def": 12.9,
+     "qb_hit": 0.4,
+     "sack": 1.4,
+     "sack_yd": 8.8,
+     "solo": 52.5,
+     "tfl": 3.8
+    }
+   }
+  },
+  {
    "id": "5054",
    "name": "Carlton Davis",
    "pos": "CB",
@@ -10380,77 +10451,6 @@
    }
   },
   {
-   "id": "3160",
-   "name": "Jalen Ramsey",
-   "pos": "CB",
-   "team": "PIT",
-   "xstats": 112.0,
-   "clay": 129.8,
-   "sleeper": 120.0,
-   "blend": 124.9,
-   "stats": {
-    "xstats": {
-     "solo": 47.6,
-     "ast": 29.58,
-     "sack": 1.48,
-     "tfl": 5.44,
-     "int": 1.09,
-     "ff": 1.0,
-     "pass_def": 7.48,
-     "qb_hit": 2.72,
-     "fum_rec": 0.27,
-     "sack_yd": 10.71,
-     "int_ret_yd": 13.26,
-     "fum_ret_yd": 1.36,
-     "def_td": 0.48,
-     "safe": 0.0,
-     "blk_kick": 0.01
-    },
-    "clay": {
-     "solo": 59,
-     "ast": 23,
-     "sack": 0.7,
-     "tfl": 4,
-     "int": 1.1,
-     "ff": 0.2,
-     "pass_def": 14.1,
-     "qb_hit": 0.2,
-     "fum_rec": 0.8,
-     "sack_yd": 4.5,
-     "int_ret_yd": 13.2,
-     "fum_ret_yd": 4.8
-    },
-    "sleeper": {
-     "solo": 46.0,
-     "ast": 25.0,
-     "sack": 2.0,
-     "tfl": 3.6,
-     "int": 2.0,
-     "ff": 0,
-     "pass_def": 11.7,
-     "qb_hit": 0.6,
-     "fum_rec": 0.7,
-     "sack_yd": 13.0,
-     "int_ret_yd": 24.0,
-     "fum_ret_yd": 4.2
-    },
-    "blend": {
-     "ast": 24.0,
-     "ff": 0.1,
-     "fum_rec": 0.8,
-     "fum_ret_yd": 4.5,
-     "int": 1.6,
-     "int_ret_yd": 18.6,
-     "pass_def": 12.9,
-     "qb_hit": 0.4,
-     "sack": 1.4,
-     "sack_yd": 8.8,
-     "solo": 52.5,
-     "tfl": 3.8
-    }
-   }
-  },
-  {
    "id": "6860",
    "name": "Akeem Davis-Gaither",
    "pos": "LB",
@@ -10518,6 +10518,77 @@
      "sack_yd": 3.6,
      "solo": 57.5,
      "tfl": 2.0
+    }
+   }
+  },
+  {
+   "id": "843",
+   "name": "Cameron Heyward",
+   "pos": "IDL",
+   "team": "PIT",
+   "xstats": 112.0,
+   "clay": 84.0,
+   "sleeper": 81.7,
+   "blend": 82.8,
+   "stats": {
+    "xstats": {
+     "solo": 27.54,
+     "ast": 33.15,
+     "sack": 5.8,
+     "tfl": 7.14,
+     "int": 0.46,
+     "ff": 0.58,
+     "pass_def": 6.8,
+     "qb_hit": 13.6,
+     "fum_rec": 0.29,
+     "sack_yd": 38.08,
+     "int_ret_yd": 4.93,
+     "fum_ret_yd": 0.68,
+     "def_td": 0.02,
+     "safe": 0.01,
+     "blk_kick": 0.07
+    },
+    "clay": {
+     "solo": 32,
+     "ast": 34,
+     "sack": 3.0,
+     "tfl": 7,
+     "int": 0.1,
+     "ff": 0.7,
+     "pass_def": 1.7,
+     "qb_hit": 6.0,
+     "fum_rec": 0.9,
+     "sack_yd": 19.5,
+     "int_ret_yd": 1.2,
+     "fum_ret_yd": 5.4
+    },
+    "sleeper": {
+     "solo": 35.0,
+     "ast": 33.0,
+     "sack": 3.0,
+     "tfl": 4.9,
+     "int": 0,
+     "ff": 0,
+     "pass_def": 1.7,
+     "qb_hit": 6.0,
+     "fum_rec": 0.9,
+     "sack_yd": 19.5,
+     "int_ret_yd": 0,
+     "fum_ret_yd": 5.4
+    },
+    "blend": {
+     "ast": 33.5,
+     "ff": 0.3,
+     "fum_rec": 0.9,
+     "fum_ret_yd": 5.4,
+     "int": 0.1,
+     "int_ret_yd": 0.6,
+     "pass_def": 1.7,
+     "qb_hit": 6.0,
+     "sack": 3.0,
+     "sack_yd": 19.5,
+     "solo": 33.5,
+     "tfl": 6.0
     }
    }
   },
@@ -12059,6 +12130,77 @@
    }
   },
   {
+   "id": "8265",
+   "name": "Travon Walker",
+   "pos": "EDGE",
+   "team": "JAX",
+   "xstats": 107.8,
+   "clay": 108.0,
+   "sleeper": 100.7,
+   "blend": 104.3,
+   "stats": {
+    "xstats": {
+     "solo": 24.99,
+     "ast": 21.76,
+     "sack": 7.31,
+     "tfl": 10.71,
+     "int": 0.14,
+     "ff": 1.22,
+     "pass_def": 3.4,
+     "qb_hit": 17.34,
+     "fum_rec": 0.43,
+     "sack_yd": 48.11,
+     "int_ret_yd": 1.87,
+     "fum_ret_yd": 1.36,
+     "def_td": 0.1,
+     "safe": 0.03,
+     "blk_kick": 0.05
+    },
+    "clay": {
+     "solo": 33,
+     "ast": 24,
+     "sack": 6.6,
+     "tfl": 11,
+     "int": 0.2,
+     "ff": 0.6,
+     "pass_def": 2.8,
+     "qb_hit": 13.2,
+     "fum_rec": 0.9,
+     "sack_yd": 42.9,
+     "int_ret_yd": 2.4,
+     "fum_ret_yd": 5.4
+    },
+    "sleeper": {
+     "solo": 26.0,
+     "ast": 24.0,
+     "sack": 7.0,
+     "tfl": 10.1,
+     "int": 0,
+     "ff": 1.0,
+     "pass_def": 2.4,
+     "qb_hit": 14.0,
+     "fum_rec": 0.8,
+     "sack_yd": 45.5,
+     "int_ret_yd": 0,
+     "fum_ret_yd": 4.8
+    },
+    "blend": {
+     "ast": 24.0,
+     "ff": 0.8,
+     "fum_rec": 0.9,
+     "fum_ret_yd": 5.1,
+     "int": 0.1,
+     "int_ret_yd": 1.2,
+     "pass_def": 2.6,
+     "qb_hit": 13.6,
+     "sack": 6.8,
+     "sack_yd": 44.2,
+     "solo": 29.5,
+     "tfl": 10.6
+    }
+   }
+  },
+  {
    "id": "11470",
    "name": "Drake Thomas",
    "pos": "LB",
@@ -12365,77 +12507,6 @@
      "sack_yd": 1.6,
      "solo": 38.0,
      "tfl": 1.5
-    }
-   }
-  },
-  {
-   "id": "843",
-   "name": "Cameron Heyward",
-   "pos": "IDL",
-   "team": "PIT",
-   "xstats": 106.9,
-   "clay": 84.0,
-   "sleeper": 81.7,
-   "blend": 82.8,
-   "stats": {
-    "xstats": {
-     "solo": 27.88,
-     "ast": 32.13,
-     "sack": 5.9,
-     "tfl": 7.48,
-     "int": 0.05,
-     "ff": 0.6,
-     "pass_def": 5.61,
-     "qb_hit": 13.77,
-     "fum_rec": 0.29,
-     "sack_yd": 38.76,
-     "int_ret_yd": 0.51,
-     "fum_ret_yd": 0.68,
-     "def_td": 0.02,
-     "safe": 0.01,
-     "blk_kick": 0.08
-    },
-    "clay": {
-     "solo": 32,
-     "ast": 34,
-     "sack": 3.0,
-     "tfl": 7,
-     "int": 0.1,
-     "ff": 0.7,
-     "pass_def": 1.7,
-     "qb_hit": 6.0,
-     "fum_rec": 0.9,
-     "sack_yd": 19.5,
-     "int_ret_yd": 1.2,
-     "fum_ret_yd": 5.4
-    },
-    "sleeper": {
-     "solo": 35.0,
-     "ast": 33.0,
-     "sack": 3.0,
-     "tfl": 4.9,
-     "int": 0,
-     "ff": 0,
-     "pass_def": 1.7,
-     "qb_hit": 6.0,
-     "fum_rec": 0.9,
-     "sack_yd": 19.5,
-     "int_ret_yd": 0,
-     "fum_ret_yd": 5.4
-    },
-    "blend": {
-     "ast": 33.5,
-     "ff": 0.3,
-     "fum_rec": 0.9,
-     "fum_ret_yd": 5.4,
-     "int": 0.1,
-     "int_ret_yd": 0.6,
-     "pass_def": 1.7,
-     "qb_hit": 6.0,
-     "sack": 3.0,
-     "sack_yd": 19.5,
-     "solo": 33.5,
-     "tfl": 6.0
     }
    }
   },
@@ -13376,6 +13447,77 @@
    }
   },
   {
+   "id": "10947",
+   "name": "Ventrell Miller",
+   "pos": "LB",
+   "team": "JAX",
+   "xstats": 104.2,
+   "clay": 95.7,
+   "sleeper": 121.4,
+   "blend": 108.6,
+   "stats": {
+    "xstats": {
+     "solo": 45.73,
+     "ast": 43.69,
+     "sack": 1.58,
+     "tfl": 5.27,
+     "int": 0.6,
+     "ff": 0.82,
+     "pass_def": 4.59,
+     "qb_hit": 3.74,
+     "fum_rec": 0.37,
+     "sack_yd": 9.69,
+     "int_ret_yd": 7.99,
+     "fum_ret_yd": 1.36,
+     "def_td": 0.07,
+     "safe": 0.0,
+     "blk_kick": 0.01
+    },
+    "clay": {
+     "solo": 46,
+     "ast": 37,
+     "sack": 1.7,
+     "tfl": 4,
+     "int": 0.8,
+     "ff": 1.2,
+     "pass_def": 3.1,
+     "qb_hit": 1.0,
+     "fum_rec": 0.6,
+     "sack_yd": 11.0,
+     "int_ret_yd": 9.6,
+     "fum_ret_yd": 3.6
+    },
+    "sleeper": {
+     "solo": 62.0,
+     "ast": 61.0,
+     "sack": 0,
+     "tfl": 1.0,
+     "int": 1.0,
+     "ff": 2.0,
+     "pass_def": 4.4,
+     "qb_hit": 0.0,
+     "fum_rec": 0.7,
+     "sack_yd": 0.0,
+     "int_ret_yd": 12.0,
+     "fum_ret_yd": 4.2
+    },
+    "blend": {
+     "ast": 49.0,
+     "ff": 1.6,
+     "fum_rec": 0.6,
+     "fum_ret_yd": 3.9,
+     "int": 0.9,
+     "int_ret_yd": 10.8,
+     "pass_def": 3.8,
+     "qb_hit": 0.5,
+     "sack": 0.8,
+     "sack_yd": 5.5,
+     "solo": 54.0,
+     "tfl": 2.5
+    }
+   }
+  },
+  {
    "id": "12566",
    "name": "Jihaad Campbell",
    "pos": "LB",
@@ -13699,77 +13841,6 @@
      "sack_yd": 0.0,
      "solo": 31.5,
      "tfl": 1.5
-    }
-   }
-  },
-  {
-   "id": "8265",
-   "name": "Travon Walker",
-   "pos": "EDGE",
-   "team": "JAX",
-   "xstats": 104.0,
-   "clay": 108.0,
-   "sleeper": 100.7,
-   "blend": 104.3,
-   "stats": {
-    "xstats": {
-     "solo": 23.63,
-     "ast": 22.44,
-     "sack": 7.04,
-     "tfl": 9.52,
-     "int": 0.14,
-     "ff": 0.92,
-     "pass_def": 3.57,
-     "qb_hit": 17.34,
-     "fum_rec": 0.43,
-     "sack_yd": 46.41,
-     "int_ret_yd": 1.87,
-     "fum_ret_yd": 1.36,
-     "def_td": 0.1,
-     "safe": 0.03,
-     "blk_kick": 0.05
-    },
-    "clay": {
-     "solo": 33,
-     "ast": 24,
-     "sack": 6.6,
-     "tfl": 11,
-     "int": 0.2,
-     "ff": 0.6,
-     "pass_def": 2.8,
-     "qb_hit": 13.2,
-     "fum_rec": 0.9,
-     "sack_yd": 42.9,
-     "int_ret_yd": 2.4,
-     "fum_ret_yd": 5.4
-    },
-    "sleeper": {
-     "solo": 26.0,
-     "ast": 24.0,
-     "sack": 7.0,
-     "tfl": 10.1,
-     "int": 0,
-     "ff": 1.0,
-     "pass_def": 2.4,
-     "qb_hit": 14.0,
-     "fum_rec": 0.8,
-     "sack_yd": 45.5,
-     "int_ret_yd": 0,
-     "fum_ret_yd": 4.8
-    },
-    "blend": {
-     "ast": 24.0,
-     "ff": 0.8,
-     "fum_rec": 0.9,
-     "fum_ret_yd": 5.1,
-     "int": 0.1,
-     "int_ret_yd": 1.2,
-     "pass_def": 2.6,
-     "qb_hit": 13.6,
-     "sack": 6.8,
-     "sack_yd": 44.2,
-     "solo": 29.5,
-     "tfl": 10.6
     }
    }
   },
@@ -14187,77 +14258,6 @@
    }
   },
   {
-   "id": "10947",
-   "name": "Ventrell Miller",
-   "pos": "LB",
-   "team": "JAX",
-   "xstats": 102.7,
-   "clay": 95.7,
-   "sleeper": 121.4,
-   "blend": 108.6,
-   "stats": {
-    "xstats": {
-     "solo": 44.71,
-     "ast": 42.67,
-     "sack": 1.61,
-     "tfl": 5.44,
-     "int": 0.58,
-     "ff": 0.82,
-     "pass_def": 4.59,
-     "qb_hit": 3.74,
-     "fum_rec": 0.37,
-     "sack_yd": 9.86,
-     "int_ret_yd": 7.82,
-     "fum_ret_yd": 1.19,
-     "def_td": 0.07,
-     "safe": 0.0,
-     "blk_kick": 0.01
-    },
-    "clay": {
-     "solo": 46,
-     "ast": 37,
-     "sack": 1.7,
-     "tfl": 4,
-     "int": 0.8,
-     "ff": 1.2,
-     "pass_def": 3.1,
-     "qb_hit": 1.0,
-     "fum_rec": 0.6,
-     "sack_yd": 11.0,
-     "int_ret_yd": 9.6,
-     "fum_ret_yd": 3.6
-    },
-    "sleeper": {
-     "solo": 62.0,
-     "ast": 61.0,
-     "sack": 0,
-     "tfl": 1.0,
-     "int": 1.0,
-     "ff": 2.0,
-     "pass_def": 4.4,
-     "qb_hit": 0.0,
-     "fum_rec": 0.7,
-     "sack_yd": 0.0,
-     "int_ret_yd": 12.0,
-     "fum_ret_yd": 4.2
-    },
-    "blend": {
-     "ast": 49.0,
-     "ff": 1.6,
-     "fum_rec": 0.6,
-     "fum_ret_yd": 3.9,
-     "int": 0.9,
-     "int_ret_yd": 10.8,
-     "pass_def": 3.8,
-     "qb_hit": 0.5,
-     "sack": 0.8,
-     "sack_yd": 5.5,
-     "solo": 54.0,
-     "tfl": 2.5
-    }
-   }
-  },
-  {
    "id": "693",
    "name": "Joey Porter Jr.",
    "pos": "CB",
@@ -14365,6 +14365,77 @@
      "sack_yd": 4.8,
      "solo": 48.0,
      "tfl": 1.6
+    }
+   }
+  },
+  {
+   "id": "8305",
+   "name": "Montaric Brown",
+   "pos": "CB",
+   "team": "JAX",
+   "xstats": 102.3,
+   "clay": 98.2,
+   "sleeper": 93.2,
+   "blend": 95.7,
+   "stats": {
+    "xstats": {
+     "solo": 46.41,
+     "ast": 14.28,
+     "sack": 0.07,
+     "tfl": 3.06,
+     "int": 1.7,
+     "ff": 0.41,
+     "pass_def": 10.54,
+     "qb_hit": 0.17,
+     "fum_rec": 0.26,
+     "sack_yd": 0.51,
+     "int_ret_yd": 20.74,
+     "fum_ret_yd": 1.19,
+     "def_td": 0.12,
+     "safe": 0.0,
+     "blk_kick": 0.01
+    },
+    "clay": {
+     "solo": 44,
+     "ast": 17,
+     "sack": 0.2,
+     "tfl": 1,
+     "int": 1.5,
+     "ff": 0.2,
+     "pass_def": 10.5,
+     "qb_hit": 0.1,
+     "fum_rec": 0.7,
+     "sack_yd": 1.3,
+     "int_ret_yd": 18.0,
+     "fum_ret_yd": 4.2
+    },
+    "sleeper": {
+     "solo": 44.0,
+     "ast": 9.0,
+     "sack": 0,
+     "tfl": 1.0,
+     "int": 2.0,
+     "ff": 0,
+     "pass_def": 9.7,
+     "qb_hit": 0.0,
+     "fum_rec": 0.6,
+     "sack_yd": 0.0,
+     "int_ret_yd": 24.0,
+     "fum_ret_yd": 3.6
+    },
+    "blend": {
+     "ast": 13.0,
+     "ff": 0.1,
+     "fum_rec": 0.6,
+     "fum_ret_yd": 3.9,
+     "int": 1.8,
+     "int_ret_yd": 21.0,
+     "pass_def": 10.1,
+     "qb_hit": 0.1,
+     "sack": 0.1,
+     "sack_yd": 0.7,
+     "solo": 44.0,
+     "tfl": 1.0
     }
    }
   },
@@ -15309,77 +15380,6 @@
    }
   },
   {
-   "id": "8305",
-   "name": "Montaric Brown",
-   "pos": "CB",
-   "team": "JAX",
-   "xstats": 100.0,
-   "clay": 98.2,
-   "sleeper": 93.2,
-   "blend": 95.7,
-   "stats": {
-    "xstats": {
-     "solo": 45.9,
-     "ast": 13.77,
-     "sack": 0.07,
-     "tfl": 2.38,
-     "int": 1.68,
-     "ff": 0.41,
-     "pass_def": 10.37,
-     "qb_hit": 0.17,
-     "fum_rec": 0.26,
-     "sack_yd": 0.51,
-     "int_ret_yd": 20.4,
-     "fum_ret_yd": 1.36,
-     "def_td": 0.12,
-     "safe": 0.0,
-     "blk_kick": 0.01
-    },
-    "clay": {
-     "solo": 44,
-     "ast": 17,
-     "sack": 0.2,
-     "tfl": 1,
-     "int": 1.5,
-     "ff": 0.2,
-     "pass_def": 10.5,
-     "qb_hit": 0.1,
-     "fum_rec": 0.7,
-     "sack_yd": 1.3,
-     "int_ret_yd": 18.0,
-     "fum_ret_yd": 4.2
-    },
-    "sleeper": {
-     "solo": 44.0,
-     "ast": 9.0,
-     "sack": 0,
-     "tfl": 1.0,
-     "int": 2.0,
-     "ff": 0,
-     "pass_def": 9.7,
-     "qb_hit": 0.0,
-     "fum_rec": 0.6,
-     "sack_yd": 0.0,
-     "int_ret_yd": 24.0,
-     "fum_ret_yd": 3.6
-    },
-    "blend": {
-     "ast": 13.0,
-     "ff": 0.1,
-     "fum_rec": 0.6,
-     "fum_ret_yd": 3.9,
-     "int": 1.8,
-     "int_ret_yd": 21.0,
-     "pass_def": 10.1,
-     "qb_hit": 0.1,
-     "sack": 0.1,
-     "sack_yd": 0.7,
-     "solo": 44.0,
-     "tfl": 1.0
-    }
-   }
-  },
-  {
    "id": "11724",
    "name": "Trevin Wallace",
    "pos": "LB",
@@ -15714,6 +15714,35 @@
      "sack_yd": 3.9,
      "solo": 43.5,
      "tfl": 2.6
+    }
+   }
+  },
+  {
+   "id": "13470",
+   "name": "Daylen Everette",
+   "pos": "DB",
+   "team": "PIT",
+   "xstats": 98.6,
+   "clay": null,
+   "sleeper": null,
+   "blend": null,
+   "stats": {
+    "xstats": {
+     "solo": 39.61,
+     "ast": 20.4,
+     "sack": 0.1,
+     "tfl": 0.85,
+     "int": 1.58,
+     "ff": 0.65,
+     "pass_def": 11.05,
+     "qb_hit": 0.17,
+     "fum_rec": 0.51,
+     "sack_yd": 0.85,
+     "int_ret_yd": 19.04,
+     "fum_ret_yd": 2.55,
+     "def_td": 0.1,
+     "safe": 0.0,
+     "blk_kick": 0.01
     }
    }
   },
@@ -17620,35 +17649,6 @@
    }
   },
   {
-   "id": "13470",
-   "name": "Daylen Everette",
-   "pos": "DB",
-   "team": "PIT",
-   "xstats": 94.0,
-   "clay": null,
-   "sleeper": null,
-   "blend": null,
-   "stats": {
-    "xstats": {
-     "solo": 37.74,
-     "ast": 18.36,
-     "sack": 0.1,
-     "tfl": 0.85,
-     "int": 1.48,
-     "ff": 0.63,
-     "pass_def": 10.71,
-     "qb_hit": 0.17,
-     "fum_rec": 0.49,
-     "sack_yd": 0.85,
-     "int_ret_yd": 18.02,
-     "fum_ret_yd": 2.55,
-     "def_td": 0.1,
-     "safe": 0.0,
-     "blk_kick": 0.01
-    }
-   }
-  },
-  {
    "id": "11725",
    "name": "Jarrian Jones",
    "pos": "DB",
@@ -18433,77 +18433,6 @@
    }
   },
   {
-   "id": "10940",
-   "name": "Nick Herbig",
-   "pos": "EDGE",
-   "team": "PIT",
-   "xstats": 91.3,
-   "clay": 72.5,
-   "sleeper": 111.0,
-   "blend": 91.8,
-   "stats": {
-    "xstats": {
-     "solo": 24.65,
-     "ast": 14.79,
-     "sack": 6.49,
-     "tfl": 10.03,
-     "int": 0.22,
-     "ff": 1.29,
-     "pass_def": 1.36,
-     "qb_hit": 13.09,
-     "fum_rec": 0.49,
-     "sack_yd": 42.84,
-     "int_ret_yd": 2.89,
-     "fum_ret_yd": 1.53,
-     "def_td": 0.15,
-     "safe": 0.03,
-     "blk_kick": 0.04
-    },
-    "clay": {
-     "solo": 15,
-     "ast": 11,
-     "sack": 5.7,
-     "tfl": 8,
-     "int": 0.1,
-     "ff": 1.7,
-     "pass_def": 1.3,
-     "qb_hit": 11.4,
-     "fum_rec": 0.6,
-     "sack_yd": 37.1,
-     "int_ret_yd": 1.2,
-     "fum_ret_yd": 3.6
-    },
-    "sleeper": {
-     "solo": 23.0,
-     "ast": 13.0,
-     "sack": 9.0,
-     "tfl": 12.7,
-     "int": 0,
-     "ff": 3.0,
-     "pass_def": 1.8,
-     "qb_hit": 18.0,
-     "fum_rec": 1.0,
-     "sack_yd": 58.5,
-     "int_ret_yd": 0,
-     "fum_ret_yd": 6.0
-    },
-    "blend": {
-     "ast": 12.0,
-     "ff": 2.4,
-     "fum_rec": 0.8,
-     "fum_ret_yd": 4.8,
-     "int": 0.1,
-     "int_ret_yd": 0.6,
-     "pass_def": 1.6,
-     "qb_hit": 14.7,
-     "sack": 7.3,
-     "sack_yd": 47.8,
-     "solo": 19.0,
-     "tfl": 10.3
-    }
-   }
-  },
-  {
    "id": "12668",
    "name": "Marques Sigle",
    "pos": "DB",
@@ -18687,6 +18616,77 @@
      "def_td": 0.05,
      "safe": 0.0,
      "blk_kick": 0.01
+    }
+   }
+  },
+  {
+   "id": "10940",
+   "name": "Nick Herbig",
+   "pos": "EDGE",
+   "team": "PIT",
+   "xstats": 90.9,
+   "clay": 72.5,
+   "sleeper": 111.0,
+   "blend": 91.8,
+   "stats": {
+    "xstats": {
+     "solo": 24.82,
+     "ast": 14.45,
+     "sack": 6.44,
+     "tfl": 10.37,
+     "int": 0.22,
+     "ff": 1.26,
+     "pass_def": 1.36,
+     "qb_hit": 12.92,
+     "fum_rec": 0.49,
+     "sack_yd": 42.5,
+     "int_ret_yd": 2.89,
+     "fum_ret_yd": 1.53,
+     "def_td": 0.15,
+     "safe": 0.02,
+     "blk_kick": 0.04
+    },
+    "clay": {
+     "solo": 15,
+     "ast": 11,
+     "sack": 5.7,
+     "tfl": 8,
+     "int": 0.1,
+     "ff": 1.7,
+     "pass_def": 1.3,
+     "qb_hit": 11.4,
+     "fum_rec": 0.6,
+     "sack_yd": 37.1,
+     "int_ret_yd": 1.2,
+     "fum_ret_yd": 3.6
+    },
+    "sleeper": {
+     "solo": 23.0,
+     "ast": 13.0,
+     "sack": 9.0,
+     "tfl": 12.7,
+     "int": 0,
+     "ff": 3.0,
+     "pass_def": 1.8,
+     "qb_hit": 18.0,
+     "fum_rec": 1.0,
+     "sack_yd": 58.5,
+     "int_ret_yd": 0,
+     "fum_ret_yd": 6.0
+    },
+    "blend": {
+     "ast": 12.0,
+     "ff": 2.4,
+     "fum_rec": 0.8,
+     "fum_ret_yd": 4.8,
+     "int": 0.1,
+     "int_ret_yd": 0.6,
+     "pass_def": 1.6,
+     "qb_hit": 14.7,
+     "sack": 7.3,
+     "sack_yd": 47.8,
+     "solo": 19.0,
+     "tfl": 10.3
     }
    }
   },
@@ -20185,77 +20185,6 @@
    }
   },
   {
-   "id": "4129",
-   "name": "Jourdan Lewis",
-   "pos": "CB",
-   "team": "JAX",
-   "xstats": 87.6,
-   "clay": 99.5,
-   "sleeper": 64.8,
-   "blend": 82.2,
-   "stats": {
-    "xstats": {
-     "solo": 31.96,
-     "ast": 22.27,
-     "sack": 0.56,
-     "tfl": 2.04,
-     "int": 2.21,
-     "ff": 0.46,
-     "pass_def": 7.31,
-     "qb_hit": 1.19,
-     "fum_rec": 0.37,
-     "sack_yd": 3.91,
-     "int_ret_yd": 26.86,
-     "fum_ret_yd": 1.87,
-     "def_td": 0.1,
-     "safe": 0.0,
-     "blk_kick": 0.01
-    },
-    "clay": {
-     "solo": 41,
-     "ast": 16,
-     "sack": 0.8,
-     "tfl": 5,
-     "int": 1.5,
-     "ff": 0.5,
-     "pass_def": 9.8,
-     "qb_hit": 0.2,
-     "fum_rec": 0.6,
-     "sack_yd": 5.2,
-     "int_ret_yd": 18.0,
-     "fum_ret_yd": 3.6
-    },
-    "sleeper": {
-     "solo": 21.0,
-     "ast": 19.0,
-     "sack": 1.0,
-     "tfl": 2.3,
-     "int": 1.0,
-     "ff": 0,
-     "pass_def": 6.1,
-     "qb_hit": 0.3,
-     "fum_rec": 1.0,
-     "sack_yd": 6.5,
-     "int_ret_yd": 12.0,
-     "fum_ret_yd": 6.0
-    },
-    "blend": {
-     "ast": 17.5,
-     "ff": 0.2,
-     "fum_rec": 0.8,
-     "fum_ret_yd": 4.8,
-     "int": 1.2,
-     "int_ret_yd": 15.0,
-     "pass_def": 8.0,
-     "qb_hit": 0.2,
-     "sack": 0.9,
-     "sack_yd": 5.8,
-     "solo": 31.0,
-     "tfl": 3.6
-    }
-   }
-  },
-  {
    "id": "8362",
    "name": "Leo Chenal",
    "pos": "LB",
@@ -20527,6 +20456,77 @@
    }
   },
   {
+   "id": "4129",
+   "name": "Jourdan Lewis",
+   "pos": "CB",
+   "team": "JAX",
+   "xstats": 86.7,
+   "clay": 99.5,
+   "sleeper": 64.8,
+   "blend": 82.2,
+   "stats": {
+    "xstats": {
+     "solo": 31.62,
+     "ast": 22.61,
+     "sack": 0.53,
+     "tfl": 2.04,
+     "int": 2.19,
+     "ff": 0.46,
+     "pass_def": 7.31,
+     "qb_hit": 1.02,
+     "fum_rec": 0.36,
+     "sack_yd": 3.91,
+     "int_ret_yd": 26.52,
+     "fum_ret_yd": 1.87,
+     "def_td": 0.1,
+     "safe": 0.0,
+     "blk_kick": 0.01
+    },
+    "clay": {
+     "solo": 41,
+     "ast": 16,
+     "sack": 0.8,
+     "tfl": 5,
+     "int": 1.5,
+     "ff": 0.5,
+     "pass_def": 9.8,
+     "qb_hit": 0.2,
+     "fum_rec": 0.6,
+     "sack_yd": 5.2,
+     "int_ret_yd": 18.0,
+     "fum_ret_yd": 3.6
+    },
+    "sleeper": {
+     "solo": 21.0,
+     "ast": 19.0,
+     "sack": 1.0,
+     "tfl": 2.3,
+     "int": 1.0,
+     "ff": 0,
+     "pass_def": 6.1,
+     "qb_hit": 0.3,
+     "fum_rec": 1.0,
+     "sack_yd": 6.5,
+     "int_ret_yd": 12.0,
+     "fum_ret_yd": 6.0
+    },
+    "blend": {
+     "ast": 17.5,
+     "ff": 0.2,
+     "fum_rec": 0.8,
+     "fum_ret_yd": 4.8,
+     "int": 1.2,
+     "int_ret_yd": 15.0,
+     "pass_def": 8.0,
+     "qb_hit": 0.2,
+     "sack": 0.9,
+     "sack_yd": 5.8,
+     "solo": 31.0,
+     "tfl": 3.6
+    }
+   }
+  },
+  {
    "id": "8020",
    "name": "Curtis Robinson",
    "pos": "LB",
@@ -20609,35 +20609,6 @@
      "sack_yd": 39.0,
      "solo": 23.0,
      "tfl": 8.8
-    }
-   }
-  },
-  {
-   "id": "13576",
-   "name": "Robert Spears-Jennings",
-   "pos": "DB",
-   "team": "PIT",
-   "xstats": 86.4,
-   "clay": null,
-   "sleeper": null,
-   "blend": null,
-   "stats": {
-    "xstats": {
-     "solo": 40.12,
-     "ast": 30.77,
-     "sack": 0.22,
-     "tfl": 2.21,
-     "int": 1.6,
-     "ff": 0.78,
-     "pass_def": 4.59,
-     "qb_hit": 0.51,
-     "fum_rec": 0.36,
-     "sack_yd": 1.53,
-     "int_ret_yd": 18.53,
-     "fum_ret_yd": 2.21,
-     "def_td": 0.07,
-     "safe": 0.01,
-     "blk_kick": 0.02
     }
    }
   },
@@ -20738,6 +20709,35 @@
      "def_td": 0.1,
      "safe": 0.0,
      "blk_kick": 0.01
+    }
+   }
+  },
+  {
+   "id": "13576",
+   "name": "Robert Spears-Jennings",
+   "pos": "DB",
+   "team": "PIT",
+   "xstats": 86.0,
+   "clay": null,
+   "sleeper": null,
+   "blend": null,
+   "stats": {
+    "xstats": {
+     "solo": 40.12,
+     "ast": 31.11,
+     "sack": 0.22,
+     "tfl": 2.04,
+     "int": 1.56,
+     "ff": 0.78,
+     "pass_def": 4.42,
+     "qb_hit": 0.51,
+     "fum_rec": 0.36,
+     "sack_yd": 1.53,
+     "int_ret_yd": 18.19,
+     "fum_ret_yd": 2.21,
+     "def_td": 0.07,
+     "safe": 0.01,
+     "blk_kick": 0.02
     }
    }
   },
@@ -24030,35 +24030,6 @@
    }
   },
   {
-   "id": "7655",
-   "name": "Asante Samuel Jr.",
-   "pos": "DB",
-   "team": "PIT",
-   "xstats": 78.4,
-   "clay": null,
-   "sleeper": null,
-   "blend": null,
-   "stats": {
-    "xstats": {
-     "solo": 31.79,
-     "ast": 13.6,
-     "sack": 0.09,
-     "tfl": 0.68,
-     "int": 1.02,
-     "ff": 0.39,
-     "pass_def": 9.86,
-     "qb_hit": 0.17,
-     "fum_rec": 0.26,
-     "sack_yd": 0.51,
-     "int_ret_yd": 12.41,
-     "fum_ret_yd": 1.19,
-     "def_td": 0.12,
-     "safe": 0.0,
-     "blk_kick": 0.01
-    }
-   }
-  },
-  {
    "id": "8334",
    "name": "Malcolm Rodriguez",
    "pos": "LB",
@@ -25206,77 +25177,6 @@
    }
   },
   {
-   "id": "10901",
-   "name": "Keeanu Benton",
-   "pos": "IDL",
-   "team": "PIT",
-   "xstats": 75.3,
-   "clay": 67.6,
-   "sleeper": 79.7,
-   "blend": 73.7,
-   "stats": {
-    "xstats": {
-     "solo": 18.19,
-     "ast": 23.63,
-     "sack": 3.74,
-     "tfl": 5.61,
-     "int": 0.1,
-     "ff": 0.44,
-     "pass_def": 3.74,
-     "qb_hit": 10.88,
-     "fum_rec": 0.53,
-     "sack_yd": 24.65,
-     "int_ret_yd": 1.19,
-     "fum_ret_yd": 1.36,
-     "def_td": 0.02,
-     "safe": 0.01,
-     "blk_kick": 0.07
-    },
-    "clay": {
-     "solo": 21,
-     "ast": 22,
-     "sack": 3.7,
-     "tfl": 5,
-     "int": 0,
-     "ff": 1.2,
-     "pass_def": 1.2,
-     "qb_hit": 7.4,
-     "fum_rec": 0.7,
-     "sack_yd": 24.1,
-     "int_ret_yd": 0,
-     "fum_ret_yd": 4.2
-    },
-    "sleeper": {
-     "solo": 24.0,
-     "ast": 21.0,
-     "sack": 5.0,
-     "tfl": 7.5,
-     "int": 0,
-     "ff": 1.0,
-     "pass_def": 1.3,
-     "qb_hit": 10.0,
-     "fum_rec": 0.7,
-     "sack_yd": 32.5,
-     "int_ret_yd": 0,
-     "fum_ret_yd": 4.2
-    },
-    "blend": {
-     "ast": 21.5,
-     "ff": 1.1,
-     "fum_rec": 0.7,
-     "fum_ret_yd": 4.2,
-     "int": 0.0,
-     "int_ret_yd": 0.0,
-     "pass_def": 1.2,
-     "qb_hit": 8.7,
-     "sack": 4.3,
-     "sack_yd": 28.3,
-     "solo": 22.5,
-     "tfl": 6.2
-    }
-   }
-  },
-  {
    "id": "3188",
    "name": "Sheldon Rankins",
    "pos": "IDL",
@@ -25715,6 +25615,77 @@
    }
   },
   {
+   "id": "10901",
+   "name": "Keeanu Benton",
+   "pos": "IDL",
+   "team": "PIT",
+   "xstats": 73.8,
+   "clay": 67.6,
+   "sleeper": 79.7,
+   "blend": 73.7,
+   "stats": {
+    "xstats": {
+     "solo": 17.51,
+     "ast": 24.82,
+     "sack": 3.64,
+     "tfl": 5.44,
+     "int": 0.1,
+     "ff": 0.44,
+     "pass_def": 3.57,
+     "qb_hit": 10.54,
+     "fum_rec": 0.53,
+     "sack_yd": 23.97,
+     "int_ret_yd": 1.02,
+     "fum_ret_yd": 1.36,
+     "def_td": 0.02,
+     "safe": 0.01,
+     "blk_kick": 0.07
+    },
+    "clay": {
+     "solo": 21,
+     "ast": 22,
+     "sack": 3.7,
+     "tfl": 5,
+     "int": 0,
+     "ff": 1.2,
+     "pass_def": 1.2,
+     "qb_hit": 7.4,
+     "fum_rec": 0.7,
+     "sack_yd": 24.1,
+     "int_ret_yd": 0,
+     "fum_ret_yd": 4.2
+    },
+    "sleeper": {
+     "solo": 24.0,
+     "ast": 21.0,
+     "sack": 5.0,
+     "tfl": 7.5,
+     "int": 0,
+     "ff": 1.0,
+     "pass_def": 1.3,
+     "qb_hit": 10.0,
+     "fum_rec": 0.7,
+     "sack_yd": 32.5,
+     "int_ret_yd": 0,
+     "fum_ret_yd": 4.2
+    },
+    "blend": {
+     "ast": 21.5,
+     "ff": 1.1,
+     "fum_rec": 0.7,
+     "fum_ret_yd": 4.2,
+     "int": 0.0,
+     "int_ret_yd": 0.0,
+     "pass_def": 1.2,
+     "qb_hit": 8.7,
+     "sack": 4.3,
+     "sack_yd": 28.3,
+     "solo": 22.5,
+     "tfl": 6.2
+    }
+   }
+  },
+  {
    "id": "13514",
    "name": "Chandler Rivers",
    "pos": "DB",
@@ -26054,6 +26025,35 @@
      "sack_yd": 0.0,
      "solo": 18.0,
      "tfl": 1.0
+    }
+   }
+  },
+  {
+   "id": "7655",
+   "name": "Asante Samuel Jr.",
+   "pos": "DB",
+   "team": "PIT",
+   "xstats": 73.6,
+   "clay": null,
+   "sleeper": null,
+   "blend": null,
+   "stats": {
+    "xstats": {
+     "solo": 29.75,
+     "ast": 12.75,
+     "sack": 0.07,
+     "tfl": 0.68,
+     "int": 0.95,
+     "ff": 0.37,
+     "pass_def": 9.18,
+     "qb_hit": 0.17,
+     "fum_rec": 0.24,
+     "sack_yd": 0.51,
+     "int_ret_yd": 11.56,
+     "fum_ret_yd": 1.19,
+     "def_td": 0.1,
+     "safe": 0.0,
+     "blk_kick": 0.01
     }
    }
   },
@@ -26977,63 +26977,6 @@
    }
   },
   {
-   "id": "5158",
-   "name": "Dennis Gardeck",
-   "pos": "EDGE",
-   "team": "JAX",
-   "xstats": 71.4,
-   "clay": 57.6,
-   "sleeper": null,
-   "blend": 57.6,
-   "stats": {
-    "xstats": {
-     "solo": 24.65,
-     "ast": 15.81,
-     "sack": 3.26,
-     "tfl": 6.29,
-     "int": 0.14,
-     "ff": 0.66,
-     "pass_def": 2.21,
-     "qb_hit": 9.86,
-     "fum_rec": 0.27,
-     "sack_yd": 21.59,
-     "int_ret_yd": 1.87,
-     "fum_ret_yd": 0.85,
-     "def_td": 0.03,
-     "safe": 0.02,
-     "blk_kick": 0.04
-    },
-    "clay": {
-     "solo": 19,
-     "ast": 14,
-     "sack": 2.5,
-     "tfl": 6,
-     "int": 0.3,
-     "ff": 0.9,
-     "pass_def": 1.6,
-     "qb_hit": 5.0,
-     "fum_rec": 0.6,
-     "sack_yd": 16.2,
-     "int_ret_yd": 3.6,
-     "fum_ret_yd": 3.6
-    },
-    "blend": {
-     "ast": 14.0,
-     "ff": 0.9,
-     "fum_rec": 0.6,
-     "fum_ret_yd": 3.6,
-     "int": 0.3,
-     "int_ret_yd": 3.6,
-     "pass_def": 1.6,
-     "qb_hit": 5.0,
-     "sack": 2.5,
-     "sack_yd": 16.2,
-     "solo": 19.0,
-     "tfl": 6.0
-    }
-   }
-  },
-  {
    "id": "7637",
    "name": "Zaven Collins",
    "pos": "EDGE",
@@ -27449,77 +27392,6 @@
    }
   },
   {
-   "id": "8269",
-   "name": "Jordan Davis",
-   "pos": "IDL",
-   "team": "PHI",
-   "xstats": 70.9,
-   "clay": 79.0,
-   "sleeper": 71.2,
-   "blend": 75.1,
-   "stats": {
-    "xstats": {
-     "solo": 21.42,
-     "ast": 28.22,
-     "sack": 3.83,
-     "tfl": 4.76,
-     "int": 0.03,
-     "ff": 0.27,
-     "pass_def": 2.04,
-     "qb_hit": 7.82,
-     "fum_rec": 0.29,
-     "sack_yd": 25.16,
-     "int_ret_yd": 0.51,
-     "fum_ret_yd": 0.68,
-     "def_td": 0.02,
-     "safe": 0.01,
-     "blk_kick": 0.13
-    },
-    "clay": {
-     "solo": 30,
-     "ast": 32,
-     "sack": 2.9,
-     "tfl": 8,
-     "int": 0,
-     "ff": 0.1,
-     "pass_def": 1.7,
-     "qb_hit": 5.8,
-     "fum_rec": 0.9,
-     "sack_yd": 18.8,
-     "int_ret_yd": 0,
-     "fum_ret_yd": 5.4
-    },
-    "sleeper": {
-     "solo": 29.0,
-     "ast": 26.0,
-     "sack": 3.0,
-     "tfl": 4.9,
-     "int": 0,
-     "ff": 0,
-     "pass_def": 1.5,
-     "qb_hit": 6.0,
-     "fum_rec": 0.8,
-     "sack_yd": 19.5,
-     "int_ret_yd": 0,
-     "fum_ret_yd": 4.8
-    },
-    "blend": {
-     "ast": 29.0,
-     "ff": 0.1,
-     "fum_rec": 0.9,
-     "fum_ret_yd": 5.1,
-     "int": 0.0,
-     "int_ret_yd": 0.0,
-     "pass_def": 1.6,
-     "qb_hit": 5.9,
-     "sack": 3.0,
-     "sack_yd": 19.1,
-     "solo": 29.5,
-     "tfl": 6.5
-    }
-   }
-  },
-  {
    "id": "12610",
    "name": "Princely Umanmielen",
    "pos": "DL",
@@ -27631,6 +27503,63 @@
      "def_td": 0.05,
      "safe": 0.03,
      "blk_kick": 0.05
+    }
+   }
+  },
+  {
+   "id": "5158",
+   "name": "Dennis Gardeck",
+   "pos": "EDGE",
+   "team": "JAX",
+   "xstats": 70.4,
+   "clay": 57.6,
+   "sleeper": null,
+   "blend": 57.6,
+   "stats": {
+    "xstats": {
+     "solo": 24.31,
+     "ast": 15.47,
+     "sack": 3.16,
+     "tfl": 6.63,
+     "int": 0.14,
+     "ff": 0.65,
+     "pass_def": 2.04,
+     "qb_hit": 9.69,
+     "fum_rec": 0.26,
+     "sack_yd": 20.74,
+     "int_ret_yd": 1.87,
+     "fum_ret_yd": 0.85,
+     "def_td": 0.03,
+     "safe": 0.02,
+     "blk_kick": 0.04
+    },
+    "clay": {
+     "solo": 19,
+     "ast": 14,
+     "sack": 2.5,
+     "tfl": 6,
+     "int": 0.3,
+     "ff": 0.9,
+     "pass_def": 1.6,
+     "qb_hit": 5.0,
+     "fum_rec": 0.6,
+     "sack_yd": 16.2,
+     "int_ret_yd": 3.6,
+     "fum_ret_yd": 3.6
+    },
+    "blend": {
+     "ast": 14.0,
+     "ff": 0.9,
+     "fum_rec": 0.6,
+     "fum_ret_yd": 3.6,
+     "int": 0.3,
+     "int_ret_yd": 3.6,
+     "pass_def": 1.6,
+     "qb_hit": 5.0,
+     "sack": 2.5,
+     "sack_yd": 16.2,
+     "solo": 19.0,
+     "tfl": 6.0
     }
    }
   },
@@ -27776,6 +27705,77 @@
      "def_td": 0.05,
      "safe": 0.06,
      "blk_kick": 0.04
+    }
+   }
+  },
+  {
+   "id": "8269",
+   "name": "Jordan Davis",
+   "pos": "IDL",
+   "team": "PHI",
+   "xstats": 69.9,
+   "clay": 79.0,
+   "sleeper": 71.2,
+   "blend": 75.1,
+   "stats": {
+    "xstats": {
+     "solo": 21.93,
+     "ast": 27.2,
+     "sack": 3.72,
+     "tfl": 4.59,
+     "int": 0.03,
+     "ff": 0.27,
+     "pass_def": 2.04,
+     "qb_hit": 7.65,
+     "fum_rec": 0.29,
+     "sack_yd": 24.48,
+     "int_ret_yd": 0.34,
+     "fum_ret_yd": 0.68,
+     "def_td": 0.02,
+     "safe": 0.01,
+     "blk_kick": 0.12
+    },
+    "clay": {
+     "solo": 30,
+     "ast": 32,
+     "sack": 2.9,
+     "tfl": 8,
+     "int": 0,
+     "ff": 0.1,
+     "pass_def": 1.7,
+     "qb_hit": 5.8,
+     "fum_rec": 0.9,
+     "sack_yd": 18.8,
+     "int_ret_yd": 0,
+     "fum_ret_yd": 5.4
+    },
+    "sleeper": {
+     "solo": 29.0,
+     "ast": 26.0,
+     "sack": 3.0,
+     "tfl": 4.9,
+     "int": 0,
+     "ff": 0,
+     "pass_def": 1.5,
+     "qb_hit": 6.0,
+     "fum_rec": 0.8,
+     "sack_yd": 19.5,
+     "int_ret_yd": 0,
+     "fum_ret_yd": 4.8
+    },
+    "blend": {
+     "ast": 29.0,
+     "ff": 0.1,
+     "fum_rec": 0.9,
+     "fum_ret_yd": 5.1,
+     "int": 0.0,
+     "int_ret_yd": 0.0,
+     "pass_def": 1.6,
+     "qb_hit": 5.9,
+     "sack": 3.0,
+     "sack_yd": 19.1,
+     "solo": 29.5,
+     "tfl": 6.5
     }
    }
   },
@@ -32589,63 +32589,6 @@
    }
   },
   {
-   "id": "12632",
-   "name": "Caleb Ransaw",
-   "pos": "S",
-   "team": "JAX",
-   "xstats": 61.4,
-   "clay": 59.7,
-   "sleeper": null,
-   "blend": 59.7,
-   "stats": {
-    "xstats": {
-     "solo": 31.11,
-     "ast": 20.4,
-     "sack": 0.32,
-     "tfl": 1.36,
-     "int": 0.87,
-     "ff": 0.37,
-     "pass_def": 3.06,
-     "qb_hit": 0.68,
-     "fum_rec": 0.29,
-     "sack_yd": 2.38,
-     "int_ret_yd": 10.03,
-     "fum_ret_yd": 1.87,
-     "def_td": 0.07,
-     "safe": 0.01,
-     "blk_kick": 0.01
-    },
-    "clay": {
-     "solo": 29,
-     "ast": 17,
-     "sack": 0.4,
-     "tfl": 1,
-     "int": 0.7,
-     "ff": 0.4,
-     "pass_def": 4.1,
-     "qb_hit": 0.1,
-     "fum_rec": 0.5,
-     "sack_yd": 2.6,
-     "int_ret_yd": 8.4,
-     "fum_ret_yd": 3.0
-    },
-    "blend": {
-     "ast": 17.0,
-     "ff": 0.4,
-     "fum_rec": 0.5,
-     "fum_ret_yd": 3.0,
-     "int": 0.7,
-     "int_ret_yd": 8.4,
-     "pass_def": 4.1,
-     "qb_hit": 0.1,
-     "sack": 0.4,
-     "sack_yd": 2.6,
-     "solo": 29.0,
-     "tfl": 1.0
-    }
-   }
-  },
-  {
    "id": "12730",
    "name": "Micah Robinson",
    "pos": "DB",
@@ -33282,22 +33225,22 @@
    "name": "Arik Armstead",
    "pos": "IDL",
    "team": "JAX",
-   "xstats": 60.0,
+   "xstats": 59.7,
    "clay": 68.2,
    "sleeper": 54.4,
    "blend": 61.3,
    "stats": {
     "xstats": {
-     "solo": 13.6,
-     "ast": 15.81,
-     "sack": 4.42,
+     "solo": 14.45,
+     "ast": 15.3,
+     "sack": 4.3,
      "tfl": 4.25,
      "int": 0.05,
      "ff": 0.37,
      "pass_def": 1.87,
-     "qb_hit": 9.69,
+     "qb_hit": 9.52,
      "fum_rec": 0.27,
-     "sack_yd": 29.07,
+     "sack_yd": 28.39,
      "int_ret_yd": 0.51,
      "fum_ret_yd": 0.68,
      "def_td": 0.02,
@@ -36493,6 +36436,63 @@
    }
   },
   {
+   "id": "12632",
+   "name": "Caleb Ransaw",
+   "pos": "S",
+   "team": "JAX",
+   "xstats": 53.4,
+   "clay": 59.7,
+   "sleeper": null,
+   "blend": 59.7,
+   "stats": {
+    "xstats": {
+     "solo": 25.5,
+     "ast": 20.4,
+     "sack": 0.29,
+     "tfl": 1.19,
+     "int": 0.77,
+     "ff": 0.32,
+     "pass_def": 2.55,
+     "qb_hit": 0.68,
+     "fum_rec": 0.26,
+     "sack_yd": 2.04,
+     "int_ret_yd": 8.84,
+     "fum_ret_yd": 1.53,
+     "def_td": 0.05,
+     "safe": 0.01,
+     "blk_kick": 0.01
+    },
+    "clay": {
+     "solo": 29,
+     "ast": 17,
+     "sack": 0.4,
+     "tfl": 1,
+     "int": 0.7,
+     "ff": 0.4,
+     "pass_def": 4.1,
+     "qb_hit": 0.1,
+     "fum_rec": 0.5,
+     "sack_yd": 2.6,
+     "int_ret_yd": 8.4,
+     "fum_ret_yd": 3.0
+    },
+    "blend": {
+     "ast": 17.0,
+     "ff": 0.4,
+     "fum_rec": 0.5,
+     "fum_ret_yd": 3.0,
+     "int": 0.7,
+     "int_ret_yd": 8.4,
+     "pass_def": 4.1,
+     "qb_hit": 0.1,
+     "sack": 0.4,
+     "sack_yd": 2.6,
+     "solo": 29.0,
+     "tfl": 1.0
+    }
+   }
+  },
+  {
    "id": "4065",
    "name": "Derek Barnett",
    "pos": "DL",
@@ -37573,35 +37573,6 @@
    }
   },
   {
-   "id": "13493",
-   "name": "Wesley Williams",
-   "pos": "DL",
-   "team": "JAX",
-   "xstats": 51.3,
-   "clay": null,
-   "sleeper": null,
-   "blend": null,
-   "stats": {
-    "xstats": {
-     "solo": 13.43,
-     "ast": 14.45,
-     "sack": 3.76,
-     "tfl": 3.4,
-     "int": 0.1,
-     "ff": 0.51,
-     "pass_def": 1.02,
-     "qb_hit": 7.31,
-     "fum_rec": 0.24,
-     "sack_yd": 24.65,
-     "int_ret_yd": 1.36,
-     "fum_ret_yd": 0.68,
-     "def_td": 0.03,
-     "safe": 0.02,
-     "blk_kick": 0.03
-    }
-   }
-  },
-  {
    "id": "4107",
    "name": "Chidobe Awuzie",
    "pos": "CB",
@@ -38452,6 +38423,35 @@
    }
   },
   {
+   "id": "13493",
+   "name": "Wesley Williams",
+   "pos": "DL",
+   "team": "JAX",
+   "xstats": 49.8,
+   "clay": null,
+   "sleeper": null,
+   "blend": null,
+   "stats": {
+    "xstats": {
+     "solo": 13.26,
+     "ast": 15.64,
+     "sack": 3.52,
+     "tfl": 3.23,
+     "int": 0.1,
+     "ff": 0.49,
+     "pass_def": 0.85,
+     "qb_hit": 6.63,
+     "fum_rec": 0.22,
+     "sack_yd": 23.12,
+     "int_ret_yd": 1.36,
+     "fum_ret_yd": 0.68,
+     "def_td": 0.03,
+     "safe": 0.02,
+     "blk_kick": 0.03
+    }
+   }
+  },
+  {
    "id": "12679",
    "name": "Jordan Phillips",
    "pos": "DL",
@@ -38874,22 +38874,22 @@
    "name": "Ruke Orhorhoro",
    "pos": "DT",
    "team": "JAX",
-   "xstats": 49.0,
+   "xstats": 48.8,
    "clay": null,
    "sleeper": 38.9,
    "blend": 38.9,
    "stats": {
     "xstats": {
-     "solo": 12.92,
-     "ast": 16.32,
-     "sack": 3.35,
-     "tfl": 3.4,
+     "solo": 13.26,
+     "ast": 15.81,
+     "sack": 3.25,
+     "tfl": 3.23,
      "int": 0.03,
      "ff": 0.27,
      "pass_def": 0.85,
-     "qb_hit": 7.48,
+     "qb_hit": 7.82,
      "fum_rec": 0.24,
-     "sack_yd": 22.1,
+     "sack_yd": 21.42,
      "int_ret_yd": 0.51,
      "fum_ret_yd": 0.68,
      "def_td": 0.02,
@@ -39746,16 +39746,16 @@
    "blend": null,
    "stats": {
     "xstats": {
-     "solo": 13.09,
-     "ast": 21.25,
-     "sack": 2.04,
+     "solo": 13.43,
+     "ast": 21.93,
+     "sack": 1.96,
      "tfl": 3.06,
      "int": 0.03,
      "ff": 0.41,
      "pass_def": 1.19,
-     "qb_hit": 6.12,
+     "qb_hit": 5.78,
      "fum_rec": 0.31,
-     "sack_yd": 13.43,
+     "sack_yd": 12.92,
      "int_ret_yd": 0.34,
      "fum_ret_yd": 0.85,
      "def_td": 0.02,
@@ -40249,35 +40249,6 @@
      "fum_rec": 0.26,
      "sack_yd": 16.32,
      "int_ret_yd": 1.36,
-     "fum_ret_yd": 0.85,
-     "def_td": 0.03,
-     "safe": 0.02,
-     "blk_kick": 0.03
-    }
-   }
-  },
-  {
-   "id": "12900",
-   "name": "Danny Striggow",
-   "pos": "DL",
-   "team": "JAX",
-   "xstats": 45.6,
-   "clay": null,
-   "sleeper": null,
-   "blend": null,
-   "stats": {
-    "xstats": {
-     "solo": 13.94,
-     "ast": 11.73,
-     "sack": 2.74,
-     "tfl": 3.91,
-     "int": 0.09,
-     "ff": 0.44,
-     "pass_def": 0.68,
-     "qb_hit": 6.63,
-     "fum_rec": 0.26,
-     "sack_yd": 18.02,
-     "int_ret_yd": 1.19,
      "fum_ret_yd": 0.85,
      "def_td": 0.03,
      "safe": 0.02,
@@ -40803,8 +40774,8 @@
    }
   },
   {
-   "id": "12708",
-   "name": "Jalen McLeod",
+   "id": "12900",
+   "name": "Danny Striggow",
    "pos": "DL",
    "team": "JAX",
    "xstats": 44.7,
@@ -40813,18 +40784,18 @@
    "blend": null,
    "stats": {
     "xstats": {
-     "solo": 14.11,
-     "ast": 10.03,
-     "sack": 2.63,
-     "tfl": 3.23,
-     "int": 0.1,
-     "ff": 0.61,
-     "pass_def": 0.85,
-     "qb_hit": 5.95,
-     "fum_rec": 0.36,
-     "sack_yd": 17.34,
+     "solo": 13.09,
+     "ast": 12.75,
+     "sack": 2.62,
+     "tfl": 3.74,
+     "int": 0.09,
+     "ff": 0.44,
+     "pass_def": 0.68,
+     "qb_hit": 6.8,
+     "fum_rec": 0.26,
+     "sack_yd": 17.17,
      "int_ret_yd": 1.19,
-     "fum_ret_yd": 1.02,
+     "fum_ret_yd": 0.85,
      "def_td": 0.03,
      "safe": 0.02,
      "blk_kick": 0.03
@@ -41352,35 +41323,6 @@
    }
   },
   {
-   "id": "13819",
-   "name": "Kevin Jobity Jr.",
-   "pos": "DL",
-   "team": "PIT",
-   "xstats": 42.8,
-   "clay": null,
-   "sleeper": null,
-   "blend": null,
-   "stats": {
-    "xstats": {
-     "solo": 11.05,
-     "ast": 12.07,
-     "sack": 3.08,
-     "tfl": 3.06,
-     "int": 0.09,
-     "ff": 0.46,
-     "pass_def": 0.85,
-     "qb_hit": 5.95,
-     "fum_rec": 0.2,
-     "sack_yd": 20.23,
-     "int_ret_yd": 1.19,
-     "fum_ret_yd": 0.68,
-     "def_td": 0.03,
-     "safe": 0.02,
-     "blk_kick": 0.03
-    }
-   }
-  },
-  {
    "id": "12030",
    "name": "Braiden McGregor",
    "pos": "DL",
@@ -41590,6 +41532,35 @@
      "def_td": 0.02,
      "safe": 0.01,
      "blk_kick": 0.32
+    }
+   }
+  },
+  {
+   "id": "8342",
+   "name": "Esezi Otomewo",
+   "pos": "DL",
+   "team": "PIT",
+   "xstats": 42.5,
+   "clay": null,
+   "sleeper": null,
+   "blend": null,
+   "stats": {
+    "xstats": {
+     "solo": 12.07,
+     "ast": 11.9,
+     "sack": 2.69,
+     "tfl": 3.23,
+     "int": 0.1,
+     "ff": 0.49,
+     "pass_def": 0.85,
+     "qb_hit": 5.61,
+     "fum_rec": 0.22,
+     "sack_yd": 17.68,
+     "int_ret_yd": 1.36,
+     "fum_ret_yd": 0.68,
+     "def_td": 0.03,
+     "safe": 0.02,
+     "blk_kick": 0.03
     }
    }
   },
@@ -42809,6 +42780,35 @@
    }
   },
   {
+   "id": "13819",
+   "name": "Kevin Jobity Jr.",
+   "pos": "DL",
+   "team": "PIT",
+   "xstats": 38.9,
+   "clay": null,
+   "sleeper": null,
+   "blend": null,
+   "stats": {
+    "xstats": {
+     "solo": 10.71,
+     "ast": 11.56,
+     "sack": 2.69,
+     "tfl": 2.55,
+     "int": 0.09,
+     "ff": 0.39,
+     "pass_def": 0.68,
+     "qb_hit": 5.1,
+     "fum_rec": 0.19,
+     "sack_yd": 17.68,
+     "int_ret_yd": 1.02,
+     "fum_ret_yd": 0.51,
+     "def_td": 0.03,
+     "safe": 0.01,
+     "blk_kick": 0.02
+    }
+   }
+  },
+  {
    "id": "12238",
    "name": "Eric Watts",
    "pos": "DL",
@@ -43154,6 +43154,35 @@
    }
   },
   {
+   "id": "12708",
+   "name": "Jalen McLeod",
+   "pos": "DL",
+   "team": "JAX",
+   "xstats": 37.9,
+   "clay": null,
+   "sleeper": null,
+   "blend": null,
+   "stats": {
+    "xstats": {
+     "solo": 12.41,
+     "ast": 8.84,
+     "sack": 2.16,
+     "tfl": 2.72,
+     "int": 0.09,
+     "ff": 0.51,
+     "pass_def": 0.85,
+     "qb_hit": 4.93,
+     "fum_rec": 0.31,
+     "sack_yd": 14.28,
+     "int_ret_yd": 1.02,
+     "fum_ret_yd": 0.85,
+     "def_td": 0.03,
+     "safe": 0.01,
+     "blk_kick": 0.02
+    }
+   }
+  },
+  {
    "id": "4207",
    "name": "Davon Godchaux",
    "pos": "DL",
@@ -43164,16 +43193,16 @@
    "blend": null,
    "stats": {
     "xstats": {
-     "solo": 14.28,
-     "ast": 22.27,
-     "sack": 0.97,
-     "tfl": 2.38,
+     "solo": 13.94,
+     "ast": 22.78,
+     "sack": 0.94,
+     "tfl": 2.89,
      "int": 0.03,
-     "ff": 0.29,
+     "ff": 0.27,
      "pass_def": 0.51,
-     "qb_hit": 2.89,
-     "fum_rec": 0.22,
-     "sack_yd": 6.46,
+     "qb_hit": 2.72,
+     "fum_rec": 0.2,
+     "sack_yd": 6.12,
      "int_ret_yd": 0.34,
      "fum_ret_yd": 0.51,
      "def_td": 0.02,

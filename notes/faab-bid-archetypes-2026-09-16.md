@@ -292,38 +292,37 @@ them. Do not hand-edit inside the markers.
 
 | Archetype | n | median | IQR | Q1 | Q3 | max | $0 claims | $0 share |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| starter left the team (cut or traded) | 5 | 22 | 46 | 18 | 64 | 100 | 6 | 54.5% |
-| breakout game | 31 | 16 | 24 | 6 | 30 | 114 | 32 | 50.8% |
-| starter long-term injury | 101 | 15 | 23 | 7 | 30 | 150 | 44 | 30.3% |
-| one-week stream / roster filler | 12 | 14.5 | 13.5 | 10 | 23.5 | 36 | 7 | 36.8% |
+| starter left the team (cut or traded) | 7 | 22 | 32.5 | 17.5 | 50 | 100 | 7 | 50% |
+| breakout game | 31 | 16 | 24 | 6 | 30 | 114 | 35 | 53% |
+| starter long-term injury | 105 | 15 | 23 | 7 | 30 | 150 | 46 | 30.5% |
+| one-week stream / roster filler | 12 | 14.5 | 13.5 | 10 | 23.5 | 36 | 8 | 40% |
 | offseason rookie claim | 61 | 12 | 22 | 3 | 25 | 160 | 35 | 36.5% |
 | returning starter from own absence | 3 | 12 | 13.5 | 11 | 24.5 | 37 | 2 | 40% |
 | rotational piece, no role change | 20 | 11 | 25.8 | 3 | 28.8 | 95 | 15 | 42.9% |
-| healthy handcuff / backup stash | 33 | 11 | 26 | 3 | 29 | 100 | 32 | 49.2% |
-| entrenched NFL starter, unrostered | 130 | 10 | 12 | 5 | 17 | 114 | 79 | 37.8% |
-| starter short-term injury | 62 | 9.5 | 20.8 | 3 | 23.8 | 70 | 31 | 33.3% |
-| no NFL snaps that season | 1 | 9 | 0 | 9 | 9 | 9 | 1 | 50% |
+| healthy handcuff / backup stash | 33 | 11 | 26 | 3 | 29 | 100 | 33 | 50% |
+| entrenched NFL starter, unrostered | 130 | 10 | 12 | 5 | 17 | 114 | 82 | 38.7% |
+| starter short-term injury | 64 | 9.5 | 21.8 | 3 | 24.8 | 125 | 41 | 39% |
 | preseason claim | 56 | 8.5 | 22.5 | 3 | 25.5 | 175 | 47 | 45.6% |
-| usage takeover, no big box score | 29 | 7 | 13 | 2 | 15 | 102 | 21 | 42% |
+| usage takeover, no big box score | 29 | 7 | 13 | 2 | 15 | 102 | 23 | 44.2% |
 | rookie ramping into a role | 5 | 7 | 22 | 1 | 23 | 40 | 5 | 50% |
 | offseason veteran claim | 39 | 6 | 13 | 2 | 15 | 200 | 42 | 51.9% |
 | kicker or team defense | 53 | 6 | 16 | 1 | 17 | 143 | 17 | 24.3% |
-| speculative stash, minimal NFL role | 14 | 5 | 29 | 2 | 31 | 91 | 20 | 58.8% |
-| injured or unavailable stash | 1 | 2 | 0 | 2 | 2 | 2 | 4 | 80% |
+| speculative stash, minimal NFL role | 17 | 5 | 19 | 2 | 21 | 91 | 21 | 55.3% |
 
 ### Situation of emergence, redraft
 
 | Archetype | n | median | IQR | Q1 | Q3 | max | $0 claims | $0 share |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| starter long-term injury | 18 | 15 | 18.2 | 7 | 25.2 | 84 | 1 | 5.3% |
-| starter short-term injury | 11 | 12 | 12 | 5.5 | 17.5 | 50 | 1 | 8.3% |
+| starter long-term injury | 19 | 15 | 16.5 | 7 | 23.5 | 84 | 1 | 5% |
+| starter short-term injury | 13 | 12 | 12 | 8 | 20 | 50 | 1 | 7.1% |
 | rotational piece, no role change | 2 | 10.5 | 5.5 | 7.8 | 13.2 | 16 | 2 | 50% |
 | breakout game | 19 | 8 | 6.5 | 5.5 | 12 | 25 | 1 | 5% |
 | no NFL snaps that season | 1 | 8 | 0 | 8 | 8 | 8 | 0 | 0% |
 | healthy handcuff / backup stash | 10 | 8 | 20.5 | 4 | 24.5 | 35 | 3 | 23.1% |
-| entrenched NFL starter, unrostered | 42 | 7 | 17 | 3 | 20 | 60 | 15 | 26.3% |
+| entrenched NFL starter, unrostered | 44 | 7 | 17 | 3 | 20 | 60 | 16 | 26.7% |
 | usage takeover, no big box score | 7 | 6 | 7.5 | 4.5 | 12 | 20 | 2 | 22.2% |
 | starter left the team (cut or traded) | 2 | 5.5 | 0.5 | 5.2 | 5.8 | 6 | 0 | 0% |
+| speculative stash, minimal NFL role | 1 | 5 | 0 | 5 | 5 | 5 | 0 | 0% |
 | rookie ramping into a role | 4 | 4.5 | 6.8 | 2.5 | 9.2 | 19 | 0 | 0% |
 | one-week stream / roster filler | 6 | 3 | 12 | 2.2 | 14.2 | 22 | 0 | 0% |
 | kicker or team defense | 29 | 2 | 2 | 2 | 4 | 21 | 28 | 49.1% |
@@ -335,11 +334,11 @@ Three dynasty situations have no redraft row at all, and that is the format diff
 
 | Archetype | n | median | IQR | Q1 | Q3 | max | $0 claims | $0 share |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| RB | 202 | 13 | 27 | 3 | 30 | 150 | 121 | 37.5% |
-| QB | 85 | 11 | 15 | 5 | 20 | 106 | 67 | 44.1% |
-| IDP | 9 | 11 | 18 | 2 | 20 | 35 | 24 | 72.7% |
-| WR | 202 | 10 | 19 | 4 | 23 | 175 | 138 | 40.6% |
-| TE | 104 | 9.5 | 15.2 | 4 | 19.2 | 200 | 75 | 41.9% |
+| RB | 205 | 13 | 27 | 3 | 30 | 150 | 131 | 39% |
+| QB | 87 | 11 | 15 | 5 | 20 | 106 | 69 | 44.2% |
+| IDP | 9 | 11 | 18 | 2 | 20 | 35 | 26 | 74.3% |
+| WR | 204 | 10 | 20 | 4 | 24 | 175 | 143 | 41.2% |
+| TE | 106 | 9.5 | 14.5 | 4 | 18.5 | 200 | 79 | 42.7% |
 | DEF | 23 | 7 | 17 | 3.5 | 20.5 | 143 | 0 | 0% |
 | K | 31 | 3 | 8.5 | 1 | 9.5 | 57 | 17 | 35.4% |
 
@@ -347,10 +346,10 @@ Three dynasty situations have no redraft row at all, and that is the format diff
 
 | Archetype | n | median | IQR | Q1 | Q3 | max | $0 claims | $0 share |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| RB | 44 | 10 | 15.8 | 4.8 | 20.5 | 84 | 4 | 8.3% |
-| WR | 52 | 8 | 13.5 | 5 | 18.5 | 60 | 11 | 17.5% |
+| RB | 45 | 10 | 15 | 5 | 20 | 84 | 4 | 8.2% |
+| WR | 55 | 8 | 14 | 5 | 19 | 60 | 11 | 16.7% |
 | TE | 19 | 7 | 8 | 3 | 11 | 20 | 3 | 13.6% |
-| QB | 9 | 3 | 8 | 2 | 10 | 27 | 8 | 47.1% |
+| QB | 11 | 4 | 10 | 2.5 | 12.5 | 27 | 9 | 45% |
 | DEF | 21 | 2 | 3 | 1 | 4 | 21 | 16 | 43.2% |
 | K | 8 | 2 | 1.5 | 2 | 3.5 | 5 | 12 | 60% |
 
@@ -358,39 +357,39 @@ Three dynasty situations have no redraft row at all, and that is the format diff
 
 | Archetype | n | median | IQR | Q1 | Q3 | max | $0 claims | $0 share |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| NFL year 1 (rookie) | 136 | 12.5 | 25.5 | 3 | 28.5 | 175 | 86 | 38.7% |
-| NFL years 2-3 | 148 | 11 | 20.8 | 4.8 | 25.5 | 125 | 120 | 44.8% |
-| NFL years 8+ | 119 | 10 | 12 | 5 | 17 | 200 | 99 | 45.4% |
-| NFL years 4-7 | 230 | 9 | 17 | 3 | 20 | 150 | 137 | 37.3% |
+| NFL year 1 (rookie) | 140 | 12.5 | 27 | 3 | 30 | 175 | 89 | 38.9% |
+| NFL years 2-3 | 152 | 11 | 20.8 | 4.8 | 25.5 | 125 | 128 | 45.7% |
+| NFL years 8+ | 119 | 10 | 12 | 5 | 17 | 200 | 102 | 46.2% |
+| NFL years 4-7 | 231 | 9 | 17 | 3 | 20 | 150 | 146 | 38.7% |
 | n/a (team defense) | 23 | 7 | 17 | 3.5 | 20.5 | 143 | 0 | 0% |
 
 ### NFL experience at the pickup, redraft
 
 | Archetype | n | median | IQR | Q1 | Q3 | max | $0 claims | $0 share |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| NFL years 2-3 | 34 | 11.5 | 15 | 5 | 20 | 84 | 10 | 22.7% |
-| NFL years 8+ | 27 | 7 | 12.5 | 2 | 14.5 | 27 | 13 | 32.5% |
-| NFL years 4-7 | 43 | 6 | 12 | 3 | 15 | 35 | 13 | 23.2% |
-| NFL year 1 (rookie) | 28 | 6 | 16.2 | 3 | 19.2 | 80 | 2 | 6.7% |
+| NFL years 2-3 | 36 | 11.5 | 15 | 5 | 20 | 84 | 10 | 21.7% |
+| NFL years 8+ | 27 | 7 | 12.5 | 2 | 14.5 | 27 | 14 | 34.1% |
+| NFL years 4-7 | 45 | 6 | 12 | 3 | 15 | 35 | 13 | 22.4% |
+| NFL year 1 (rookie) | 30 | 6 | 15.2 | 3 | 18.2 | 80 | 2 | 6.2% |
 | n/a (team defense) | 21 | 2 | 3 | 1 | 4 | 21 | 16 | 43.2% |
 
 ### Point-production profile, dynasty
 
 | Archetype | n | median | IQR | Q1 | Q3 | max | $0 claims | $0 share |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| upside play | 97 | 11 | 21 | 4 | 25 | 200 | 62 | 39% |
-| floor play | 83 | 11 | 19.5 | 5 | 24.5 | 143 | 37 | 30.8% |
-| low output, neither profile | 352 | 10 | 19 | 3 | 22 | 175 | 259 | 42.4% |
-| unknown (under 3 games after pickup) | 124 | 8.5 | 22.2 | 2 | 24.2 | 100 | 84 | 40.4% |
+| upside play | 96 | 11 | 21.5 | 3.8 | 25.2 | 200 | 60 | 38.5% |
+| floor play | 85 | 11 | 16 | 5 | 21 | 143 | 42 | 33.1% |
+| low output, neither profile | 360 | 10 | 19.2 | 3 | 22.2 | 175 | 264 | 42.3% |
+| unknown (under 3 games after pickup) | 124 | 8.5 | 21.2 | 2 | 23.2 | 125 | 99 | 44.4% |
 
 ### Point-production profile, redraft
 
 | Archetype | n | median | IQR | Q1 | Q3 | max | $0 claims | $0 share |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| low output, neither profile | 65 | 8 | 13 | 3 | 16 | 60 | 16 | 19.8% |
-| unknown (under 3 games after pickup) | 12 | 8 | 8.5 | 5 | 13.5 | 35 | 7 | 36.8% |
+| unknown (under 3 games after pickup) | 12 | 9.5 | 14 | 7.2 | 21.2 | 35 | 5 | 29.4% |
+| low output, neither profile | 74 | 8 | 12.5 | 3.2 | 15.8 | 60 | 17 | 18.7% |
 | floor play | 31 | 5 | 15 | 2 | 17 | 84 | 9 | 22.5% |
-| upside play | 45 | 4 | 10 | 2 | 12 | 80 | 22 | 32.8% |
+| upside play | 42 | 3.5 | 5.8 | 2 | 7.8 | 80 | 24 | 36.4% |
 
 ### Full four-dimension archetype, dynasty, n >= 8
 
@@ -400,43 +399,44 @@ Three dynasty situations have no redraft row at all, and that is the format diff
 | NFL years 2-3 | starter long-term injury | RB | low output, neither profile | 8 | 20.5 | 22.2 | 7 | 29.2 | 52 | 3 | 27.3% |
 | NFL years 4-7 | starter long-term injury | RB | low output, neither profile | 20 | 18.5 | 23.2 | 8.8 | 32 | 150 | 7 | 25.9% |
 | n/a (team defense) | kicker or team defense | DEF | upside play | 8 | 18 | 16.2 | 12.8 | 29 | 101 | 0 | 0% |
-| NFL years 2-3 | healthy handcuff / backup stash | RB | low output, neither profile | 10 | 16 | 29.8 | 8.2 | 38 | 52 | 12 | 54.5% |
-| NFL years 4-7 | entrenched NFL starter, unrostered | TE | upside play | 8 | 10.5 | 21.5 | 5.8 | 27.2 | 69 | 8 | 50% |
+| NFL years 2-3 | healthy handcuff / backup stash | RB | low output, neither profile | 13 | 17 | 40 | 10 | 50 | 66 | 12 | 48% |
+| NFL years 4-7 | entrenched NFL starter, unrostered | TE | upside play | 8 | 16 | 22.2 | 5.8 | 28 | 69 | 7 | 46.7% |
+| NFL years 4-7 | entrenched NFL starter, unrostered | TE | floor play | 8 | 12.5 | 10 | 6.2 | 16.2 | 21 | 4 | 33.3% |
+| NFL years 8+ | entrenched NFL starter, unrostered | QB | low output, neither profile | 8 | 10.5 | 4.8 | 8.5 | 13.2 | 30 | 6 | 42.9% |
 | NFL years 4-7 | entrenched NFL starter, unrostered | WR | low output, neither profile | 11 | 10 | 13.5 | 1.5 | 15 | 23 | 6 | 35.3% |
-| NFL years 8+ | entrenched NFL starter, unrostered | QB | unknown (under 3 games after pickup) | 8 | 10 | 26 | 5 | 31 | 37 | 1 | 11.1% |
 | NFL years 8+ | entrenched NFL starter, unrostered | WR | low output, neither profile | 11 | 7 | 5.5 | 3 | 8.5 | 40 | 5 | 31.2% |
 | NFL years 2-3 | preseason claim | RB | low output, neither profile | 9 | 7 | 7 | 2 | 9 | 85 | 5 | 35.7% |
+| NFL years 4-7 | starter long-term injury | WR | low output, neither profile | 8 | 7 | 8.8 | 5 | 13.8 | 38 | 3 | 27.3% |
 | n/a (team defense) | kicker or team defense | DEF | floor play | 9 | 7 | 17 | 4 | 21 | 143 | 0 | 0% |
 | NFL year 1 (rookie) | offseason rookie claim | WR | low output, neither profile | 16 | 6.5 | 19.5 | 1.8 | 21.2 | 160 | 13 | 44.8% |
-| NFL years 4-7 | starter long-term injury | WR | low output, neither profile | 9 | 6 | 5 | 5 | 10 | 38 | 5 | 35.7% |
 
 ### Full four-dimension archetype, redraft, n >= 8
 
 | Archetype | n | median | IQR | Q1 | Q3 | max | $0 claims | $0 share |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| n/a (team defense) | kicker or team defense | DEF | upside play | 11 | 2 | 2 | 1.5 | 3.5 | 21 | 7 | 38.9% |
+| n/a (team defense) | kicker or team defense | DEF | upside play | 11 | 2 | 2 | 1.5 | 3.5 | 21 | 8 | 42.1% |
 
 ### Counts behind every table above
 
 | | Dynasty | Redraft |
 |---|---:|---:|
-| claims with a non-null bid | 1603 | 315 |
-| completed | 1098 | 207 |
-| failed | 505 | 108 |
-| completed at $0 | 442 | 54 |
-| completed above $0 (the boxes) | 656 | 153 |
-| $0 share of completed | 40.3% | 26.1% |
+| claims with a non-null bid | 1652 | 323 |
+| completed | 1130 | 214 |
+| failed | 522 | 109 |
+| completed at $0 | 465 | 55 |
+| completed above $0 (the boxes) | 665 | 159 |
+| $0 share of completed | 41.2% | 25.7% |
 
 ### What is unknown, by dimension
 
 | Dimension | Dynasty | Redraft |
 |---|---:|---:|
 | experience unknown | 0% | 0% |
-| experience n/a (team defense) | 2.2% | 18.7% |
+| experience n/a (team defense) | 2.1% | 18.3% |
 | position unknown | 0% | 0% |
 | situation unclassified | 0% | 0% |
-| production profile unknown | 18.7% | 8.6% |
-| any dimension unknown | 18.7% | 8.6% |
+| production profile unknown | 19.4% | 6.8% |
+| any dimension unknown | 19.4% | 6.8% |
 
 The production profile is the only real gap and its cause is structural: it needs three games after the pickup, so week-16-and-later claims and all of 2026 to date cannot have one. Nothing was invented to fill it.
 <!-- FAAB-TABLES:END -->

@@ -25,6 +25,8 @@ PROJ = HERE
 STEPS = [
     ("raw Sleeper dump + leagues", SITE_DATA / "fetch_sleeper.py",        True),
     ("KTC dynasty rankings",       SITE_DATA / "build_ktc.py",            True),
+    ("KTC value history",          SITE_DATA / "build_ktc_history.py",    True),
+    ("KTC history self-check",     SITE_DATA / "build_ktc_history.py",    True, ["--self-check"]),
     ("site data (players/leagues)", SITE_DATA / "build_site_data.py",     True),
     ("2027 mock-draft consensus",   SITE_DATA / "build_mock_consensus.py", True),  # feeds the projected capital block
     ("draft-capital ratings",       PROJ / "build_capital_ratings.py",    True),
@@ -160,7 +162,7 @@ STEPS = [
 
 # Files whose freshness the UI cares about, grouped for the badge.
 TRACKED = [
-    "ktc.js", "players.js", "leagues.js", "projections.js", "categories.js",
+    "ktc.js", "ktc-history.js", "players.js", "leagues.js", "projections.js", "categories.js",
     "environment.js", "sos.js", "sos-grid.js", "sleeper-idp.js", "player-info.js",
     "jacob-gibbs.js", "expert-rankings.js", "fantasypros-experts.js", "alexandria.js",
     "idp-dvp.js", "idp-xstats.js", "kickers.js", "gibbs-week.js", "gibbs-ros.js", "gibbs-ppr.js", "advanced.js", "prospect.js", "prospect-model.js", "capital-ratings.js", "mock-consensus.js", "contracts.js", "weather.js", "defense.js", "defense-weekly.js", "usage-weekly.js", "idp-advanced.js", "fumbles.js", "weekly-rankings.js", "sleeper-market.js", "faab.js", "trade-history.js", "context.js", "history.js",
