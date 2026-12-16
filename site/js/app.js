@@ -4777,7 +4777,7 @@
   const HISTORY_STATE = new Map(); // league id -> selected season ('all' or 'YYYY')
   const HISTORY_SORT = new Map();  // league id -> { col, dir } for the all-time table
   async function loadLeagueHistory(lg) {
-    const ckey = `tier-sheet-history-v9::${lg.id}`;
+    const ckey = `tier-sheet-history-v11::${lg.id}`;
     try {
       const hit = JSON.parse(localStorage.getItem(ckey) || 'null');
       if (hit && Date.now() - hit.fetchedAt < HISTORY_TTL) return hit.seasons;
@@ -4854,6 +4854,8 @@
       return {
         id: meta.league_id, season: String(meta.season), status: meta.status,
         playoffTeams: (meta.settings || {}).playoff_teams || null,
+        // Starting slots in lineup order, so a roster reads the way Sleeper lays it out.
+        slots: (meta.roster_positions || []).filter(x => !['BN', 'IR', 'TAXI'].includes(x)),
         teams: (rosters || []).map(r => {
           const s = r.settings || {};
           const ws = wk.get(r.roster_id) || [];
@@ -4861,7 +4863,9 @@
           return { rid: r.roster_id, uid: String(r.owner_id || ''), team: name.get(String(r.owner_id)) || `Roster ${r.roster_id}`,
             owner: owner.get(String(r.owner_id)) || '', w: s.wins || 0, l: s.losses || 0, t: s.ties || 0,
             pf: (s.fpts || 0) + (s.fpts_decimal || 0) / 100, pa: (s.fpts_against || 0) + (s.fpts_against_decimal || 0) / 100,
-            hi, lo, trades: trades.get(r.roster_id) || 0, moves: moves.get(r.roster_id) || 0 };
+            hi, lo, trades: trades.get(r.roster_id) || 0, moves: moves.get(r.roster_id) || 0,
+            // Roster as the league left it: an archived season's is its final week.
+            roster: { players: r.players || [], starters: r.starters || [], ir: r.reserve || [], taxi: r.taxi || [] } };
         }),
         // p marks a placement game: p=1 is the final, p=3 the third-place game, and so on.
         places: (bracket || []).filter(m => m.p && m.w && m.l).map(m => ({ p: m.p, w: m.w, l: m.l })),
@@ -5055,14 +5059,93 @@
         wrap.appendChild(h('div', { class:'card-title', style:{ marginTop:'12px' } },
           `${s.season} ${done ? 'final standings' : 'standings, season in progress'}`));
         if (s.platform === 'espn') wrap.appendChild(h('div', { class:'tip' }, `Played on ESPN as ${s.name}. Final places are ESPN's; no bracket or draft data.`));
+        wrap.appendChild(h('div', { class:'tip' }, 'Tap a team to see its roster.'));
         const wkCell = (x) => h('td', { class:'num', title: x ? `Week ${x[0]}` : null }, x ? fmt(x[1]) : '');
+        // Click a team to see its roster that season, in a panel under the table.
+        const rosterPanel = h('div', { class:'history-roster' });
+        const espnRos = s.platform === 'espn' ? ((window.ESPN_ROSTERS || {})[`${s.espnLeagueId}-${s.season}`] || {}) : null;
+        const POS_ORDER = ['QB', 'RB', 'WR', 'TE', 'K', 'DEF', 'DL', 'LB', 'DB'];
+        const posRank = (p) => { const i = POS_ORDER.indexOf(p); return i < 0 ? 99 : i; };
+        // Sleeper's slot badges: flex slots get short labels, the rest read as the position.
+        const SLOT = { FLEX:'FLEX', SUPER_FLEX:'SF', REC_FLEX:'W/T', WRRB_FLEX:'W/R', IDP_FLEX:'IDP' };
+        // ESPN rows carry a name only; the Sleeper id is found by name so headshots and player cards work.
+        const NFL = { Cardinals:'ARI', Falcons:'ATL', Ravens:'BAL', Bills:'BUF', Panthers:'CAR', Bears:'CHI', Bengals:'CIN', Browns:'CLE',
+          Cowboys:'DAL', Broncos:'DEN', Lions:'DET', Packers:'GB', Texans:'HOU', Colts:'IND', Jaguars:'JAX', Chiefs:'KC', Raiders:'LV',
+          Chargers:'LAC', Rams:'LAR', Dolphins:'MIA', Vikings:'MIN', Patriots:'NE', Saints:'NO', Giants:'NYG', Jets:'NYJ', Eagles:'PHI',
+          Steelers:'PIT', '49ers':'SF', Seahawks:'SEA', Buccaneers:'TB', Titans:'TEN', Commanders:'WAS', Washington:'WAS' };
+        const nameKey = (name, pos) => `${norm(name).replace(/ v$/, '')}|${pos}`;
+        const idByName = espnRos ? (() => {
+          const m = new Map();
+          for (const [pid, p] of Object.entries(window.PLAYERS || {})) {
+            const k = nameKey(p.name, p.pos);
+            if (!m.has(k) || (p.status === 'Active' && window.PLAYERS[m.get(k)].status !== 'Active')) m.set(k, pid);
+          }
+          return m;
+        })() : null;
+        const entry = (pid, name, pos) => {
+          const p = pid && (window.PLAYERS || {})[pid];
+          const def = !!pid && /^[A-Z]{2,3}$/.test(pid);
+          return { pid: p || def ? pid : null, name: p ? p.name : name || (def ? `${pid} D/ST` : 'Unknown player'),
+            pos: p ? p.pos : def ? 'DEF' : pos || '', team: p ? (p.team || 'FA') : def ? pid : '' };
+        };
+        // Sleeper's order: starters by slot, then bench, IR, taxi.
+        const rosterOf = (t) => {
+          if (espnRos) {
+            const rows = (espnRos[String(t.team).replace(/\s+/g, ' ').trim()] || []).map(x => {
+              const [name, pos0, slot] = x.split('|'), pos = pos0 === 'DST' ? 'DEF' : pos0;
+              const pid = pos === 'DEF' ? NFL[name.split(' ')[0]] : idByName.get(nameKey(name, pos));
+              return { ...entry(pid, name, pos), g: slot === 'S' ? 0 : slot === 'I' ? 2 : 1 };
+            }).sort((a, b) => a.g - b.g || posRank(a.pos) - posRank(b.pos) || a.name.localeCompare(b.name));
+            // ESPN kept no slot ids, so a starter's badge is his position.
+            rows.forEach(e => { e.slot = e.g === 0 ? e.pos : e.g === 2 ? 'IR' : 'BN'; });
+            return rows;
+          }
+          const r = t.roster || {}, slots = s.slots || [];
+          const st = r.starters || [], seen = new Set(st), ir = new Set(r.ir || []), taxi = new Set(r.taxi || []);
+          const rows = st.map((pid, i) => ({ ...(pid && pid !== '0' ? entry(pid) : { pid: null, name: 'Empty', pos: '', team: '' }),
+            slot: SLOT[slots[i]] || slots[i] || '', g: 0 }));
+          const rest = (r.players || []).filter(pid => !seen.has(pid)).map(pid => ({ ...entry(pid),
+            g: ir.has(pid) ? 2 : taxi.has(pid) ? 3 : 1 })).sort((a, b) => a.g - b.g || posRank(a.pos) - posRank(b.pos) || a.name.localeCompare(b.name));
+          rest.forEach(e => { e.slot = ['', 'BN', 'IR', 'TX'][e.g]; });
+          return [...rows, ...rest];
+        };
+        const showRoster = (t, tr) => {
+          rosterPanel.innerHTML = '';
+          tr.parentNode.querySelectorAll('tr.picked').forEach(x => { x.classList.remove('picked'); x.setAttribute('aria-expanded', 'false'); });
+          if (rosterPanel.dataset.rid === String(t.rid)) { delete rosterPanel.dataset.rid; return; }
+          rosterPanel.dataset.rid = String(t.rid);
+          tr.classList.add('picked'); tr.setAttribute('aria-expanded', 'true');
+          const ps = rosterOf(t);
+          rosterPanel.appendChild(h('div', { class:'card-title', style:{ marginTop:'14px' } }, `${t.team}, ${s.season} roster`));
+          rosterPanel.appendChild(h('div', { class:'tip' }, !ps.length ? 'No roster on record for this team.'
+            : s.status !== 'complete' ? 'Current roster.' : espnRos ? 'After the last game, from ESPN. ESPN kept no slot order, so starters show by position.'
+            : 'After the last game. Starters are the final week\'s lineup.'));
+          ['Starters', 'Bench', 'IR', 'Taxi'].forEach((label, g) => {
+            const list = ps.filter(p => p.g === g);
+            if (!list.length) return;
+            rosterPanel.appendChild(h('div', { class:'hr-label' }, label));
+            rosterPanel.appendChild(h('div', { class:'hr-list' }, ...list.map(p => {
+              const empty = p.name === 'Empty';
+              return h(empty ? 'div' : 'button', { class:'hr-row', type: empty ? null : 'button',
+                onclick: empty ? null : () => openPlayerDetail(p.name, p.pid) },
+                h('span', { class:`hr-slot ${posRank(p.slot) < 99 ? p.slot : ['BN', 'IR', 'TX'].includes(p.slot) ? 'bench' : 'flex'}` }, p.slot),
+                h('span', { class:'hr-shot' }, p.pid ? headshot(p.pid, 36) : null),
+                h('span', { class:'hr-who' }, h('span', { class:'hr-name' }, p.name),
+                  p.pos ? h('span', { class:'hr-meta' }, `${p.pos}${p.team ? ` - ${p.team}` : ''}`) : null));
+            })));
+          });
+          rosterPanel.scrollIntoView({ block:'nearest', behavior:'smooth' });
+        };
         wrap.appendChild(table([['#', true], ['Team'], ['Finish'], ['Record', true], ['PF', true], ['PA', true],
           ['Best week', true, 'Most points in one regular-season week'], ['Worst week', true, 'Fewest points in one regular-season week'], ['Trades', true],
           ['Moves', true, 'Waiver claims and free-agent adds or drops']],
-          fin.map((t, i) => h('tr', { class: t.uid === myUid ? 'you' : '' },
+          fin.map((t, i) => h('tr', { class:`roster-row ${t.uid === myUid ? 'you' : ''}`, tabindex:'0', 'aria-expanded':'false', title:'Show roster',
+            onclick: (e) => showRoster(t, e.currentTarget),
+            onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showRoster(t, e.currentTarget); } } },
             h('td', { class:'num' }, String(i + 1)), teamCell(t), h('td', null, done ? finish(t) : ''),
             h('td', { class:'num' }, rec(t)), h('td', { class:'num' }, fmt(t.pf)), h('td', { class:'num' }, fmt(t.pa)),
             wkCell(t.hi), wkCell(t.lo), h('td', { class:'num' }, String(t.trades || 0)), h('td', { class:'num' }, String(t.moves || 0))))));
+        wrap.appendChild(rosterPanel);
         const teamOf = new Map(s.nameOf), avatarOf = new Map(s.avatarOf || []);
         const byRid = new Map(fin.map(t => [t.rid, t]));
         const ava = (uid) => avatarOf.get(uid) ? h('img', { class:'draft-head-avatar', alt:'', loading:'lazy',
