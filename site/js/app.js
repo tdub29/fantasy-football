@@ -12099,7 +12099,7 @@
   // The cached standings run's swing table, or null. A miss starts the run in the
   // background and repaints What to Look For when it lands.
   function watchSwing(lg) {
-    if (lg.status !== 'in_season' || typeof oddsFor !== 'function') return null;
+    if (!['in_season', 'post_season'].includes(lg.status) || typeof oddsFor !== 'function') return null;
     let res;
     try { res = oddsFor(lg, seasonSrc(lg), [], 4000, true); } catch { return null; }
     if (res && typeof res.then === 'function') {
@@ -16878,7 +16878,7 @@
     const teams = rule('playoff_teams');
     const median = !!sched?.medianScoring, perWeek = median ? 2 : 1;
     const out = { ok: false, currentWeek: lg.week, median, perWeek, playoffStart, teams };
-    if (lg.status !== 'in_season') return { ...out, reason: 'Season is not in progress.' };
+    if (!['in_season', 'post_season'].includes(lg.status)) return { ...out, reason: 'Season is not in progress.' };
     if (!Number.isInteger(playoffStart) || !Number.isInteger(teams) || teams < 2 || teams > (lg.rosters || []).length)
       return { ...out, reason: 'Playoff rules are missing.' };
     if (rule('divisions') == null || rule('playoff_seed_type') == null || rule('playoff_round_type') == null || rule('start_week') == null || rule('league_average_match') == null)
@@ -17205,7 +17205,7 @@
     // schedule on file falls back to the full replay instead of double counting.
     const sched = window.FANTASY_SCHEDULE?.leagues?.[String(lg.id)];
     const median = !!sched?.medianScoring;
-    const weeksIn = yearsOut || lg.status !== 'in_season' ? 0 : Math.min(cfg.regularWeeks, Math.max(0, lg.last_scored_leg ?? ((lg.week || 1) - 1)));
+    const weeksIn = yearsOut || !['in_season', 'post_season'].includes(lg.status) ? 0 : Math.min(cfg.regularWeeks, Math.max(0, lg.last_scored_leg ?? ((lg.week || 1) - 1)));
     const games = rosters.reduce((s, r) => s + (r.wins || 0) + (r.losses || 0) + (r.ties || 0), 0);
     const played = weeksIn && games === n * weeksIn * (median ? 2 : 1) ? weeksIn : 0;
     const first = played + 1;
@@ -17219,7 +17219,7 @@
     // only his played points. Upgrade if a mid-week trade question turns on it.
     // No scores on file (a failed matchups read) means no lock: clocks alone would score
     // every kicked-off player at zero.
-    const lw = !yearsOut && lg.status === 'in_season' && lg.live_week && Number(lg.live_week.week) === first
+    const lw = !yearsOut && ['in_season', 'post_season'].includes(lg.status) && lg.live_week && Number(lg.live_week.week) === first
       && Object.keys(lg.live_week.rosters || {}).length ? lg.live_week : null;
     const live = rosters.map(() => null);
     if (lw) {
