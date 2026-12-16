@@ -13,9 +13,14 @@
     'font-family', 'font-size', 'font-weight', 'font-style', 'line-height', 'letter-spacing', 'text-align',
     'text-transform', 'text-decoration-line', 'text-overflow', 'white-space', 'vertical-align',
     'flex-direction', 'flex-wrap', 'flex-grow', 'flex-shrink', 'flex-basis', 'gap', 'align-items', 'justify-content',
-    'grid-template-columns', 'border-collapse', 'border-spacing', 'table-layout'];
+    'grid-template-columns', 'border-collapse', 'border-spacing', 'table-layout',
+    'top', 'right', 'bottom', 'left', 'transform', 'z-index', 'object-fit', 'object-position', 'overflow-wrap', 'word-break'];
   const SKIP = '.export-img, script';
   const BLOCK = /^(block|flex|grid|list-item)$/;
+  // Images, icons and canvases have an intrinsic size; letting them go auto blows a 28px
+  // headshot up to the photo's full size.
+  const REPLACED = new Set(['IMG', 'SVG', 'svg', 'CANVAS', 'VIDEO', 'INPUT', 'PICTURE']);
+  const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 
   let fontCss = null;
   const toData = (blob) => new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); });
@@ -40,9 +45,19 @@
     const cs = getComputedStyle(src);
     dst.removeAttribute('class'); dst.removeAttribute('id');
     // Block boxes size from their parent, so a table that scrolls on screen prints at full width.
-    const free = BLOCK.test(cs.display);
-    dst.setAttribute('style', PROPS.map(p => free && (p === 'width' || p === 'height' || p === 'min-width') ? `${p}:auto` : `${p}:${cs.getPropertyValue(p)}`).join(';')
-      + ';overflow:visible;position:static;max-width:none;max-height:none');
+    const replaced = REPLACED.has(src.tagName);
+    const free = !replaced && BLOCK.test(cs.display);
+    // Table parts keep the on-screen height of every row; drop it so a trimmed table shrinks.
+    const tablePart = /^table-(row|row-group|header-group|footer-group)$|^table$/.test(cs.display);
+    // Sticky and fixed only mean something inside a scroller; absolute and relative children
+    // (badges, overlays) keep their place.
+    const pos = /^(sticky|fixed)$/.test(cs.position) ? 'static' : cs.position;
+    const size = replaced ? `;width:${src.getBoundingClientRect().width}px;height:${src.getBoundingClientRect().height}px;max-width:none;max-height:none`
+      : ';max-width:none;max-height:none';
+    dst.setAttribute('style', PROPS.map(p => (free && (p === 'width' || p === 'height' || p === 'min-width')) || (tablePart && p === 'height') ? `${p}:auto` : `${p}:${cs.getPropertyValue(p)}`).join(';')
+      + `;overflow:visible;position:${pos}` + size);
+    // An SVG's insides draw from their own attributes; restyling each shape garbles icons.
+    if (src.tagName.toLowerCase() === 'svg') { for (const c of src.childNodes) dst.appendChild(c.cloneNode(true)); return dst; }
     for (const c of src.childNodes) {
       if (c.nodeType === 1 && (c.matches(SKIP) || getComputedStyle(c).display === 'none')) continue;
       dst.appendChild(cloneStyled(c));
@@ -52,14 +67,23 @@
 
   async function inlineImages(root) {
     await Promise.all([...root.querySelectorAll('img')].map(async img => {
-      try { img.src = await toData(await (await fetch(img.src, { mode: 'cors' })).blob()); }
-      catch { img.removeAttribute('src'); } // a cross-origin image would taint the canvas
+      // Sleeper's CDN sends no CORS header, so a direct fetch fails; a public image proxy that
+      // does is the fallback. Anything still unreadable becomes a blank of the same size,
+      // since a cross-origin image would taint the canvas.
+      const src = img.currentSrc || img.src;
+      if (!src || src.startsWith('data:')) return;
+      for (const u of [src, `https://images.weserv.nl/?url=${encodeURIComponent(src.replace(/^https?:\/\//, ''))}`]) {
+        try { const r = await fetch(u, { mode: 'cors' }); if (r.ok) { img.src = await toData(await r.blob()); img.removeAttribute('srcset'); return; } } catch {}
+      }
+      img.src = BLANK; img.removeAttribute('srcset');
     }));
   }
 
   async function render(node) {
     const w = Math.ceil(Math.max(node.scrollWidth, ...[...node.querySelectorAll('.table-wrap, .tbl-scroll, .rankings-table-scroll, .standings-table-wrap, .bracket-wrap, .draft-board, table.data')].map(e => e.scrollWidth + node.offsetWidth - e.clientWidth)));
     const clone = cloneStyled(node);
+    // A long table prints its first 50 rows; past that the canvas cap shrinks the text to mush.
+    clone.querySelectorAll('table').forEach(t => [...t.querySelectorAll(':scope > tbody > tr, :scope > tr')].slice(51).forEach(tr => tr.remove()));
     clone.style.width = `${w}px`; clone.style.margin = '0';
     await inlineImages(clone);
     const pad = 12, bg = 'transparent';
