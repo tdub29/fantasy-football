@@ -58,7 +58,7 @@
   }
 
   async function render(node) {
-    const w = Math.ceil(Math.max(node.scrollWidth, ...[...node.querySelectorAll('.table-wrap, .bracket-wrap, .draft-board')].map(e => e.scrollWidth + node.offsetWidth - e.clientWidth)));
+    const w = Math.ceil(Math.max(node.scrollWidth, ...[...node.querySelectorAll('.table-wrap, .tbl-scroll, .rankings-table-scroll, .standings-table-wrap, .bracket-wrap, .draft-board, table.data')].map(e => e.scrollWidth + node.offsetWidth - e.clientWidth)));
     const clone = cloneStyled(node);
     clone.style.width = `${w}px`; clone.style.margin = '0';
     await inlineImages(clone);
@@ -107,10 +107,12 @@
 
   function attach() {
     for (const el of document.querySelectorAll('#main table.data, #main table.standings-table, #main .bracket-wrap, #main .draft-board')) {
-      const host = el.closest('.table-wrap, .tbl-scroll, .standings-table-wrap, .draft-board-wrap') || el;
+      const host = el.closest('.table-wrap, .tbl-scroll, .rankings-table-scroll, .standings-table-wrap, .draft-board-wrap') || el;
       const card = el.closest('.card') || host;
-      if (card.dataset.exportImg) continue;
-      card.dataset.exportImg = '1';
+      const hasRow = card === host
+        ? Boolean(host.nextElementSibling && host.nextElementSibling.classList.contains('export-img-row'))
+        : Boolean(card.querySelector(':scope > .export-img-row'));
+      if (hasRow) continue;
       const btn = document.createElement('button');
       btn.type = 'button'; btn.className = 'toggle export-img'; btn.textContent = 'Save image';
       btn.title = 'Save this card as a PNG';
@@ -121,6 +123,9 @@
   }
   let t = 0;
   const main = document.getElementById('main');
-  if (main) new MutationObserver(() => { clearTimeout(t); t = setTimeout(attach, 250); }).observe(main, { childList: true, subtree: true });
+  if (main) {
+    new MutationObserver(() => { clearTimeout(t); t = setTimeout(attach, 250); }).observe(main, { childList: true, subtree: true });
+    setTimeout(attach, 250);
+  }
   window.exportCardImage = (card) => render(card);
 })();

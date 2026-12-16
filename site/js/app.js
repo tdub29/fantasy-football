@@ -4495,6 +4495,18 @@
               sortHdr('kicker-floor', 'Floor', { right:true, title:'P20 outcome' }),
               sortHdr('kicker-ceil', 'Ceil', { right:true, title:'P90 outcome' }),
               sortHdr('kicker-pGe15', '15+', { right:true, title:'Chance of 15+ pts' }),
+              sortHdr('kicker-impliedTotal', 'Impl', { right:true, title:'Team Vegas implied points (ridge input: implied_total)' }),
+              sortHdr('kicker-oppImplied', 'Opp impl', { right:true, title:'Opponent Vegas implied points (ridge input: opp_implied_total)' }),
+              sortHdr('kicker-closeness', 'Close', { right:true, title:'Game closeness -|spread| (ridge input: closeness; 0 = pickem)' }),
+              sortHdr('kicker-tFgAttL8', 'Tm FGA8', { right:true, title:'Team FG attempts/g over last 8 games (ridge input: t_fg_att_l8)' }),
+              sortHdr('kicker-tPatAttL8', 'Tm PAT8', { right:true, title:'Team PAT attempts/g over last 8 games (ridge input: t_pat_att_l8)' }),
+              sortHdr('kicker-tScoreL8', 'Tm Pts8', { right:true, title:'Team points/g over last 8 games (ridge input: t_team_score_l8)' }),
+              sortHdr('kicker-goRate', 'Go%', { right:true, title:'Prior coach 4th-down go-for-it rate (ridge input: prev_go_rate)' }),
+              sortHdr('kicker-tFgShareL8', 'FG Shr8', { right:true, title:'Team FG share of kicking attempts, L8 (ridge input: t_fg_share_l8)' }),
+              sortHdr('kicker-kFgPct', 'K FG%', { right:true, title:'Kicker career FG% (ridge input: k_fg_pct_career)' }),
+              sortHdr('kicker-kFgAttL8', 'K FGA8', { right:true, title:'Kicker FG attempts/g, L8 (ridge input: k_fg_att_l8)' }),
+              sortHdr('kicker-kPtsL8', 'K Pts8', { right:true, title:'Kicker fantasy pts/g, L8 (ridge input: k_fantasy_points_l8)' }),
+              sortHdr('kicker-indoor', 'Site', { right:true, title:'Venue and home/away flags (is_indoor_certain, is_retractable, climate_wind_exposed, climate_wind_missing, is_home)' }),
             ] : defOnly ? [
               sortHdr('weekly-sleeper', 'Sleeper pts', { right:true, title:'Sleeper DEF projection' }),
               sortHdr('def-oppImplied', 'Opp impl', { right:true, title:`Wk ${currentWeek} opponent implied team pts (lower = better)` }),
@@ -4538,6 +4550,12 @@
               weeklyOpponentCell(p), weeklyWeatherCell(p), h('td', null, o.cell),
               ...(kickerOnly ? (() => {
                 const kicker = kickerProjectionFor(p);
+                const kNum = (v, dp, tip) => h('td', { class:'right tnum', title:tip }, v == null ? emptyValue() : fmt.decimal(v, dp));
+                const kPct = (v, dp, tip) => h('td', { class:'right tnum', title:tip }, v == null ? emptyValue() : `${fmt.decimal(v * 100, dp)}%`);
+                const siteLabel = kicker == null ? null
+                  : `${kicker.indoor ? 'Dome' : kicker.retractable ? 'Retr' : kicker.windExposed ? 'Wind' : kicker.windMissing ? 'Out?' : 'Out'} ${kicker.home ? 'H' : 'A'}`;
+                const siteTip = kicker == null ? 'Venue / home flags'
+                  : `indoor=${kicker.indoor ?? '-'}, retractable=${kicker.retractable ?? '-'}, windExposed=${kicker.windExposed ?? '-'}, windMissing=${kicker.windMissing ?? '-'}, home=${kicker.home ?? '-'}`;
                 return [
                   pointCell(weekly.sleeper?.[currentWeek - 1], `Sleeper W${currentWeek} K projection`),
                   pointCell(kicker?.exp, kicker?.reason || 'Unavailable for this game/scoring'),
@@ -4545,6 +4563,18 @@
                   pointCell(kicker?.ceil, 'P90 outcome'),
                   h('td', { class:'right tnum', title:'Chance of 15+ pts' },
                     kicker?.pGe15 == null ? emptyValue() : `${Math.round(kicker.pGe15 * 100)}%`),
+                  kNum(kicker?.impliedTotal, 1, 'Team Vegas implied pts (implied_total)'),
+                  kNum(kicker?.oppImplied, 1, 'Opponent Vegas implied pts (opp_implied_total)'),
+                  kNum(kicker?.closeness, 1, 'Game closeness -|spread| (closeness; 0 = pickem)'),
+                  kNum(kicker?.tFgAttL8, 2, 'Team FG att/g, L8 (t_fg_att_l8)'),
+                  kNum(kicker?.tPatAttL8, 2, 'Team PAT att/g, L8 (t_pat_att_l8)'),
+                  kNum(kicker?.tScoreL8, 1, 'Team pts/g, L8 (t_team_score_l8)'),
+                  kPct(kicker?.goRate, 0, 'Prior 4th-down go rate (prev_go_rate)'),
+                  kPct(kicker?.tFgShareL8, 0, 'Team FG share of kicks, L8 (t_fg_share_l8)'),
+                  kPct(kicker?.kFgPct, 1, 'Kicker career FG% (k_fg_pct_career)'),
+                  kNum(kicker?.kFgAttL8, 2, 'Kicker FG att/g, L8 (k_fg_att_l8)'),
+                  kNum(kicker?.kPtsL8, 1, 'Kicker fantasy pts/g, L8 (k_fantasy_points_l8)'),
+                  h('td', { class:'right tnum muted', title:siteTip }, siteLabel ?? emptyValue()),
                 ];
               })() : defOnly ? (() => {
                 const dstNum = (k, dp, tip) => {
@@ -4734,7 +4764,7 @@
         const limitNote = ecrCoverage.limited && ecrCoverage.limitPerPosition
           ? ` (FP top ${ecrCoverage.limitPerPosition}/pos)` : '';
         const sourceNote = kickerOnly
-          ? `Week ${currentWeek} kickers · ${rows.length} shown · See Methodology for scoring and range details.`
+          ? `Week ${currentWeek} kickers · ${rows.length} shown · K Proj uses the 16-input volume-aware ridge (inputs shown right of 15+); Floor/Ceil/15+ use a separate count model.`
           : defOnly
           ? `Week ${currentWeek} D/ST · ${rows.length} shown · Sleeper component projections + Vegas opp implied pts + YTD pressure%.`
           : idpWeeklyOnly

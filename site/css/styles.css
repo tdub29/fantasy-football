@@ -7598,7 +7598,7 @@ table.data.history-table th.sortable[aria-sort="descending"] { color: var(--ink)
 }
 
 /* Save image row under any table, bracket or draft card (js/export-image.js). */
-.export-img-row { display: flex; justify-content: flex-end; margin-top: 8px; }
+.export-img-row { display: flex; justify-content: flex-end; margin-top: 8px; padding: 0 10px 8px; }
 .export-img-row .toggle { flex: 0 0 auto; font-size: 0.78rem; padding: 4px 10px; white-space: nowrap; }
 /* League history: tap a team row to open its roster for that season below the table. */
 table.data.history-table tr.roster-row { cursor: pointer; }
