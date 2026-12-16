@@ -47,7 +47,17 @@
     const found = (board.kickers || []).filter(k => (String(k.sleeperId || '') === String(pid)
       || String(resolveId?.(k.name) || '') === String(pid)) && team(k.team) === team(playerTeam));
     if (!(found.length === 1 && found[0].exp != null && Number.isFinite(Number(found[0].exp)))) return null;
-    return approx ? Object.assign({}, found[0], { approx: true }) : found[0];
+    const row = found[0];
+    const useRidge = board.modelId === 'implied-total-linear-reference-v2'
+      && Number.isFinite(row.researchRidge);
+    const forecast = useRidge ? {
+      ...row,
+      exp: row.researchRidge,
+      reason: 'Ridge projection using recent kicker and team volume.',
+      marketExp: row.exp,
+      marketReason: row.reason
+    } : row;
+    return approx ? { ...forecast, approx: true } : forecast;
   }
   root.KickerForecast = { team, scoring, matches, valid, near, lookup };
   if (typeof module !== 'undefined') module.exports = root.KickerForecast;

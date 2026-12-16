@@ -8083,7 +8083,7 @@
   }
 
   // ============================================================
-  // Kicker market reference and explicitly experimental distribution.
+  // Weekly kicker projections and separate range estimates.
   // All consumers share KickerForecast's season/week/team/scoring gate.
   // ============================================================
   function kickerBoard(league = primaryLeague()) {
@@ -8093,26 +8093,27 @@
     const exactOk = KF?.valid(d, weekly.season, weekly.currentWeek, league?.scoring);
     const nearOk = !exactOk && KF?.near && KF.near(d, weekly.season, weekly.currentWeek, league?.scoring);
     if (!exactOk && !nearOk) return null;
-    const rows = (d.kickers || []).filter(k => {
+    const rows = (d.kickers || []).map(k => {
       const pid = sleeperIdForFuzzy(String(k.name).replace(/^([A-Za-z])\./, '$1 '), 'K');
       return pid && kickerForecastFor(pid, weekly.currentWeek, league);
-    }).sort((a,b) => b.exp - a.exp);
+    }).filter(Boolean).sort((a,b) => b.exp - a.exp);
     const card = h('div', {class:'card'},
-      h('div', {class:'card-title'}, `Week ${d.week} kicker reference`),
+      h('div', {class:'card-title'}, `Week ${d.week} kicker projections`),
       nearOk ? h('p', {class:'tip'}, `${league?.short_name || league?.name || 'League'} rare-kick bonus gap <0.5 pts; verify availability.`) : null,
       h('p', {class:'tip'}, `FG ${d.scoring.fg_made.join('/')} · PAT ${d.scoring.pat_made} · miss FG ${d.scoring.fg_missed} · miss PAT ${d.scoring.pat_missed} (gaps <0.5 pts are ties; Floor/Ceil/15+ are range estimates).`));
     const body = h('tbody', null, ...rows.map((k,i) => h('tr', null,
       h('td', null, String(i+1)), h('td', {title:k.reason}, k.name),
       h('td', null, teamChip(k.team)), h('td', null, teamChip(k.opp,true)),
       h('td', {class:'sr-num tnum',title:k.reason}, fmt.decimal(k.exp,1)),
+      h('td', {class:'sr-num tnum',title:k.marketReason ?? k.reason}, fmt.decimal(k.marketExp ?? k.exp,1)),
       h('td', {class:'sr-num tnum',title:'Range-model projected mean'}, fmt.decimal(k.distributionMean,1)),
       h('td', {class:'sr-num tnum'}, fmt.decimal(k.floor,0)),
       h('td', {class:'sr-num tnum'}, fmt.decimal(k.ceil,0)),
       h('td', {class:'sr-num tnum'}, `${Math.round(k.pGe15*100)}%`)
     )));
     appendTable(card, h('table', {class:'data slot-table'},
-      h('thead', null, h('tr', null, ...['#','Kicker','Team','Opp','Vegas','Model','P20','P90','15+'].map(label => h('th',null,label)))), body));
-    card.appendChild(h('p', {class:'tip'}, d.method, ' ', d.note));
+      h('thead', null, h('tr', null, ...['#','Kicker','Team','Opp','K Proj','Market Ref','Range Mean','P20','P90','15+'].map(label => h('th',null,label)))), body));
+    card.appendChild(h('p', {class:'tip'}, 'K Proj uses the volume-aware ridge when available. Market Ref is its fallback. Range Mean, P20, P90 and 15+ use a separate count model.'));
     return card;
   }
 
@@ -11929,7 +11930,7 @@
   // number and wins when it exists; the Sleeper model column is the fallback so
   // a player with no prop market still carries weight instead of dropping to
   // zero and silently vanishing off the board.
-  // Expected points for a kicker, from the two-stage model in kickers.js. Only
+  // Expected points for a kicker from the weekly board in kickers.js. It only
   // covers the current week's slate, and returns null for anyone not on it, so
   // a bye-week or just-signed kicker still falls through to `unpriced` instead
   // of being priced off a stale board.
@@ -12973,7 +12974,7 @@
         noProjection ? cell('projected', '·') : cell('projected',
           fmt.decimal(market != null ? market : model, 1),
           h('div', { class:'tw-sub' }, market != null ? 'market'
-            : isK && kForecast ? 'kicker ref'
+            : isK && kForecast ? 'K Proj'
             : idpLg ? `${idpLg.short_name || idpLg.name} per game` : 'model')),
         isK && kForecast && kForecast.floor != null && kForecast.ceil != null
           ? cell('range', `${fmt.decimal(kForecast.floor, 0)}-${fmt.decimal(kForecast.ceil, 0)}`,

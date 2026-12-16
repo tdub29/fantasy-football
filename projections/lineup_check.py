@@ -26,6 +26,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import math
 import pathlib
 import subprocess
 import sys
@@ -121,7 +122,12 @@ class Board:
                     self.fp[(pos, str(pid))] = ranks
         self.kick = {}
         if kickers and kickers.get("week") == self.week:
-            self.kick = {k["team"]: k.get("exp") for k in kickers.get("kickers") or []}
+            use_ridge = (kickers.get("schemaVersion") == 2 and kickers.get("boardId")
+                         and kickers.get("modelId") == "implied-total-linear-reference-v2")
+            for row in kickers.get("kickers") or []:
+                ridge = row.get("researchRidge") if use_ridge else None
+                points = ridge if type(ridge) in (int, float) and math.isfinite(ridge) else row.get("exp")
+                self.kick[row["team"]] = points
 
     def points(self, pid: str, pos: str, team: str, scoring: dict | None = None) -> dict:
         row = self.rows.get(pid) or {}
