@@ -7565,7 +7565,7 @@ table.data.history-table th.sortable[aria-sort="descending"] { color: var(--ink)
   .br-team .draft-head-avatar { display: none; }
   .br-seed { min-width: 1.1em; margin-right: 2px; }
   table.data.history-table td:first-child, table.data.history-table th:first-child {
-    position: sticky; left: 0; z-index: 1; max-width: 38vw; box-shadow: 2px 0 0 var(--ink); }
+    position: sticky; left: 0; z-index: 1; max-width: 38vw; box-shadow: 1px 0 0 color-mix(in oklab, var(--ink) 22%, transparent); }
   table.data.history-table td:first-child { background: var(--bg-1); }
   table.data.history-table tr.you td:first-child { background: var(--gold); }
 }
@@ -7634,3 +7634,12 @@ table.data.history-table tr.roster-row.picked td { box-shadow: inset 0 2px 0 var
 .wk-box .wk-iqr { fill: var(--bg-3); stroke: var(--ink); stroke-width: 1.5; }
 .wk-box .wk-med { stroke: var(--ink); stroke-width: 2.5; }
 .wk-box .wk-l3 { fill: var(--bg-1); stroke: var(--ink); stroke-width: 1.5; }
+/* Season standings: the rank column scrolls away and the team column is the one that stays put. */
+@media (max-width: 720px) {
+  table.data.history-table.ranked td:first-child, table.data.history-table.ranked th:first-child { position: static; box-shadow: none; max-width: none; }
+  table.data.history-table.ranked td:nth-child(2), table.data.history-table.ranked th:nth-child(2) {
+    position: sticky; left: 0; z-index: 1; max-width: 38vw; box-shadow: 1px 0 0 color-mix(in oklab, var(--ink) 22%, transparent); }
+  table.data.history-table.ranked td:first-child, table.data.history-table.ranked tr.you td:first-child { background: transparent; }
+  table.data.history-table.ranked td:nth-child(2) { background: var(--bg-1); }
+  table.data.history-table.ranked tr.you td:nth-child(2) { background: var(--gold); }
+}

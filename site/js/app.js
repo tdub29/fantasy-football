@@ -4948,7 +4948,7 @@
     const rec = (t) => `${t.w}-${t.l}${t.t ? `-${t.t}` : ''}`;
     const ord = (n) => `${n}${[, 'st', 'nd', 'rd'][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] || 'th'}`;
     const teamCell = (t) => h('td', null, h('div', null, t.team), t.owner ? h('div', { class:'tip' }, t.owner) : null);
-    const table = (heads, rows) => h('div', { class:'table-wrap' }, h('table', { class:'data history-table' },
+    const table = (heads, rows, cls = '') => h('div', { class:'table-wrap' }, h('table', { class:`data history-table ${cls}` },
       h('thead', null, h('tr', null, ...heads.map(([label, num, title]) => h('th', { class: num ? 'num' : '', title: title || null }, label)))),
       h('tbody', null, ...rows)));
     loadLeagueHistory(lg).then(async seasons => {
@@ -5144,7 +5144,7 @@
             onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showRoster(t, e.currentTarget); } } },
             h('td', { class:'num' }, String(i + 1)), teamCell(t), h('td', null, done ? finish(t) : ''),
             h('td', { class:'num' }, rec(t)), h('td', { class:'num' }, fmt(t.pf)), h('td', { class:'num' }, fmt(t.pa)),
-            wkCell(t.hi), wkCell(t.lo), h('td', { class:'num' }, String(t.trades || 0)), h('td', { class:'num' }, String(t.moves || 0))))));
+            wkCell(t.hi), wkCell(t.lo), h('td', { class:'num' }, String(t.trades || 0)), h('td', { class:'num' }, String(t.moves || 0)))))), 'ranked';
         wrap.appendChild(rosterPanel);
         const teamOf = new Map(s.nameOf), avatarOf = new Map(s.avatarOf || []);
         const byRid = new Map(fin.map(t => [t.rid, t]));
