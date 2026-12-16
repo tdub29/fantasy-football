@@ -112,7 +112,7 @@ def main():
                     "stats": stats_map})
     out.sort(key=lambda r: (-(r["xstats"] or r["blend"] or 0), str(r["id"])))
     (HERE / "defense-projections.json").write_text(
-        json.dumps({"scoring": "yuH IDP, per-source best-est completion + yuh-idp-xstats-v1", "count": len(out),
+        json.dumps({"scoring": "yuH IDP, per-source best-est completion + yuh-idp-xstats-v3", "count": len(out),
                     "sources": ["xstats", "blend", "clay", "sleeper"], "default": "xstats", "stat_keys": DKEYS, "players": out},
                    ensure_ascii=False, indent=1), encoding="utf-8")
 

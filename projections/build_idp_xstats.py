@@ -1,4 +1,4 @@
-"""Build yuH IDP component expected stats (yuh-idp-xstats-v1) -> site/data/idp-xstats.js.
+"""Build yuH IDP component expected stats (yuh-idp-xstats-v3) -> site/data/idp-xstats.js.
 
 Computes strictly lagged empirical-Bayes component projections (xSnaps, xSolo,
 xAst, xTkl, xTFL, xSack, xSackYd, xQBH, xPBU, xINT, xFF, xFR, xTD) and
@@ -53,6 +53,49 @@ BEST_PARAMS: dict[str, float] = {
     "k_int_snap": 900.0,
     "k_rare": 1500.0,
 }
+
+# yuh-idp-xstats-v3 role-change rule, tuned on the 2024 fold only. Only xSnaps moves;
+# per-snap rates stay on the half_life=16 accumulators (a global fast decay failed in v2).
+MODEL_ID = "yuh-idp-xstats-v3"
+ROLE_PARAMS: dict[str, float] = {"K": 3, "thr": 0.10, "M": 10, "k_shrink": 4.0}
+
+
+def regime_snap_pct(pcts: list[float], x_base: float, prm: dict[str, float] | None = None) -> tuple[float, int]:
+    """Re-anchor x_snap_pct when the last K games sit persistently off the prior window.
+
+    Returns (x_snap_pct, direction) with direction +1/-1 on a flagged role change, else 0.
+    Optional k_up / k_down (v3b) give up- and down-flags their own shrink toward x_base.
+    """
+    prm = ROLE_PARAMS if prm is None else prm
+    k_last, thr, m_prior = int(prm["K"]), prm["thr"], int(prm["M"])
+    if len(pcts) < k_last + 3:
+        return x_base, 0
+    prior = pcts[-(k_last + m_prior):-k_last]
+    recent = pcts[-k_last:]
+    p_mean = sum(prior) / len(prior)
+    r_mean = sum(recent) / len(recent)
+    if r_mean - p_mean >= thr and min(recent) >= p_mean + thr / 2.0:
+        d = 1
+    elif p_mean - r_mean >= thr and max(recent) <= p_mean - thr / 2.0:
+        d = -1
+    else:
+        return x_base, 0
+    # The regime starts at the first of the trailing games that all sit on the new side.
+    n_post = 0
+    for v in reversed(pcts):
+        if (d == 1 and v >= p_mean + thr / 2.0) or (d == -1 and v <= p_mean - thr / 2.0):
+            n_post += 1
+        else:
+            break
+    post = pcts[-n_post:]
+    post_mean = sum(post) / n_post
+    k_sh = prm.get("k_up" if d == 1 else "k_down", prm.get("k_shrink"))
+    return (n_post * post_mean + k_sh * x_base) / (n_post + k_sh), d
+
+
+def snap_pct_of(row: Any) -> float:
+    sn = float(row.defense_snaps)
+    return float(min(max(row.defense_pct if pd.notna(row.defense_pct) else sn / 63.0, 0.0), 1.0))
 
 DEFAULT_YUH_SCORING: dict[str, float] = {
     "idp_tkl_solo": 1.0,
@@ -567,7 +610,7 @@ class PlayerAcc:
     def update(self, row: Any, t_now: float, hl: float) -> None:
         self.decay_to(t_now, hl)
         sn = float(row.defense_snaps)
-        pct = float(min(max(row.defense_pct if pd.notna(row.defense_pct) else sn / 63.0, 0.0), 1.0))
+        pct = snap_pct_of(row)
         self.g_act += 1.0
         self.snap_pct_sum += pct
         self.snaps_box += sn
@@ -595,13 +638,16 @@ class PlayerAcc:
             self.int_pfr += float(row.def_interceptions)
 
 
-def predict_player(acc: PlayerAcc, sub_role: str, opp_factors: dict[str, float], priors: dict[str, Any], weights: dict[str, float], t_now: float) -> dict[str, float]:
+def predict_player(acc: PlayerAcc, sub_role: str, opp_factors: dict[str, float], priors: dict[str, Any], weights: dict[str, float], t_now: float, snap_hist: list[float] | None = None) -> dict[str, float]:
     rp = priors["role_priors"][sub_role]
     lg_plays = priors["lg_plays"]
     p = BEST_PARAMS
     acc.decay_to(t_now, p["half_life"])
 
     x_snap_pct = (acc.snap_pct_sum + p["k_snap"] * rp["snap_pct"]) / (acc.g_act + p["k_snap"])
+    role_dir = 0
+    if snap_hist:
+        x_snap_pct, role_dir = regime_snap_pct(snap_hist, x_snap_pct)
     opp_plays = opp_factors.get("opp_plays_mult", 1.0)
     sn_pred = float(np.clip(x_snap_pct * lg_plays * opp_plays, 1.0, 82.0))
 
@@ -672,7 +718,7 @@ def predict_player(acc: PlayerAcc, sub_role: str, opp_factors: dict[str, float],
         "tkl": xs_solo + 0.5 * xs_ast, "tfl": xs_tfl, "sk": xs_sk, "sk_yd": xs_sk_yd,
         "qbh": xs_qbh, "pbu": xs_pbu, "int": xs_int, "int_yd": xs_int_yd,
         "ff": xs_ff, "fr": xs_fr, "fr_yd": xs_fr_yd, "td": xs_td,
-        "safe": xs_safe, "blk": xs_blk,
+        "safe": xs_safe, "blk": xs_blk, "role_dir": role_dir,
     }
 
 
@@ -820,11 +866,15 @@ def build(cache_dir: pathlib.Path, players_path: pathlib.Path, hist_dir: pathlib
     full_panel = pd.concat([hist_df, cur_panel], ignore_index=True).sort_values(["season", "week", "player_id"]).reset_index(drop=True)
 
     accs: dict[str, PlayerAcc] = {}
+    pct_hist: dict[str, list[float]] = {}
     for row in full_panel.itertuples(index=False):
         pid = str(row.player_id)
         if pid not in accs:
             accs[pid] = PlayerAcc()
         accs[pid].update(row, time_index(int(row.season), int(row.week)), BEST_PARAMS["half_life"])
+        # Role-change history starts cur_season-2, the window the 2026 fold was scored on (eval_v3.py).
+        if float(row.defense_snaps) >= 1 and int(row.season) >= cur_season - 2:
+            pct_hist.setdefault(pid, []).append(snap_pct_of(row))
 
     # Compute YTD actuals from nflverse (plus Sleeper exact YTD when cached)
     ytd_nfl = cur_panel.groupby("player_id", as_index=False).agg(
@@ -878,13 +928,13 @@ def build(cache_dir: pathlib.Path, players_path: pathlib.Path, hist_dir: pathlib
         sub_role = r_cur_sr.get(gid) or r_prev_sr.get(gid) or info.get("sub_role") or "OBLB"
         pos_grp = info.get("pos") or "LB"
         team = info.get("team") or ""
-        p_neut = predict_player(acc, sub_role, {}, priors, weights, t_pred)
+        p_neut = predict_player(acc, sub_role, {}, priors, weights, t_pred, pct_hist.get(gid))
         w_opp = team_rem_opps.get(team, {}).get(target_week, "")
-        p_wk = predict_player(acc, sub_role, opp_factors.get(w_opp, {}), priors, weights, t_pred)
+        p_wk = predict_player(acc, sub_role, opp_factors.get(w_opp, {}), priors, weights, t_pred, pct_hist.get(gid))
 
         rem = team_rem_opps.get(team, {})
         if rem:
-            ros_ppg = float(np.mean([predict_player(acc, sub_role, opp_factors.get(op, {}), priors, weights, t_pred)["pts"] for op in rem.values()]))
+            ros_ppg = float(np.mean([predict_player(acc, sub_role, opp_factors.get(op, {}), priors, weights, t_pred, pct_hist.get(gid))["pts"] for op in rem.values()]))
         else:
             ros_ppg = p_neut["pts"]
 
@@ -948,6 +998,7 @@ def build(cache_dir: pathlib.Path, players_path: pathlib.Path, hist_dir: pathlib
             "fpWk": fp_wk.get(sid),
             "fpDyn": fp_dyn.get(sid),
             "ageMult": age_mult,
+            "roleDir": p_neut["role_dir"],
             "_elig": ros_elig,
         }
 
@@ -979,7 +1030,7 @@ def build(cache_dir: pathlib.Path, players_path: pathlib.Path, hist_dir: pathlib
         "week": target_week,
         "throughWeek": closed_max_week,
         "league": "yuH",
-        "modelId": "yuh-idp-xstats-v1",
+        "modelId": MODEL_ID,
         "replPpg": round(repl_ppg, 2),
         "scoring": weights,
         "players": dict(sorted(players_out.items(), key=lambda kv: (kv[1].get("rosRk") or 99999, kv[1].get("dynRk") or 99999))),
