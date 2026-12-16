@@ -18599,7 +18599,35 @@
       { key:'fpWk', label:`FP W${X.week}`, fmt:'int', lowerBetter:true, get:(r) => r.fpWk, desc:`FantasyPros Week ${X.week} IDP ECR` },
       { key:'fpDyn', label:'FP Dyn', fmt:'int', lowerBetter:true, get:(r) => r.fpDyn, desc:'FantasyPros Dynasty IDP ECR' },
     ] : [];
+    // Weekly points as a box and whisker on one axis shared by every row, so wide-range players stand out.
+    const q = (v, f) => { const i = (v.length - 1) * f, lo = Math.floor(i); return v[lo] + (v[Math.min(lo + 1, v.length - 1)] - v[lo]) * (i - lo); };
+    for (const r of rows) {
+      const v = (r.wk || []).slice().sort((x, y) => x - y);
+      r._box = v.length ? { min:v[0], q1:q(v, 0.25), med:q(v, 0.5), q3:q(v, 0.75), max:v[v.length - 1],
+        last3:r.wk.slice(-3).reduce((x, y) => x + y, 0) / Math.min(3, r.wk.length), n:v.length } : null;
+    }
+    // Axis ends at the 95th-percentile high week so one 40-point game does not flatten every box; past it the whisker runs off the end.
+    const highs = rows.filter(r => r._box).map(r => r._box.max).sort((x, y) => x - y);
+    const axMax = Math.max(10, Math.ceil((highs[Math.floor(highs.length * 0.95)] || 0) / 5) * 5);
+    const W = 140, H = 20, xAt = (pts) => (2 + (W - 4) * Math.min(1, Math.max(0, pts) / axMax)).toFixed(1);
+    const boxCell = (r) => {
+      const b = r._box;
+      if (!b) return '';
+      const f = (n) => n.toFixed(1);
+      const el = h('span', { class:'wk-box', role:'img',
+        'aria-label':`Weekly points over ${b.n} games: low ${f(b.min)}, middle half ${f(b.q1)} to ${f(b.q3)}, median ${f(b.med)}, high ${f(b.max)}, last 3 average ${f(b.last3)}` });
+      el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">`
+        + `<title>${b.n} games. Low ${f(b.min)}, Q1 ${f(b.q1)}, median ${f(b.med)}, Q3 ${f(b.q3)}, high ${f(b.max)}. Last 3 avg ${f(b.last3)}.</title>`
+        + `<line class="wk-wh" x1="${xAt(b.min)}" x2="${xAt(b.max)}" y1="10" y2="10"/>`
+        + `<line class="wk-wh" x1="${xAt(b.min)}" x2="${xAt(b.min)}" y1="6" y2="14"/>${b.max > axMax ? '' : `<line class="wk-wh" x1="${xAt(b.max)}" x2="${xAt(b.max)}" y1="6" y2="14"/>`}`
+        + `<rect class="wk-iqr" x="${xAt(b.q1)}" y="4" width="${Math.max(1, xAt(b.q3) - xAt(b.q1)).toFixed(1)}" height="12" rx="2"/>`
+        + `<line class="wk-med" x1="${xAt(b.med)}" x2="${xAt(b.med)}" y1="3" y2="17"/>`
+        + `<circle class="wk-l3" cx="${xAt(b.last3)}" cy="10" r="2.6"/></svg>`;
+      return el;
+    };
     const cols = [
+      { key:'wkBox', label:`Weekly pts (0-${axMax})`, fmt:'dec1', get:(r) => r._box ? r._box.med : null, show:boxCell,
+        desc:`Weekly ${I.league && I.league.name ? I.league.name : 'IDP'} points, weeks 1-${I.throughWeek}, games played only. Whiskers: lowest and highest week (a whisker with no end cap runs past the axis). Box: middle half of weeks. Line: median. Dot: last 3 games average. Sorts by median.` },
       ...xCols,
       ...I.columns.filter(c => c.key !== 'rank').map(c => ({ key:c.key, label:c.label, fmt:c.fmt, desc:c.desc,
         get:(r) => r[c.key], lowerBetter:/allow|mtkl/.test(c.key) })),

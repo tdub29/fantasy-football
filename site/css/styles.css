@@ -7627,3 +7627,10 @@ table.data.history-table tr.roster-row.picked td { box-shadow: inset 0 2px 0 var
 .history-roster .hr-who { display: grid; min-width: 0; line-height: 1.15; }
 .history-roster .hr-name { font-size: 0.85rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .history-roster .hr-meta { font-size: 0.7rem; color: var(--fg-2); }
+/* Stats Lab IDP: weekly points box and whisker, drawn in ink on the panel face. */
+.wk-box { display: inline-block; vertical-align: middle; line-height: 0; }
+.wk-box svg { display: block; overflow: visible; }
+.wk-box .wk-wh { stroke: var(--fg-2); stroke-width: 1.5; }
+.wk-box .wk-iqr { fill: var(--bg-3); stroke: var(--ink); stroke-width: 1.5; }
+.wk-box .wk-med { stroke: var(--ink); stroke-width: 2.5; }
+.wk-box .wk-l3 { fill: var(--bg-1); stroke: var(--ink); stroke-width: 1.5; }

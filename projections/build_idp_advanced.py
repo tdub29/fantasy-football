@@ -163,6 +163,22 @@ def score_player(stat_row: dict, scoring: dict) -> float:
     return total
 
 
+def box_stat_row(b) -> dict:
+    """nflverse box-score columns (a season sum or one week) -> the stat_row score_player reads."""
+    g = lambda c: float(b[c])
+    tkl_solo, tkl_ast = g("def_tackles_solo"), g("def_tackle_assists")
+    return {
+        "tkl_solo": tkl_solo, "tkl_ast": tkl_ast, "tkl": tkl_solo + tkl_ast, "tfl": g("def_tackles_for_loss"),
+        "sk": g("def_sacks"), "_sack_yds": g("def_sack_yards"), "qbh": g("def_qb_hits"), "pbu": g("def_pass_defended"),
+        "intc": g("def_interceptions"), "_int_ret_yds": g("def_interception_yards"), "ff": g("def_fumbles_forced"),
+        "fr": g("fumble_recovery_own") + g("fumble_recovery_opp"),
+        "_fum_ret_yds": g("fumble_recovery_yards_own") + g("fumble_recovery_yards_opp"),
+        # nflverse books fumble-return TDs in fumble_recovery_tds, not def_tds.
+        "_def_td": g("def_tds") + g("fumble_recovery_tds"), "_safety": g("def_safeties"),
+        "_blk_kick": g("def_punt_blocks") + g("def_pat_blocks") + g("def_fg_blocks"),
+    }
+
+
 def unmapped_scoring_keys(scoring: dict) -> list:
     return sorted(
         k for k, w in scoring.items()
@@ -340,11 +356,18 @@ def compute(roster, stats, snaps, adv, pbp, players_path=None, max_week=None):
         max_week_box=("week", "max"),
     )
 
+    # Per-week box rows for the weekly-points spread on the site.
+    box_wk = {(str(r["player_id"]), int(r["week"])): box_stat_row(r) for r in stats_def.to_dict("records")}
+    stat_wks = {}
+    for (g, w) in box_wk:
+        stat_wks.setdefault(g, set()).add(w)
+
     # -- snap counts / usage, keyed by pfr_player_id --
     snaps_def = snaps[snaps["pfr_player_id"].isin(pfr_ids)].copy()
     snaps_def["defense_snaps"] = pd.to_numeric(snaps_def["defense_snaps"], errors="coerce").fillna(0.0)
     snaps_def["defense_pct"] = pd.to_numeric(snaps_def["defense_pct"], errors="coerce").fillna(0.0)
     played = snaps_def[snaps_def["defense_snaps"] > 0]
+    played_wks = played.groupby("pfr_player_id")["week"].apply(lambda w: sorted(set(int(x) for x in w))).to_dict()
     snap_agg = played.groupby("pfr_player_id").agg(
         defense_snaps=("defense_snaps", "sum"),
         defense_pct_avg=("defense_pct", "mean"),
@@ -482,6 +505,8 @@ def compute(roster, stats, snaps, adv, pbp, players_path=None, max_week=None):
             "tgt": tgt, "cmp": cmp_, "yds_allow": yds_allow, "rat_allow": rat_allow,
             "_stat_row": stat_row,
             "_defense_snaps": defense_snaps,
+            "_wk_rows": [box_wk.get((str(rec.gsis_id), w)) for w in sorted(
+                set(played_wks.get(rec.pfr_id, [])) | stat_wks.get(str(rec.gsis_id), set()))],
         }
 
     return rows, through_week, len(adv_pfr_ids_seen), len(adv_pfr_ids_matched)
@@ -560,6 +585,10 @@ def finalize(rows, scoring):
         row["tkl_per_snap"] = (row["tkl"] / row["_defense_snaps"]) if row["_defense_snaps"] > 0 else None
         del row["_stat_row"]
         del row["_defense_snaps"]
+        # Weekly points in week order, games played only (byes and DNPs are absent, not 0).
+        row["wk"] = [round(score_player(w, scoring), 1) if w else 0.0 for w in row.pop("_wk_rows")]
+        # Every scored stat sits in a weekly box row, so the weeks must add back to the season total.
+        assert abs(sum(row["wk"]) - pts) <= 0.05 * len(row["wk"]) + 1e-6, (sid, sum(row["wk"]), pts)
 
     by_pos = {}
     for sid, row in rows.items():
