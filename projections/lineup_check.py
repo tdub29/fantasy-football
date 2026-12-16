@@ -104,10 +104,57 @@ def can_fill(slots: list[str], positions: list[str]) -> bool:
     return all(place(i, set()) for i in range(len(positions)))
 
 
+def kicker_team(team: str | None) -> str:
+    value = (team or "").upper()
+    return {"LA": "LAR", "STL": "LAR", "SD": "LAC", "OAK": "LV"}.get(value, value)
+
+
+def kicker_name_key(name: str | None) -> str | None:
+    parts = (name or "").replace(".", " ", 1).split(maxsplit=1)
+    if len(parts) != 2:
+        return None
+    first, surname = parts
+    return first[0].casefold() + "".join(c for c in surname.casefold() if c.isalnum())
+
+
+def kicker_ridge_by_player(rows: list, players: dict) -> dict:
+    candidates = [(str(pid), kicker_team(p.get("team")), kicker_name_key(p.get("name")))
+                  for pid, p in players.items() if p.get("pos") == "K"]
+    matched = {}
+    for row in rows:
+        team = kicker_team(row.get("team"))
+        if not team:
+            continue
+        sleeper_id = row.get("sleeperId")
+        name = kicker_name_key(row.get("name"))
+        ids = [pid for pid, player_team, player_name in candidates if player_team == team
+               and (pid == str(sleeper_id) if sleeper_id else name is not None and player_name == name)]
+        if len(ids) == 1:
+            key = ids[0], team
+            matched[key] = row.get("researchRidge") if key not in matched else None
+    return matched
+
+
+def matches_kicker_scoring(spec: dict, settings: dict | None) -> bool:
+    if not isinstance(spec, dict) or not spec or not settings:
+        return False
+    bands = ("fgm_0_19", "fgm_20_29", "fgm_30_39", "fgm_40_49", "fgm_50p", "fgm_50p")
+    supported = {*bands, "fgm", "fgmiss", "xpm", "xpmiss"}
+    if any(type(value) not in (int, float) or (stat not in supported and value != 0)
+           for stat, value in settings.items() if stat.startswith(("fg", "xp"))):
+        return False
+    base = settings.get("fgm", 0)
+    return (spec.get("fg_made") == [base + settings.get(band, 0) for band in bands]
+            and spec.get("fg_missed") == settings.get("fgmiss", 0)
+            and spec.get("pat_made") == settings.get("xpm", 0)
+            and spec.get("pat_missed") == settings.get("xpmiss", 0))
+
+
 class Board:
     """Every number the build pulled for this week, keyed by Sleeper id."""
 
-    def __init__(self, weekly: dict, fp: dict | None, kickers: dict | None, live: dict):
+    def __init__(self, weekly: dict, fp: dict | None, kickers: dict | None, live: dict,
+                 players: dict | None = None):
         self.week = weekly.get("currentWeek")
         self.games = weekly.get("games") or {}
         self.rows = {str(p["id"]): p for p in weekly.get("players") or []}
@@ -121,13 +168,16 @@ class Board:
                     ranks = {eid: r[i] for eid, r in (b.get("ranks") or {}).items() if i < len(r) and r[i] is not None}
                     self.fp[(pos, str(pid))] = ranks
         self.kick = {}
+        self.kicker_ridge = {}
+        self.kicker_scoring = {}
         if kickers and kickers.get("week") == self.week:
-            use_ridge = (kickers.get("schemaVersion") == 2 and kickers.get("boardId")
-                         and kickers.get("modelId") == "implied-total-linear-reference-v2")
-            for row in kickers.get("kickers") or []:
-                ridge = row.get("researchRidge") if use_ridge else None
-                points = ridge if type(ridge) in (int, float) and math.isfinite(ridge) else row.get("exp")
-                self.kick[row["team"]] = points
+            rows = kickers.get("kickers") or []
+            self.kick = {row["team"]: row.get("exp") for row in rows}
+            if (players and kickers.get("schemaVersion") == 2 and kickers.get("boardId")
+                    and kickers.get("season") and kickers["season"] == weekly.get("season")
+                    and kickers.get("modelId") == "implied-total-linear-reference-v2"):
+                self.kicker_ridge = kicker_ridge_by_player(rows, players)
+                self.kicker_scoring = kickers.get("scoring") or {}
 
     def points(self, pid: str, pos: str, team: str, scoring: dict | None = None) -> dict:
         row = self.rows.get(pid) or {}
@@ -139,7 +189,12 @@ class Board:
             live = wk = round(sum(v * scoring.get(k, 0) for k, v in idp.items()), 1)
         out = {"sleeper": live if live is not None else wk, "vegas": row.get("vegas")}
         if pos == "K":
-            out["kicker model"] = self.kick.get(team)
+            ridge = self.kicker_ridge.get((str(pid), kicker_team(team)))
+            if (type(ridge) in (int, float) and math.isfinite(ridge)
+                    and matches_kicker_scoring(self.kicker_scoring, scoring)):
+                out["kicker model"] = ridge
+            else:
+                out["kicker model"] = self.kick.get(team)
         return {k: v for k, v in out.items() if v is not None}
 
     def ranks(self, pid: str, pos: str) -> dict:
@@ -360,7 +415,7 @@ def main() -> None:
     fp = load_js("fantasypros-experts.js", "FP_EXPERTS") if (DATA / "fantasypros-experts.js").exists() else None
     kickers = load_js("kickers.js", "KICKER_MODEL") if (DATA / "kickers.js").exists() else None
     live = live_sleeper(int(weekly.get("season") or dt.date.today().year), int(weekly.get("currentWeek") or 1))
-    board = Board(weekly, fp, kickers, live)
+    board = Board(weekly, fp, kickers, live, players)
     now = dt.datetime.now(dt.timezone.utc)
 
     stale = [] if (fp or {}).get("week") == board.week else ["FantasyPros experts"]
