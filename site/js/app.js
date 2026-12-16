@@ -4506,7 +4506,6 @@
               sortHdr('kicker-kFgPct', 'K FG%', { right:true, title:'Kicker career FG% (ridge input: k_fg_pct_career)' }),
               sortHdr('kicker-kFgAttL8', 'K FGA8', { right:true, title:'Kicker FG attempts/g, L8 (ridge input: k_fg_att_l8)' }),
               sortHdr('kicker-kPtsL8', 'K Pts8', { right:true, title:'Kicker fantasy pts/g, L8 (ridge input: k_fantasy_points_l8)' }),
-              sortHdr('kicker-indoor', 'Site', { right:true, title:'Venue and home/away flags (is_indoor_certain, is_retractable, climate_wind_exposed, climate_wind_missing, is_home)' }),
             ] : defOnly ? [
               sortHdr('weekly-sleeper', 'Sleeper pts', { right:true, title:'Sleeper DEF projection' }),
               sortHdr('def-oppImplied', 'Opp impl', { right:true, title:`Wk ${currentWeek} opponent implied team pts (lower = better)` }),
@@ -4552,10 +4551,6 @@
                 const kicker = kickerProjectionFor(p);
                 const kNum = (v, dp, tip) => h('td', { class:'right tnum', title:tip }, v == null ? emptyValue() : fmt.decimal(v, dp));
                 const kPct = (v, dp, tip) => h('td', { class:'right tnum', title:tip }, v == null ? emptyValue() : `${fmt.decimal(v * 100, dp)}%`);
-                const siteLabel = kicker == null ? null
-                  : `${kicker.indoor ? 'Dome' : kicker.retractable ? 'Retr' : kicker.windExposed ? 'Wind' : kicker.windMissing ? 'Out?' : 'Out'} ${kicker.home ? 'H' : 'A'}`;
-                const siteTip = kicker == null ? 'Venue / home flags'
-                  : `indoor=${kicker.indoor ?? '-'}, retractable=${kicker.retractable ?? '-'}, windExposed=${kicker.windExposed ?? '-'}, windMissing=${kicker.windMissing ?? '-'}, home=${kicker.home ?? '-'}`;
                 return [
                   pointCell(weekly.sleeper?.[currentWeek - 1], `Sleeper W${currentWeek} K projection`),
                   pointCell(kicker?.exp, kicker?.reason || 'Unavailable for this game/scoring'),
@@ -4574,7 +4569,6 @@
                   kPct(kicker?.kFgPct, 1, 'Kicker career FG% (k_fg_pct_career)'),
                   kNum(kicker?.kFgAttL8, 2, 'Kicker FG att/g, L8 (k_fg_att_l8)'),
                   kNum(kicker?.kPtsL8, 1, 'Kicker fantasy pts/g, L8 (k_fantasy_points_l8)'),
-                  h('td', { class:'right tnum muted', title:siteTip }, siteLabel ?? emptyValue()),
                 ];
               })() : defOnly ? (() => {
                 const dstNum = (k, dp, tip) => {
