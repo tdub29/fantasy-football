@@ -20,7 +20,6 @@
   // Images, icons and canvases have an intrinsic size; letting them go auto blows a 28px
   // headshot up to the photo's full size.
   const REPLACED = new Set(['IMG', 'SVG', 'svg', 'CANVAS', 'VIDEO', 'INPUT', 'PICTURE']);
-  const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 
   let fontCss = null;
   const toData = (blob) => new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); });
@@ -71,11 +70,16 @@
       // does is the fallback. Anything still unreadable becomes a blank of the same size,
       // since a cross-origin image would taint the canvas.
       const src = img.currentSrc || img.src;
-      if (!src || src.startsWith('data:')) return;
-      for (const u of [src, `https://images.weserv.nl/?url=${encodeURIComponent(src.replace(/^https?:\/\//, ''))}`]) {
-        try { const r = await fetch(u, { mode: 'cors' }); if (r.ok) { img.src = await toData(await r.blob()); img.removeAttribute('srcset'); return; } } catch {}
+      let data = src && src.startsWith('data:') ? src : '';
+      if (src && !data) for (const u of [src, `https://images.weserv.nl/?url=${encodeURIComponent(src.replace(/^https?:\/\//, ''))}`]) {
+        try { const r = await fetch(u, { mode: 'cors' }); if (r.ok) { data = await toData(await r.blob()); break; } } catch {}
       }
-      img.src = BLANK; img.removeAttribute('srcset');
+      // Safari draws an <img> inside foreignObject at its natural size whatever its CSS says,
+      // so every image becomes a fixed-size box painting the picture as a background.
+      const box = document.createElement('div');
+      box.setAttribute('style', img.getAttribute('style') + `;display:${/^(block|flex)$/.test(img.style.display) ? 'block' : 'inline-block'}`
+        + (data ? `;background-image:url("${data}");background-size:${img.style.objectFit === 'contain' ? 'contain' : 'cover'};background-position:center;background-repeat:no-repeat` : ''));
+      img.replaceWith(box);
     }));
   }
 
@@ -102,11 +106,13 @@
     const img = new Image();
     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     await img.decode();
+    // WebKit can paint a foreignObject before its backgrounds decode; a beat and a first throwaway draw fix it.
+    await new Promise(r => setTimeout(r, 150));
     // iOS caps a canvas near 16M pixels.
     const scale = Math.min(2, Math.sqrt(16e6 / (W * H)));
     const cv = document.createElement('canvas');
     cv.width = Math.floor(W * scale); cv.height = Math.floor(H * scale);
-    const ctx = cv.getContext('2d'); ctx.scale(scale, scale); ctx.drawImage(img, 0, 0);
+    const ctx = cv.getContext('2d'); ctx.scale(scale, scale); ctx.drawImage(img, 0, 0); ctx.clearRect(0, 0, W, H); ctx.drawImage(img, 0, 0);
     return new Promise((res, rej) => cv.toBlob(b => b ? res(b) : rej(new Error('canvas empty')), 'image/png'));
   }
 
