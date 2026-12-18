@@ -1,7 +1,8 @@
 """Build position SOS from schedule plus defense-vs-position results.
 
-The prior season remains the stable baseline. Completed current-season games are
-pooled into it by real fantasy points and real games played. The current Sleeper
+Early in a season the prior season is pooled in by games played, as a baseline. Once a
+defense has CURRENT_ONLY_AFTER games this season, last season is dropped: a defense's
+personnel and scheme turn over, so by midseason last year's results only add noise. The current Sleeper
 week defines the cutoff, so a Thursday game never leaks into a week that is still
 being played.
 
@@ -200,13 +201,21 @@ def dst_paoe(season, through_week):
     return deltas, league, len(games)
 
 
+CURRENT_ONLY_AFTER = 6
+
+
+def blend(prior_deltas, curr_deltas):
+    """Per-game deltas to rate from: this season alone once it has enough games."""
+    return curr_deltas if len(curr_deltas) >= CURRENT_ONLY_AFTER else prior_deltas + curr_deltas
+
+
 def pooled_dst(season, through_week):
     prior, prior_avg, _ = dst_paoe(season - 1, 18)
     curr, curr_avg, n_curr = dst_paoe(season, through_week) if through_week else ({}, 0.0, 0)
     base = curr_avg if n_curr else prior_avg
     fpa, paoe = {}, {}
     for key in set(prior) | set(curr):
-        d = prior.get(key, []) + curr.get(key, [])
+        d = blend(prior.get(key, []), curr.get(key, []))
         paoe[key] = sum(d) / len(d)
         fpa[key] = base + paoe[key]
     return fpa, paoe
@@ -251,11 +260,9 @@ def pooled_dvp(history_rows, live_rows, season, through_week):
 
     for pos in POSITIONS:
         for team in all_teams:
-            d_p = deltas_prior.get((team, pos), [])
-            d_c = deltas_curr.get((team, pos), [])
-            tot_games = len(d_p) + len(d_c)
-            if tot_games > 0:
-                avg_delta = (sum(d_p) + sum(d_c)) / tot_games
+            d = blend(deltas_prior.get((team, pos), []), deltas_curr.get((team, pos), []))
+            if d:
+                avg_delta = sum(d) / len(d)
             else:
                 avg_delta = 0.0
             pooled_paoe[(team, pos)] = avg_delta
@@ -308,10 +315,13 @@ def build_payload(schedule, history_rows, live_rows, season, through_week, sourc
     has_current = current_team_games > 0
     if has_current:
         week_label = f"W1-{through_week}" if through_week > 1 else "W1"
-        season_label = f"{prior_season} + {season} {week_label}"
+        current_only = through_week > CURRENT_ONLY_AFTER  # every team has 6 games once the bye is behind it
+        season_label = f"{season} {week_label}" if current_only else f"{prior_season} + {season} {week_label}"
+        pooling = (f"{season} games only (prior season dropped once a defense has {CURRENT_ONLY_AFTER} games)"
+                   if current_only else f"pooled {prior_season} plus completed {season} games")
         note = (
             f"opponent defense-vs-position: opponent-adjusted PPR allowed over expected, "
-            f"pooled {prior_season} plus completed {season} games through Week {through_week} "
+            f"{pooling} through Week {through_week} "
             f"by games (1 = toughest / fewest allowed relative to baseline, {n_def} = easiest / most generous)"
         )
     else:
@@ -332,7 +342,7 @@ def build_payload(schedule, history_rows, live_rows, season, through_week, sourc
             "current_season": season,
             "current_through_week": through_week if has_current else 0,
             "current_team_games": current_team_games,
-            "method": "opponent-adjusted fantasy points over expected, pooled with prior season by games",
+            "method": f"opponent-adjusted fantasy points over expected; prior season pooled by games until a defense has {CURRENT_ONLY_AFTER} current games, then current season only",
         },
         "teams": teams_sorted,
         # Only a complete 17-game schedule proves its single bye.
@@ -365,6 +375,8 @@ def self_check():
     assert team_games == 1
     assert ("AAA", "RB") in fpa
     assert ("BBB", "RB") in fpa
+    assert blend([9.0] * 17, [1.0] * 5) == [9.0] * 17 + [1.0] * 5
+    assert blend([9.0] * 17, [1.0] * 6) == [1.0] * 6
     _, _, _, no_games = pooled_dvp(history, current, 2026, 0)
     assert no_games == 0
     # DST tiers: a shutout with 2 sacks and an INT is 2 + 2 + 10; 35 allowed is -4.
