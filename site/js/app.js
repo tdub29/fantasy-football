@@ -20728,7 +20728,7 @@
       scroller.scrollLeft = Math.max(0, target);
     })();
     main.appendChild(h('div', { class: 'tip', style: { marginTop: '10px' } },
-      `Matchup colors: ${pos === 'DEF' ? `opponent offense vs team defenses: DST fantasy points (sacks, takeaways, TDs, safeties, blocks, points-allowed tiers) defenses score against it over expected, ${G.season}` : G.note || `${G.season} PPR allowed`}. SOS rank #1 = easiest selected window. SOS = average opponent rank over ${win.label}, higher = easier for ${pos}s; byes and unavailable games are left out. Rankings use opponent-adjusted points over expected, pooled 2025 plus 2026. Faded weeks are outside the window.`));
+      `Matchup colors: ${pos === 'DEF' ? `opponent offense vs team defenses: DST fantasy points (sacks, takeaways, TDs, safeties, blocks, points-allowed tiers) defenses score against it over expected, ${G.season}` : G.note || `${G.season} PPR allowed`}. SOS rank #1 = easiest selected window. SOS = average opponent rank over ${win.label}, higher = easier for ${pos}s; byes and unavailable games are left out. Faded weeks are outside the window.`));
     // The defender's mirror of this grid: which offences feed IDP starters, in the
     // IDP league's own scoring. Null when no league starts defenders.
     const idp = idpMatchupBlock(contextLeagueFor('LB'));

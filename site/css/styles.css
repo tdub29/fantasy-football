@@ -4466,11 +4466,12 @@ body::after {
 /* Measured across 11 routes: .tip appears unplated as a direct child of #main
    on 6 of them, and navy ink on turf is near-zero contrast. This is the general
    rule rather than a seventh one-off selector, because every new caption
-   appended straight to #main hits the same wall. */
+   appended straight to #main hits the same wall. Page headers sit on the turf too. */
 #main > .tip,
 #main > p.tip,
 #main > p,
-#main > .empty {
+#main > .empty,
+.page-header .tip {
   color: var(--chalk);
   text-shadow: 0 2px 0 rgba(0,0,0,.5);
   font-weight: 700;
