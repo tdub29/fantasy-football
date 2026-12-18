@@ -8,10 +8,10 @@
    "label": "Win-Now Star",
    "why": "elite value in prime, contend now",
    "n": 23,
-   "avg_value": 6320,
+   "avg_value": 6332,
    "value_range": [
-    5085,
-    9170
+    5070,
+    9182
    ],
    "avg_age": 26.6,
    "examples": [
@@ -28,10 +28,10 @@
    "label": "Cornerstone",
    "why": "elite dynasty value, ascending age",
    "n": 38,
-   "avg_value": 6301,
+   "avg_value": 6287,
    "value_range": [
-    5088,
-    9999
+    5113,
+    9998
    ],
    "avg_age": 23.5,
    "examples": [
@@ -47,13 +47,13 @@
    "tier": 0,
    "label": "Aging Elite",
    "why": "still-elite value but past 28, sell-high window",
-   "n": 9,
-   "avg_value": 5650,
+   "n": 8,
+   "avg_value": 5767,
    "value_range": [
-    4729,
-    7675
+    4852,
+    7674
    ],
-   "avg_age": 29.7,
+   "avg_age": 29.9,
    "examples": [
     "Josh Allen",
     "Joe Burrow",
@@ -67,17 +67,17 @@
    "tier": 1,
    "label": "Veteran Starter",
    "why": "aging vet who still produces",
-   "n": 26,
-   "avg_value": 3762,
+   "n": 27,
+   "avg_value": 3790,
    "value_range": [
-    3126,
-    4463
+    3175,
+    4695
    ],
-   "avg_age": 30.5,
+   "avg_age": 30.4,
    "examples": [
+    "Jaylen Warren",
     "Saquon Barkley",
     "Dak Prescott",
-    "Rhamondre Stevenson",
     "D.J. Moore"
    ]
   },
@@ -88,17 +88,17 @@
    "label": "Ascending",
    "why": "strong value, young, trending up",
    "n": 67,
-   "avg_value": 3754,
+   "avg_value": 3762,
    "value_range": [
-    2960,
-    4876
+    2951,
+    4955
    ],
    "avg_age": 23.6,
    "examples": [
     "Zach Charbonnet",
-    "Cam Skattebo",
+    "Jadarian Price",
     "Antonio Williams",
-    "Jadarian Price"
+    "Cam Skattebo"
    ]
   },
   {
@@ -108,17 +108,17 @@
    "label": "Win-Now Starter",
    "why": "solid prime-age starter",
    "n": 30,
-   "avg_value": 3574,
+   "avg_value": 3562,
    "value_range": [
-    2852,
-    4842
+    2838,
+    4881
    ],
    "avg_age": 26.4,
    "examples": [
     "Chase Brown",
     "Rashee Rice",
-    "Tucker Kraft",
-    "Michael Wilson"
+    "Michael Wilson",
+    "Tucker Kraft"
    ]
   },
   {
@@ -127,11 +127,11 @@
    "tier": 2,
    "label": "Aging Depth",
    "why": "older, low dynasty value, redraft depth",
-   "n": 37,
-   "avg_value": 2233,
+   "n": 38,
+   "avg_value": 2209,
    "value_range": [
-    1413,
-    2970
+    1423,
+    2961
    ],
    "avg_age": 30.9,
    "examples": [
@@ -147,17 +147,17 @@
    "tier": 2,
    "label": "Young Upside",
    "why": "young developmental piece, room to rise",
-   "n": 89,
-   "avg_value": 2087,
+   "n": 88,
+   "avg_value": 2097,
    "value_range": [
-    1260,
-    2903
+    1277,
+    2916
    ],
    "avg_age": 23.8,
    "examples": [
+    "Dontayvion Wicks",
     "Kayshon Boutte",
     "Keaton Mitchell",
-    "Tyjae Spears",
     "Tank Bigsby"
    ]
   },
@@ -168,67 +168,67 @@
    "label": "Rotational",
    "why": "prime-age depth / flex",
    "n": 31,
-   "avg_value": 1927,
+   "avg_value": 1929,
    "value_range": [
-    1241,
-    2682
+    1260,
+    2676
    ],
    "avg_age": 26.5,
    "examples": [
     "Joe Milton",
     "Jerry Jeudy",
-    "Treylon Burks",
-    "Rashod Bateman"
+    "Rashod Bateman",
+    "Cade Otton"
    ]
   }
  ],
  "tier_legend": [
   {
    "tier": "S",
-   "n": 12,
+   "n": 4,
    "value_range": [
-    7298,
-    9999
+    9154,
+    9998
    ]
   },
   {
    "tier": "A",
-   "n": 35,
+   "n": 20,
    "value_range": [
-    5608,
-    6986
+    6329,
+    7991
    ]
   },
   {
    "tier": "B",
-   "n": 42,
+   "n": 45,
    "value_range": [
-    4419,
-    5551
+    4955,
+    6284
    ]
   },
   {
    "tier": "C",
-   "n": 77,
+   "n": 65,
    "value_range": [
-    3209,
-    4287
+    3601,
+    4881
    ]
   },
   {
    "tier": "D",
-   "n": 89,
+   "n": 105,
    "value_range": [
-    2250,
-    3190
+    2422,
+    3550
    ]
   },
   {
    "tier": "F",
-   "n": 95,
+   "n": 111,
    "value_range": [
-    1241,
-    2226
+    1260,
+    2399
    ]
   }
  ],
@@ -239,9 +239,9 @@
    "stage": "prime",
    "tier": "S",
    "why": "elite dynasty value, ascending age",
-   "value": 9999,
+   "value": 9998,
    "age": 24.0,
-   "proj": 233.0
+   "proj": 237.7
   },
   "9221": {
    "category": "Cornerstone",
@@ -251,7 +251,7 @@
    "why": "elite dynasty value, ascending age",
    "value": 9997,
    "age": 24.0,
-   "proj": 329.6
+   "proj": 329.9
   },
   "9509": {
    "category": "Cornerstone",
@@ -259,37 +259,37 @@
    "stage": "prime",
    "tier": "S",
    "why": "elite dynasty value, ascending age",
-   "value": 9164,
+   "value": 9154,
    "age": 24.0,
-   "proj": 288.4
+   "proj": 288.9
   },
   "11604": {
    "category": "Cornerstone",
    "cluster": 0,
    "stage": "prime",
-   "tier": "S",
+   "tier": "A",
    "why": "elite dynasty value, ascending age",
-   "value": 7987,
+   "value": 7991,
    "age": 24.0,
-   "proj": 226.3
+   "proj": 229.1
   },
   "9493": {
    "category": "Cornerstone",
    "cluster": 0,
    "stage": "prime",
-   "tier": "S",
+   "tier": "A",
    "why": "elite dynasty value, ascending age",
-   "value": 7346,
+   "value": 7325,
    "age": 25.0,
-   "proj": 258.0
+   "proj": 256.6
   },
   "11632": {
    "category": "Cornerstone",
    "cluster": 0,
    "stage": "prime",
-   "tier": "S",
+   "tier": "A",
    "why": "elite dynasty value, ascending age",
-   "value": 7400,
+   "value": 7382,
    "age": 23.0,
    "proj": 188.8
   },
@@ -299,7 +299,7 @@
    "stage": "prime",
    "tier": "A",
    "why": "elite dynasty value, ascending age",
-   "value": 6577,
+   "value": 6581,
    "age": 23.0,
    "proj": 225.8
   },
@@ -309,9 +309,9 @@
    "stage": "prime",
    "tier": "A",
    "why": "elite dynasty value, ascending age",
-   "value": 6783,
+   "value": 6837,
    "age": 21.0,
-   "proj": 172.9
+   "proj": 173.2
   },
   "12501": {
    "category": "Cornerstone",
@@ -319,19 +319,9 @@
    "stage": "prime",
    "tier": "A",
    "why": "elite dynasty value, ascending age",
-   "value": 6711,
+   "value": 6782,
    "age": 23.0,
    "proj": 136.2
-  },
-  "11584": {
-   "category": "Cornerstone",
-   "cluster": 0,
-   "stage": "prime",
-   "tier": "A",
-   "why": "elite dynasty value, ascending age",
-   "value": 6636,
-   "age": 24.0,
-   "proj": 178.2
   },
   "8112": {
    "category": "Cornerstone",
@@ -339,17 +329,17 @@
    "stage": "prime",
    "tier": "A",
    "why": "elite dynasty value, ascending age",
-   "value": 6618,
+   "value": 6637,
    "age": 25.0,
-   "proj": 204.1
+   "proj": 204.2
   },
   "9226": {
    "category": "Cornerstone",
    "cluster": 0,
    "stage": "prime",
-   "tier": "A",
+   "tier": "B",
    "why": "elite dynasty value, ascending age",
-   "value": 6013,
+   "value": 6055,
    "age": 25.0,
    "proj": 159.0
   },
@@ -359,9 +349,9 @@
    "stage": "prime",
    "tier": "A",
    "why": "elite dynasty value, ascending age",
-   "value": 6538,
+   "value": 6555,
    "age": 21.0,
-   "proj": 192.4
+   "proj": 192.5
   },
   "12526": {
    "category": "Cornerstone",
@@ -369,9 +359,9 @@
    "stage": "prime",
    "tier": "A",
    "why": "elite dynasty value, ascending age",
-   "value": 6473,
+   "value": 6546,
    "age": 23.0,
-   "proj": 181.2
+   "proj": 181.3
   },
   "9487": {
    "category": "Cornerstone",
@@ -379,7 +369,7 @@
    "stage": "prime",
    "tier": "A",
    "why": "elite dynasty value, ascending age",
-   "value": 6466,
+   "value": 6465,
    "age": 24.0,
    "proj": 166.7
   },
@@ -389,49 +379,49 @@
    "stage": "prime",
    "tier": "A",
    "why": "elite dynasty value, ascending age",
-   "value": 6342,
+   "value": 6356,
    "age": 23.0,
    "proj": 197.0
-  },
-  "12507": {
-   "category": "Cornerstone",
-   "cluster": 0,
-   "stage": "prime",
-   "tier": "A",
-   "why": "elite dynasty value, ascending age",
-   "value": 5619,
-   "age": 23.0,
-   "proj": 200.9
   },
   "11560": {
    "category": "Cornerstone",
    "cluster": 0,
    "stage": "prime",
-   "tier": "A",
+   "tier": "B",
    "why": "elite dynasty value, ascending age",
-   "value": 6229,
+   "value": 6246,
    "age": 25.0,
-   "proj": 293.6
+   "proj": 293.9
+  },
+  "12507": {
+   "category": "Cornerstone",
+   "cluster": 0,
+   "stage": "prime",
+   "tier": "B",
+   "why": "elite dynasty value, ascending age",
+   "value": 5722,
+   "age": 23.0,
+   "proj": 200.7
   },
   "8137": {
    "category": "Cornerstone",
    "cluster": 0,
    "stage": "prime",
-   "tier": "A",
+   "tier": "B",
    "why": "elite dynasty value, ascending age",
-   "value": 6081,
+   "value": 6099,
    "age": 25.0,
-   "proj": 194.9
+   "proj": 197.1
   },
   "13345": {
    "category": "Cornerstone",
    "cluster": 0,
    "stage": "prime",
-   "tier": "A",
+   "tier": "B",
    "why": "elite dynasty value, ascending age",
-   "value": 6079,
+   "value": 6053,
    "age": 23.0,
-   "proj": 87.5
+   "proj": 90.7
   },
   "11635": {
    "category": "Cornerstone",
@@ -439,19 +429,29 @@
    "stage": "prime",
    "tier": "B",
    "why": "elite dynasty value, ascending age",
-   "value": 5200,
+   "value": 5242,
    "age": 25.0,
-   "proj": 217.7
+   "proj": 217.6
   },
   "12490": {
    "category": "Cornerstone",
    "cluster": 0,
    "stage": "prime",
-   "tier": "A",
+   "tier": "B",
    "why": "elite dynasty value, ascending age",
-   "value": 5981,
+   "value": 6018,
    "age": 23.0,
    "proj": 160.2
+  },
+  "11584": {
+   "category": "Cornerstone",
+   "cluster": 0,
+   "stage": "prime",
+   "tier": "B",
+   "why": "elite dynasty value, ascending age",
+   "value": 5129,
+   "age": 24.0,
+   "proj": 178.2
   },
   "8155": {
    "category": "Cornerstone",
@@ -459,59 +459,59 @@
    "stage": "prime",
    "tier": "B",
    "why": "elite dynasty value, ascending age",
-   "value": 5458,
+   "value": 5500,
    "age": 25.0,
    "proj": 209.2
-  },
-  "11564": {
-   "category": "Cornerstone",
-   "cluster": 0,
-   "stage": "prime",
-   "tier": "A",
-   "why": "elite dynasty value, ascending age",
-   "value": 5795,
-   "age": 24.0,
-   "proj": 316.5
-  },
-  "11620": {
-   "category": "Cornerstone",
-   "cluster": 0,
-   "stage": "prime",
-   "tier": "A",
-   "why": "elite dynasty value, ascending age",
-   "value": 5795,
-   "age": 24.0,
-   "proj": 163.4
-  },
-  "12517": {
-   "category": "Cornerstone",
-   "cluster": 0,
-   "stage": "prime",
-   "tier": "A",
-   "why": "elite dynasty value, ascending age",
-   "value": 5755,
-   "age": 22.0,
-   "proj": 169.7
   },
   "13298": {
    "category": "Cornerstone",
    "cluster": 0,
    "stage": "prime",
-   "tier": "A",
+   "tier": "B",
    "why": "elite dynasty value, ascending age",
-   "value": 5746,
+   "value": 5856,
    "age": 22.0,
    "proj": 121.2
+  },
+  "11620": {
+   "category": "Cornerstone",
+   "cluster": 0,
+   "stage": "prime",
+   "tier": "B",
+   "why": "elite dynasty value, ascending age",
+   "value": 5833,
+   "age": 24.0,
+   "proj": 163.4
+  },
+  "11564": {
+   "category": "Cornerstone",
+   "cluster": 0,
+   "stage": "prime",
+   "tier": "B",
+   "why": "elite dynasty value, ascending age",
+   "value": 5801,
+   "age": 24.0,
+   "proj": 315.5
+  },
+  "12517": {
+   "category": "Cornerstone",
+   "cluster": 0,
+   "stage": "prime",
+   "tier": "B",
+   "why": "elite dynasty value, ascending age",
+   "value": 5792,
+   "age": 22.0,
+   "proj": 130.8
   },
   "13281": {
    "category": "Cornerstone",
    "cluster": 0,
    "stage": "prime",
-   "tier": "A",
+   "tier": "B",
    "why": "elite dynasty value, ascending age",
-   "value": 5668,
+   "value": 5692,
    "age": 22.0,
-   "proj": 128.5
+   "proj": 128.3
   },
   "12506": {
    "category": "Cornerstone",
@@ -519,7 +519,7 @@
    "stage": "prime",
    "tier": "B",
    "why": "elite dynasty value, ascending age",
-   "value": 5534,
+   "value": 5590,
    "age": 22.0,
    "proj": 142.0
   },
@@ -529,7 +529,7 @@
    "stage": "prime",
    "tier": "B",
    "why": "elite dynasty value, ascending age",
-   "value": 5402,
+   "value": 5411,
    "age": 24.0,
    "proj": 179.4
   },
@@ -539,7 +539,7 @@
    "stage": "prime",
    "tier": "B",
    "why": "elite dynasty value, ascending age",
-   "value": 5409,
+   "value": 5469,
    "age": 25.0,
    "proj": 198.7
   },
@@ -549,7 +549,7 @@
    "stage": "prime",
    "tier": "B",
    "why": "elite dynasty value, ascending age",
-   "value": 5401,
+   "value": 5409,
    "age": 23.0,
    "proj": 104.8
   },
@@ -559,19 +559,9 @@
    "stage": "prime",
    "tier": "B",
    "why": "elite dynasty value, ascending age",
-   "value": 5343,
+   "value": 5407,
    "age": 24.0,
    "proj": 196.1
-  },
-  "13337": {
-   "category": "Cornerstone",
-   "cluster": 0,
-   "stage": "prime",
-   "tier": "B",
-   "why": "elite dynasty value, ascending age",
-   "value": 5308,
-   "age": 23.0,
-   "proj": 48.9
   },
   "12512": {
    "category": "Cornerstone",
@@ -579,19 +569,19 @@
    "stage": "prime",
    "tier": "B",
    "why": "elite dynasty value, ascending age",
-   "value": 5269,
+   "value": 5317,
    "age": 23.0,
    "proj": 165.9
   },
-  "10859": {
+  "13337": {
    "category": "Cornerstone",
    "cluster": 0,
    "stage": "prime",
    "tier": "B",
    "why": "elite dynasty value, ascending age",
-   "value": 5088,
-   "age": 25.0,
-   "proj": 182.3
+   "value": 5267,
+   "age": 23.0,
+   "proj": 48.9
   },
   "13294": {
    "category": "Cornerstone",
@@ -599,9 +589,19 @@
    "stage": "prime",
    "tier": "B",
    "why": "elite dynasty value, ascending age",
-   "value": 5154,
+   "value": 5168,
    "age": 22.0,
    "proj": 125.9
+  },
+  "10859": {
+   "category": "Cornerstone",
+   "cluster": 0,
+   "stage": "prime",
+   "tier": "B",
+   "why": "elite dynasty value, ascending age",
+   "value": 5113,
+   "age": 25.0,
+   "proj": 182.3
   },
   "13276": {
    "category": "Cornerstone",
@@ -609,7 +609,7 @@
    "stage": "prime",
    "tier": "B",
    "why": "elite dynasty value, ascending age",
-   "value": 5101,
+   "value": 5133,
    "age": 23.0,
    "proj": 117.8
   },
@@ -619,7 +619,7 @@
    "stage": "prime",
    "tier": "C",
    "why": "strong value, young, trending up",
-   "value": 3972,
+   "value": 3973,
    "age": 24.0,
    "proj": 151.6
   },
@@ -627,9 +627,9 @@
    "category": "Ascending",
    "cluster": 1,
    "stage": "prime",
-   "tier": "B",
+   "tier": "C",
    "why": "strong value, young, trending up",
-   "value": 4803,
+   "value": 4841,
    "age": 23.0,
    "proj": 113.2
   },
@@ -639,7 +639,7 @@
    "stage": "prime",
    "tier": "C",
    "why": "strong value, young, trending up",
-   "value": 3782,
+   "value": 3790,
    "age": 24.0,
    "proj": 149.0
   },
@@ -649,9 +649,9 @@
    "stage": "prime",
    "tier": "B",
    "why": "strong value, young, trending up",
-   "value": 4876,
+   "value": 4955,
    "age": 25.0,
-   "proj": 73.1
+   "proj": 70.7
   },
   "12489": {
    "category": "Ascending",
@@ -659,67 +659,67 @@
    "stage": "prime",
    "tier": "C",
    "why": "strong value, young, trending up",
-   "value": 3913,
+   "value": 3915,
    "age": 25.0,
-   "proj": 111.5
-  },
-  "12481": {
-   "category": "Ascending",
-   "cluster": 1,
-   "stage": "prime",
-   "tier": "B",
-   "why": "strong value, young, trending up",
-   "value": 4845,
-   "age": 24.0,
-   "proj": 198.2
+   "proj": 111.4
   },
   "13301": {
    "category": "Ascending",
    "cluster": 1,
    "stage": "prime",
-   "tier": "B",
+   "tier": "C",
    "why": "strong value, young, trending up",
-   "value": 4821,
+   "value": 4815,
    "age": 22.0,
    "proj": 59.6
+  },
+  "12481": {
+   "category": "Ascending",
+   "cluster": 1,
+   "stage": "prime",
+   "tier": "C",
+   "why": "strong value, young, trending up",
+   "value": 4807,
+   "age": 24.0,
+   "proj": 198.2
   },
   "9758": {
    "category": "Ascending",
    "cluster": 1,
    "stage": "prime",
-   "tier": "B",
+   "tier": "C",
    "why": "strong value, young, trending up",
-   "value": 4770,
+   "value": 4783,
    "age": 25.0,
    "proj": 249.6
-  },
-  "13269": {
-   "category": "Ascending",
-   "cluster": 1,
-   "stage": "prime",
-   "tier": "B",
-   "why": "strong value, young, trending up",
-   "value": 4750,
-   "age": 23.0,
-   "proj": 188.6
   },
   "11646": {
    "category": "Ascending",
    "cluster": 1,
    "stage": "prime",
-   "tier": "B",
+   "tier": "C",
    "why": "strong value, young, trending up",
-   "value": 4748,
+   "value": 4756,
    "age": 25.0,
    "proj": 126.6
+  },
+  "13269": {
+   "category": "Ascending",
+   "cluster": 1,
+   "stage": "prime",
+   "tier": "C",
+   "why": "strong value, young, trending up",
+   "value": 4750,
+   "age": 23.0,
+   "proj": 188.9
   },
   "9500": {
    "category": "Ascending",
    "cluster": 1,
    "stage": "prime",
-   "tier": "B",
+   "tier": "C",
    "why": "strong value, young, trending up",
-   "value": 4718,
+   "value": 4694,
    "age": 25.0,
    "proj": 141.6
   },
@@ -727,9 +727,9 @@
    "category": "Ascending",
    "cluster": 1,
    "stage": "prime",
-   "tier": "B",
+   "tier": "C",
    "why": "strong value, young, trending up",
-   "value": 4677,
+   "value": 4691,
    "age": 23.0,
    "proj": 168.0
   },
@@ -737,9 +737,9 @@
    "category": "Ascending",
    "cluster": 1,
    "stage": "prime",
-   "tier": "B",
+   "tier": "C",
    "why": "strong value, young, trending up",
-   "value": 4643,
+   "value": 4638,
    "age": 22.0,
    "proj": 38.5
   },
@@ -747,9 +747,9 @@
    "category": "Ascending",
    "cluster": 1,
    "stage": "prime",
-   "tier": "B",
+   "tier": "C",
    "why": "strong value, young, trending up",
-   "value": 4549,
+   "value": 4546,
    "age": 24.0,
    "proj": 139.2
   },
@@ -757,9 +757,9 @@
    "category": "Ascending",
    "cluster": 1,
    "stage": "prime",
-   "tier": "B",
+   "tier": "C",
    "why": "strong value, young, trending up",
-   "value": 4477,
+   "value": 4544,
    "age": 21.0,
    "proj": 84.3
   },
@@ -767,9 +767,9 @@
    "category": "Ascending",
    "cluster": 1,
    "stage": "prime",
-   "tier": "B",
+   "tier": "C",
    "why": "strong value, young, trending up",
-   "value": 4476,
+   "value": 4494,
    "age": 23.0,
    "proj": 59.8
   },
@@ -779,7 +779,7 @@
    "stage": "prime",
    "tier": "C",
    "why": "strong value, young, trending up",
-   "value": 4287,
+   "value": 4293,
    "age": 22.0,
    "proj": 23.2
   },
@@ -789,7 +789,7 @@
    "stage": "prime",
    "tier": "C",
    "why": "strong value, young, trending up",
-   "value": 4256,
+   "value": 4277,
    "age": 25.0,
    "proj": 230.1
   },
@@ -799,7 +799,7 @@
    "stage": "prime",
    "tier": "C",
    "why": "strong value, young, trending up",
-   "value": 4246,
+   "value": 4233,
    "age": 23.0,
    "proj": 82.3
   },
@@ -809,9 +809,19 @@
    "stage": "prime",
    "tier": "C",
    "why": "strong value, young, trending up",
-   "value": 4191,
+   "value": 4231,
    "age": 24.0,
    "proj": 140.7
+  },
+  "9756": {
+   "category": "Ascending",
+   "cluster": 1,
+   "stage": "prime",
+   "tier": "C",
+   "why": "strong value, young, trending up",
+   "value": 4147,
+   "age": 24.0,
+   "proj": 163.0
   },
   "13417": {
    "category": "Ascending",
@@ -819,7 +829,7 @@
    "stage": "prime",
    "tier": "C",
    "why": "strong value, young, trending up",
-   "value": 4152,
+   "value": 4123,
    "age": 24.0,
    "proj": 131.4
   },
@@ -829,19 +839,9 @@
    "stage": "prime",
    "tier": "C",
    "why": "strong value, young, trending up",
-   "value": 4131,
+   "value": 4113,
    "age": 23.0,
    "proj": 94.6
-  },
-  "9756": {
-   "category": "Ascending",
-   "cluster": 1,
-   "stage": "prime",
-   "tier": "C",
-   "why": "strong value, young, trending up",
-   "value": 4117,
-   "age": 24.0,
-   "proj": 163.0
   },
   "13414": {
    "category": "Ascending",
@@ -849,7 +849,7 @@
    "stage": "prime",
    "tier": "C",
    "why": "strong value, young, trending up",
-   "value": 4022,
+   "value": 4006,
    "age": 25.0,
    "proj": 56.5
   },
@@ -859,9 +859,9 @@
    "stage": "prime",
    "tier": "C",
    "why": "strong value, young, trending up",
-   "value": 3937,
+   "value": 3945,
    "age": 25.0,
-   "proj": 132.0
+   "proj": 130.1
   },
   "12492": {
    "category": "Ascending",
@@ -869,29 +869,9 @@
    "stage": "prime",
    "tier": "C",
    "why": "strong value, young, trending up",
-   "value": 3882,
+   "value": 3942,
    "age": 24.0,
    "proj": 60.7
-  },
-  "13305": {
-   "category": "Ascending",
-   "cluster": 1,
-   "stage": "prime",
-   "tier": "C",
-   "why": "strong value, young, trending up",
-   "value": 3868,
-   "age": 23.0,
-   "proj": 78.2
-  },
-  "13293": {
-   "category": "Ascending",
-   "cluster": 1,
-   "stage": "prime",
-   "tier": "C",
-   "why": "strong value, young, trending up",
-   "value": 3840,
-   "age": 22.0,
-   "proj": 104.9
   },
   "12522": {
    "category": "Ascending",
@@ -899,9 +879,19 @@
    "stage": "prime",
    "tier": "C",
    "why": "strong value, young, trending up",
-   "value": 3831,
+   "value": 3859,
    "age": 24.0,
    "proj": 217.6
+  },
+  "13305": {
+   "category": "Ascending",
+   "cluster": 1,
+   "stage": "prime",
+   "tier": "C",
+   "why": "strong value, young, trending up",
+   "value": 3855,
+   "age": 23.0,
+   "proj": 78.2
   },
   "11625": {
    "category": "Ascending",
@@ -909,9 +899,19 @@
    "stage": "prime",
    "tier": "C",
    "why": "strong value, young, trending up",
-   "value": 3824,
+   "value": 3828,
    "age": 24.0,
    "proj": 77.9
+  },
+  "13293": {
+   "category": "Ascending",
+   "cluster": 1,
+   "stage": "prime",
+   "tier": "C",
+   "why": "strong value, young, trending up",
+   "value": 3825,
+   "age": 22.0,
+   "proj": 104.9
   },
   "13311": {
    "category": "Ascending",
@@ -919,19 +919,9 @@
    "stage": "prime",
    "tier": "C",
    "why": "strong value, young, trending up",
-   "value": 3758,
+   "value": 3769,
    "age": 22.0,
    "proj": 53.3
-  },
-  "13421": {
-   "category": "Ascending",
-   "cluster": 1,
-   "stage": "prime",
-   "tier": "C",
-   "why": "strong value, young, trending up",
-   "value": 3710,
-   "age": 22.0,
-   "proj": 26.7
   },
   "12469": {
    "category": "Ascending",
@@ -939,9 +929,19 @@
    "stage": "prime",
    "tier": "C",
    "why": "strong value, young, trending up",
-   "value": 3698,
+   "value": 3724,
    "age": 22.0,
    "proj": 88.7
+  },
+  "13421": {
+   "category": "Ascending",
+   "cluster": 1,
+   "stage": "prime",
+   "tier": "C",
+   "why": "strong value, young, trending up",
+   "value": 3724,
+   "age": 22.0,
+   "proj": 26.7
   },
   "12484": {
    "category": "Ascending",
@@ -949,19 +949,9 @@
    "stage": "prime",
    "tier": "C",
    "why": "strong value, young, trending up",
-   "value": 3690,
+   "value": 3705,
    "age": 24.0,
    "proj": 0.0
-  },
-  "12487": {
-   "category": "Ascending",
-   "cluster": 1,
-   "stage": "prime",
-   "tier": "C",
-   "why": "strong value, young, trending up",
-   "value": 3682,
-   "age": 23.0,
-   "proj": 80.7
   },
   "13317": {
    "category": "Ascending",
@@ -969,19 +959,39 @@
    "stage": "prime",
    "tier": "C",
    "why": "strong value, young, trending up",
-   "value": 3662,
+   "value": 3704,
    "age": 22.0,
    "proj": 97.9
   },
-  "13424": {
+  "12487": {
    "category": "Ascending",
    "cluster": 1,
    "stage": "prime",
    "tier": "C",
    "why": "strong value, young, trending up",
-   "value": 3523,
+   "value": 3662,
+   "age": 23.0,
+   "proj": 80.7
+  },
+  "9482": {
+   "category": "Ascending",
+   "cluster": 1,
+   "stage": "prime",
+   "tier": "D",
+   "why": "strong value, young, trending up",
+   "value": 3481,
    "age": 25.0,
-   "proj": 36.3
+   "proj": 80.8
+  },
+  "11583": {
+   "category": "Ascending",
+   "cluster": 1,
+   "stage": "prime",
+   "tier": "D",
+   "why": "strong value, young, trending up",
+   "value": 3480,
+   "age": 23.0,
+   "proj": 138.2
   },
   "13394": {
    "category": "Ascending",
@@ -989,59 +999,49 @@
    "stage": "prime",
    "tier": "D",
    "why": "strong value, young, trending up",
-   "value": 3101,
+   "value": 3133,
    "age": 23.0,
    "proj": 59.6
-  },
-  "9482": {
-   "category": "Ascending",
-   "cluster": 1,
-   "stage": "prime",
-   "tier": "C",
-   "why": "strong value, young, trending up",
-   "value": 3466,
-   "age": 25.0,
-   "proj": 80.8
   },
   "10213": {
    "category": "Ascending",
    "cluster": 1,
    "stage": "prime",
-   "tier": "C",
+   "tier": "D",
    "why": "strong value, young, trending up",
-   "value": 3457,
+   "value": 3468,
    "age": 25.0,
    "proj": 128.1
   },
-  "11610": {
+  "13424": {
    "category": "Ascending",
    "cluster": 1,
    "stage": "prime",
-   "tier": "C",
+   "tier": "D",
    "why": "strong value, young, trending up",
-   "value": 3449,
+   "value": 3459,
    "age": 25.0,
-   "proj": 87.2
-  },
-  "11624": {
-   "category": "Ascending",
-   "cluster": 1,
-   "stage": "prime",
-   "tier": "C",
-   "why": "strong value, young, trending up",
-   "value": 3431,
-   "age": 23.0,
-   "proj": 160.8
+   "proj": 36.3
   },
   "13349": {
    "category": "Ascending",
    "cluster": 1,
    "stage": "prime",
-   "tier": "C",
+   "tier": "D",
    "why": "strong value, young, trending up",
-   "value": 3423,
+   "value": 3442,
    "age": 23.0,
    "proj": 81.4
+  },
+  "11624": {
+   "category": "Ascending",
+   "cluster": 1,
+   "stage": "prime",
+   "tier": "D",
+   "why": "strong value, young, trending up",
+   "value": 3440,
+   "age": 23.0,
+   "proj": 160.8
   },
   "13670": {
    "category": "Ascending",
@@ -1049,27 +1049,27 @@
    "stage": "prime",
    "tier": "D",
    "why": "strong value, young, trending up",
-   "value": 3106,
+   "value": 3183,
    "age": 23.0,
    "proj": 0.0
   },
-  "11583": {
+  "11610": {
    "category": "Ascending",
    "cluster": 1,
    "stage": "prime",
-   "tier": "C",
+   "tier": "D",
    "why": "strong value, young, trending up",
-   "value": 3410,
-   "age": 23.0,
-   "proj": 138.2
+   "value": 3428,
+   "age": 25.0,
+   "proj": 87.2
   },
   "8126": {
    "category": "Ascending",
    "cluster": 1,
    "stage": "prime",
-   "tier": "C",
+   "tier": "D",
    "why": "strong value, young, trending up",
-   "value": 3404,
+   "value": 3405,
    "age": 25.0,
    "proj": 135.5
   },
@@ -1077,9 +1077,9 @@
    "category": "Ascending",
    "cluster": 1,
    "stage": "prime",
-   "tier": "C",
+   "tier": "D",
    "why": "strong value, young, trending up",
-   "value": 3376,
+   "value": 3329,
    "age": 24.0,
    "proj": 71.9
   },
@@ -1087,39 +1087,39 @@
    "category": "Ascending",
    "cluster": 1,
    "stage": "prime",
-   "tier": "C",
+   "tier": "D",
    "why": "strong value, young, trending up",
-   "value": 3330,
+   "value": 3320,
    "age": 24.0,
    "proj": 13.6
-  },
-  "12536": {
-   "category": "Ascending",
-   "cluster": 1,
-   "stage": "prime",
-   "tier": "C",
-   "why": "strong value, young, trending up",
-   "value": 3319,
-   "age": 24.0,
-   "proj": 53.0
   },
   "12499": {
    "category": "Ascending",
    "cluster": 1,
    "stage": "prime",
-   "tier": "C",
+   "tier": "D",
    "why": "strong value, young, trending up",
-   "value": 3317,
+   "value": 3314,
    "age": 23.0,
    "proj": 44.9
+  },
+  "12536": {
+   "category": "Ascending",
+   "cluster": 1,
+   "stage": "prime",
+   "tier": "D",
+   "why": "strong value, young, trending up",
+   "value": 3294,
+   "age": 24.0,
+   "proj": 53.0
   },
   "11603": {
    "category": "Ascending",
    "cluster": 1,
    "stage": "prime",
-   "tier": "C",
+   "tier": "D",
    "why": "strong value, young, trending up",
-   "value": 3287,
+   "value": 3291,
    "age": 24.0,
    "proj": 89.2
   },
@@ -1127,11 +1127,21 @@
    "category": "Ascending",
    "cluster": 1,
    "stage": "prime",
-   "tier": "C",
+   "tier": "D",
    "why": "strong value, young, trending up",
-   "value": 3279,
+   "value": 3275,
    "age": 23.0,
    "proj": 85.8
+  },
+  "9506": {
+   "category": "Ascending",
+   "cluster": 1,
+   "stage": "prime",
+   "tier": "D",
+   "why": "strong value, young, trending up",
+   "value": 3193,
+   "age": 25.0,
+   "proj": 52.5
   },
   "13413": {
    "category": "Ascending",
@@ -1139,29 +1149,9 @@
    "stage": "prime",
    "tier": "D",
    "why": "strong value, young, trending up",
-   "value": 3170,
+   "value": 3180,
    "age": 23.0,
    "proj": 94.5
-  },
-  "12498": {
-   "category": "Ascending",
-   "cluster": 1,
-   "stage": "prime",
-   "tier": "D",
-   "why": "strong value, young, trending up",
-   "value": 3164,
-   "age": 22.0,
-   "proj": 59.3
-  },
-  "12535": {
-   "category": "Ascending",
-   "cluster": 1,
-   "stage": "prime",
-   "tier": "D",
-   "why": "strong value, young, trending up",
-   "value": 3161,
-   "age": 24.0,
-   "proj": 87.1
   },
   "9754": {
    "category": "Ascending",
@@ -1169,9 +1159,19 @@
    "stage": "prime",
    "tier": "D",
    "why": "strong value, young, trending up",
-   "value": 3105,
+   "value": 3176,
    "age": 25.0,
    "proj": 133.6
+  },
+  "12498": {
+   "category": "Ascending",
+   "cluster": 1,
+   "stage": "prime",
+   "tier": "D",
+   "why": "strong value, young, trending up",
+   "value": 3130,
+   "age": 22.0,
+   "proj": 59.3
   },
   "11565": {
    "category": "Ascending",
@@ -1179,9 +1179,19 @@
    "stage": "prime",
    "tier": "D",
    "why": "strong value, young, trending up",
-   "value": 3096,
+   "value": 3115,
    "age": 23.0,
    "proj": 13.6
+  },
+  "12535": {
+   "category": "Ascending",
+   "cluster": 1,
+   "stage": "prime",
+   "tier": "D",
+   "why": "strong value, young, trending up",
+   "value": 3112,
+   "age": 24.0,
+   "proj": 87.1
   },
   "12540": {
    "category": "Ascending",
@@ -1189,29 +1199,9 @@
    "stage": "prime",
    "tier": "D",
    "why": "strong value, young, trending up",
-   "value": 3087,
+   "value": 3104,
    "age": 25.0,
    "proj": 89.4
-  },
-  "13288": {
-   "category": "Ascending",
-   "cluster": 1,
-   "stage": "prime",
-   "tier": "D",
-   "why": "strong value, young, trending up",
-   "value": 3081,
-   "age": 22.0,
-   "proj": 63.7
-  },
-  "11630": {
-   "category": "Ascending",
-   "cluster": 1,
-   "stage": "prime",
-   "tier": "D",
-   "why": "strong value, young, trending up",
-   "value": 3068,
-   "age": 25.0,
-   "proj": 22.5
   },
   "12493": {
    "category": "Ascending",
@@ -1219,19 +1209,19 @@
    "stage": "prime",
    "tier": "D",
    "why": "strong value, young, trending up",
-   "value": 3067,
+   "value": 3092,
    "age": 23.0,
    "proj": 112.0
   },
-  "12483": {
+  "13288": {
    "category": "Ascending",
    "cluster": 1,
    "stage": "prime",
    "tier": "D",
    "why": "strong value, young, trending up",
-   "value": 3047,
-   "age": 24.0,
-   "proj": 77.9
+   "value": 3077,
+   "age": 22.0,
+   "proj": 63.7
   },
   "13320": {
    "category": "Ascending",
@@ -1239,7 +1229,7 @@
    "stage": "prime",
    "tier": "D",
    "why": "strong value, young, trending up",
-   "value": 3037,
+   "value": 3026,
    "age": 22.0,
    "proj": 78.5
   },
@@ -1249,9 +1239,29 @@
    "stage": "prime",
    "tier": "D",
    "why": "strong value, young, trending up",
-   "value": 2976,
+   "value": 2951,
    "age": 24.0,
    "proj": 41.7
+  },
+  "11630": {
+   "category": "Ascending",
+   "cluster": 1,
+   "stage": "prime",
+   "tier": "D",
+   "why": "strong value, young, trending up",
+   "value": 3025,
+   "age": 25.0,
+   "proj": 22.5
+  },
+  "12483": {
+   "category": "Ascending",
+   "cluster": 1,
+   "stage": "prime",
+   "tier": "D",
+   "why": "strong value, young, trending up",
+   "value": 3011,
+   "age": 24.0,
+   "proj": 77.9
   },
   "11618": {
    "category": "Ascending",
@@ -1259,19 +1269,9 @@
    "stage": "prime",
    "tier": "D",
    "why": "strong value, young, trending up",
-   "value": 2991,
+   "value": 2992,
    "age": 25.0,
    "proj": 79.5
-  },
-  "9486": {
-   "category": "Ascending",
-   "cluster": 1,
-   "stage": "prime",
-   "tier": "D",
-   "why": "strong value, young, trending up",
-   "value": 2960,
-   "age": 25.0,
-   "proj": 72.8
   },
   "9229": {
    "category": "Young Upside",
@@ -1279,7 +1279,7 @@
    "stage": "prime",
    "tier": "D",
    "why": "young developmental piece, room to rise",
-   "value": 2518,
+   "value": 2546,
    "age": 24.0,
    "proj": 21.3
   },
@@ -1289,7 +1289,7 @@
    "stage": "prime",
    "tier": "D",
    "why": "young developmental piece, room to rise",
-   "value": 2415,
+   "value": 2422,
    "age": 25.0,
    "proj": 32.0
   },
@@ -1297,9 +1297,9 @@
    "category": "Young Upside",
    "cluster": 2,
    "stage": "prime",
-   "tier": "D",
+   "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 2302,
+   "value": 2303,
    "age": 25.0,
    "proj": 4.0
   },
@@ -1307,19 +1307,29 @@
    "category": "Young Upside",
    "cluster": 2,
    "stage": "prime",
-   "tier": "D",
+   "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 2307,
+   "value": 2302,
    "age": 24.0,
    "proj": 33.8
   },
-  "12491": {
+  "9486": {
    "category": "Young Upside",
    "cluster": 2,
    "stage": "prime",
    "tier": "D",
    "why": "young developmental piece, room to rise",
-   "value": 2250,
+   "value": 2916,
+   "age": 25.0,
+   "proj": 72.8
+  },
+  "12491": {
+   "category": "Young Upside",
+   "cluster": 2,
+   "stage": "prime",
+   "tier": "F",
+   "why": "young developmental piece, room to rise",
+   "value": 2261,
    "age": 24.0,
    "proj": 0.0
   },
@@ -1329,7 +1339,7 @@
    "stage": "prime",
    "tier": "D",
    "why": "young developmental piece, room to rise",
-   "value": 2903,
+   "value": 2883,
    "age": 24.0,
    "proj": 101.1
   },
@@ -1339,7 +1349,7 @@
    "stage": "prime",
    "tier": "D",
    "why": "young developmental piece, room to rise",
-   "value": 2889,
+   "value": 2879,
    "age": 24.0,
    "proj": 71.1
   },
@@ -1349,29 +1359,9 @@
    "stage": "prime",
    "tier": "D",
    "why": "young developmental piece, room to rise",
-   "value": 2571,
+   "value": 2553,
    "age": 24.0,
    "proj": 38.4
-  },
-  "9508": {
-   "category": "Young Upside",
-   "cluster": 2,
-   "stage": "prime",
-   "tier": "D",
-   "why": "young developmental piece, room to rise",
-   "value": 2836,
-   "age": 25.0,
-   "proj": 69.2
-  },
-  "9225": {
-   "category": "Young Upside",
-   "cluster": 2,
-   "stage": "prime",
-   "tier": "D",
-   "why": "young developmental piece, room to rise",
-   "value": 2802,
-   "age": 25.0,
-   "proj": 49.0
   },
   "13420": {
    "category": "Young Upside",
@@ -1379,7 +1369,7 @@
    "stage": "prime",
    "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 2201,
+   "value": 2210,
    "age": 24.0,
    "proj": 30.8
   },
@@ -1389,9 +1379,29 @@
    "stage": "prime",
    "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 2197,
+   "value": 2209,
    "age": 24.0,
    "proj": 0.0
+  },
+  "9225": {
+   "category": "Young Upside",
+   "cluster": 2,
+   "stage": "prime",
+   "tier": "D",
+   "why": "young developmental piece, room to rise",
+   "value": 2821,
+   "age": 25.0,
+   "proj": 49.0
+  },
+  "9508": {
+   "category": "Young Upside",
+   "cluster": 2,
+   "stage": "prime",
+   "tier": "D",
+   "why": "young developmental piece, room to rise",
+   "value": 2820,
+   "age": 25.0,
+   "proj": 69.2
   },
   "9479": {
    "category": "Young Upside",
@@ -1399,29 +1409,9 @@
    "stage": "prime",
    "tier": "D",
    "why": "young developmental piece, room to rise",
-   "value": 2749,
+   "value": 2757,
    "age": 25.0,
    "proj": 68.8
-  },
-  "12531": {
-   "category": "Young Upside",
-   "cluster": 2,
-   "stage": "prime",
-   "tier": "F",
-   "why": "young developmental piece, room to rise",
-   "value": 2173,
-   "age": 22.0,
-   "proj": 36.2
-  },
-  "13338": {
-   "category": "Young Upside",
-   "cluster": 2,
-   "stage": "prime",
-   "tier": "D",
-   "why": "young developmental piece, room to rise",
-   "value": 2723,
-   "age": 23.0,
-   "proj": 32.4
   },
   "13319": {
    "category": "Young Upside",
@@ -1429,39 +1419,19 @@
    "stage": "prime",
    "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 2162,
+   "value": 2178,
    "age": 23.0,
    "proj": 39.4
   },
-  "12502": {
+  "12531": {
    "category": "Young Upside",
    "cluster": 2,
    "stage": "prime",
-   "tier": "D",
+   "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 2712,
-   "age": 24.0,
-   "proj": 92.2
-  },
-  "12634": {
-   "category": "Young Upside",
-   "cluster": 2,
-   "stage": "prime",
-   "tier": "D",
-   "why": "young developmental piece, room to rise",
-   "value": 2412,
-   "age": 24.0,
-   "proj": 2.4
-  },
-  "13411": {
-   "category": "Young Upside",
-   "cluster": 2,
-   "stage": "prime",
-   "tier": "D",
-   "why": "young developmental piece, room to rise",
-   "value": 2698,
+   "value": 2177,
    "age": 22.0,
-   "proj": 57.2
+   "proj": 36.2
   },
   "12524": {
    "category": "Young Upside",
@@ -1469,69 +1439,39 @@
    "stage": "prime",
    "tier": "D",
    "why": "young developmental piece, room to rise",
-   "value": 2685,
+   "value": 2725,
    "age": 24.0,
    "proj": 120.1
   },
-  "12505": {
-   "category": "Young Upside",
-   "cluster": 2,
-   "stage": "prime",
-   "tier": "F",
-   "why": "young developmental piece, room to rise",
-   "value": 2139,
-   "age": 23.0,
-   "proj": 33.9
-  },
-  "12497": {
+  "12502": {
    "category": "Young Upside",
    "cluster": 2,
    "stage": "prime",
    "tier": "D",
    "why": "young developmental piece, room to rise",
-   "value": 2647,
+   "value": 2720,
    "age": 24.0,
-   "proj": 92.0
+   "proj": 92.2
   },
-  "9494": {
+  "12634": {
    "category": "Young Upside",
    "cluster": 2,
    "stage": "prime",
    "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 2117,
+   "value": 2399,
    "age": 24.0,
-   "proj": 69.9
+   "proj": 2.4
   },
-  "13353": {
+  "13338": {
    "category": "Young Upside",
    "cluster": 2,
    "stage": "prime",
    "tier": "D",
    "why": "young developmental piece, room to rise",
-   "value": 2644,
+   "value": 2697,
    "age": 23.0,
-   "proj": 0.0
-  },
-  "12471": {
-   "category": "Young Upside",
-   "cluster": 2,
-   "stage": "prime",
-   "tier": "F",
-   "why": "young developmental piece, room to rise",
-   "value": 2065,
-   "age": 23.0,
-   "proj": 30.0
-  },
-  "13272": {
-   "category": "Young Upside",
-   "cluster": 2,
-   "stage": "prime",
-   "tier": "D",
-   "why": "young developmental piece, room to rise",
-   "value": 2598,
-   "age": 25.0,
-   "proj": 54.9
+   "proj": 32.4
   },
   "12472": {
    "category": "Young Upside",
@@ -1539,9 +1479,59 @@
    "stage": "prime",
    "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 2056,
+   "value": 2132,
    "age": 24.0,
    "proj": 4.1
+  },
+  "13411": {
+   "category": "Young Upside",
+   "cluster": 2,
+   "stage": "prime",
+   "tier": "D",
+   "why": "young developmental piece, room to rise",
+   "value": 2694,
+   "age": 22.0,
+   "proj": 57.2
+  },
+  "12505": {
+   "category": "Young Upside",
+   "cluster": 2,
+   "stage": "prime",
+   "tier": "F",
+   "why": "young developmental piece, room to rise",
+   "value": 2125,
+   "age": 23.0,
+   "proj": 33.9
+  },
+  "13353": {
+   "category": "Young Upside",
+   "cluster": 2,
+   "stage": "prime",
+   "tier": "D",
+   "why": "young developmental piece, room to rise",
+   "value": 2653,
+   "age": 23.0,
+   "proj": 0.0
+  },
+  "9494": {
+   "category": "Young Upside",
+   "cluster": 2,
+   "stage": "prime",
+   "tier": "F",
+   "why": "young developmental piece, room to rise",
+   "value": 2120,
+   "age": 24.0,
+   "proj": 69.9
+  },
+  "12497": {
+   "category": "Young Upside",
+   "cluster": 2,
+   "stage": "prime",
+   "tier": "D",
+   "why": "young developmental piece, room to rise",
+   "value": 2634,
+   "age": 24.0,
+   "proj": 92.0
   },
   "12547": {
    "category": "Young Upside",
@@ -1549,49 +1539,29 @@
    "stage": "prime",
    "tier": "D",
    "why": "young developmental piece, room to rise",
-   "value": 2590,
+   "value": 2599,
    "age": 24.0,
    "proj": 31.2
   },
-  "12504": {
+  "13272": {
    "category": "Young Upside",
    "cluster": 2,
    "stage": "prime",
    "tier": "D",
    "why": "young developmental piece, room to rise",
-   "value": 2579,
-   "age": 23.0,
-   "proj": 32.0
-  },
-  "13268": {
-   "category": "Young Upside",
-   "cluster": 2,
-   "stage": "prime",
-   "tier": "D",
-   "why": "young developmental piece, room to rise",
-   "value": 2560,
-   "age": 23.0,
-   "proj": 61.4
-  },
-  "11647": {
-   "category": "Young Upside",
-   "cluster": 2,
-   "stage": "prime",
-   "tier": "D",
-   "why": "young developmental piece, room to rise",
-   "value": 2555,
+   "value": 2588,
    "age": 25.0,
-   "proj": 60.0
+   "proj": 54.9
   },
-  "11643": {
+  "12471": {
    "category": "Young Upside",
    "cluster": 2,
    "stage": "prime",
-   "tier": "D",
+   "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 2526,
+   "value": 2034,
    "age": 23.0,
-   "proj": 44.1
+   "proj": 30.0
   },
   "13278": {
    "category": "Young Upside",
@@ -1599,9 +1569,39 @@
    "stage": "prime",
    "tier": "D",
    "why": "young developmental piece, room to rise",
-   "value": 2526,
+   "value": 2566,
    "age": 23.0,
    "proj": 56.1
+  },
+  "13268": {
+   "category": "Young Upside",
+   "cluster": 2,
+   "stage": "prime",
+   "tier": "D",
+   "why": "young developmental piece, room to rise",
+   "value": 2562,
+   "age": 23.0,
+   "proj": 61.4
+  },
+  "12504": {
+   "category": "Young Upside",
+   "cluster": 2,
+   "stage": "prime",
+   "tier": "D",
+   "why": "young developmental piece, room to rise",
+   "value": 2541,
+   "age": 23.0,
+   "proj": 32.0
+  },
+  "11643": {
+   "category": "Young Upside",
+   "cluster": 2,
+   "stage": "prime",
+   "tier": "D",
+   "why": "young developmental piece, room to rise",
+   "value": 2522,
+   "age": 23.0,
+   "proj": 44.1
   },
   "12503": {
    "category": "Young Upside",
@@ -1609,7 +1609,7 @@
    "stage": "prime",
    "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 1961,
+   "value": 1958,
    "age": 22.0,
    "proj": 62.8
   },
@@ -1617,11 +1617,21 @@
    "category": "Young Upside",
    "cluster": 2,
    "stage": "prime",
-   "tier": "D",
+   "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 2279,
+   "value": 2274,
    "age": 25.0,
    "proj": 4.6
+  },
+  "11647": {
+   "category": "Young Upside",
+   "cluster": 2,
+   "stage": "prime",
+   "tier": "D",
+   "why": "young developmental piece, room to rise",
+   "value": 2514,
+   "age": 25.0,
+   "proj": 60.0
   },
   "11596": {
    "category": "Young Upside",
@@ -1629,19 +1639,9 @@
    "stage": "prime",
    "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 1947,
+   "value": 1941,
    "age": 24.0,
    "proj": 18.1
-  },
-  "11579": {
-   "category": "Young Upside",
-   "cluster": 2,
-   "stage": "prime",
-   "tier": "D",
-   "why": "young developmental piece, room to rise",
-   "value": 2493,
-   "age": 23.0,
-   "proj": 22.6
   },
   "11627": {
    "category": "Young Upside",
@@ -1649,7 +1649,7 @@
    "stage": "prime",
    "tier": "D",
    "why": "young developmental piece, room to rise",
-   "value": 2483,
+   "value": 2489,
    "age": 23.0,
    "proj": 52.3
   },
@@ -1659,9 +1659,19 @@
    "stage": "prime",
    "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 1900,
+   "value": 1939,
    "age": 22.0,
    "proj": 26.1
+  },
+  "11579": {
+   "category": "Young Upside",
+   "cluster": 2,
+   "stage": "prime",
+   "tier": "D",
+   "why": "young developmental piece, room to rise",
+   "value": 2487,
+   "age": 23.0,
+   "proj": 22.6
   },
   "12510": {
    "category": "Young Upside",
@@ -1669,9 +1679,29 @@
    "stage": "prime",
    "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 1873,
+   "value": 1882,
    "age": 24.0,
    "proj": 13.9
+  },
+  "13322": {
+   "category": "Young Upside",
+   "cluster": 2,
+   "stage": "prime",
+   "tier": "F",
+   "why": "young developmental piece, room to rise",
+   "value": 1863,
+   "age": 23.0,
+   "proj": 33.5
+  },
+  "12496": {
+   "category": "Young Upside",
+   "cluster": 2,
+   "stage": "prime",
+   "tier": "F",
+   "why": "young developmental piece, room to rise",
+   "value": 1858,
+   "age": 23.0,
+   "proj": 29.2
   },
   "12641": {
    "category": "Young Upside",
@@ -1679,7 +1709,7 @@
    "stage": "prime",
    "tier": "D",
    "why": "young developmental piece, room to rise",
-   "value": 2458,
+   "value": 2440,
    "age": 24.0,
    "proj": 37.7
   },
@@ -1689,69 +1719,19 @@
    "stage": "prime",
    "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 1871,
+   "value": 1856,
    "age": 23.0,
    "proj": 23.3
-  },
-  "12496": {
-   "category": "Young Upside",
-   "cluster": 2,
-   "stage": "prime",
-   "tier": "F",
-   "why": "young developmental piece, room to rise",
-   "value": 1864,
-   "age": 23.0,
-   "proj": 29.2
   },
   "13150": {
    "category": "Young Upside",
    "cluster": 2,
    "stage": "prime",
-   "tier": "D",
+   "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 2430,
+   "value": 2377,
    "age": 25.0,
    "proj": 6.7
-  },
-  "13322": {
-   "category": "Young Upside",
-   "cluster": 2,
-   "stage": "prime",
-   "tier": "F",
-   "why": "young developmental piece, room to rise",
-   "value": 1844,
-   "age": 23.0,
-   "proj": 33.5
-  },
-  "13347": {
-   "category": "Young Upside",
-   "cluster": 2,
-   "stage": "prime",
-   "tier": "D",
-   "why": "young developmental piece, room to rise",
-   "value": 2350,
-   "age": 23.0,
-   "proj": 24.8
-  },
-  "13299": {
-   "category": "Young Upside",
-   "cluster": 2,
-   "stage": "prime",
-   "tier": "F",
-   "why": "young developmental piece, room to rise",
-   "value": 1772,
-   "age": 25.0,
-   "proj": 22.4
-  },
-  "9506": {
-   "category": "Young Upside",
-   "cluster": 2,
-   "stage": "prime",
-   "tier": "D",
-   "why": "young developmental piece, room to rise",
-   "value": 2336,
-   "age": 25.0,
-   "proj": 52.5
   },
   "13270": {
    "category": "Young Upside",
@@ -1759,17 +1739,37 @@
    "stage": "prime",
    "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 1781,
+   "value": 1773,
    "age": 24.0,
    "proj": 39.3
+  },
+  "13299": {
+   "category": "Young Upside",
+   "cluster": 2,
+   "stage": "prime",
+   "tier": "F",
+   "why": "young developmental piece, room to rise",
+   "value": 1764,
+   "age": 25.0,
+   "proj": 22.4
+  },
+  "13347": {
+   "category": "Young Upside",
+   "cluster": 2,
+   "stage": "prime",
+   "tier": "F",
+   "why": "young developmental piece, room to rise",
+   "value": 2319,
+   "age": 23.0,
+   "proj": 24.8
   },
   "12521": {
    "category": "Young Upside",
    "cluster": 2,
    "stage": "prime",
-   "tier": "D",
+   "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 2266,
+   "value": 2272,
    "age": 23.0,
    "proj": 72.2
   },
@@ -1779,19 +1779,9 @@
    "stage": "prime",
    "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 1720,
+   "value": 1689,
    "age": 25.0,
    "proj": 9.3
-  },
-  "11581": {
-   "category": "Young Upside",
-   "cluster": 2,
-   "stage": "prime",
-   "tier": "F",
-   "why": "young developmental piece, room to rise",
-   "value": 2226,
-   "age": 25.0,
-   "proj": 107.5
   },
   "13405": {
    "category": "Young Upside",
@@ -1799,7 +1789,7 @@
    "stage": "prime",
    "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 2226,
+   "value": 2240,
    "age": 23.0,
    "proj": 45.9
   },
@@ -1809,7 +1799,7 @@
    "stage": "prime",
    "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 2226,
+   "value": 2222,
    "age": 24.0,
    "proj": 63.6
   },
@@ -1819,19 +1809,19 @@
    "stage": "prime",
    "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 1681,
+   "value": 1676,
    "age": 23.0,
    "proj": 24.9
   },
-  "13075": {
+  "11581": {
    "category": "Young Upside",
    "cluster": 2,
    "stage": "prime",
    "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 2213,
+   "value": 2207,
    "age": 25.0,
-   "proj": 0.0
+   "proj": 107.5
   },
   "13302": {
    "category": "Young Upside",
@@ -1839,7 +1829,7 @@
    "stage": "prime",
    "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 2208,
+   "value": 2201,
    "age": 22.0,
    "proj": 30.1
   },
@@ -1849,18 +1839,18 @@
    "stage": "prime",
    "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 1657,
+   "value": 1645,
    "age": 23.0,
    "proj": 39.0
   },
-  "13423": {
+  "13075": {
    "category": "Young Upside",
    "cluster": 2,
    "stage": "prime",
    "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 1606,
-   "age": 23.0,
+   "value": 2192,
+   "age": 25.0,
    "proj": 0.0
   },
   "13329": {
@@ -1869,9 +1859,19 @@
    "stage": "prime",
    "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 1603,
+   "value": 1609,
    "age": 24.0,
    "proj": 60.6
+  },
+  "13423": {
+   "category": "Young Upside",
+   "cluster": 2,
+   "stage": "prime",
+   "tier": "F",
+   "why": "young developmental piece, room to rise",
+   "value": 1605,
+   "age": 23.0,
+   "proj": 0.0
   },
   "9757": {
    "category": "Young Upside",
@@ -1879,7 +1879,7 @@
    "stage": "prime",
    "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 2158,
+   "value": 2176,
    "age": 24.0,
    "proj": 5.6
   },
@@ -1889,39 +1889,9 @@
    "stage": "prime",
    "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 1588,
+   "value": 1600,
    "age": 24.0,
    "proj": 31.0
-  },
-  "13307": {
-   "category": "Young Upside",
-   "cluster": 2,
-   "stage": "prime",
-   "tier": "F",
-   "why": "young developmental piece, room to rise",
-   "value": 1530,
-   "age": 24.0,
-   "proj": 29.5
-  },
-  "11571": {
-   "category": "Young Upside",
-   "cluster": 2,
-   "stage": "prime",
-   "tier": "F",
-   "why": "young developmental piece, room to rise",
-   "value": 2046,
-   "age": 24.0,
-   "proj": 60.5
-  },
-  "12467": {
-   "category": "Young Upside",
-   "cluster": 2,
-   "stage": "prime",
-   "tier": "F",
-   "why": "young developmental piece, room to rise",
-   "value": 2037,
-   "age": 22.0,
-   "proj": 30.4
   },
   "12473": {
    "category": "Young Upside",
@@ -1929,9 +1899,39 @@
    "stage": "prime",
    "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 1502,
+   "value": 1526,
    "age": 23.0,
    "proj": 15.7
+  },
+  "11571": {
+   "category": "Young Upside",
+   "cluster": 2,
+   "stage": "prime",
+   "tier": "F",
+   "why": "young developmental piece, room to rise",
+   "value": 2031,
+   "age": 24.0,
+   "proj": 60.5
+  },
+  "13307": {
+   "category": "Young Upside",
+   "cluster": 2,
+   "stage": "prime",
+   "tier": "F",
+   "why": "young developmental piece, room to rise",
+   "value": 1523,
+   "age": 24.0,
+   "proj": 29.5
+  },
+  "12467": {
+   "category": "Young Upside",
+   "cluster": 2,
+   "stage": "prime",
+   "tier": "F",
+   "why": "young developmental piece, room to rise",
+   "value": 2023,
+   "age": 22.0,
+   "proj": 30.4
   },
   "11629": {
    "category": "Young Upside",
@@ -1939,9 +1939,19 @@
    "stage": "prime",
    "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 1781,
+   "value": 1761,
    "age": 25.0,
    "proj": 20.0
+  },
+  "12520": {
+   "category": "Young Upside",
+   "cluster": 2,
+   "stage": "prime",
+   "tier": "F",
+   "why": "young developmental piece, room to rise",
+   "value": 1498,
+   "age": 24.0,
+   "proj": 4.8
   },
   "12670": {
    "category": "Young Upside",
@@ -1949,19 +1959,9 @@
    "stage": "prime",
    "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 1497,
+   "value": 1488,
    "age": 25.0,
    "proj": 35.5
-  },
-  "13400": {
-   "category": "Young Upside",
-   "cluster": 2,
-   "stage": "prime",
-   "tier": "F",
-   "why": "young developmental piece, room to rise",
-   "value": 1489,
-   "age": 22.0,
-   "proj": 58.0
   },
   "10235": {
    "category": "Young Upside",
@@ -1973,15 +1973,15 @@
    "age": 25.0,
    "proj": 7.6
   },
-  "12520": {
+  "13400": {
    "category": "Young Upside",
    "cluster": 2,
    "stage": "prime",
    "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 1473,
-   "age": 24.0,
-   "proj": 4.8
+   "value": 1471,
+   "age": 22.0,
+   "proj": 58.0
   },
   "12544": {
    "category": "Young Upside",
@@ -1989,9 +1989,19 @@
    "stage": "prime",
    "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 1933,
+   "value": 1912,
    "age": 22.0,
    "proj": 56.2
+  },
+  "13273": {
+   "category": "Young Upside",
+   "cluster": 2,
+   "stage": "prime",
+   "tier": "F",
+   "why": "young developmental piece, room to rise",
+   "value": 1445,
+   "age": 23.0,
+   "proj": 27.8
   },
   "12511": {
    "category": "Young Upside",
@@ -1999,7 +2009,7 @@
    "stage": "prime",
    "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 1448,
+   "value": 1443,
    "age": 25.0,
    "proj": 22.5
   },
@@ -2009,29 +2019,9 @@
    "stage": "prime",
    "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 1442,
+   "value": 1430,
    "age": 24.0,
    "proj": 25.9
-  },
-  "11617": {
-   "category": "Young Upside",
-   "cluster": 2,
-   "stage": "prime",
-   "tier": "F",
-   "why": "young developmental piece, room to rise",
-   "value": 1423,
-   "age": 24.0,
-   "proj": 6.8
-  },
-  "12541": {
-   "category": "Young Upside",
-   "cluster": 2,
-   "stage": "prime",
-   "tier": "F",
-   "why": "young developmental piece, room to rise",
-   "value": 1818,
-   "age": 24.0,
-   "proj": 4.7
   },
   "13282": {
    "category": "Young Upside",
@@ -2039,7 +2029,7 @@
    "stage": "prime",
    "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 1416,
+   "value": 1428,
    "age": 22.0,
    "proj": 53.3
   },
@@ -2049,19 +2039,19 @@
    "stage": "prime",
    "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 1817,
+   "value": 1823,
    "age": 24.0,
    "proj": 0.0
   },
-  "13273": {
+  "12541": {
    "category": "Young Upside",
    "cluster": 2,
    "stage": "prime",
    "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 1416,
-   "age": 23.0,
-   "proj": 27.8
+   "value": 1815,
+   "age": 24.0,
+   "proj": 4.7
   },
   "11608": {
    "category": "Young Upside",
@@ -2069,19 +2059,19 @@
    "stage": "prime",
    "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 1775,
+   "value": 1772,
    "age": 25.0,
    "proj": 20.9
   },
-  "11616": {
+  "11617": {
    "category": "Young Upside",
    "cluster": 2,
    "stage": "prime",
    "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 1539,
-   "age": 25.0,
-   "proj": 1.7
+   "value": 1404,
+   "age": 24.0,
+   "proj": 6.8
   },
   "11597": {
    "category": "Young Upside",
@@ -2089,9 +2079,19 @@
    "stage": "prime",
    "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 1758,
+   "value": 1764,
    "age": 25.0,
    "proj": 77.0
+  },
+  "11616": {
+   "category": "Young Upside",
+   "cluster": 2,
+   "stage": "prime",
+   "tier": "F",
+   "why": "young developmental piece, room to rise",
+   "value": 1516,
+   "age": 25.0,
+   "proj": 1.7
   },
   "11626": {
    "category": "Young Upside",
@@ -2099,7 +2099,7 @@
    "stage": "prime",
    "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 1755,
+   "value": 1753,
    "age": 25.0,
    "proj": 52.3
   },
@@ -2109,7 +2109,7 @@
    "stage": "prime",
    "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 1288,
+   "value": 1291,
    "age": 25.0,
    "proj": 0.0
   },
@@ -2119,29 +2119,19 @@
    "stage": "prime",
    "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 1691,
+   "value": 1680,
    "age": 23.0,
    "proj": 63.0
   },
-  "12476": {
+  "13434": {
    "category": "Young Upside",
    "cluster": 2,
    "stage": "prime",
    "tier": "F",
    "why": "young developmental piece, room to rise",
-   "value": 1670,
+   "value": 1277,
    "age": 23.0,
-   "proj": 31.9
-  },
-  "12523": {
-   "category": "Young Upside",
-   "cluster": 2,
-   "stage": "prime",
-   "tier": "F",
-   "why": "young developmental piece, room to rise",
-   "value": 1260,
-   "age": 24.0,
-   "proj": 30.2
+   "proj": 61.6
   },
   "7564": {
    "category": "Win-Now Star",
@@ -2149,27 +2139,27 @@
    "stage": "mid",
    "tier": "S",
    "why": "elite value in prime, contend now",
-   "value": 9170,
+   "value": 9182,
    "age": 26.0,
-   "proj": 255.9
+   "proj": 255.7
   },
   "7547": {
    "category": "Win-Now Star",
    "cluster": 3,
    "stage": "mid",
-   "tier": "S",
+   "tier": "A",
    "why": "elite value in prime, contend now",
-   "value": 7853,
+   "value": 7828,
    "age": 27.0,
-   "proj": 284.9
+   "proj": 284.6
   },
   "6786": {
    "category": "Win-Now Star",
    "cluster": 3,
    "stage": "mid",
-   "tier": "S",
+   "tier": "A",
    "why": "elite value in prime, contend now",
-   "value": 7655,
+   "value": 7652,
    "age": 27.0,
    "proj": 266.2
   },
@@ -2179,17 +2169,17 @@
    "stage": "mid",
    "tier": "A",
    "why": "elite value in prime, contend now",
-   "value": 6986,
+   "value": 6980,
    "age": 27.0,
-   "proj": 208.7
+   "proj": 208.8
   },
   "8130": {
    "category": "Win-Now Star",
    "cluster": 3,
    "stage": "mid",
-   "tier": "S",
+   "tier": "A",
    "why": "elite value in prime, contend now",
-   "value": 7303,
+   "value": 7319,
    "age": 27.0,
    "proj": 187.9
   },
@@ -2197,21 +2187,11 @@
    "category": "Win-Now Star",
    "cluster": 3,
    "stage": "mid",
-   "tier": "S",
-   "why": "elite value in prime, contend now",
-   "value": 7298,
-   "age": 26.0,
-   "proj": 214.4
-  },
-  "7569": {
-   "category": "Win-Now Star",
-   "cluster": 3,
-   "stage": "mid",
    "tier": "A",
    "why": "elite value in prime, contend now",
-   "value": 5990,
-   "age": 27.0,
-   "proj": 251.2
+   "value": 7283,
+   "age": 26.0,
+   "proj": 214.4
   },
   "8138": {
    "category": "Win-Now Star",
@@ -2219,19 +2199,29 @@
    "stage": "mid",
    "tier": "A",
    "why": "elite value in prime, contend now",
-   "value": 6532,
+   "value": 6584,
    "age": 27.0,
-   "proj": 255.4
+   "proj": 255.6
+  },
+  "7569": {
+   "category": "Win-Now Star",
+   "cluster": 3,
+   "stage": "mid",
+   "tier": "B",
+   "why": "elite value in prime, contend now",
+   "value": 5996,
+   "age": 27.0,
+   "proj": 251.4
   },
   "6813": {
    "category": "Win-Now Star",
    "cluster": 3,
    "stage": "mid",
-   "tier": "A",
+   "tier": "B",
    "why": "elite value in prime, contend now",
-   "value": 6010,
+   "value": 6038,
    "age": 27.0,
-   "proj": 237.2
+   "proj": 239.6
   },
   "9997": {
    "category": "Win-Now Star",
@@ -2239,9 +2229,9 @@
    "stage": "mid",
    "tier": "A",
    "why": "elite value in prime, contend now",
-   "value": 6408,
+   "value": 6449,
    "age": 26.0,
-   "proj": 225.7
+   "proj": 226.1
   },
   "8144": {
    "category": "Win-Now Star",
@@ -2249,7 +2239,7 @@
    "stage": "mid",
    "tier": "A",
    "why": "elite value in prime, contend now",
-   "value": 6267,
+   "value": 6329,
    "age": 26.0,
    "proj": 191.5
   },
@@ -2257,9 +2247,9 @@
    "category": "Win-Now Star",
    "cluster": 3,
    "stage": "mid",
-   "tier": "A",
+   "tier": "B",
    "why": "elite value in prime, contend now",
-   "value": 6260,
+   "value": 6284,
    "age": 27.0,
    "proj": 164.5
   },
@@ -2267,19 +2257,19 @@
    "category": "Win-Now Star",
    "cluster": 3,
    "stage": "mid",
-   "tier": "A",
+   "tier": "B",
    "why": "elite value in prime, contend now",
-   "value": 6057,
+   "value": 6043,
    "age": 27.0,
-   "proj": 182.0
+   "proj": 181.8
   },
   "8146": {
    "category": "Win-Now Star",
    "cluster": 3,
    "stage": "mid",
-   "tier": "A",
+   "tier": "B",
    "why": "elite value in prime, contend now",
-   "value": 5966,
+   "value": 5944,
    "age": 26.0,
    "proj": 180.9
   },
@@ -2289,7 +2279,7 @@
    "stage": "mid",
    "tier": "B",
    "why": "elite value in prime, contend now",
-   "value": 5085,
+   "value": 5070,
    "age": 26.0,
    "proj": 203.5
   },
@@ -2297,9 +2287,9 @@
    "category": "Win-Now Star",
    "cluster": 3,
    "stage": "mid",
-   "tier": "A",
+   "tier": "B",
    "why": "elite value in prime, contend now",
-   "value": 5868,
+   "value": 5895,
    "age": 27.0,
    "proj": 287.2
   },
@@ -2307,9 +2297,9 @@
    "category": "Win-Now Star",
    "cluster": 3,
    "stage": "mid",
-   "tier": "A",
+   "tier": "B",
    "why": "elite value in prime, contend now",
-   "value": 5830,
+   "value": 5894,
    "age": 27.0,
    "proj": 136.8
   },
@@ -2319,7 +2309,7 @@
    "stage": "mid",
    "tier": "B",
    "why": "elite value in prime, contend now",
-   "value": 5352,
+   "value": 5344,
    "age": 26.0,
    "proj": 298.3
   },
@@ -2327,9 +2317,9 @@
    "category": "Win-Now Star",
    "cluster": 3,
    "stage": "mid",
-   "tier": "A",
+   "tier": "B",
    "why": "elite value in prime, contend now",
-   "value": 5658,
+   "value": 5675,
    "age": 26.0,
    "proj": 133.0
   },
@@ -2339,7 +2329,7 @@
    "stage": "mid",
    "tier": "B",
    "why": "elite value in prime, contend now",
-   "value": 5551,
+   "value": 5562,
    "age": 26.0,
    "proj": 196.0
   },
@@ -2349,9 +2339,9 @@
    "stage": "mid",
    "tier": "B",
    "why": "elite value in prime, contend now",
-   "value": 5515,
+   "value": 5513,
    "age": 27.0,
-   "proj": 303.9
+   "proj": 304.4
   },
   "8131": {
    "category": "Win-Now Star",
@@ -2359,7 +2349,7 @@
    "stage": "mid",
    "tier": "B",
    "why": "elite value in prime, contend now",
-   "value": 5460,
+   "value": 5506,
    "age": 26.0,
    "proj": 123.6
   },
@@ -2369,7 +2359,7 @@
    "stage": "mid",
    "tier": "B",
    "why": "elite value in prime, contend now",
-   "value": 5296,
+   "value": 5287,
    "age": 27.0,
    "proj": 187.6
   },
@@ -2377,9 +2367,9 @@
    "category": "Win-Now Starter",
    "cluster": 4,
    "stage": "mid",
-   "tier": "B",
+   "tier": "C",
    "why": "solid prime-age starter",
-   "value": 4842,
+   "value": 4881,
    "age": 26.0,
    "proj": 220.3
   },
@@ -2387,9 +2377,9 @@
    "category": "Win-Now Starter",
    "cluster": 4,
    "stage": "mid",
-   "tier": "B",
+   "tier": "C",
    "why": "solid prime-age starter",
-   "value": 4792,
+   "value": 4784,
    "age": 26.0,
    "proj": 192.1
   },
@@ -2399,29 +2389,29 @@
    "stage": "mid",
    "tier": "C",
    "why": "solid prime-age starter",
-   "value": 4010,
+   "value": 3991,
    "age": 27.0,
    "proj": 186.3
-  },
-  "9484": {
-   "category": "Win-Now Starter",
-   "cluster": 4,
-   "stage": "mid",
-   "tier": "B",
-   "why": "solid prime-age starter",
-   "value": 4667,
-   "age": 26.0,
-   "proj": 106.5
   },
   "10232": {
    "category": "Win-Now Starter",
    "cluster": 4,
    "stage": "mid",
-   "tier": "B",
+   "tier": "C",
    "why": "solid prime-age starter",
-   "value": 4612,
+   "value": 4638,
    "age": 26.0,
    "proj": 129.7
+  },
+  "9484": {
+   "category": "Win-Now Starter",
+   "cluster": 4,
+   "stage": "mid",
+   "tier": "C",
+   "why": "solid prime-age starter",
+   "value": 4597,
+   "age": 26.0,
+   "proj": 106.5
   },
   "11563": {
    "category": "Win-Now Starter",
@@ -2429,7 +2419,7 @@
    "stage": "mid",
    "tier": "C",
    "why": "solid prime-age starter",
-   "value": 3911,
+   "value": 3912,
    "age": 26.0,
    "proj": 272.8
   },
@@ -2439,7 +2429,7 @@
    "stage": "mid",
    "tier": "C",
    "why": "solid prime-age starter",
-   "value": 3855,
+   "value": 3838,
    "age": 26.0,
    "proj": 170.4
   },
@@ -2449,7 +2439,7 @@
    "stage": "mid",
    "tier": "C",
    "why": "solid prime-age starter",
-   "value": 3984,
+   "value": 3974,
    "age": 27.0,
    "proj": 155.6
   },
@@ -2457,9 +2447,9 @@
    "category": "Win-Now Starter",
    "cluster": 4,
    "stage": "mid",
-   "tier": "C",
+   "tier": "D",
    "why": "solid prime-age starter",
-   "value": 3271,
+   "value": 3298,
    "age": 26.0,
    "proj": 157.7
   },
@@ -2469,7 +2459,7 @@
    "stage": "mid",
    "tier": "C",
    "why": "solid prime-age starter",
-   "value": 3935,
+   "value": 3927,
    "age": 26.0,
    "proj": 152.2
   },
@@ -2479,39 +2469,9 @@
    "stage": "mid",
    "tier": "C",
    "why": "solid prime-age starter",
-   "value": 3775,
+   "value": 3760,
    "age": 27.0,
-   "proj": 254.4
-  },
-  "9480": {
-   "category": "Win-Now Starter",
-   "cluster": 4,
-   "stage": "mid",
-   "tier": "C",
-   "why": "solid prime-age starter",
-   "value": 3678,
-   "age": 26.0,
-   "proj": 148.1
-  },
-  "12474": {
-   "category": "Win-Now Starter",
-   "cluster": 4,
-   "stage": "mid",
-   "tier": "C",
-   "why": "solid prime-age starter",
-   "value": 3674,
-   "age": 26.0,
-   "proj": 70.5
-  },
-  "8134": {
-   "category": "Win-Now Starter",
-   "cluster": 4,
-   "stage": "mid",
-   "tier": "C",
-   "why": "solid prime-age starter",
-   "value": 3633,
-   "age": 26.0,
-   "proj": 163.6
+   "proj": 254.1
   },
   "8110": {
    "category": "Win-Now Starter",
@@ -2519,17 +2479,47 @@
    "stage": "mid",
    "tier": "D",
    "why": "solid prime-age starter",
-   "value": 2948,
+   "value": 2960,
    "age": 27.0,
    "proj": 155.7
   },
-  "8132": {
+  "9480": {
    "category": "Win-Now Starter",
    "cluster": 4,
    "stage": "mid",
    "tier": "C",
    "why": "solid prime-age starter",
-   "value": 3543,
+   "value": 3654,
+   "age": 26.0,
+   "proj": 148.1
+  },
+  "8134": {
+   "category": "Win-Now Starter",
+   "cluster": 4,
+   "stage": "mid",
+   "tier": "C",
+   "why": "solid prime-age starter",
+   "value": 3648,
+   "age": 26.0,
+   "proj": 163.6
+  },
+  "12474": {
+   "category": "Win-Now Starter",
+   "cluster": 4,
+   "stage": "mid",
+   "tier": "C",
+   "why": "solid prime-age starter",
+   "value": 3645,
+   "age": 26.0,
+   "proj": 70.5
+  },
+  "8132": {
+   "category": "Win-Now Starter",
+   "cluster": 4,
+   "stage": "mid",
+   "tier": "D",
+   "why": "solid prime-age starter",
+   "value": 3550,
    "age": 26.0,
    "proj": 57.1
   },
@@ -2537,9 +2527,9 @@
    "category": "Win-Now Starter",
    "cluster": 4,
    "stage": "mid",
-   "tier": "C",
+   "tier": "D",
    "why": "solid prime-age starter",
-   "value": 3484,
+   "value": 3450,
    "age": 27.0,
    "proj": 51.9
   },
@@ -2549,7 +2539,7 @@
    "stage": "mid",
    "tier": "D",
    "why": "solid prime-age starter",
-   "value": 2852,
+   "value": 2838,
    "age": 27.0,
    "proj": 53.2
   },
@@ -2557,29 +2547,19 @@
    "category": "Win-Now Starter",
    "cluster": 4,
    "stage": "mid",
-   "tier": "C",
+   "tier": "D",
    "why": "solid prime-age starter",
-   "value": 3377,
+   "value": 3369,
    "age": 27.0,
    "proj": 144.6
-  },
-  "8121": {
-   "category": "Win-Now Starter",
-   "cluster": 4,
-   "stage": "mid",
-   "tier": "C",
-   "why": "solid prime-age starter",
-   "value": 3347,
-   "age": 26.0,
-   "proj": 154.7
   },
   "11638": {
    "category": "Win-Now Starter",
    "cluster": 4,
    "stage": "mid",
-   "tier": "C",
+   "tier": "D",
    "why": "solid prime-age starter",
-   "value": 3342,
+   "value": 3339,
    "age": 26.0,
    "proj": 0.0
   },
@@ -2589,9 +2569,19 @@
    "stage": "mid",
    "tier": "D",
    "why": "solid prime-age starter",
-   "value": 3190,
+   "value": 3114,
    "age": 26.0,
    "proj": 91.1
+  },
+  "8121": {
+   "category": "Win-Now Starter",
+   "cluster": 4,
+   "stage": "mid",
+   "tier": "D",
+   "why": "solid prime-age starter",
+   "value": 3313,
+   "age": 26.0,
+   "proj": 154.7
   },
   "11783": {
    "category": "Win-Now Starter",
@@ -2599,7 +2589,7 @@
    "stage": "mid",
    "tier": "D",
    "why": "solid prime-age starter",
-   "value": 3187,
+   "value": 3176,
    "age": 27.0,
    "proj": 95.2
   },
@@ -2609,7 +2599,7 @@
    "stage": "mid",
    "tier": "D",
    "why": "solid prime-age starter",
-   "value": 3115,
+   "value": 3083,
    "age": 26.0,
    "proj": 143.2
   },
@@ -2619,9 +2609,9 @@
    "stage": "mid",
    "tier": "D",
    "why": "solid prime-age starter",
-   "value": 3065,
+   "value": 3056,
    "age": 26.0,
-   "proj": 84.3
+   "proj": 51.2
   },
   "10218": {
    "category": "Win-Now Starter",
@@ -2629,7 +2619,7 @@
    "stage": "mid",
    "tier": "D",
    "why": "solid prime-age starter",
-   "value": 3014,
+   "value": 3025,
    "age": 26.0,
    "proj": 24.1
   },
@@ -2639,9 +2629,9 @@
    "stage": "mid",
    "tier": "D",
    "why": "solid prime-age starter",
-   "value": 2964,
+   "value": 2959,
    "age": 27.0,
-   "proj": 257.3
+   "proj": 256.6
   },
   "8136": {
    "category": "Win-Now Starter",
@@ -2649,7 +2639,7 @@
    "stage": "mid",
    "tier": "D",
    "why": "solid prime-age starter",
-   "value": 2927,
+   "value": 2908,
    "age": 27.0,
    "proj": 101.4
   },
@@ -2657,9 +2647,9 @@
    "category": "Rotational",
    "cluster": 5,
    "stage": "mid",
-   "tier": "D",
+   "tier": "F",
    "why": "prime-age depth / flex",
-   "value": 2309,
+   "value": 2322,
    "age": 27.0,
    "proj": 111.3
   },
@@ -2669,7 +2659,7 @@
    "stage": "mid",
    "tier": "D",
    "why": "prime-age depth / flex",
-   "value": 2682,
+   "value": 2676,
    "age": 26.0,
    "proj": 12.4
   },
@@ -2679,19 +2669,9 @@
    "stage": "mid",
    "tier": "D",
    "why": "prime-age depth / flex",
-   "value": 2524,
+   "value": 2519,
    "age": 27.0,
    "proj": 97.2
-  },
-  "8135": {
-   "category": "Rotational",
-   "cluster": 5,
-   "stage": "mid",
-   "tier": "D",
-   "why": "prime-age depth / flex",
-   "value": 2494,
-   "age": 26.0,
-   "proj": 34.8
   },
   "7571": {
    "category": "Rotational",
@@ -2699,19 +2679,9 @@
    "stage": "mid",
    "tier": "D",
    "why": "prime-age depth / flex",
-   "value": 2456,
+   "value": 2454,
    "age": 27.0,
    "proj": 100.2
-  },
-  "7562": {
-   "category": "Rotational",
-   "cluster": 5,
-   "stage": "mid",
-   "tier": "F",
-   "why": "prime-age depth / flex",
-   "value": 1827,
-   "age": 27.0,
-   "proj": 10.7
   },
   "8111": {
    "category": "Rotational",
@@ -2719,17 +2689,37 @@
    "stage": "mid",
    "tier": "D",
    "why": "prime-age depth / flex",
-   "value": 2396,
+   "value": 2454,
    "age": 27.0,
    "proj": 94.9
   },
-  "11435": {
+  "8135": {
    "category": "Rotational",
    "cluster": 5,
    "stage": "mid",
    "tier": "D",
    "why": "prime-age depth / flex",
-   "value": 2376,
+   "value": 2450,
+   "age": 26.0,
+   "proj": 34.8
+  },
+  "7562": {
+   "category": "Rotational",
+   "cluster": 5,
+   "stage": "mid",
+   "tier": "F",
+   "why": "prime-age depth / flex",
+   "value": 1826,
+   "age": 27.0,
+   "proj": 10.7
+  },
+  "11435": {
+   "category": "Rotational",
+   "cluster": 5,
+   "stage": "mid",
+   "tier": "F",
+   "why": "prime-age depth / flex",
+   "value": 2369,
    "age": 27.0,
    "proj": 56.5
   },
@@ -2737,9 +2727,9 @@
    "category": "Rotational",
    "cluster": 5,
    "stage": "mid",
-   "tier": "D",
+   "tier": "F",
    "why": "prime-age depth / flex",
-   "value": 2284,
+   "value": 2271,
    "age": 26.0,
    "proj": 110.0
   },
@@ -2747,7 +2737,7 @@
    "category": "Rotational",
    "cluster": 5,
    "stage": "mid",
-   "tier": "D",
+   "tier": "F",
    "why": "prime-age depth / flex",
    "value": 2261,
    "age": 27.0,
@@ -2757,9 +2747,9 @@
    "category": "Rotational",
    "cluster": 5,
    "stage": "mid",
-   "tier": "D",
+   "tier": "F",
    "why": "prime-age depth / flex",
-   "value": 2256,
+   "value": 2252,
    "age": 26.0,
    "proj": 48.0
   },
@@ -2769,7 +2759,7 @@
    "stage": "mid",
    "tier": "F",
    "why": "prime-age depth / flex",
-   "value": 1705,
+   "value": 1682,
    "age": 26.0,
    "proj": 48.8
   },
@@ -2779,19 +2769,9 @@
    "stage": "mid",
    "tier": "F",
    "why": "prime-age depth / flex",
-   "value": 2179,
+   "value": 2170,
    "age": 26.0,
    "proj": 36.0
-  },
-  "7670": {
-   "category": "Rotational",
-   "cluster": 5,
-   "stage": "mid",
-   "tier": "F",
-   "why": "prime-age depth / flex",
-   "value": 1593,
-   "age": 27.0,
-   "proj": 32.6
   },
   "6826": {
    "category": "Rotational",
@@ -2799,7 +2779,7 @@
    "stage": "mid",
    "tier": "F",
    "why": "prime-age depth / flex",
-   "value": 2143,
+   "value": 2142,
    "age": 27.0,
    "proj": 47.2
   },
@@ -2809,9 +2789,19 @@
    "stage": "mid",
    "tier": "F",
    "why": "prime-age depth / flex",
-   "value": 1575,
+   "value": 1599,
    "age": 26.0,
    "proj": 23.3
+  },
+  "7670": {
+   "category": "Rotational",
+   "cluster": 5,
+   "stage": "mid",
+   "tier": "F",
+   "why": "prime-age depth / flex",
+   "value": 1567,
+   "age": 27.0,
+   "proj": 32.6
   },
   "9481": {
    "category": "Rotational",
@@ -2819,19 +2809,9 @@
    "stage": "mid",
    "tier": "F",
    "why": "prime-age depth / flex",
-   "value": 1535,
+   "value": 1539,
    "age": 26.0,
    "proj": 0.0
-  },
-  "8180": {
-   "category": "Rotational",
-   "cluster": 5,
-   "stage": "mid",
-   "tier": "F",
-   "why": "prime-age depth / flex",
-   "value": 2035,
-   "age": 27.0,
-   "proj": 130.6
   },
   "7694": {
    "category": "Rotational",
@@ -2839,9 +2819,19 @@
    "stage": "mid",
    "tier": "F",
    "why": "prime-age depth / flex",
-   "value": 2030,
+   "value": 2079,
    "age": 26.0,
    "proj": 26.1
+  },
+  "8180": {
+   "category": "Rotational",
+   "cluster": 5,
+   "stage": "mid",
+   "tier": "F",
+   "why": "prime-age depth / flex",
+   "value": 2008,
+   "age": 27.0,
+   "proj": 130.6
   },
   "8119": {
    "category": "Rotational",
@@ -2849,7 +2839,7 @@
    "stage": "mid",
    "tier": "F",
    "why": "prime-age depth / flex",
-   "value": 2022,
+   "value": 1999,
    "age": 26.0,
    "proj": 56.3
   },
@@ -2859,19 +2849,9 @@
    "stage": "mid",
    "tier": "F",
    "why": "prime-age depth / flex",
-   "value": 1968,
+   "value": 1977,
    "age": 27.0,
    "proj": 65.1
-  },
-  "10226": {
-   "category": "Rotational",
-   "cluster": 5,
-   "stage": "mid",
-   "tier": "F",
-   "why": "prime-age depth / flex",
-   "value": 1880,
-   "age": 27.0,
-   "proj": 56.6
   },
   "7828": {
    "category": "Rotational",
@@ -2879,29 +2859,19 @@
    "stage": "mid",
    "tier": "F",
    "why": "prime-age depth / flex",
-   "value": 1868,
+   "value": 1892,
    "age": 27.0,
    "proj": 48.1
   },
-  "11593": {
+  "10226": {
    "category": "Rotational",
    "cluster": 5,
    "stage": "mid",
    "tier": "F",
    "why": "prime-age depth / flex",
-   "value": 1425,
+   "value": 1879,
    "age": 27.0,
-   "proj": 24.1
-  },
-  "11592": {
-   "category": "Rotational",
-   "cluster": 5,
-   "stage": "mid",
-   "tier": "F",
-   "why": "prime-age depth / flex",
-   "value": 1420,
-   "age": 26.0,
-   "proj": 0.2
+   "proj": 56.6
   },
   "8117": {
    "category": "Rotational",
@@ -2909,9 +2879,19 @@
    "stage": "mid",
    "tier": "F",
    "why": "prime-age depth / flex",
-   "value": 1418,
+   "value": 1430,
    "age": 27.0,
    "proj": 34.2
+  },
+  "11592": {
+   "category": "Rotational",
+   "cluster": 5,
+   "stage": "mid",
+   "tier": "F",
+   "why": "prime-age depth / flex",
+   "value": 1423,
+   "age": 26.0,
+   "proj": 0.2
   },
   "7587": {
    "category": "Rotational",
@@ -2919,9 +2899,19 @@
    "stage": "mid",
    "tier": "F",
    "why": "prime-age depth / flex",
-   "value": 1410,
+   "value": 1422,
    "age": 27.0,
    "proj": 4.3
+  },
+  "11593": {
+   "category": "Rotational",
+   "cluster": 5,
+   "stage": "mid",
+   "tier": "F",
+   "why": "prime-age depth / flex",
+   "value": 1419,
+   "age": 27.0,
+   "proj": 24.1
   },
   "11439": {
    "category": "Rotational",
@@ -2929,9 +2919,19 @@
    "stage": "mid",
    "tier": "F",
    "why": "prime-age depth / flex",
-   "value": 1403,
+   "value": 1400,
    "age": 26.0,
    "proj": 7.5
+  },
+  "8205": {
+   "category": "Rotational",
+   "cluster": 5,
+   "stage": "mid",
+   "tier": "F",
+   "why": "prime-age depth / flex",
+   "value": 1756,
+   "age": 27.0,
+   "proj": 74.0
   },
   "10444": {
    "category": "Rotational",
@@ -2943,55 +2943,45 @@
    "age": 26.0,
    "proj": 6.6
   },
-  "8205": {
+  "11599": {
    "category": "Rotational",
    "cluster": 5,
    "stage": "mid",
    "tier": "F",
    "why": "prime-age depth / flex",
-   "value": 1706,
-   "age": 27.0,
-   "proj": 74.0
-  },
-  "7596": {
-   "category": "Rotational",
-   "cluster": 5,
-   "stage": "mid",
-   "tier": "F",
-   "why": "prime-age depth / flex",
-   "value": 1241,
+   "value": 1260,
    "age": 26.0,
-   "proj": 0.0
+   "proj": 33.2
   },
   "4984": {
    "category": "Aging Elite",
    "cluster": 6,
    "stage": "aging",
-   "tier": "S",
+   "tier": "A",
    "why": "still-elite value but past 28, sell-high window",
-   "value": 7675,
+   "value": 7674,
    "age": 30.0,
-   "proj": 355.0
+   "proj": 355.1
   },
   "4034": {
    "category": "Aging Elite",
    "cluster": 6,
    "stage": "aging",
-   "tier": "A",
+   "tier": "B",
    "why": "still-elite value but past 28, sell-high window",
-   "value": 5852,
+   "value": 5889,
    "age": 30.0,
-   "proj": 261.4
+   "proj": 261.1
   },
   "6770": {
    "category": "Aging Elite",
    "cluster": 6,
    "stage": "aging",
-   "tier": "A",
+   "tier": "B",
    "why": "still-elite value but past 28, sell-high window",
-   "value": 6249,
+   "value": 6231,
    "age": 30.0,
-   "proj": 299.3
+   "proj": 300.1
   },
   "4881": {
    "category": "Aging Elite",
@@ -2999,19 +2989,19 @@
    "stage": "aging",
    "tier": "B",
    "why": "still-elite value but past 28, sell-high window",
-   "value": 5511,
+   "value": 5507,
    "age": 29.0,
-   "proj": 312.0
+   "proj": 312.3
   },
   "7525": {
    "category": "Aging Elite",
    "cluster": 6,
    "stage": "aging",
-   "tier": "A",
+   "tier": "B",
    "why": "still-elite value but past 28, sell-high window",
-   "value": 5608,
+   "value": 5598,
    "age": 28.0,
-   "proj": 224.7
+   "proj": 224.8
   },
   "4046": {
    "category": "Aging Elite",
@@ -3019,9 +3009,9 @@
    "stage": "aging",
    "tier": "B",
    "why": "still-elite value but past 28, sell-high window",
-   "value": 5265,
+   "value": 5276,
    "age": 31.0,
-   "proj": 274.6
+   "proj": 274.4
   },
   "6804": {
    "category": "Aging Elite",
@@ -3031,35 +3021,25 @@
    "why": "still-elite value but past 28, sell-high window",
    "value": 5112,
    "age": 28.0,
-   "proj": 269.1
+   "proj": 268.5
   },
   "4217": {
    "category": "Aging Elite",
    "cluster": 6,
    "stage": "aging",
-   "tier": "B",
+   "tier": "C",
    "why": "still-elite value but past 28, sell-high window",
-   "value": 4854,
+   "value": 4852,
    "age": 33.0,
-   "proj": 139.2
-  },
-  "8228": {
-   "category": "Aging Elite",
-   "cluster": 6,
-   "stage": "aging",
-   "tier": "B",
-   "why": "still-elite value but past 28, sell-high window",
-   "value": 4729,
-   "age": 28.0,
-   "proj": 136.8
+   "proj": 139.1
   },
   "4866": {
    "category": "Veteran Starter",
    "cluster": 7,
    "stage": "aging",
-   "tier": "B",
+   "tier": "C",
    "why": "aging vet who still produces",
-   "value": 4463,
+   "value": 4436,
    "age": 29.0,
    "proj": 227.1
   },
@@ -3069,9 +3049,9 @@
    "stage": "aging",
    "tier": "C",
    "why": "aging vet who still produces",
-   "value": 4207,
+   "value": 4193,
    "age": 32.0,
-   "proj": 239.8
+   "proj": 240.9
   },
   "6904": {
    "category": "Veteran Starter",
@@ -3079,7 +3059,7 @@
    "stage": "aging",
    "tier": "C",
    "why": "aging vet who still produces",
-   "value": 4013,
+   "value": 3998,
    "age": 28.0,
    "proj": 225.8
   },
@@ -3089,7 +3069,7 @@
    "stage": "aging",
    "tier": "C",
    "why": "aging vet who still produces",
-   "value": 4022,
+   "value": 3999,
    "age": 28.0,
    "proj": 213.3
   },
@@ -3099,9 +3079,9 @@
    "stage": "aging",
    "tier": "C",
    "why": "aging vet who still produces",
-   "value": 3870,
+   "value": 3844,
    "age": 34.0,
-   "proj": 194.3
+   "proj": 194.2
   },
   "5859": {
    "category": "Veteran Starter",
@@ -3109,7 +3089,7 @@
    "stage": "aging",
    "tier": "C",
    "why": "aging vet who still produces",
-   "value": 3781,
+   "value": 3754,
    "age": 29.0,
    "proj": 167.0
   },
@@ -3119,17 +3099,27 @@
    "stage": "aging",
    "tier": "C",
    "why": "aging vet who still produces",
-   "value": 3982,
+   "value": 3959,
    "age": 33.0,
    "proj": 205.8
   },
-  "5846": {
+  "8228": {
    "category": "Veteran Starter",
    "cluster": 7,
    "stage": "aging",
    "tier": "C",
    "why": "aging vet who still produces",
-   "value": 3422,
+   "value": 4695,
+   "age": 28.0,
+   "proj": 136.8
+  },
+  "5846": {
+   "category": "Veteran Starter",
+   "cluster": 7,
+   "stage": "aging",
+   "tier": "D",
+   "why": "aging vet who still produces",
+   "value": 3444,
    "age": 29.0,
    "proj": 179.9
   },
@@ -3137,21 +3127,11 @@
    "category": "Veteran Starter",
    "cluster": 7,
    "stage": "aging",
-   "tier": "B",
-   "why": "aging vet who still produces",
-   "value": 4419,
-   "age": 33.0,
-   "proj": 284.9
-  },
-  "7611": {
-   "category": "Veteran Starter",
-   "cluster": 7,
-   "stage": "aging",
    "tier": "C",
    "why": "aging vet who still produces",
-   "value": 4261,
-   "age": 28.0,
-   "proj": 140.6
+   "value": 4410,
+   "age": 33.0,
+   "proj": 285.6
   },
   "5967": {
    "category": "Veteran Starter",
@@ -3159,9 +3139,19 @@
    "stage": "aging",
    "tier": "C",
    "why": "aging vet who still produces",
-   "value": 4207,
+   "value": 4230,
    "age": 29.0,
    "proj": 138.9
+  },
+  "7611": {
+   "category": "Veteran Starter",
+   "cluster": 7,
+   "stage": "aging",
+   "tier": "C",
+   "why": "aging vet who still produces",
+   "value": 4223,
+   "age": 28.0,
+   "proj": 140.6
   },
   "3163": {
    "category": "Veteran Starter",
@@ -3169,7 +3159,7 @@
    "stage": "aging",
    "tier": "C",
    "why": "aging vet who still produces",
-   "value": 4218,
+   "value": 4219,
    "age": 32.0,
    "proj": 281.6
   },
@@ -3179,19 +3169,9 @@
    "stage": "aging",
    "tier": "C",
    "why": "aging vet who still produces",
-   "value": 3931,
+   "value": 3953,
    "age": 28.0,
-   "proj": 291.5
-  },
-  "5892": {
-   "category": "Veteran Starter",
-   "cluster": 7,
-   "stage": "aging",
-   "tier": "C",
-   "why": "aging vet who still produces",
-   "value": 3271,
-   "age": 29.0,
-   "proj": 112.3
+   "proj": 290.6
   },
   "5850": {
    "category": "Veteran Starter",
@@ -3199,17 +3179,27 @@
    "stage": "aging",
    "tier": "C",
    "why": "aging vet who still produces",
-   "value": 4006,
+   "value": 4026,
    "age": 28.0,
-   "proj": 179.4
+   "proj": 179.6
+  },
+  "5892": {
+   "category": "Veteran Starter",
+   "cluster": 7,
+   "stage": "aging",
+   "tier": "D",
+   "why": "aging vet who still produces",
+   "value": 3198,
+   "age": 29.0,
+   "proj": 112.3
   },
   "1466": {
    "category": "Veteran Starter",
    "cluster": 7,
    "stage": "aging",
-   "tier": "C",
+   "tier": "D",
    "why": "aging vet who still produces",
-   "value": 3326,
+   "value": 3332,
    "age": 37.0,
    "proj": 135.1
   },
@@ -3219,7 +3209,7 @@
    "stage": "aging",
    "tier": "D",
    "why": "aging vet who still produces",
-   "value": 3126,
+   "value": 3175,
    "age": 31.0,
    "proj": 129.9
   },
@@ -3227,9 +3217,9 @@
    "category": "Veteran Starter",
    "cluster": 7,
    "stage": "aging",
-   "tier": "C",
+   "tier": "D",
    "why": "aging vet who still produces",
-   "value": 3365,
+   "value": 3358,
    "age": 30.0,
    "proj": 127.5
   },
@@ -3239,7 +3229,7 @@
    "stage": "aging",
    "tier": "C",
    "why": "aging vet who still produces",
-   "value": 3606,
+   "value": 3601,
    "age": 29.0,
    "proj": 115.2
   },
@@ -3247,9 +3237,9 @@
    "category": "Veteran Starter",
    "cluster": 7,
    "stage": "aging",
-   "tier": "C",
+   "tier": "D",
    "why": "aging vet who still produces",
-   "value": 3209,
+   "value": 3179,
    "age": 28.0,
    "proj": 152.1
   },
@@ -3257,9 +3247,9 @@
    "category": "Veteran Starter",
    "cluster": 7,
    "stage": "aging",
-   "tier": "C",
+   "tier": "D",
    "why": "aging vet who still produces",
-   "value": 3429,
+   "value": 3451,
    "age": 30.0,
    "proj": 165.8
   },
@@ -3267,7 +3257,7 @@
    "category": "Veteran Starter",
    "cluster": 7,
    "stage": "aging",
-   "tier": "C",
+   "tier": "D",
    "why": "aging vet who still produces",
    "value": 3374,
    "age": 38.0,
@@ -3277,31 +3267,31 @@
    "category": "Veteran Starter",
    "cluster": 7,
    "stage": "aging",
-   "tier": "C",
+   "tier": "D",
    "why": "aging vet who still produces",
-   "value": 3390,
+   "value": 3391,
    "age": 29.0,
    "proj": 259.9
-  },
-  "2449": {
-   "category": "Veteran Starter",
-   "cluster": 7,
-   "stage": "aging",
-   "tier": "C",
-   "why": "aging vet who still produces",
-   "value": 3375,
-   "age": 33.0,
-   "proj": 133.1
   },
   "4892": {
    "category": "Veteran Starter",
    "cluster": 7,
    "stage": "aging",
-   "tier": "C",
+   "tier": "D",
    "why": "aging vet who still produces",
-   "value": 3322,
+   "value": 3328,
    "age": 31.0,
-   "proj": 272.4
+   "proj": 271.9
+  },
+  "2449": {
+   "category": "Veteran Starter",
+   "cluster": 7,
+   "stage": "aging",
+   "tier": "D",
+   "why": "aging vet who still produces",
+   "value": 3316,
+   "age": 33.0,
+   "proj": 133.1
   },
   "4199": {
    "category": "Aging Depth",
@@ -3309,9 +3299,9 @@
    "stage": "aging",
    "tier": "D",
    "why": "older, low dynasty value, redraft depth",
-   "value": 2968,
+   "value": 2950,
    "age": 32.0,
-   "proj": 118.9
+   "proj": 116.4
   },
   "5022": {
    "category": "Aging Depth",
@@ -3319,7 +3309,7 @@
    "stage": "aging",
    "tier": "D",
    "why": "older, low dynasty value, redraft depth",
-   "value": 2832,
+   "value": 2820,
    "age": 32.0,
    "proj": 112.8
   },
@@ -3329,7 +3319,7 @@
    "stage": "aging",
    "tier": "D",
    "why": "older, low dynasty value, redraft depth",
-   "value": 2742,
+   "value": 2707,
    "age": 29.0,
    "proj": 136.8
   },
@@ -3339,7 +3329,7 @@
    "stage": "aging",
    "tier": "D",
    "why": "older, low dynasty value, redraft depth",
-   "value": 2577,
+   "value": 2529,
    "age": 31.0,
    "proj": 126.2
   },
@@ -3349,7 +3339,7 @@
    "stage": "aging",
    "tier": "D",
    "why": "older, low dynasty value, redraft depth",
-   "value": 2761,
+   "value": 2714,
    "age": 30.0,
    "proj": 138.4
   },
@@ -3359,7 +3349,7 @@
    "stage": "aging",
    "tier": "D",
    "why": "older, low dynasty value, redraft depth",
-   "value": 2453,
+   "value": 2461,
    "age": 31.0,
    "proj": 144.3
   },
@@ -3367,9 +3357,9 @@
    "category": "Aging Depth",
    "cluster": 8,
    "stage": "aging",
-   "tier": "D",
+   "tier": "F",
    "why": "older, low dynasty value, redraft depth",
-   "value": 2388,
+   "value": 2374,
    "age": 30.0,
    "proj": 136.9
   },
@@ -3377,9 +3367,9 @@
    "category": "Aging Depth",
    "cluster": 8,
    "stage": "aging",
-   "tier": "D",
+   "tier": "F",
    "why": "older, low dynasty value, redraft depth",
-   "value": 2329,
+   "value": 2356,
    "age": 28.0,
    "proj": 146.0
   },
@@ -3389,7 +3379,7 @@
    "stage": "aging",
    "tier": "D",
    "why": "older, low dynasty value, redraft depth",
-   "value": 2970,
+   "value": 2961,
    "age": 28.0,
    "proj": 98.0
   },
@@ -3399,9 +3389,9 @@
    "stage": "aging",
    "tier": "D",
    "why": "older, low dynasty value, redraft depth",
-   "value": 2945,
+   "value": 2936,
    "age": 38.0,
-   "proj": 149.4
+   "proj": 155.8
   },
   "11834": {
    "category": "Aging Depth",
@@ -3409,7 +3399,7 @@
    "stage": "aging",
    "tier": "D",
    "why": "older, low dynasty value, redraft depth",
-   "value": 2873,
+   "value": 2854,
    "age": 29.0,
    "proj": 87.9
   },
@@ -3419,7 +3409,7 @@
    "stage": "aging",
    "tier": "D",
    "why": "older, low dynasty value, redraft depth",
-   "value": 2759,
+   "value": 2748,
    "age": 32.0,
    "proj": 143.8
   },
@@ -3429,7 +3419,7 @@
    "stage": "aging",
    "tier": "F",
    "why": "older, low dynasty value, redraft depth",
-   "value": 2151,
+   "value": 2126,
    "age": 34.0,
    "proj": 32.9
   },
@@ -3439,7 +3429,7 @@
    "stage": "aging",
    "tier": "D",
    "why": "older, low dynasty value, redraft depth",
-   "value": 2668,
+   "value": 2652,
    "age": 29.0,
    "proj": 53.2
   },
@@ -3449,7 +3439,7 @@
    "stage": "aging",
    "tier": "D",
    "why": "older, low dynasty value, redraft depth",
-   "value": 2627,
+   "value": 2601,
    "age": 31.0,
    "proj": 63.9
   },
@@ -3459,7 +3449,7 @@
    "stage": "aging",
    "tier": "D",
    "why": "older, low dynasty value, redraft depth",
-   "value": 2489,
+   "value": 2475,
    "age": 34.0,
    "proj": 85.9
   },
@@ -3469,19 +3459,9 @@
    "stage": "aging",
    "tier": "F",
    "why": "older, low dynasty value, redraft depth",
-   "value": 1921,
+   "value": 1905,
    "age": 29.0,
    "proj": 30.6
-  },
-  "6803": {
-   "category": "Aging Depth",
-   "cluster": 8,
-   "stage": "aging",
-   "tier": "D",
-   "why": "older, low dynasty value, redraft depth",
-   "value": 2465,
-   "age": 28.0,
-   "proj": 49.6
   },
   "8676": {
    "category": "Aging Depth",
@@ -3489,7 +3469,7 @@
    "stage": "aging",
    "tier": "D",
    "why": "older, low dynasty value, redraft depth",
-   "value": 2465,
+   "value": 2469,
    "age": 28.0,
    "proj": 110.4
   },
@@ -3499,19 +3479,19 @@
    "stage": "aging",
    "tier": "D",
    "why": "older, low dynasty value, redraft depth",
-   "value": 2448,
+   "value": 2442,
    "age": 30.0,
    "proj": 115.2
   },
-  "5849": {
+  "6803": {
    "category": "Aging Depth",
    "cluster": 8,
    "stage": "aging",
    "tier": "D",
    "why": "older, low dynasty value, redraft depth",
-   "value": 2345,
-   "age": 29.0,
-   "proj": 263.1
+   "value": 2436,
+   "age": 28.0,
+   "proj": 49.6
   },
   "3634": {
    "category": "Aging Depth",
@@ -3519,9 +3499,19 @@
    "stage": "aging",
    "tier": "F",
    "why": "older, low dynasty value, redraft depth",
-   "value": 1753,
+   "value": 1771,
    "age": 32.0,
    "proj": 23.1
+  },
+  "5849": {
+   "category": "Aging Depth",
+   "cluster": 8,
+   "stage": "aging",
+   "tier": "F",
+   "why": "older, low dynasty value, redraft depth",
+   "value": 2330,
+   "age": 29.0,
+   "proj": 263.1
   },
   "4177": {
    "category": "Aging Depth",
@@ -3529,7 +3519,7 @@
    "stage": "aging",
    "tier": "F",
    "why": "older, low dynasty value, redraft depth",
-   "value": 1740,
+   "value": 1754,
    "age": 33.0,
    "proj": 38.4
   },
@@ -3539,7 +3529,7 @@
    "stage": "aging",
    "tier": "F",
    "why": "older, low dynasty value, redraft depth",
-   "value": 2201,
+   "value": 2188,
    "age": 31.0,
    "proj": 52.1
   },
@@ -3549,9 +3539,9 @@
    "stage": "aging",
    "tier": "F",
    "why": "older, low dynasty value, redraft depth",
-   "value": 2180,
+   "value": 2150,
    "age": 31.0,
-   "proj": 58.0
+   "proj": 59.0
   },
   "3257": {
    "category": "Aging Depth",
@@ -3559,7 +3549,7 @@
    "stage": "aging",
    "tier": "F",
    "why": "older, low dynasty value, redraft depth",
-   "value": 2117,
+   "value": 2120,
    "age": 34.0,
    "proj": 153.8
   },
@@ -3569,19 +3559,9 @@
    "stage": "aging",
    "tier": "F",
    "why": "older, low dynasty value, redraft depth",
-   "value": 2048,
+   "value": 2042,
    "age": 34.0,
    "proj": 97.7
-  },
-  "4454": {
-   "category": "Aging Depth",
-   "cluster": 8,
-   "stage": "aging",
-   "tier": "F",
-   "why": "older, low dynasty value, redraft depth",
-   "value": 1469,
-   "age": 31.0,
-   "proj": 47.2
   },
   "7527": {
    "category": "Aging Depth",
@@ -3589,9 +3569,19 @@
    "stage": "aging",
    "tier": "F",
    "why": "older, low dynasty value, redraft depth",
-   "value": 1932,
+   "value": 1947,
    "age": 28.0,
    "proj": 26.7
+  },
+  "5857": {
+   "category": "Aging Depth",
+   "cluster": 8,
+   "stage": "aging",
+   "tier": "F",
+   "why": "older, low dynasty value, redraft depth",
+   "value": 1446,
+   "age": 29.0,
+   "proj": 29.5
   },
   "1373": {
    "category": "Aging Depth",
@@ -3599,9 +3589,19 @@
    "stage": "aging",
    "tier": "F",
    "why": "older, low dynasty value, redraft depth",
-   "value": 1883,
+   "value": 1886,
    "age": 36.0,
    "proj": 188.8
+  },
+  "4454": {
+   "category": "Aging Depth",
+   "cluster": 8,
+   "stage": "aging",
+   "tier": "F",
+   "why": "older, low dynasty value, redraft depth",
+   "value": 1439,
+   "age": 31.0,
+   "proj": 47.2
   },
   "5854": {
    "category": "Aging Depth",
@@ -3613,23 +3613,13 @@
    "age": 30.0,
    "proj": 9.0
   },
-  "5857": {
-   "category": "Aging Depth",
-   "cluster": 8,
-   "stage": "aging",
-   "tier": "F",
-   "why": "older, low dynasty value, redraft depth",
-   "value": 1427,
-   "age": 29.0,
-   "proj": 29.5
-  },
   "4663": {
    "category": "Aging Depth",
    "cluster": 8,
    "stage": "aging",
    "tier": "F",
    "why": "older, low dynasty value, redraft depth",
-   "value": 1413,
+   "value": 1423,
    "age": 31.0,
    "proj": 9.3
   },
@@ -3639,7 +3629,7 @@
    "stage": "aging",
    "tier": "F",
    "why": "older, low dynasty value, redraft depth",
-   "value": 1767,
+   "value": 1753,
    "age": 30.0,
    "proj": 76.4
   },
@@ -3649,7 +3639,7 @@
    "stage": "aging",
    "tier": "F",
    "why": "older, low dynasty value, redraft depth",
-   "value": 1739,
+   "value": 1726,
    "age": 29.0,
    "proj": 55.8
   },
@@ -3659,7 +3649,7 @@
    "stage": "aging",
    "tier": "F",
    "why": "older, low dynasty value, redraft depth",
-   "value": 1691,
+   "value": 1716,
    "age": 30.0,
    "proj": 47.8
   },
@@ -3669,9 +3659,19 @@
    "stage": "aging",
    "tier": "F",
    "why": "older, low dynasty value, redraft depth",
-   "value": 1690,
+   "value": 1666,
    "age": 33.0,
    "proj": 69.4
+  },
+  "4066": {
+   "category": "Aging Depth",
+   "cluster": 8,
+   "stage": "aging",
+   "tier": "F",
+   "why": "older, low dynasty value, redraft depth",
+   "value": 1654,
+   "age": 32.0,
+   "proj": 79.3
   }
  }
 }

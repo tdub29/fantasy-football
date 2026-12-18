@@ -91,7 +91,7 @@
    "pp_stats": {
     "pass_yd": 3658.54,
     "rush_yd": 374.5,
-    "pass_td": 24.53,
+    "pass_td": 24.67,
     "rush_td": 2.67,
     "pass_int": 10.0
    },
@@ -130,7 +130,7 @@
    "pp_stats": {
     "pass_yd": 3501.21,
     "rush_yd": 17.5,
-    "pass_td": 24.49,
+    "pass_td": 24.53,
     "rush_td": 3.67,
     "pass_int": 12.0
    },
@@ -155,7 +155,7 @@
    "pp_stats": {
     "pass_yd": 3775.99,
     "rush_yd": 423.38,
-    "pass_td": 27.02,
+    "pass_td": 26.53,
     "rush_td": 3.6,
     "pass_int": 11.0
    },
@@ -216,7 +216,7 @@
    },
    "pp_stats": {
     "pass_td": 24.11,
-    "pass_yd": 4142.26,
+    "pass_yd": 4457.15,
     "pass_int": 3.0,
     "rush_yd": 6.0
    },
@@ -389,7 +389,7 @@
     "pass_2pt": 1.0
    },
    "pp_stats": {
-    "pass_yd": 3438.04,
+    "pass_yd": 3426.36,
     "rush_yd": 14.5,
     "pass_td": 20.73,
     "rush_td": 4.67,
@@ -414,7 +414,7 @@
     "pass_2pt": 1.0
    },
    "pp_stats": {
-    "pass_yd": 1924.69,
+    "pass_yd": 1939.12,
     "pass_td": 12.48,
     "rush_td": 4.29,
     "pass_int": 11.0,
@@ -739,7 +739,7 @@
     "pass_2pt": 2.0
    },
    "pp_stats": {
-    "pass_yd": 3959.87,
+    "pass_yd": 3999.5,
     "rush_yd": 8.5,
     "pass_td": 27.38,
     "rush_td": 1.68,
@@ -804,7 +804,7 @@
     "pass_2pt": 1.0
    },
    "pp_stats": {
-    "pass_yd": 3662.9,
+    "pass_yd": 3649.5,
     "pass_td": 25.47,
     "pass_int": 12.0,
     "rush_yd": 202.0,
@@ -883,9 +883,9 @@
     "pass_2pt": 1.0
    },
    "pp_stats": {
-    "pass_yd": 3213.66,
+    "pass_yd": 3225.5,
     "rush_yd": 565.98,
-    "pass_td": 24.63,
+    "pass_td": 24.67,
     "rush_td": 3.72,
     "pass_int": 8.0
    },
@@ -910,7 +910,7 @@
    "pp_stats": {
     "pass_yd": 3500.5,
     "rush_yd": 309.5,
-    "pass_td": 25.49,
+    "pass_td": 25.2,
     "rush_td": 1.68,
     "pass_int": 13.0
    },
@@ -978,7 +978,7 @@
     "pass_yd": 3638.88,
     "rush_yd": 500.5,
     "pass_td": 24.73,
-    "rush_td": 10.67,
+    "rush_td": 10.71,
     "pass_int": 10.0
    },
    "pp_borrowed": [
@@ -1108,7 +1108,7 @@
     "pass_2pt": 2.0
    },
    "pp_stats": {
-    "pass_yd": 3959.87,
+    "pass_yd": 3999.5,
     "rush_yd": 8.5,
     "pass_td": 32.82,
     "pass_int": 10.0,
@@ -1136,7 +1136,7 @@
    "pp_stats": {
     "pass_yd": 3675.31,
     "rush_yd": 300.5,
-    "pass_td": 26.1,
+    "pass_td": 25.67,
     "rush_td": 2.67,
     "pass_int": 10.0
    },
@@ -1161,7 +1161,7 @@
    "pp_stats": {
     "pass_yd": 3471.68,
     "rush_yd": 174.5,
-    "pass_td": 25.82,
+    "pass_td": 25.53,
     "rush_td": 1.68,
     "pass_int": 10.0
    },
@@ -1225,7 +1225,7 @@
     "pass_2pt": 1.0
    },
    "pp_stats": {
-    "pass_yd": 3744.47,
+    "pass_yd": 3767.6,
     "rush_yd": 299.5,
     "pass_td": 25.67,
     "rush_td": 5.67,
@@ -1308,7 +1308,7 @@
     "fum_lost": 2.0
    },
    "pp_stats": {
-    "pass_yd": 2895.3,
+    "pass_yd": 2858.76,
     "rush_yd": 549.5,
     "pass_td": 14.54,
     "rush_td": 4.1,
@@ -2016,7 +2016,7 @@
   {
    "sleeper_id": "12457",
    "name": "Jaydon Blue",
-   "team": null,
+   "team": "NO",
    "pos": "RB",
    "sleeper_stats": {
     "rush_yd": 289.0,
@@ -2170,7 +2170,7 @@
    "pp_stats": {
     "rush_yd": 27.5,
     "rec_yd": 19.5,
-    "rush_td": 4.22,
+    "rush_td": 4.18,
     "rec": 37.0,
     "rec_td": 2.0
    },
@@ -2246,7 +2246,7 @@
     "fum_lost": 2.0
    },
    "pp_stats": {
-    "rush_yd": 954.23,
+    "rush_yd": 949.5,
     "rec_yd": 10.5,
     "rec": 2,
     "rush_td": 8.09,
@@ -2380,7 +2380,7 @@
    "pp_stats": {
     "rush_yd": 607.09,
     "rec_yd": 2.5,
-    "rush_td": 8.35,
+    "rush_td": 7.73,
     "rec": 19.0,
     "rec_td": 1.0
    },
@@ -2534,7 +2534,7 @@
     "fum_lost": 1.0
    },
    "pp_stats": {
-    "rush_yd": 773.92,
+    "rush_yd": 775.5,
     "rec_yd": 16.5,
     "rush_td": 5.84,
     "rec": 47.0,
@@ -2667,7 +2667,7 @@
     "fum_lost": 1.0
    },
    "pp_stats": {
-    "rush_td": 9.53,
+    "rush_td": 10.59,
     "rush_yd": 304.0,
     "rec": 10.0,
     "rec_yd": 75.0,
@@ -2891,7 +2891,7 @@
     "rush_2pt": 1.0
    },
    "pp_stats": {
-    "rush_yd": 1202.92,
+    "rush_yd": 1225.5,
     "rec_yd": 159.5,
     "rush_td": 12.53,
     "rec_td": 0.69,
@@ -2915,10 +2915,10 @@
     "fum_lost": 2.0
    },
    "pp_stats": {
-    "rush_yd": 916.58,
+    "rush_yd": 906.33,
     "rec_yd": 574.5,
     "rec": 5,
-    "rush_td": 8.59,
+    "rush_td": 8.67,
     "rec_td": 4.35
    },
    "pp_borrowed": []
@@ -2939,7 +2939,7 @@
    "pp_stats": {
     "rush_yd": 16.5,
     "rec_yd": 12.5,
-    "rush_td": 4.0,
+    "rush_td": 4.37,
     "rec": 20.0,
     "rec_td": 1.0
    },
@@ -3020,7 +3020,7 @@
     "rush_yd": 477.87,
     "rec_yd": 15.5,
     "rec": 2.5,
-    "rush_td": 7.14,
+    "rush_td": 6.33,
     "rec_td": 1.0
    },
    "pp_borrowed": [
@@ -3056,7 +3056,7 @@
   {
    "sleeper_id": "4718",
    "name": "Dare Ogunbowale",
-   "team": "HOU",
+   "team": null,
    "pos": "RB",
    "sleeper_stats": {
     "rush_yd": 24.0,
@@ -3104,7 +3104,7 @@
     "rush_2pt": 1.0
    },
    "pp_stats": {
-    "rush_yd": 977.48,
+    "rush_yd": 980.56,
     "rec_yd": 270.54,
     "rush_td": 11.24,
     "rec_td": 0.69,
@@ -3293,7 +3293,7 @@
     "rush_2pt": 1.0
    },
    "pp_stats": {
-    "rush_yd": 1195.38,
+    "rush_yd": 1244.27,
     "rec_yd": 16.5,
     "rec": 2.5,
     "rush_td": 11.38,
@@ -3538,7 +3538,7 @@
   {
    "sleeper_id": "8116",
    "name": "Pierre Strong Jr.",
-   "team": "GB",
+   "team": "PIT",
    "pos": "RB",
    "sleeper_stats": {
     "rush_yd": 41.0,
@@ -3623,9 +3623,9 @@
     "rush_2pt": 1.0
    },
    "pp_stats": {
-    "rush_yd": 1198.06,
+    "rush_yd": 1200.5,
     "rec_yd": 275.5,
-    "rush_td": 10.26,
+    "rush_td": 10.29,
     "rec_td": 1.68,
     "rec": 31.0
    },
@@ -3909,7 +3909,7 @@
    "pp_stats": {
     "rush_yd": 1211.57,
     "rec_yd": 473.32,
-    "rush_td": 12.36,
+    "rush_td": 12.44,
     "rec_td": 3.71,
     "rec": 63.0
    },
@@ -4057,10 +4057,10 @@
     "rush_2pt": 1.0
    },
    "pp_stats": {
-    "rush_yd": 1154.13,
+    "rush_yd": 1162.05,
     "rec_yd": 572.86,
     "rec": 5,
-    "rush_td": 8.85,
+    "rush_td": 8.86,
     "rec_td": 3.52
    },
    "pp_borrowed": []
@@ -4105,7 +4105,7 @@
     "fum_lost": 1.0
    },
    "pp_stats": {
-    "rush_td": 4.61,
+    "rush_td": 3.82,
     "rush_yd": 264.0,
     "rec": 11.0,
     "rec_yd": 78.0,
@@ -4600,7 +4600,7 @@
    "pp_stats": {
     "rec_yd": 821.71,
     "rec": 3,
-    "rec_td": 5.29
+    "rec_td": 5.32
    },
    "pp_borrowed": []
   },
@@ -4680,7 +4680,7 @@
     "rec_2pt": 1.0
    },
    "pp_stats": {
-    "rec_yd": 973.67,
+    "rec_yd": 975.5,
     "rec": 5.5,
     "rec_td": 6.04,
     "rush_yd": 17.0
@@ -4702,7 +4702,7 @@
    },
    "pp_stats": {
     "rec_yd": 904.63,
-    "rec_td": 5.75,
+    "rec_td": 5.73,
     "rush_yd": 12.0,
     "rec": 81.0
    },
@@ -5135,7 +5135,7 @@
    "pp_stats": {
     "rec_yd": 950.5,
     "rec": 4.5,
-    "rec_td": 6.54,
+    "rec_td": 6.57,
     "rush_yd": 6.0
    },
    "pp_borrowed": [
@@ -5336,7 +5336,7 @@
   {
    "sleeper_id": "12860",
    "name": "Theo Wease Jr.",
-   "team": null,
+   "team": "LAC",
    "pos": "WR",
    "sleeper_stats": {
     "rec": 4.0,
@@ -5490,7 +5490,7 @@
     "rec_td": 5.0
    },
    "pp_stats": {
-    "rec_yd": 770.23,
+    "rec_yd": 775.5,
     "rec_td": 4.24,
     "rush_yd": 10.0,
     "rec": 65.0
@@ -5512,7 +5512,7 @@
     "rec_td": 3.0
    },
    "pp_stats": {
-    "rec_yd": 770.58,
+    "rec_yd": 768.33,
     "rec_td": 4.55,
     "rush_yd": 6.0,
     "rec": 41.0
@@ -6042,7 +6042,7 @@
    },
    "pp_stats": {
     "rec_yd": 5.5,
-    "rec_td": 1.35,
+    "rec_td": 0.21,
     "rec": 10.0
    },
    "pp_borrowed": [
@@ -6061,7 +6061,7 @@
     "rec_2pt": 1.0
    },
    "pp_stats": {
-    "rec_yd": 771.94,
+    "rec_yd": 768.13,
     "rec_td": 9.34,
     "rec": 63.0
    },
@@ -6094,7 +6094,7 @@
     "rec_2pt": 1.0
    },
    "pp_stats": {
-    "rec_yd": 802.04,
+    "rec_yd": 803.54,
     "rec_td": 6.53,
     "rec": 70.0
    },
@@ -6797,7 +6797,7 @@
     "rec_td": 7.0
    },
    "pp_stats": {
-    "rec_yd": 1148.35,
+    "rec_yd": 1150.5,
     "rec": 6.5,
     "rec_td": 7.49,
     "rush_yd": 6.0
@@ -6819,7 +6819,7 @@
     "rec_2pt": 1.0
    },
    "pp_stats": {
-    "rec_yd": 878.51,
+    "rec_yd": 874.5,
     "rec": 4,
     "rec_td": 7.85,
     "rush_yd": 6.0
@@ -6987,7 +6987,7 @@
    },
    "pp_stats": {
     "rec_yd": 1055.32,
-    "rec_td": 5.67,
+    "rec_td": 5.7,
     "rush_yd": 6.0,
     "rec": 80.0
    },
@@ -7032,7 +7032,7 @@
     "rec_2pt": 1.0
    },
    "pp_stats": {
-    "rec_yd": 1237.86,
+    "rec_yd": 1231.44,
     "rec_td": 9.71,
     "rush_yd": 12.5,
     "rec": 106.0
@@ -7068,7 +7068,7 @@
     "rec_2pt": 1.0
    },
    "pp_stats": {
-    "rec_yd": 1323.02,
+    "rec_yd": 1319.16,
     "rec": 6.5,
     "rec_td": 10.12,
     "rush_yd": 11.5
@@ -7089,7 +7089,7 @@
    },
    "pp_stats": {
     "rec_yd": 1145.22,
-    "rec_td": 6.69,
+    "rec_td": 6.74,
     "rush_yd": 18.0,
     "rec": 84.0
    },
@@ -7202,7 +7202,7 @@
    "pp_stats": {
     "rec_yd": 1095.45,
     "rec": 4.5,
-    "rec_td": 7.25,
+    "rec_td": 7.26,
     "rush_yd": 6.0
    },
    "pp_borrowed": [
@@ -7338,7 +7338,7 @@
    "pp_stats": {
     "rec_yd": 1005.09,
     "rec": 4.5,
-    "rec_td": 6.42,
+    "rec_td": 7.15,
     "rush_yd": 6.0
    },
    "pp_borrowed": [
@@ -7647,7 +7647,7 @@
     "rec_2pt": 1.0
    },
    "pp_stats": {
-    "rec_yd": 1209.06,
+    "rec_yd": 1302.76,
     "rec": 6.5,
     "rec_td": 8.45,
     "rush_yd": 33.0
@@ -7673,7 +7673,7 @@
     "rec_yd": 1324.5,
     "rec": 7,
     "rush_yd": 74.5,
-    "rec_td": 8.74,
+    "rec_td": 8.3,
     "rush_td": 0.69
    },
    "pp_borrowed": []
@@ -7726,7 +7726,7 @@
     "rec_td": 2.0
    },
    "pp_stats": {
-    "rec_yd": 697.54,
+    "rec_yd": 34.5,
     "rec": 3,
     "rush_yd": 34.0,
     "rec_td": 2.0
@@ -7825,9 +7825,9 @@
     "fum_lost": 1.0
    },
    "pp_stats": {
-    "rec_yd": 990.58,
+    "rec_yd": 1000.5,
     "rush_yd": 54.5,
-    "rec_td": 5.59,
+    "rec_td": 5.58,
     "rush_td": 0.69,
     "rec": 81.0
    },
@@ -8105,7 +8105,7 @@
    },
    "pp_stats": {
     "rec_yd": 941.46,
-    "rec_td": 6.4,
+    "rec_td": 7.33,
     "rush_yd": 16.0,
     "rec": 92.0
    },
@@ -8283,13 +8283,14 @@
     "rec_td": 6.0
    },
    "pp_stats": {
-    "rec_yd": 825.5,
+    "rec_yd": 52.5,
     "rec": 4.5,
-    "rec_td": 6.08,
-    "rush_yd": 4.0
+    "rush_yd": 4.0,
+    "rec_td": 6.0
    },
    "pp_borrowed": [
-    "rush_yd"
+    "rush_yd",
+    "rec_td"
    ]
   },
   {
@@ -8515,7 +8516,7 @@
   {
    "sleeper_id": "13357",
    "name": "Lance Mason",
-   "team": null,
+   "team": "NE",
    "pos": "TE",
    "sleeper_stats": {
     "rec": 13.0,
@@ -8872,7 +8873,7 @@
    "pp_stats": {
     "rec_yd": 703.71,
     "rec": 4,
-    "rec_td": 5.8
+    "rec_td": 5.75
    },
    "pp_borrowed": []
   },
@@ -8993,7 +8994,7 @@
    "pp_stats": {
     "rec_yd": 500.5,
     "rec": 4,
-    "rec_td": 5.79,
+    "rec_td": 5.76,
     "rush_yd": 12.0
    },
    "pp_borrowed": [
