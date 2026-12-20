@@ -12240,11 +12240,472 @@
     return { week, leagues, rooting, hating, split, unpriced, atStake, unknown, tanking };
   }
 
+  // ============================================================
+  // Live game day on What to Look For
+  // ============================================================
+  // Sleeper matchups are the score of record (players_points, league scoring). ESPN
+  // gives game state and clock, and plays for the one selected game. Win % is the
+  // remaining-points Monte Carlo in live-watch.js, run in a worker: points scored plus
+  // each starter's pregame mean times the share of his game left, one draw per NFL
+  // player shared by every league. Uncalibrated (model registry row
+  // live-matchup-winprob). Polls only while #watch is open and the tab is visible.
+  const LW = window.LiveWatch;
+  const LIVE = { poller: null, pull: null, odds: null, oddsPull: null, snap: null, delta: {}, events: [],
+    filter: null, game: null, plays: new Map(), playsGame: null, playsAt: 0, worker: undefined, cache: new Map(),
+    want: null, host: null, at: {}, err: {}, nfl: null, nflAt: 0, means: new Map(), names: null, paused: false, moreGames: false };
+  const LW_SIMS = 10000;
+  const ESPN_SITE = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl';
+  const lwTeam = ab => (ab === 'WSH' ? 'WAS' : ab);
+
+  // Leagues with a live matchup of mine: Sleeper-hosted, my roster in it, season on.
+  // ESPN-hosted leagues have no live feed here and are named under the cards.
+  function lwLeagues() {
+    return (window.LEAGUES || []).filter(lg => lg.platform !== 'espn' && ['in_season', 'post_season'].includes(lg.status)
+      && (lg.rosters || []).some(r => r.is_me));
+  }
+  const lwMe = lg => (lg.rosters || []).find(r => r.is_me);
+  const lwName = pid => { const p = (window.PLAYERS || {})[pid] || {}; return p.name || p.full_name || pid; };
+  // Buy-in weight in $100s after the tankometer; 0 when no buy-in is on file. The
+  // matchup still shows, it just carries no weight in the ranking.
+  const lwWeight = lg => (lg.buy_in == null ? 0 : Number(lg.buy_in) * (100 - tankOf(lg)) / 10000);
+
+  // Full-game pregame mean in this league's scoring: the Vegas stat line rescored by
+  // leagueScorePoints for the board's own week, else Sleeper's line for that week, else
+  // the kicker model. Built once per week and league, never in the poll loop.
+  function lwMean(pid, lg, week) {
+    const key = `${lg.id}:${pid}:${week}`;
+    if (LIVE.means.has(key)) return LIVE.means.get(key);
+    const wr = window.WEEKLY_RANKINGS || {};
+    if (!lwMean.rows) lwMean.rows = new Map((wr.players || []).map(r => [String(r.id), r]));
+    const row = lwMean.rows.get(String(pid));
+    const pos = (window.PLAYERS || {})[pid]?.pos || row?.pos;
+    let v = null;
+    if (row && Number(wr.currentWeek) === Number(week) && row.vegas != null && row.vegasStats) {
+      v = leagueScorePoints({ ...row.vegasStats, _isTE: pos === 'TE' }, lg);
+    }
+    if (v == null && row) { const s = (row.sleeper || [])[week - 1]; if (s != null) v = Number(s) || 0; }
+    if (v == null && pos === 'K') v = kickerProjFor(pid, week, lg);
+    v = v == null ? 0 : v;
+    LIVE.means.set(key, v);
+    return v;
+  }
+
+  // ESPN scoreboard -> game list and a by-team map (Sleeper abbreviations).
+  function lwGames(board) {
+    const list = [];
+    for (const e of board?.events || []) {
+      const st = e.status || {}, t = st.type || {}, cs = e.competitions?.[0]?.competitors || [];
+      const side = ha => { const c = cs.find(x => x.homeAway === ha) || {}; return { ab: lwTeam(c.team?.abbreviation || '?'), score: Number(c.score) || 0, id: String(c.team?.id || '') }; };
+      list.push({ id: String(e.id), state: t.state || 'pre', period: st.period || 0, clock: st.clock || 0, done: !!t.completed,
+        detail: t.shortDetail || '', kickoff: e.date, home: side('home'), away: side('away') });
+    }
+    return lwIndex(list);
+  }
+  const lwIndex = list => {
+    const byTeam = {};
+    for (const g of list) { byTeam[g.home.ab] = g; byTeam[g.away.ab] = g; }
+    return { list, byTeam };
+  };
+  // The build's own snapshot (live_week + weekly games), used before the first pull,
+  // under automation, and as the fallback when ESPN fails on the first read.
+  function lwGamesFromBuild(lgs) {
+    const wk = (window.WEEKLY_RANKINGS || {}).games || {}, lw = lgs.find(lg => lg.live_week?.games)?.live_week?.games || {};
+    const list = [], seen = new Set();
+    for (const [team, g] of Object.entries(wk)) {
+      if (seen.has(team) || !g?.opp) continue;
+      seen.add(team); seen.add(g.opp);
+      const home = g.home ? team : g.opp, away = g.home ? g.opp : team, row = lw[home] || lw[away];
+      const [state = 'pre', period = 0, clock = 0, done = false] = row || [];
+      list.push({ id: `build-${away}-${home}`, state, period, clock, done, detail: done ? 'Final' : '', kickoff: g.kickoff,
+        home: { ab: home, score: null, id: '' }, away: { ab: away, score: null, id: '' } });
+    }
+    return lwIndex(list);
+  }
+  function lwPullFromBuild() {
+    const lgs = lwLeagues(), leagues = {};
+    for (const lg of lgs) {
+      const me = lwMe(lg), oppId = me.opponent_roster_id, now = lg.live_week?.rosters || {};
+      const sideOf = r => { const n = now[r.roster_id] || {}, pp = n.pts || {}, starters = (n.starters || r.starters || []).map(String);
+        return { rid: r.roster_id, name: r.team_name || r.owner_name, starters, pp, pts: starters.reduce((t, p) => t + (Number(pp[p]) || 0), 0) }; };
+      const opp = oppId == null ? null : lg.rosters.find(r => r.roster_id === oppId);
+      leagues[lg.id] = { mine: sideOf(me), opp: opp ? sideOf(opp) : null };
+    }
+    const games = lwGamesFromBuild(lgs);
+    return { week: Number(lgs[0]?.live_week?.week || lgs[0]?.week || window.WEEKLY_RANKINGS?.currentWeek || 1),
+      leagues, games, anyLive: games.list.some(g => g.state === 'in'), at: { sleeper: 0, espn: 0 }, build: true };
+  }
+
+  // Plain GET on purpose: a cache option adds headers that trigger a CORS preflight ESPN refuses.
+  const lwGet = u => fetch(u).then(r => { if (!r.ok) throw new Error(`${r.status}: ${u}`); return r.json(); });
+  // One poll. Each source fails on its own: the last good value stays and its
+  // timestamp stops moving, which is what the stale badge reads.
+  async function lwFetch() {
+    const prev = LIVE.pull || lwPullFromBuild();
+    if (!LIVE.nfl || Date.now() - LIVE.nflAt > 10 * 60 * 1000) {
+      try { LIVE.nfl = await lwGet('https://api.sleeper.app/v1/state/nfl'); LIVE.nflAt = Date.now(); } catch (e) { LIVE.err.sleeper = e; }
+    }
+    const week = Number(LIVE.nfl?.week) || prev.week, season = Number(LIVE.nfl?.season) || Number(window.WEEKLY_RANKINGS?.season);
+    if (week !== prev.week) { LIVE.means.clear(); lwMean.rows = null; }
+    const lgs = lwLeagues(), leagues = { ...(week === prev.week ? prev.leagues : {}) };
+    const res = await Promise.allSettled(lgs.map(lg => lwGet(`https://api.sleeper.app/v1/league/${lg.id}/matchups/${week}`)));
+    let sOk = false;
+    res.forEach((r, i) => {
+      const lg = lgs[i];
+      if (r.status !== 'fulfilled') { LIVE.err.sleeper = r.reason; return; }
+      sOk = true;
+      const rows = r.value || [], me = lwMe(lg), mine = rows.find(m => m.roster_id === me.roster_id);
+      const opp = mine && mine.matchup_id != null ? rows.find(m => m.matchup_id === mine.matchup_id && m.roster_id !== mine.roster_id) : null;
+      const sideOf = m => { const r0 = lg.rosters.find(x => x.roster_id === m.roster_id) || {};
+        return { rid: m.roster_id, name: r0.team_name || r0.owner_name || `Roster ${m.roster_id}`, starters: (m.starters || []).map(String),
+          pp: m.players_points || {}, pts: Number(m.points) || 0 }; };
+      leagues[lg.id] = { mine: mine ? sideOf(mine) : null, opp: opp ? sideOf(opp) : null };
+    });
+    if (sOk) { LIVE.at.sleeper = Date.now(); LIVE.err.sleeper = null; }
+    let games = prev.games;
+    try {
+      games = lwGames(await lwGet(`${ESPN_SITE}/scoreboard?seasontype=2&week=${week}&dates=${season}`));
+      LIVE.at.espn = Date.now(); LIVE.err.espn = null;
+    } catch (e) { LIVE.err.espn = e; }
+    if (!sOk && !LIVE.at.espn) throw LIVE.err.sleeper || new Error('live pull failed');
+    const pull = { week, leagues, games, anyLive: games.list.some(g => g.state === 'in'), at: { ...LIVE.at } };
+    // Plays for the selected game only, and only once it has kicked off.
+    const g = games.list.find(x => x.id === LIVE.game);
+    if (g && g.state !== 'pre' && !g.id.startsWith('build-')) {
+      try { lwIngestPlays(await lwGet(`${ESPN_SITE}/summary?event=${g.id}`), g, pull); LIVE.at.plays = Date.now(); LIVE.err.plays = null; }
+      catch (e) { LIVE.err.plays = e; }
+    }
+    return pull;
+  }
+
+  // ESPN "F.Last" + team -> Sleeper id, over every player on that team.
+  function lwResolve(abbr, team) {
+    if (!LIVE.names) {
+      LIVE.names = new Map();
+      for (const [pid, p] of Object.entries(window.PLAYERS || {})) {
+        if (!p.team || !p.last) continue;
+        const k = `${LW.abbrKey(p.first, p.last)}|${p.team}`;
+        LIVE.names.set(k, LIVE.names.has(k) ? null : pid);   // two matches: ambiguous, unmapped
+      }
+    }
+    return LIVE.names.get(`${LW.espnKey(abbr)}|${team}`) || null;
+  }
+  // Sleeper's totals for one player across my leagues, as a change detector.
+  const lwSleeperKey = (pull, pid) => Object.values(pull.leagues).map(L => [L?.mine, L?.opp].map(s => s?.pp?.[pid] ?? '').join('/')).join('|');
+  function lwIngestPlays(sum, g, pull) {
+    const ids = {};
+    for (const c of sum.header?.competitions?.[0]?.competitors || []) ids[String(c.team?.id)] = lwTeam(c.team?.abbreviation);
+    const plays = [];
+    for (const d of [...(sum.drives?.previous || []), ...(sum.drives?.current ? [sum.drives.current] : [])]) {
+      for (const p of d.plays || []) {
+        const off = (p.teamParticipants || []).find(t => t.type === 'offense')?.id || p.start?.team?.id || d.team?.id;
+        plays.push({ id: p.id, text: p.text, period: p.period?.number, clock: p.clock?.displayValue, teamId: ids[String(off)] || '', scoring: p.scoringPlay, wallclock: p.wallclock });
+      }
+    }
+    if (LIVE.playsGame !== g.id) { LIVE.plays = new Map(); LIVE.playsGame = g.id; }
+    const teams = [g.home.ab, g.away.ab];
+    LIVE.plays = LW.mergePlays(LIVE.plays, plays, { now: Date.now(), sleeperPts: pid => lwSleeperKey(pull, pid),
+      resolve: (abbr, team) => lwResolve(abbr, team) || teams.map(t => lwResolve(abbr, t)).find(Boolean) || null });
+  }
+
+  // Remaining share for one player: his game's clock; a bye is 0; ruled out before
+  // kickoff is 0 (the site's conservative isSidelined, same as lineups).
+  function lwLeft(pid, pull) {
+    const team = (window.PLAYERS || {})[pid]?.team || pid;
+    const g = pull.games.byTeam[team];
+    const f = LW.fracLeft(g);
+    return g && g.state === 'pre' && isSidelined(pid) ? 0 : f;
+  }
+  function lwSnapshot(pull) {
+    const players = {}, matchups = [];
+    for (const lg of lwLeagues()) {
+      const L = pull.leagues[lg.id];
+      if (!L?.mine || !L.opp) continue;
+      const sides = [L.mine, L.opp].map(s => ({ pts: Math.round(s.pts * 100) / 100, starters: s.starters.filter(p => p && p !== '0').map(pid => {
+        players[pid] = players[pid] || { pos: (window.PLAYERS || {})[pid]?.pos || ((window.PLAYERS || {})[pid] ? '' : 'DEF'), f: Math.round(lwLeft(pid, pull) * 1000) / 1000 };
+        // Already-scored points come from Sleeper; the mean is the full-game number,
+        // and live-watch adds only mean * share left on top.
+        return { pid, mean: Math.round(lwMean(pid, lg, pull.week) * 100) / 100 };
+      }) }));
+      matchups.push({ id: String(lg.id), leagueId: String(lg.id), sides });
+    }
+    return { players, matchups };
+  }
+
+  // Odds off the main thread, cached by snapshot key. Same seed every run, so two
+  // snapshots differ only by what actually changed (common random numbers).
+  function lwOdds(snap, done) {
+    const key = LW.snapKey(snap);
+    LIVE.want = key;
+    if (LIVE.cache.has(key)) return done(LIVE.cache.get(key), key);
+    const keep = res => { LIVE.cache.set(key, res); if (LIVE.cache.size > 24) LIVE.cache.delete(LIVE.cache.keys().next().value); };
+    if (LIVE.worker === undefined) {
+      try { LIVE.worker = new Worker('js/live-odds-worker.js?v=20261220-live'); } catch { LIVE.worker = null; }
+      if (LIVE.worker) LIVE.worker.onerror = () => { LIVE.worker = null; };
+      if (LIVE.worker) LIVE.worker.onmessage = e => {
+        const { key: k, result, error } = e.data || {};
+        if (error || !result) return;
+        keep(result);
+        if (k === LIVE.want) LIVE.workerDone?.(result, k);
+      };
+    }
+    if (LIVE.worker) { LIVE.workerDone = done; LIVE.worker.postMessage({ key, snap, opts: { sims: LW_SIMS, seed: 7 } }); return; }
+    setTimeout(() => { const res = LW.simulate(snap, { sims: 4000, seed: 7 }); keep(res); if (key === LIVE.want) done(res, key); }, 0);
+  }
+
+  // New pull in: snapshot, odds, then the observed change per matchup with the scoring
+  // changes that came with it (before and after both from the model, same seed).
+  function lwIngest(pull) {
+    LIVE.pull = pull;
+    const snap = lwSnapshot(pull);
+    lwOdds(snap, res => {
+      const before = LIVE.odds, beforePull = LIVE.oddsPull;
+      // The build snapshot is a different source, not an earlier play: no observed swing from it.
+      if (before && beforePull && !beforePull.build) {
+        for (const id in res.matchups) {
+          const a = before.matchups[id]?.win, b = res.matchups[id].win;
+          if (a == null || Math.abs(b - a) < 0.001) continue;
+          const lg = (window.LEAGUES || []).find(l => String(l.id) === id), L = pull.leagues[id], P = beforePull.leagues[id];
+          const contributors = [];
+          [L?.mine, L?.opp].forEach((s, k) => (s?.starters || []).forEach(pid => {
+            const was = Number(k ? P?.opp?.pp?.[pid] : P?.mine?.pp?.[pid]) || 0, now = Number(s.pp?.[pid]) || 0;
+            if (Math.abs(now - was) >= 0.05) contributors.push({ pid, d: now - was, side: k ? -1 : 1, team: (window.PLAYERS || {})[pid]?.team || pid });
+          }));
+          const ev = { at: Date.now(), leagueId: id, league: lg?.short_name || lg?.name, before: a, after: b, d: b - a, w: lg ? lwWeight(lg) : 0, contributors };
+          LIVE.delta[id] = ev;
+          LIVE.events.unshift(ev);
+        }
+        LIVE.events.length = Math.min(LIVE.events.length, 60);
+      }
+      LIVE.odds = res; LIVE.oddsPull = pull; LIVE.snap = snap;
+      lwRender();
+    });
+    lwRender();
+  }
+
+  // Rooting rows from the model: per league, the swing (win % when he beats his
+  // expected remaining output minus when he falls short) and two concrete what-ifs.
+  function lwGuide() {
+    const pull = LIVE.oddsPull, odds = LIVE.odds, snap = LIVE.snap;
+    if (!pull || !odds || !snap) return null;
+    const rows = new Map();
+    let finished = 0;
+    for (const lg of lwLeagues()) {
+      const id = String(lg.id), r = odds.matchups[id], L = pull.leagues[id];
+      if (!r || !L?.opp || (LIVE.filter && LIVE.filter !== id)) continue;
+      [L.mine, L.opp].forEach((s, k) => s.starters.forEach(pid => {
+        if (!pid || pid === '0') return;
+        const f = snap.players[pid]?.f || 0, side = k ? -1 : 1;
+        if (!(f > 0)) { finished++; return; }
+        const events = LW.eventPoints(snap.players[pid]?.pos, lg.scoring || {}).map(e => ({ ...e, d: LW.winAfter(r.margins, side * e.pts) - r.win }));
+        let row = rows.get(pid);
+        if (!row) rows.set(pid, row = { pid, entries: [], weighted: 0, raw: 0, f });
+        const sw = r.swing[pid] || 0, w = lwWeight(lg);
+        row.entries.push({ id, league: lg.short_name || lg.name, color: leagueSwatch(lg.id), side, swing: sw, w, events, pts: Number(s.pp?.[pid]) || 0 });
+        row.weighted += w * sw; row.raw += sw;
+      }));
+    }
+    const root = [], hate = [], split = [];
+    for (const row of rows.values()) {
+      const up = row.entries.some(e => e.side > 0), down = row.entries.some(e => e.side < 0);
+      (up && down ? split : up ? root : hate).push(row);
+    }
+    const by = (a, b) => Math.abs(b.weighted) - Math.abs(a.weighted) || Math.abs(b.raw) - Math.abs(a.raw);
+    [root, hate, split].forEach(x => x.sort(by));
+    return { root, hate, split, finished };
+  }
+
+  const lwPct = x => `${Math.round(x * 100)}%`;
+  const lwPts = x => `${x >= 0 ? '+' : ''}${fmt.decimal(x * 100, 1)}`;
+  const lwTime = t => (t ? new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' }) : 'never');
+  const lwClock = g => !g ? 'Bye' : g.state === 'in' ? (g.detail || `Q${g.period}`) : g.state === 'post' || g.done ? 'Final' : kickoffLabel(g.kickoff);
+
+  function lwStatus() {
+    const st = LIVE.poller?.state || {}, now = Date.now(), d = st.delay || LW.FAST_MS;
+    const stale = k => !LIVE.at[k] || LIVE.err[k] || now - LIVE.at[k] > Math.max(3 * d, 60000);
+    const bits = [['Sleeper', 'sleeper'], ['ESPN', 'espn']].map(([n, k]) => h('span', { class: `lw-src${stale(k) ? ' stale' : ''}`,
+      title: LIVE.err[k] ? `Last read failed: ${LIVE.err[k].message || LIVE.err[k]}` : '' }, `${n} ${lwTime(LIVE.at[k])}`));
+    const anyStale = !LIVE.pull?.build && (stale('sleeper') || stale('espn'));
+    return h('div', { class: 'lw-status' },
+      LIVE.pull?.build ? h('span', { class: 'lw-badge' }, 'Build data') : anyStale ? h('span', { class: 'lw-badge stale' }, 'Stale') : h('span', { class: 'lw-badge live' }, st.anyLive ? 'Live' : 'Watching'),
+      ...bits,
+      st.delay ? h('span', { class: 'lw-src' }, st.delay < 60000 ? `every ${Math.round(st.delay / 1000)}s` : `every ${Math.round(st.delay / 60000)} min`) : null,
+      LIVE.paused ? h('span', { class: 'lw-paused' }, 'Tracking paused while this tab is hidden. A static site cannot track in the background.') : null);
+  }
+
+  function lwCards() {
+    const pull = LIVE.pull, odds = LIVE.odds?.matchups || {}, snap = LIVE.snap;
+    const out = [], idle = [];
+    for (const lg of lwLeagues()) {
+      const id = String(lg.id), L = pull?.leagues?.[id];
+      if (!L?.mine || !L.opp) { idle.push(lg.short_name || lg.name); continue; }
+      const r = odds[id], dl = LIVE.delta[id];
+      const left = s => s.starters.filter(p => p && p !== '0' && (snap?.players?.[p]?.f || 0) > 0).length;
+      const on = LIVE.filter === id;
+      // A div with button semantics: a plate of stacked lines, not a one-line label.
+      const pick = () => { LIVE.filter = on ? null : id; lwRender(); };
+      out.push(h('div', { role: 'button', tabindex: '0', class: `lw-card${on ? ' on' : ''}`, style: { '--lg': leagueSwatch(lg.id) }, 'aria-pressed': on ? 'true' : 'false',
+        onclick: pick, onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } } },
+        h('span', { class: 'lw-card-lg' }, h('span', { class: 'watch-key-dot' }), lg.short_name || lg.name, lwWeight(lg) ? null : h('span', { class: 'lw-unw' }, 'unweighted')),
+        h('span', { class: 'lw-card-score tnum' }, `${fmt.decimal(L.mine.pts, 1)} - ${fmt.decimal(L.opp.pts, 1)}`),
+        h('span', { class: 'lw-card-opp' }, `vs ${L.opp.name}`),
+        h('span', { class: 'lw-card-win tnum' }, r ? lwPct(r.win) : '...',
+          dl && Math.abs(dl.d) >= 0.005 ? h('span', { class: `lw-delta ${dl.d > 0 ? 'up' : 'down'}`, title: `Changed at ${lwTime(dl.at)}` }, `${dl.d > 0 ? '▲' : '▼'}${Math.round(Math.abs(dl.d) * 100)}`) : null),
+        h('span', { class: 'lw-card-proj tnum' }, r ? `Proj ${fmt.decimal(r.proj[0], 1)} - ${fmt.decimal(r.proj[1], 1)}` : ''),
+        h('span', { class: 'lw-card-left tnum' }, `To play ${left(L.mine)} vs ${left(L.opp)}`),
+        h('span', { class: 'lw-card-at' }, `Updated ${lwTime(LIVE.at.sleeper || null)}`)));
+    }
+    const espn = (window.LEAGUES || []).filter(lg => lg.platform === 'espn' && (lg.rosters || []).some(r => r.is_me)).map(lg => lg.short_name || lg.name);
+    return h('div', { class: 'lw-cards-wrap' },
+      out.length ? h('div', { class: 'lw-cards' }, ...out) : h('p', { class: 'lw-note' }, 'No live matchup of yours this week.'),
+      idle.length ? h('p', { class: 'lw-note' }, `No matchup this week: ${idle.join(', ')}.`) : null,
+      espn.length ? h('p', { class: 'lw-note' }, `ESPN-hosted, not tracked live: ${espn.join(', ')}.`) : null,
+      h('p', { class: 'lw-note' }, 'Win % is an uncalibrated forecast: points scored plus projected points still to come, simulated. Tap a card to filter by league.'));
+  }
+
+  function lwGuideView(G) {
+    if (!G) return h('p', { class: 'lw-note' }, 'Calculating matchup odds...');
+    const phone = matchMedia('(max-width: 560px)').matches, cap = phone ? 5 : 8;
+    const row = r => {
+      const p = (window.PLAYERS || {})[r.pid] || {}, g = LIVE.pull?.games?.byTeam?.[p.team || r.pid];
+      const helps = r.entries.filter(e => e.side > 0).map(e => e.league), hurts = r.entries.filter(e => e.side < 0).map(e => e.league);
+      const top = r.entries.slice().sort((a, b) => Math.abs(b.events[0].d) - Math.abs(a.events[0].d));
+      const what = top[0].events.map(ev => `${ev.label}: ${top.map(e => `${e.league} ${lwPts(e.events.find(x => x.key === ev.key).d)}`).join(', ')}`).join('; ');
+      return h('div', { class: 'lw-row' },
+        h('span', { class: 'lw-row-name' }, headshot(r.pid, 22), h('b', {}, lwName(r.pid)),
+          h('span', { class: 'lw-row-meta' }, `${[p.pos, p.team].filter(Boolean).join(' ')} · ${lwClock(g)}`)),
+        h('span', { class: `lw-row-imp tnum ${r.raw >= 0 ? 'up' : 'down'}`, title: 'Weighted win-prob points: each league\u2019s swing times its buy-in in $100s after tank. Not dollars.' },
+          r.weighted ? lwPts(r.weighted) : lwPts(r.raw)),
+        h('span', { class: 'lw-row-chips' }, ...r.entries.map(e => h('span', { class: `watch-chip ${e.side > 0 ? 'for' : 'against'}`, style: { '--lg': e.color },
+          title: `${e.league}: ${e.side > 0 ? 'starts for you' : 'starts against you'}, ${fmt.decimal(e.pts, 1)} pts so far. Win % ${lwPts(e.swing)} points between him beating and missing his expected remaining output.${e.w ? '' : ' No buy-in weight.'}` },
+          `${e.league} ${lwPts(e.swing)}`))),
+        h('span', { class: 'lw-row-what' }, hurts.length && helps.length ? `Helps ${helps.join(', ')}; hurts ${hurts.join(', ')}. ` : '', `If ${what}.`));
+    };
+    const group = (kind, title, sub, rows) => h('div', { class: `card lw-group watch-${kind}` },
+      h('div', { class: 'card-title' }, title, h('span', { class: 'watch-panel-count tnum' }, String(rows.length))),
+      h('p', { class: 'lw-note' }, sub),
+      rows.length ? h('div', { class: 'lw-rows' }, ...rows.slice(0, cap).map(row)) : h('p', { class: 'lw-note' }, 'Nobody left to play.'),
+      rows.length > cap ? h('details', { class: 'lw-more', open: LIVE[`open-${kind}`] || null, ontoggle: e => { LIVE[`open-${kind}`] = e.target.open; } },
+        h('summary', {}, `${rows.length - cap} more`), h('div', { class: 'lw-rows' }, ...rows.slice(cap).map(row))) : null);
+    return h('div', { class: 'lw-guide' },
+      group('root', 'Root For', 'Your starters still to play, by weighted swing in your matchup win %.', G.root),
+      group('hate', 'Hatewatch', 'Opposing starters still to play.', G.hate),
+      group('split', 'Split', 'Starting for you in one league and against you in another.', G.split),
+      h('p', { class: 'lw-note' }, `Hypothetical: the event lines are model what-ifs, scored with each league\u2019s rules. Weighted values are win-prob points times buy-in in $100s after tank, not dollars.${G.finished ? ` ${G.finished} starter slots are finished.` : ''}`));
+  }
+
+  function lwFeed() {
+    const pull = LIVE.pull;
+    if (!pull) return null;
+    const games = pull.games.list, mineTeams = new Set();
+    for (const id in pull.leagues) for (const s of [pull.leagues[id]?.mine, pull.leagues[id]?.opp]) for (const pid of s?.starters || []) mineTeams.add((window.PLAYERS || {})[pid]?.team || pid);
+    const rank = g => (g.state === 'in' ? 0 : g.state === 'pre' ? 1 : 2);
+    const sorted = games.slice().sort((a, b) => rank(a) - rank(b) || String(a.kickoff).localeCompare(String(b.kickoff)));
+    const live = sorted.filter(g => g.state === 'in');
+    const label = g => `${g.away.ab}${g.away.score != null && g.state !== 'pre' ? ` ${g.away.score}` : ''} @ ${g.home.ab}${g.home.score != null && g.state !== 'pre' ? ` ${g.home.score}` : ''}`;
+    const chip = g => h('button', { type: 'button', class: `lw-gchip${LIVE.game === g.id ? ' on' : ''}${g.state === 'in' ? ' live' : ''}`, 'aria-pressed': LIVE.game === g.id ? 'true' : 'false',
+      onclick: () => { LIVE.game = LIVE.game === g.id ? null : g.id; LIVE.poller?.tick(); lwRender(); } },
+      h('span', { class: 'tnum' }, label(g)), ' ', h('span', { class: 'lw-gchip-st' }, lwClock(g)));
+    const first = (live.length ? live : sorted.filter(g => g.state === 'pre' && (mineTeams.has(g.home.ab) || mineTeams.has(g.away.ab))).slice(0, 4))
+      .concat(sorted.filter(g => g.id === LIVE.game && g.state !== 'in' && !live.length));
+    const rest = sorted.filter(g => !first.includes(g));
+    const out = [h('div', { class: 'lw-gchips' }, ...first.map(chip)),
+      rest.length ? h('details', { class: 'lw-more', open: LIVE.moreGames || null, ontoggle: e => { LIVE.moreGames = e.target.open; } },
+        h('summary', {}, `${rest.length} more games`), h('div', { class: 'lw-gchips' }, ...rest.map(chip))) : null];
+    // Biggest observed changes across my matchups this session.
+    const ev = LIVE.events.filter(e => !LIVE.filter || e.leagueId === LIVE.filter);
+    const big = ev.slice().sort((a, b) => Math.abs(b.d * (b.w || 1)) - Math.abs(a.d * (a.w || 1))).slice(0, 3);
+    const evLine = (e, hi) => h('div', { class: `lw-ev${hi ? ' big' : ''}` },
+      h('span', { class: 'lw-ev-at tnum' }, lwTime(e.at)),
+      h('span', {}, h('b', {}, e.league), ` ${lwPct(e.before)} to ${lwPct(e.after)} `, h('span', { class: `lw-delta ${e.d > 0 ? 'up' : 'down'}` }, `${e.d > 0 ? '▲' : '▼'}${fmt.decimal(Math.abs(e.d) * 100, 1)}`),
+        e.contributors.length ? ` after ${e.contributors.map(c => `${lwName(c.pid)} ${c.d > 0 ? '+' : ''}${fmt.decimal(c.d, 1)}${c.side < 0 ? ' (opp)' : ''}`).join(', ')}` : ' (game clock only)'));
+    if (big.length) out.push(h('div', { class: 'lw-feed-block' }, h('div', { class: 'lw-h' }, 'Biggest observed swings'), ...big.map(e => evLine(e, true))));
+    const g = games.find(x => x.id === LIVE.game);
+    if (!live.length && !g) {
+      const next = sorted.filter(x => x.state === 'pre');
+      const G = lwGuide(), all = G ? [...G.root, ...G.hate, ...G.split] : [];
+      out.push(h('div', { class: 'lw-feed-block' }, h('div', { class: 'lw-h' }, next.length ? 'No NFL game in progress. Upcoming kickoffs' : `Every game of week ${pull.week} is final.`),
+        ...next.slice(0, 12).map(x => {
+          const interest = all.filter(r => [x.home.ab, x.away.ab].includes((window.PLAYERS || {})[r.pid]?.team || r.pid)).slice(0, 3);
+          return h('div', { class: 'lw-ev' }, h('span', { class: 'lw-ev-at' }, kickoffLabel(x.kickoff)),
+            h('span', {}, h('b', {}, label(x)), interest.length ? ` · ${interest.map(r => `${lwName(r.pid)} ${lwPts(r.weighted || r.raw)}`).join(', ')}` : ''));
+        })));
+    }
+    if (g) {
+      const teams = [g.home.ab, g.away.ab], rostered = [];
+      for (const lg of lwLeagues()) {
+        const L = pull.leagues[lg.id];
+        [L?.mine, L?.opp].forEach((s, k) => (s?.starters || []).forEach(pid => {
+          if (teams.includes((window.PLAYERS || {})[pid]?.team || pid)) rostered.push({ pid, lg, side: k ? -1 : 1, pts: Number(s.pp?.[pid]) || 0 });
+        }));
+      }
+      const scoreIn = lg => (pid, stats) => leagueScorePoints({ ...stats, _isTE: (window.PLAYERS || {})[pid]?.pos === 'TE' }, lg) || 0;
+      const firstLg = pid => rostered.find(x => x.pid === pid)?.lg;
+      const pend = LIVE.playsGame === g.id ? LW.pendingPoints(LIVE.plays, pid => lwSleeperKey(pull, pid), (pid, s) => (firstLg(pid) ? scoreIn(firstLg(pid))(pid, s) : 0), Date.now()) : {};
+      out.push(h('div', { class: 'lw-feed-block' }, h('div', { class: 'lw-h' }, `${label(g)} · ${lwClock(g)}`),
+        rostered.length ? h('div', { class: 'lw-chips' }, ...rostered.map(x => h('span', { class: `watch-chip ${x.side > 0 ? 'for' : 'against'}`, style: { '--lg': leagueSwatch(x.lg.id) },
+          title: 'Sleeper points of record, league scoring' + (pend[x.pid] ? `; +${fmt.decimal(pend[x.pid], 1)} estimated from plays Sleeper has not posted yet` : '') },
+          `${lwName(x.pid)} ${fmt.decimal(x.pts, 1)}${pend[x.pid] ? ` (+${fmt.decimal(pend[x.pid], 1)} est)` : ''} ${x.lg.short_name || x.lg.name}`))) : h('p', { class: 'lw-note' }, 'None of your matchup starters play in this game.')));
+      const plays = LIVE.playsGame === g.id ? [...LIVE.plays.values()].reverse().slice(0, 12) : [];
+      const unmapped = new Set();
+      out.push(h('div', { class: 'lw-feed-block' }, h('div', { class: 'lw-h' }, g.state === 'pre' ? 'Not kicked off yet.' : `Latest plays${LIVE.err.plays ? ' (feed failed, showing last read)' : ''}`),
+        ...plays.map(p => {
+          const tags = Object.entries(p.players).map(([abbr, x]) => {
+            if (!x.pid) { unmapped.add(abbr); return null; }
+            const ros = rostered.find(r => r.pid === x.pid);
+            if (!ros) return null;
+            const est = scoreIn(ros.lg)(x.pid, x.stats), pending = pend[x.pid] != null && lwSleeperKey(pull, x.pid) === x.base;
+            return h('span', { class: `lw-tag${pending ? ' pending' : ''}` }, `${lwName(x.pid)} ${est >= 0 ? '+' : ''}${fmt.decimal(est, 1)} ${pending ? 'est, pending Sleeper' : 'est'}`);
+          }).filter(Boolean);
+          return h('div', { class: `lw-ev${p.scoring ? ' big' : ''}` }, h('span', { class: 'lw-ev-at tnum' }, `Q${p.period || '?'} ${p.clock || ''}`),
+            h('span', {}, p.kind === 'void' ? h('i', {}, 'No play / reversed: ') : null, p.text, ...tags));
+        }),
+        unmapped.size ? h('p', { class: 'lw-note' }, `Unmatched names in this feed (no points estimated): ${[...unmapped].join(', ')}.`) : null));
+      const gev = ev.filter(e => e.contributors.some(c => teams.includes(c.team)));
+      if (gev.length) out.push(h('div', { class: 'lw-feed-block' }, h('div', { class: 'lw-h' }, 'Observed win % changes from this game'), ...gev.slice(0, 10).map(e => evLine(e, false))));
+    }
+    out.push(h('p', { class: 'lw-note' }, 'Observed: changes between two Sleeper score updates, before and after from the same model. Play points are estimates until Sleeper posts them.'));
+    return h('div', { class: 'card lw-feed' }, h('div', { class: 'card-title' }, 'Games'), ...out);
+  }
+
+  // Patch the live slots in place: the board below, open details and scroll stay put.
+  function lwRender() {
+    const host = LIVE.host;
+    if (!host || !host.isConnected) return;
+    const y = window.scrollY;
+    host.replaceChildren(lwStatus(), lwCards(), lwGuideView(lwGuide()), lwFeed() || '');
+    if (window.scrollY !== y) window.scrollTo(0, y);
+  }
+
+  function lwStop() { LIVE.poller?.stop(); }
+  function mountLive(main) {
+    if (!LW) return;
+    LIVE.host = h('section', { class: 'lw', 'aria-label': 'Live matchups' });
+    main.appendChild(LIVE.host);
+    if (!LIVE.pull) lwIngest(lwPullFromBuild());
+    else lwRender();
+    // Automation (verify-app, check-overflow) stays on the build, like liveRefresh.
+    if (navigator.webdriver) return;
+    if (!LIVE.poller) {
+      LIVE.poller = LW.createPoller({ run: async () => { const p = await lwFetch(); lwIngest(p); return { anyLive: p.anyLive }; },
+        onState: () => { if (LIVE.host?.isConnected) { const s = LIVE.host.querySelector('.lw-status'); if (s) s.replaceWith(lwStatus()); } } });
+      window.addEventListener('hashchange', () => { if (!/^#watch/.test(location.hash)) lwStop(); });
+      document.addEventListener('visibilitychange', () => {
+        LIVE.paused = document.hidden;
+        if (/^#watch/.test(location.hash)) LIVE.poller.setHidden(document.hidden);
+        lwRender();
+      });
+    }
+    LIVE.poller.setHidden(document.hidden);
+    LIVE.poller.start();
+  }
+
   function viewWatch() {
     const main = $('#main');
     main.innerHTML = '';
     if (!(window.LEAGUES || []).some(l => l.rosters?.some(r => r.is_me) && l.buy_in != null)) {
-      main.append(h('div', { class: 'page-header' }, h('h1', { class: 'page-title' }, 'Rooting interests')),
+      main.append(h('div', { class: 'page-header' }, h('h1', { class: 'page-title' }, 'Rooting interests')));
+      mountLive(main);
+      main.append(
         h('div', { class: 'card' }, h('p', {}, 'Dollar-weighted rooting interests need a buy-in for at least one league. Sleeper does not publish them.'),
           h('p', { class: 'muted' }, 'Your league rosters and weekly player projections are available in each league.')));
       return;
@@ -12260,6 +12721,8 @@
         : 'No matchups posted yet for this week.',
       badge: live.length ? `$${fmt.num(Math.round(board.atStake))} in your games` : null,
     }));
+    // Live matchups first: the cards and top swings fit the first phone screen.
+    mountLive(main);
 
     if (!live.length) {
       main.appendChild(h('div', { class:'empty' }, 'No opponent is set in any league for this week.'));

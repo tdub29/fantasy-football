@@ -7644,3 +7644,81 @@ table.data.history-table tr.roster-row.picked td { box-shadow: inset 0 2px 0 var
   table.data.history-table.ranked td:nth-child(2) { background: var(--bg-1); }
   table.data.history-table.ranked tr.you td:nth-child(2) { background: var(--gold); }
 }
+
+/* ---- Live game day on What to Look For. Matchup cards are plates; the selected
+   card takes the gold selection fill. Everything wraps, nothing scrolls sideways. */
+.lw { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+.lw-status { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 0.75rem; color: var(--chalk); text-shadow: 0 1px 0 rgba(0,0,0,.45); }
+.lw-badge { padding: 1px 8px; border: 2px solid var(--ink); border-radius: 999px; font-weight: 800; color: var(--ink); text-shadow: none; background: var(--grad-btn); }
+.lw-badge.live { background: var(--green); color: var(--chalk); }
+.lw-badge.stale { background: var(--red); color: var(--chalk); }
+.lw-src.stale { text-decoration: underline wavy; }
+.lw-paused { flex-basis: 100%; font-weight: 700; }
+.lw-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 8px; }
+.lw-card {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 8px; align-items: baseline;
+  grid-template-areas: "lg lg" "score win" "opp opp" "proj proj" "left left" "at at";
+  text-align: left; padding: 8px 10px; border: 2px solid var(--ink); border-radius: var(--radius);
+  background: var(--grad-panel); color: var(--fg-1); box-shadow: var(--bevel), var(--shadow-1); min-width: 0;
+  font: inherit; letter-spacing: 0; text-transform: none; white-space: normal;
+}
+.lw-card { cursor: pointer; }
+.lw-card:focus-visible { outline: none; box-shadow: var(--shadow-glow); }
+.lw-card.on { background: var(--grad-gold); color: var(--ink); }
+.lw-card-lg { grid-area: lg; display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 0.8rem; min-width: 0; }
+.lw-card-lg .watch-key-dot { flex: none; }
+.lw-card-lg { overflow-wrap: anywhere; }
+.lw-unw { font-weight: 600; font-size: 0.66rem; color: var(--fg-3); }
+.lw-card-score { grid-area: score; white-space: nowrap; font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; }
+.lw-card-win { grid-area: win; white-space: nowrap; font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; line-height: 1; text-align: right; }
+.lw-card-opp, .lw-card-proj, .lw-card-left, .lw-card-at { font-size: 0.7rem; color: var(--fg-2); min-width: 0; overflow-wrap: anywhere; }
+.lw-card.on .lw-card-opp, .lw-card.on .lw-card-proj, .lw-card.on .lw-card-left, .lw-card.on .lw-card-at { color: var(--ink); }
+.lw-card-opp { grid-area: opp; } .lw-card-proj { grid-area: proj; } .lw-card-left { grid-area: left; } .lw-card-at { grid-area: at; }
+.lw-delta { display: inline-block; margin-left: 4px; font-size: 0.72rem; font-weight: 800; }
+.lw-delta.up { color: var(--green); }
+.lw-delta.down { color: var(--red); }
+.lw-note { margin: 0; font-size: 0.75rem; color: var(--fg-3); }
+.lw > .lw-cards-wrap > .lw-note, .lw > .lw-note { color: var(--chalk); text-shadow: 0 1px 0 rgba(0,0,0,.45); }
+.lw-cards-wrap { display: flex; flex-direction: column; gap: 6px; }
+.lw-guide { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: start; }
+.lw-guide > .lw-note { grid-column: 1 / -1; color: var(--chalk); text-shadow: 0 1px 0 rgba(0,0,0,.45); }
+.lw-guide .card + .card { margin-top: 0; }
+.lw-group { padding: 10px; min-width: 0; }
+.lw-rows { display: flex; flex-direction: column; }
+.lw-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 8px; padding: 6px 0; border-top: 1px solid var(--border); }
+.lw-row:first-child { border-top: 0; }
+.lw-row-name { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; min-width: 0; font-size: 0.84rem; }
+.lw-row-meta { flex-basis: 100%; font-size: 0.7rem; color: var(--fg-3); }
+.lw-row-imp { font-family: var(--font-display); font-weight: 800; font-size: 1rem; text-align: right; }
+.lw-row-imp.up { color: var(--green); }
+.lw-row-imp.down { color: var(--red); }
+.lw-row-chips, .lw-chips, .lw-gchips { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px; }
+.lw-row-what { grid-column: 1 / -1; font-size: 0.7rem; color: var(--fg-2); overflow-wrap: anywhere; }
+.lw-more > summary { cursor: pointer; font-size: 0.75rem; font-weight: 700; color: var(--fg-2); padding: 4px 0; }
+.lw-feed { display: flex; flex-direction: column; gap: 8px; }
+.lw-feed .card-title { margin-bottom: 4px; }
+.lw-gchip {
+  display: inline-flex; align-items: baseline; gap: 4px; padding: 2px 6px; white-space: nowrap;
+  border: 2px solid var(--ink); border-radius: var(--radius-sm); background: var(--grad-btn); color: var(--fg-1);
+  font: inherit; font-size: 0.68rem; font-weight: 700; letter-spacing: 0; text-transform: none; box-shadow: var(--bevel);
+}
+.lw-gchip.live { border-color: var(--green); }
+.lw-gchip.on { background: var(--grad-gold); color: var(--ink); border-color: var(--ink); }
+.lw-gchip-st { font-size: 0.64rem; font-weight: 600; color: var(--fg-3); }
+.lw-gchip.on .lw-gchip-st { color: var(--ink); }
+.lw-feed-block { display: flex; flex-direction: column; gap: 4px; }
+.lw-h { font-weight: 800; font-size: 0.78rem; color: var(--fg-1); }
+.lw-ev { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); gap: 6px; font-size: 0.74rem; color: var(--fg-1); padding: 3px 0; border-top: 1px solid color-mix(in oklab, var(--border) 25%, transparent); overflow-wrap: anywhere; }
+.lw-ev.big { background: color-mix(in oklab, var(--gold) 35%, transparent); }
+.lw-ev-at { color: var(--fg-3); font-size: 0.68rem; }
+.lw-tag { display: inline-block; margin-left: 6px; padding: 0 5px; border: 1px solid var(--ink); border-radius: 999px; font-size: 0.64rem; font-weight: 700; }
+.lw-tag.pending { border-style: dashed; }
+@media (max-width: 900px) {
+  .lw-guide { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .lw-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .lw-card { padding: 6px 7px; }
+  .lw-card-win { font-size: 1.2rem; }
+  .lw-card-score { font-size: 0.95rem; }
+}
