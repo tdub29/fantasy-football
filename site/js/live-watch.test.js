@@ -13,7 +13,7 @@ assert.equal(LW.fracLeft({ state: 'post', done: true }), 0, 'final');
 assert.equal(LW.fracLeft(null), 0, 'bye: no game, nothing left');
 assert.equal(LW.fracLeft({ state: 'pre' }), 1, 'not started');
 assert.equal(LW.fracLeft({ state: 'in', period: 3, clock: 450 }), 0.375, 'Q3 7:30 left');
-assert.equal(LW.fracLeft({ state: 'in', period: 5, clock: 300 }), 0, 'overtime counts as done');
+assert.equal(LW.fracLeft({ state: 'in', period: 5, clock: 360 }), 0.1, 'overtime: its own clock left, against a 60-minute game');
 
 // --- a finished player contributes 0 remaining; scored points are not re-projected
 {
@@ -74,6 +74,27 @@ assert.equal(LW.fracLeft({ state: 'in', period: 5, clock: 300 }), 0, 'overtime c
   assert(r3.matchups.a.swing.S > 0 && r3.matchups.b.swing.S < 0, 'swing signs follow the side');
 }
 
+// --- common random numbers: a change to one player moves only his own draws
+{
+  const players = {};
+  const starters = (pre, n) => Array.from({ length: n }, (_, i) => { players[`${pre}${i}`] = { pos: ['QB', 'RB', 'WR', 'TE'][i % 4], f: 0.5 }; return { pid: `${pre}${i}`, mean: 12 }; });
+  const snap = snapOf(players, [
+    { id: 'A', leagueId: 'L1', sides: [side(40, starters('a', 9)), side(43, starters('b', 9))] },
+    { id: 'B', leagueId: 'L2', sides: [side(50, starters('c', 9)), side(50, starters('d', 9))] }]);
+  const base = LW.simulate(snap, { sims: 4000, seed: 7 });
+  // League B's player goes final: matchup A shares nobody with B, so its odds and every draw are identical.
+  const fin = JSON.parse(JSON.stringify(snap));
+  fin.players.c3.f = 0;
+  const r = LW.simulate(fin, { sims: 4000, seed: 7 });
+  assert.equal(r.matchups.A.win, base.matchups.A.win, 'unrelated matchup unchanged when another league moves');
+  assert.deepEqual(Array.from(r.matchups.A.margins), Array.from(base.matchups.A.margins), 'same draws, not just the same rate');
+  // Clock drift alone (every live share down 0.004, one poll): a small move, not Monte Carlo noise.
+  const drift = JSON.parse(JSON.stringify(snap));
+  for (const p of Object.values(drift.players)) p.f = 0.496;
+  const d = LW.simulate(drift, { sims: 4000, seed: 7 });
+  assert(Math.abs(d.matchups.A.win - base.matchups.A.win) < 0.003, `clock-only drift moved win by ${d.matchups.A.win - base.matchups.A.win}`);
+}
+
 // --- ties count half, counterfactual reads the same draws
 {
   const players = {};
@@ -92,6 +113,8 @@ assert.equal(LW.fracLeft({ state: 'in', period: 5, clock: 300 }), 0, 'overtime c
   assert.equal(LW.eventPoints('TE', { rec: 1, rec_yd: 0.1, bonus_rec_te: 0.5 })[1].pts, 3.5, 'TE premium on a 20-yard catch');
   assert.equal(LW.eventPoints('LB', { idp_sack: 3 })[0].pts, 3, 'IDP sack in yuH-style scoring');
   assert.equal(LW.eventPoints('K', {})[0].label, 'a 40-49 yard field goal');
+  assert.equal(LW.eventPoints('QB', { pass_yd: 0.04 }, true)[0].pts, 0, 'strict: a key the league leaves out scores 0, like leagueScorePoints signed in');
+  assert.equal(LW.eventPoints('QB', { pass_yd: 0.04 })[0].pts, 4, 'not strict: shared default');
 }
 
 // --- plays: parse, dedupe by id, void and deleted plays, Sleeper reconciliation
@@ -134,6 +157,12 @@ assert.equal(LW.fracLeft({ state: 'in', period: 5, clock: 300 }), 0, 'overtime c
   sleeper = { CMC: 22, BP: 18 };
   const old = LW.mergePlays(new Map(), [{ ...td, wallclock: new Date(Date.now() - 600000).toISOString() }], { ...ctx(Date.now()), sleeperPts: pid => sleeper[pid] });
   assert.deepEqual(LW.pendingPoints(old, pid => sleeper[pid], score, Date.now()), {}, 'old play: Sleeper already has it');
+  // Sleeper moved after the play happened but before we first saw it: its total may
+  // already include the play, so no estimate rides on top of it.
+  sleeper = { CMC: 22, BP: 18 };
+  const late = LW.mergePlays(new Map(), [{ ...td, wallclock: new Date(5000).toISOString() }], ctx(9000));
+  assert.equal(Math.round(LW.pendingPoints(late, pid => sleeper[pid], score, 9000, undefined, () => 0).CMC), 12, 'no later Sleeper move: still pending');
+  assert.deepEqual(LW.pendingPoints(late, pid => sleeper[pid], score, 9000, undefined, () => 7000), {}, 'Sleeper moved after the play: dropped');
   // An unmapped name is kept visible, not silently dropped.
   const un = LW.mergePlays(new Map(), [{ id: '9', text: 'Z.Nobody up the middle for 4 yards.', teamId: '1' }], ctx(0));
   assert.equal(un.get('9').players['Z.Nobody'].pid, null, 'unmapped player kept with a null id');
@@ -177,6 +206,15 @@ assert.equal(LW.fracLeft({ state: 'in', period: 5, clock: 300 }), 0, 'overtime c
     release(); await back;
     assert.equal(poller.state.errors, 0, 'success clears the backoff');
     assert.equal(timers.at(-1), 15000);
+    // refresh() during a fetch queues exactly one more run after it (a game picked mid-poll).
+    const c0 = calls;
+    const first = poller.tick();
+    poller.refresh(); poller.refresh();
+    await Promise.resolve(); await Promise.resolve();
+    release();
+    await Promise.resolve(); await Promise.resolve(); await Promise.resolve(); await Promise.resolve();
+    assert.equal(calls, c0 + 2, 'one queued run after the in-flight one');
+    release(); await first;
     poller.stop();
     assert.equal(poller.state.delay, null, 'stopped: no timer');
 

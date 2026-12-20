@@ -12252,7 +12252,7 @@
   const LW = window.LiveWatch;
   const LIVE = { poller: null, pull: null, odds: null, oddsPull: null, snap: null, delta: {}, events: [],
     filter: null, game: null, plays: new Map(), playsGame: null, playsAt: 0, worker: undefined, cache: new Map(),
-    want: null, host: null, at: {}, err: {}, nfl: null, nflAt: 0, means: new Map(), names: null, paused: false, moreGames: false };
+    want: null, host: null, at: {}, err: {}, lgAt: {}, lgErr: {}, sChange: new Map(), nfl: null, nflAt: 0, means: new Map(), names: null, paused: false, moreGames: false };
   const LW_SIMS = 10000;
   const ESPN_SITE = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl';
   const lwTeam = ab => (ab === 'WSH' ? 'WAS' : ab);
@@ -12336,7 +12336,10 @@
   }
 
   // Plain GET on purpose: a cache option adds headers that trigger a CORS preflight ESPN refuses.
-  const lwGet = u => fetch(u).then(r => { if (!r.ok) throw new Error(`${r.status}: ${u}`); return r.json(); });
+  // A 10 s abort so a stalled request (a phone switching networks) fails instead of
+  // holding the poller's in-flight promise forever. The signal adds no header.
+  const lwGet = u => fetch(u, AbortSignal.timeout ? { signal: AbortSignal.timeout(10000) } : undefined)
+    .then(r => { if (!r.ok) throw new Error(`${r.status}: ${u}`); return r.json(); });
   // One poll. Each source fails on its own: the last good value stays and its
   // timestamp stops moving, which is what the stale badge reads.
   async function lwFetch() {
@@ -12348,11 +12351,12 @@
     if (week !== prev.week) { LIVE.means.clear(); lwMean.rows = null; }
     const lgs = lwLeagues(), leagues = { ...(week === prev.week ? prev.leagues : {}) };
     const res = await Promise.allSettled(lgs.map(lg => lwGet(`https://api.sleeper.app/v1/league/${lg.id}/matchups/${week}`)));
-    let sOk = false;
+    let sOk = false, sErr = null;
     res.forEach((r, i) => {
       const lg = lgs[i];
-      if (r.status !== 'fulfilled') { LIVE.err.sleeper = r.reason; return; }
-      sOk = true;
+      // A failed league keeps its last read, its own time and its error, so its card shows stale.
+      if (r.status !== 'fulfilled') { sErr = LIVE.lgErr[lg.id] = r.reason; return; }
+      sOk = true; LIVE.lgAt[lg.id] = Date.now(); LIVE.lgErr[lg.id] = null;
       const rows = r.value || [], me = lwMe(lg), mine = rows.find(m => m.roster_id === me.roster_id);
       const opp = mine && mine.matchup_id != null ? rows.find(m => m.matchup_id === mine.matchup_id && m.roster_id !== mine.roster_id) : null;
       const sideOf = m => { const r0 = lg.rosters.find(x => x.roster_id === m.roster_id) || {};
@@ -12360,13 +12364,15 @@
           pp: m.players_points || {}, pts: Number(m.points) || 0 }; };
       leagues[lg.id] = { mine: mine ? sideOf(mine) : null, opp: opp ? sideOf(opp) : null };
     });
-    if (sOk) { LIVE.at.sleeper = Date.now(); LIVE.err.sleeper = null; }
-    let games = prev.games;
+    if (sOk) LIVE.at.sleeper = Date.now();
+    LIVE.err.sleeper = sErr;
+    let games = prev.games, eOk = false;
     try {
       games = lwGames(await lwGet(`${ESPN_SITE}/scoreboard?seasontype=2&week=${week}&dates=${season}`));
-      LIVE.at.espn = Date.now(); LIVE.err.espn = null;
+      LIVE.at.espn = Date.now(); LIVE.err.espn = null; eOk = true;
     } catch (e) { LIVE.err.espn = e; }
-    if (!sOk && !LIVE.at.espn) throw LIVE.err.sleeper || new Error('live pull failed');
+    // Neither source answered on THIS poll: fail it so the poller backs off.
+    if (!sOk && !eOk) throw LIVE.err.sleeper || LIVE.err.espn || new Error('live pull failed');
     const pull = { week, leagues, games, anyLive: games.list.some(g => g.state === 'in'), at: { ...LIVE.at } };
     // Plays for the selected game only, and only once it has kicked off.
     const g = games.list.find(x => x.id === LIVE.game);
@@ -12407,13 +12413,14 @@
       resolve: (abbr, team) => lwResolve(abbr, team) || teams.map(t => lwResolve(abbr, t)).find(Boolean) || null });
   }
 
-  // Remaining share for one player: his game's clock; a bye is 0; ruled out before
-  // kickoff is 0 (the site's conservative isSidelined, same as lineups).
+  // Remaining share for one player: his game's clock; a bye is 0. Ruled out (the site's
+  // conservative isSidelined, same as lineups) is 0 in every game state unless Sleeper
+  // already has points for him, so kickoff never revives an inactive starter.
+  const lwScored = (pull, pid) => Object.values(pull.leagues).some(L => [L?.mine, L?.opp].some(s => Number(s?.pp?.[pid] || 0) !== 0));
   function lwLeft(pid, pull) {
     const team = (window.PLAYERS || {})[pid]?.team || pid;
-    const g = pull.games.byTeam[team];
-    const f = LW.fracLeft(g);
-    return g && g.state === 'pre' && isSidelined(pid) ? 0 : f;
+    const f = LW.fracLeft(pull.games.byTeam[team]);
+    return f > 0 && isSidelined(pid) && !lwScored(pull, pid) ? 0 : f;
   }
   function lwSnapshot(pull) {
     const players = {}, matchups = [];
@@ -12433,28 +12440,38 @@
 
   // Odds off the main thread, cached by snapshot key. Same seed every run, so two
   // snapshots differ only by what actually changed (common random numbers).
+  const LW_OPTS = { sims: LW_SIMS, seed: 7 };
+  const lwKeep = (key, res) => { LIVE.cache.set(key, res); if (LIVE.cache.size > 24) LIVE.cache.delete(LIVE.cache.keys().next().value); };
+  // Main thread, same sims and seed as the worker, so a fallback mid-session shows no false swing.
+  const lwLocal = job => setTimeout(() => { const res = LW.simulate(job.snap, LW_OPTS); lwKeep(job.key, res); if (job.key === LIVE.want) job.done(res, job.key); }, 0);
   function lwOdds(snap, done) {
     const key = LW.snapKey(snap);
     LIVE.want = key;
     if (LIVE.cache.has(key)) return done(LIVE.cache.get(key), key);
-    const keep = res => { LIVE.cache.set(key, res); if (LIVE.cache.size > 24) LIVE.cache.delete(LIVE.cache.keys().next().value); };
     if (LIVE.worker === undefined) {
       try { LIVE.worker = new Worker('js/live-odds-worker.js?v=20261220-live'); } catch { LIVE.worker = null; }
-      if (LIVE.worker) LIVE.worker.onerror = () => { LIVE.worker = null; };
+      // A worker that fails to load or throws hands its waiting job to the main thread.
+      const fail = () => { LIVE.worker = null; const job = LIVE.job; LIVE.job = null; if (job) lwLocal(job); };
+      if (LIVE.worker) LIVE.worker.onerror = fail;
       if (LIVE.worker) LIVE.worker.onmessage = e => {
         const { key: k, result, error } = e.data || {};
-        if (error || !result) return;
-        keep(result);
-        if (k === LIVE.want) LIVE.workerDone?.(result, k);
+        if (error || !result) return fail();
+        lwKeep(k, result);
+        if (k === LIVE.want && LIVE.job?.key === k) { const job = LIVE.job; LIVE.job = null; job.done(result, k); }
       };
     }
-    if (LIVE.worker) { LIVE.workerDone = done; LIVE.worker.postMessage({ key, snap, opts: { sims: LW_SIMS, seed: 7 } }); return; }
-    setTimeout(() => { const res = LW.simulate(snap, { sims: 4000, seed: 7 }); keep(res); if (key === LIVE.want) done(res, key); }, 0);
+    if (LIVE.worker) { LIVE.job = { key, snap, done }; LIVE.worker.postMessage({ key, snap, opts: LW_OPTS }); return; }
+    lwLocal({ key, snap, done });
   }
 
   // New pull in: snapshot, odds, then the observed change per matchup with the scoring
   // changes that came with it (before and after both from the model, same seed).
   function lwIngest(pull) {
+    const prevPull = LIVE.pull;
+    if (prevPull && !prevPull.build && !pull.build) {
+      const ids = new Set(Object.values(pull.leagues).flatMap(L => [L?.mine, L?.opp].flatMap(s => s?.starters || [])));
+      for (const pid of ids) if (lwSleeperKey(prevPull, pid) !== lwSleeperKey(pull, pid)) LIVE.sChange.set(pid, pull.at?.sleeper || Date.now());
+    }
     LIVE.pull = pull;
     const snap = lwSnapshot(pull);
     lwOdds(snap, res => {
@@ -12463,13 +12480,16 @@
       if (before && beforePull && !beforePull.build) {
         for (const id in res.matchups) {
           const a = before.matchups[id]?.win, b = res.matchups[id].win;
-          if (a == null || Math.abs(b - a) < 0.001) continue;
+          if (a == null) continue;
           const lg = (window.LEAGUES || []).find(l => String(l.id) === id), L = pull.leagues[id], P = beforePull.leagues[id];
           const contributors = [];
           [L?.mine, L?.opp].forEach((s, k) => (s?.starters || []).forEach(pid => {
             const was = Number(k ? P?.opp?.pp?.[pid] : P?.mine?.pp?.[pid]) || 0, now = Number(s.pp?.[pid]) || 0;
             if (Math.abs(now - was) >= 0.05) contributors.push({ pid, d: now - was, side: k ? -1 : 1, team: (window.PLAYERS || {})[pid]?.team || pid });
           }));
+          // Only a Sleeper score change is an observed event. Clock drift between polls folds
+          // into the next one, and the card arrow keeps the last scoring change.
+          if (!contributors.length) continue;
           const ev = { at: Date.now(), leagueId: id, league: lg?.short_name || lg?.name, before: a, after: b, d: b - a, w: lg ? lwWeight(lg) : 0, contributors };
           LIVE.delta[id] = ev;
           LIVE.events.unshift(ev);
@@ -12496,10 +12516,11 @@
         if (!pid || pid === '0') return;
         const f = snap.players[pid]?.f || 0, side = k ? -1 : 1;
         if (!(f > 0)) { finished++; return; }
-        const events = LW.eventPoints(snap.players[pid]?.pos, lg.scoring || {}).map(e => ({ ...e, d: LW.winAfter(r.margins, side * e.pts) - r.win }));
+        const events = LW.eventPoints(snap.players[pid]?.pos, lg.scoring || {}, !!(window.FF_ACCOUNT && lg.scoring)).map(e => ({ ...e, d: LW.winAfter(r.margins, side * e.pts) - r.win }));
         let row = rows.get(pid);
-        if (!row) rows.set(pid, row = { pid, entries: [], weighted: 0, raw: 0, f });
+        if (!row) rows.set(pid, row = { pid, entries: [], weighted: 0, raw: 0, f, hasW: false });
         const sw = r.swing[pid] || 0, w = lwWeight(lg);
+        if (w) row.hasW = true;
         row.entries.push({ id, league: lg.short_name || lg.name, color: leagueSwatch(lg.id), side, swing: sw, w, events, pts: Number(s.pp?.[pid]) || 0 });
         row.weighted += w * sw; row.raw += sw;
       }));
@@ -12514,6 +12535,8 @@
     return { root, hate, split, finished };
   }
 
+  // One unit per row: weighted when any of his leagues has a buy-in, else raw and marked.
+  const lwRowVal = r => (r.hasW ? r.weighted : r.raw);
   const lwPct = x => `${Math.round(x * 100)}%`;
   const lwPts = x => `${x >= 0 ? '+' : ''}${fmt.decimal(x * 100, 1)}`;
   const lwTime = t => (t ? new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' }) : 'never');
@@ -12540,10 +12563,20 @@
       if (!L?.mine || !L.opp) { idle.push(lg.short_name || lg.name); continue; }
       const r = odds[id], dl = LIVE.delta[id];
       const left = s => s.starters.filter(p => p && p !== '0' && (snap?.players?.[p]?.f || 0) > 0).length;
+      // Silent zeros made visible: a starter with no game found (bye or an unmatched team
+      // code) adds nothing, and one still to play with no projection adds mean 0.
+      const starters = [L.mine, L.opp].flatMap(s => s.starters).filter(p => p && p !== '0');
+      const noGame = starters.filter(p => !pull.games.byTeam[(window.PLAYERS || {})[p]?.team || p]).length;
+      const sm = snap?.matchups?.find(m => m.id === id);
+      const noProj = sm ? sm.sides.flatMap(s => s.starters).filter(x => !(x.mean > 0) && (snap.players[x.pid]?.f || 0) > 0).length : 0;
+      const gaps = [noGame ? `${noGame} with no game found` : '', noProj ? `${noProj} to play with no projection` : ''].filter(Boolean).join(', ');
+      // Each league keeps its own read time; a failed or old read marks only its card.
+      const at = LIVE.lgAt[id], dly = LIVE.poller?.state?.delay || LW.FAST_MS;
+      const stale = !pull.build && (LIVE.lgErr[id] || !at || Date.now() - at > Math.max(3 * dly, 60000));
       const on = LIVE.filter === id;
       // A div with button semantics: a plate of stacked lines, not a one-line label.
       const pick = () => { LIVE.filter = on ? null : id; lwRender(); };
-      out.push(h('div', { role: 'button', tabindex: '0', class: `lw-card${on ? ' on' : ''}`, style: { '--lg': leagueSwatch(lg.id) }, 'aria-pressed': on ? 'true' : 'false',
+      out.push(h('div', { role: 'button', tabindex: '0', 'data-lw-key': `card-${id}`, class: `lw-card${on ? ' on' : ''}`, style: { '--lg': leagueSwatch(lg.id) }, 'aria-pressed': on ? 'true' : 'false',
         onclick: pick, onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } } },
         h('span', { class: 'lw-card-lg' }, h('span', { class: 'watch-key-dot' }), lg.short_name || lg.name, lwWeight(lg) ? null : h('span', { class: 'lw-unw' }, 'unweighted')),
         h('span', { class: 'lw-card-score tnum' }, `${fmt.decimal(L.mine.pts, 1)} - ${fmt.decimal(L.opp.pts, 1)}`),
@@ -12552,7 +12585,9 @@
           dl && Math.abs(dl.d) >= 0.005 ? h('span', { class: `lw-delta ${dl.d > 0 ? 'up' : 'down'}`, title: `Changed at ${lwTime(dl.at)}` }, `${dl.d > 0 ? '▲' : '▼'}${Math.round(Math.abs(dl.d) * 100)}`) : null),
         h('span', { class: 'lw-card-proj tnum' }, r ? `Proj ${fmt.decimal(r.proj[0], 1)} - ${fmt.decimal(r.proj[1], 1)}` : ''),
         h('span', { class: 'lw-card-left tnum' }, `To play ${left(L.mine)} vs ${left(L.opp)}`),
-        h('span', { class: 'lw-card-at' }, `Updated ${lwTime(LIVE.at.sleeper || null)}`)));
+        h('span', { class: `lw-card-at${stale ? ' stale' : ''}`, title: LIVE.lgErr[id] ? `Last read failed: ${LIVE.lgErr[id].message || LIVE.lgErr[id]}` : '' },
+          pull.build ? 'Build data' : `${stale ? 'Stale, last read' : 'Updated'} ${lwTime(at || null)}`),
+        gaps ? h('span', { class: 'lw-card-gap' }, `Scored as 0: ${gaps}`) : null));
     }
     const espn = (window.LEAGUES || []).filter(lg => lg.platform === 'espn' && (lg.rosters || []).some(r => r.is_me)).map(lg => lg.short_name || lg.name);
     return h('div', { class: 'lw-cards-wrap' },
@@ -12573,8 +12608,8 @@
       return h('div', { class: 'lw-row' },
         h('span', { class: 'lw-row-name' }, headshot(r.pid, 22), h('b', {}, lwName(r.pid)),
           h('span', { class: 'lw-row-meta' }, `${[p.pos, p.team].filter(Boolean).join(' ')} · ${lwClock(g)}`)),
-        h('span', { class: `lw-row-imp tnum ${r.raw >= 0 ? 'up' : 'down'}`, title: 'Weighted win-prob points: each league\u2019s swing times its buy-in in $100s after tank. Not dollars.' },
-          r.weighted ? lwPts(r.weighted) : lwPts(r.raw)),
+        h('span', { class: `lw-row-imp tnum ${lwRowVal(r) >= 0 ? 'up' : 'down'}`, title: r.hasW ? 'Weighted win-prob points: each league\u2019s swing times its buy-in in $100s after tank. Not dollars.' : 'Unweighted: no buy-in on file for his leagues, so this is the raw win-prob swing.' },
+          lwPts(lwRowVal(r)), r.hasW ? null : h('span', { class: 'lw-unw' }, ' unweighted')),
         h('span', { class: 'lw-row-chips' }, ...r.entries.map(e => h('span', { class: `watch-chip ${e.side > 0 ? 'for' : 'against'}`, style: { '--lg': e.color },
           title: `${e.league}: ${e.side > 0 ? 'starts for you' : 'starts against you'}, ${fmt.decimal(e.pts, 1)} pts so far. Win % ${lwPts(e.swing)} points between him beating and missing his expected remaining output.${e.w ? '' : ' No buy-in weight.'}` },
           `${e.league} ${lwPts(e.swing)}`))),
@@ -12590,7 +12625,7 @@
       group('root', 'Root For', 'Your starters still to play, by weighted swing in your matchup win %.', G.root),
       group('hate', 'Hatewatch', 'Opposing starters still to play.', G.hate),
       group('split', 'Split', 'Starting for you in one league and against you in another.', G.split),
-      h('p', { class: 'lw-note' }, `Hypothetical: the event lines are model what-ifs, scored with each league\u2019s rules. Weighted values are win-prob points times buy-in in $100s after tank, not dollars.${G.finished ? ` ${G.finished} starter slots are finished.` : ''}`));
+      h('p', { class: 'lw-note' }, `Hypothetical: the event lines are model what-ifs, scored with each league\u2019s rules and added on top of his projected remaining points, so they read a little high. Weighted values are win-prob points times buy-in in $100s after tank, not dollars.${G.finished ? ` ${G.finished} starter slots are finished.` : ''}`));
   }
 
   function lwFeed() {
@@ -12603,7 +12638,7 @@
     const live = sorted.filter(g => g.state === 'in');
     const label = g => `${g.away.ab}${g.away.score != null && g.state !== 'pre' ? ` ${g.away.score}` : ''} @ ${g.home.ab}${g.home.score != null && g.state !== 'pre' ? ` ${g.home.score}` : ''}`;
     const chip = g => h('button', { type: 'button', class: `lw-gchip${LIVE.game === g.id ? ' on' : ''}${g.state === 'in' ? ' live' : ''}`, 'aria-pressed': LIVE.game === g.id ? 'true' : 'false',
-      onclick: () => { LIVE.game = LIVE.game === g.id ? null : g.id; LIVE.poller?.tick(); lwRender(); } },
+      'data-lw-key': `game-${g.id}`, onclick: () => { LIVE.game = LIVE.game === g.id ? null : g.id; LIVE.poller?.refresh(); lwRender(); } },
       h('span', { class: 'tnum' }, label(g)), ' ', h('span', { class: 'lw-gchip-st' }, lwClock(g)));
     const first = (live.length ? live : sorted.filter(g => g.state === 'pre' && (mineTeams.has(g.home.ab) || mineTeams.has(g.away.ab))).slice(0, 4))
       .concat(sorted.filter(g => g.id === LIVE.game && g.state !== 'in' && !live.length));
@@ -12613,11 +12648,13 @@
         h('summary', {}, `${rest.length} more games`), h('div', { class: 'lw-gchips' }, ...rest.map(chip))) : null];
     // Biggest observed changes across my matchups this session.
     const ev = LIVE.events.filter(e => !LIVE.filter || e.leagueId === LIVE.filter);
-    const big = ev.slice().sort((a, b) => Math.abs(b.d * (b.w || 1)) - Math.abs(a.d * (a.w || 1))).slice(0, 3);
+    // Weighted leagues rank first by weighted change; unweighted ones follow by raw change, marked.
+    const big = ev.slice().sort((a, b) => Math.abs(b.d * b.w) - Math.abs(a.d * a.w) || Math.abs(b.d) - Math.abs(a.d)).slice(0, 3);
     const evLine = (e, hi) => h('div', { class: `lw-ev${hi ? ' big' : ''}` },
       h('span', { class: 'lw-ev-at tnum' }, lwTime(e.at)),
       h('span', {}, h('b', {}, e.league), ` ${lwPct(e.before)} to ${lwPct(e.after)} `, h('span', { class: `lw-delta ${e.d > 0 ? 'up' : 'down'}` }, `${e.d > 0 ? '▲' : '▼'}${fmt.decimal(Math.abs(e.d) * 100, 1)}`),
-        e.contributors.length ? ` after ${e.contributors.map(c => `${lwName(c.pid)} ${c.d > 0 ? '+' : ''}${fmt.decimal(c.d, 1)}${c.side < 0 ? ' (opp)' : ''}`).join(', ')}` : ' (game clock only)'));
+        ` after ${e.contributors.map(c => `${lwName(c.pid)} ${c.d > 0 ? '+' : ''}${fmt.decimal(c.d, 1)}${c.side < 0 ? ' (opp)' : ''}`).join(', ')}`,
+      e.w ? null : h('span', { class: 'lw-unw' }, ' unweighted')));
     if (big.length) out.push(h('div', { class: 'lw-feed-block' }, h('div', { class: 'lw-h' }, 'Biggest observed swings'), ...big.map(e => evLine(e, true))));
     const g = games.find(x => x.id === LIVE.game);
     if (!live.length && !g) {
@@ -12627,24 +12664,33 @@
         ...next.slice(0, 12).map(x => {
           const interest = all.filter(r => [x.home.ab, x.away.ab].includes((window.PLAYERS || {})[r.pid]?.team || r.pid)).slice(0, 3);
           return h('div', { class: 'lw-ev' }, h('span', { class: 'lw-ev-at' }, kickoffLabel(x.kickoff)),
-            h('span', {}, h('b', {}, label(x)), interest.length ? ` · ${interest.map(r => `${lwName(r.pid)} ${lwPts(r.weighted || r.raw)}`).join(', ')}` : ''));
+            h('span', {}, h('b', {}, label(x)), interest.length ? ` · ${interest.map(r => `${lwName(r.pid)} ${lwPts(lwRowVal(r))}${r.hasW ? '' : ' (unweighted)'}`).join(', ')}` : ''));
         })));
     }
     if (g) {
       const teams = [g.home.ab, g.away.ab], rostered = [];
       for (const lg of lwLeagues()) {
+        if (LIVE.filter && LIVE.filter !== String(lg.id)) continue;
         const L = pull.leagues[lg.id];
         [L?.mine, L?.opp].forEach((s, k) => (s?.starters || []).forEach(pid => {
           if (teams.includes((window.PLAYERS || {})[pid]?.team || pid)) rostered.push({ pid, lg, side: k ? -1 : 1, pts: Number(s.pp?.[pid]) || 0 });
         }));
       }
       const scoreIn = lg => (pid, stats) => leagueScorePoints({ ...stats, _isTE: (window.PLAYERS || {})[pid]?.pos === 'TE' }, lg) || 0;
-      const firstLg = pid => rostered.find(x => x.pid === pid)?.lg;
-      const pend = LIVE.playsGame === g.id ? LW.pendingPoints(LIVE.plays, pid => lwSleeperKey(pull, pid), (pid, s) => (firstLg(pid) ? scoreIn(firstLg(pid))(pid, s) : 0), Date.now()) : {};
+      // Pending estimates per league: each chip scores the plays with its own league's rules.
+      const pendBy = new Map();
+      const pendIn = lg => {
+        if (LIVE.playsGame !== g.id) return {};
+        if (!pendBy.has(lg.id)) pendBy.set(lg.id, LW.pendingPoints(LIVE.plays, pid => lwSleeperKey(pull, pid), scoreIn(lg), Date.now(), undefined, pid => LIVE.sChange.get(pid)));
+        return pendBy.get(lg.id);
+      };
       out.push(h('div', { class: 'lw-feed-block' }, h('div', { class: 'lw-h' }, `${label(g)} · ${lwClock(g)}`),
-        rostered.length ? h('div', { class: 'lw-chips' }, ...rostered.map(x => h('span', { class: `watch-chip ${x.side > 0 ? 'for' : 'against'}`, style: { '--lg': leagueSwatch(x.lg.id) },
-          title: 'Sleeper points of record, league scoring' + (pend[x.pid] ? `; +${fmt.decimal(pend[x.pid], 1)} estimated from plays Sleeper has not posted yet` : '') },
-          `${lwName(x.pid)} ${fmt.decimal(x.pts, 1)}${pend[x.pid] ? ` (+${fmt.decimal(pend[x.pid], 1)} est)` : ''} ${x.lg.short_name || x.lg.name}`))) : h('p', { class: 'lw-note' }, 'None of your matchup starters play in this game.')));
+        rostered.length ? h('div', { class: 'lw-chips' }, ...rostered.map(x => {
+          const pe = pendIn(x.lg)[x.pid];
+          return h('span', { class: `watch-chip ${x.side > 0 ? 'for' : 'against'}`, style: { '--lg': leagueSwatch(x.lg.id) },
+            title: 'Sleeper points of record, league scoring' + (pe ? `; +${fmt.decimal(pe, 1)} estimated from plays Sleeper has not posted yet` : '') },
+            `${lwName(x.pid)} ${fmt.decimal(x.pts, 1)}${pe ? ` (+${fmt.decimal(pe, 1)} est)` : ''} ${x.lg.short_name || x.lg.name}`);
+        })) : h('p', { class: 'lw-note' }, 'None of your matchup starters play in this game.')));
       const plays = LIVE.playsGame === g.id ? [...LIVE.plays.values()].reverse().slice(0, 12) : [];
       const unmapped = new Set();
       out.push(h('div', { class: 'lw-feed-block' }, h('div', { class: 'lw-h' }, g.state === 'pre' ? 'Not kicked off yet.' : `Latest plays${LIVE.err.plays ? ' (feed failed, showing last read)' : ''}`),
@@ -12653,7 +12699,7 @@
             if (!x.pid) { unmapped.add(abbr); return null; }
             const ros = rostered.find(r => r.pid === x.pid);
             if (!ros) return null;
-            const est = scoreIn(ros.lg)(x.pid, x.stats), pending = pend[x.pid] != null && lwSleeperKey(pull, x.pid) === x.base;
+            const est = scoreIn(ros.lg)(x.pid, x.stats), pending = pendIn(ros.lg)[x.pid] != null && lwSleeperKey(pull, x.pid) === x.base;
             return h('span', { class: `lw-tag${pending ? ' pending' : ''}` }, `${lwName(x.pid)} ${est >= 0 ? '+' : ''}${fmt.decimal(est, 1)} ${pending ? 'est, pending Sleeper' : 'est'}`);
           }).filter(Boolean);
           return h('div', { class: `lw-ev${p.scoring ? ' big' : ''}` }, h('span', { class: 'lw-ev-at tnum' }, `Q${p.period || '?'} ${p.clock || ''}`),
@@ -12663,17 +12709,21 @@
       const gev = ev.filter(e => e.contributors.some(c => teams.includes(c.team)));
       if (gev.length) out.push(h('div', { class: 'lw-feed-block' }, h('div', { class: 'lw-h' }, 'Observed win % changes from this game'), ...gev.slice(0, 10).map(e => evLine(e, false))));
     }
-    out.push(h('p', { class: 'lw-note' }, 'Observed: changes between two Sleeper score updates, before and after from the same model. Play points are estimates until Sleeper posts them.'));
+    out.push(h('p', { class: 'lw-note' }, 'Observed: the win % change at each Sleeper score update, before and after from the same model and the same random draws. Play points are estimates until Sleeper posts them.'));
     return h('div', { class: 'card lw-feed' }, h('div', { class: 'card-title' }, 'Games'), ...out);
   }
 
-  // Patch the live slots in place: the board below, open details and scroll stay put.
+  // Rebuilt each poll. Focus returns to the same card or chip by key, and a reader below
+  // the section keeps his place when its height changes (the rebuild defeats scroll anchoring).
   function lwRender() {
     const host = LIVE.host;
     if (!host || !host.isConnected) return;
-    const y = window.scrollY;
+    const y = window.scrollY, h0 = host.offsetHeight, below = host.getBoundingClientRect().bottom <= 0;
+    const key = host.contains(document.activeElement) ? document.activeElement.getAttribute('data-lw-key') : null;
     host.replaceChildren(lwStatus(), lwCards(), lwGuideView(lwGuide()), lwFeed() || '');
-    if (window.scrollY !== y) window.scrollTo(0, y);
+    const y1 = below ? y + host.offsetHeight - h0 : y;
+    if (window.scrollY !== y1) window.scrollTo(0, y1);
+    if (key) host.querySelector(`[data-lw-key="${CSS.escape(key)}"]`)?.focus({ preventScroll: true });
   }
 
   function lwStop() { LIVE.poller?.stop(); }

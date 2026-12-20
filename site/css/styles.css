@@ -7650,14 +7650,14 @@ table.data.history-table tr.roster-row.picked td { box-shadow: inset 0 2px 0 var
 .lw { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
 .lw-status { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 0.75rem; color: var(--chalk); text-shadow: 0 1px 0 rgba(0,0,0,.45); }
 .lw-badge { padding: 1px 8px; border: 2px solid var(--ink); border-radius: 999px; font-weight: 800; color: var(--ink); text-shadow: none; background: var(--grad-btn); }
-.lw-badge.live { background: var(--green); color: var(--chalk); }
-.lw-badge.stale { background: var(--red); color: var(--chalk); }
+.lw-badge.live { background: var(--grad-band); color: var(--chalk); }
+.lw-badge.stale { background: var(--grad-metal); text-decoration: underline wavy; }
 .lw-src.stale { text-decoration: underline wavy; }
 .lw-paused { flex-basis: 100%; font-weight: 700; }
 .lw-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 8px; }
 .lw-card {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 8px; align-items: baseline;
-  grid-template-areas: "lg lg" "score win" "opp opp" "proj proj" "left left" "at at";
+  grid-template-areas: "lg lg" "score win" "opp opp" "proj proj" "left left" "at at" "gap gap";
   text-align: left; padding: 8px 10px; border: 2px solid var(--ink); border-radius: var(--radius);
   background: var(--grad-panel); color: var(--fg-1); box-shadow: var(--bevel), var(--shadow-1); min-width: 0;
   font: inherit; letter-spacing: 0; text-transform: none; white-space: normal;
@@ -7671,9 +7671,10 @@ table.data.history-table tr.roster-row.picked td { box-shadow: inset 0 2px 0 var
 .lw-unw { font-weight: 600; font-size: 0.66rem; color: var(--fg-3); }
 .lw-card-score { grid-area: score; white-space: nowrap; font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; }
 .lw-card-win { grid-area: win; white-space: nowrap; font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; line-height: 1; text-align: right; }
-.lw-card-opp, .lw-card-proj, .lw-card-left, .lw-card-at { font-size: 0.7rem; color: var(--fg-2); min-width: 0; overflow-wrap: anywhere; }
-.lw-card.on .lw-card-opp, .lw-card.on .lw-card-proj, .lw-card.on .lw-card-left, .lw-card.on .lw-card-at { color: var(--ink); }
-.lw-card-opp { grid-area: opp; } .lw-card-proj { grid-area: proj; } .lw-card-left { grid-area: left; } .lw-card-at { grid-area: at; }
+.lw-card-opp, .lw-card-proj, .lw-card-left, .lw-card-at, .lw-card-gap { font-size: 0.7rem; color: var(--fg-2); min-width: 0; overflow-wrap: anywhere; }
+.lw-card.on .lw-card-opp, .lw-card.on .lw-card-proj, .lw-card.on .lw-card-left, .lw-card.on .lw-card-at, .lw-card.on .lw-card-gap { color: var(--ink); }
+.lw-card-opp { grid-area: opp; } .lw-card-proj { grid-area: proj; } .lw-card-left { grid-area: left; } .lw-card-at { grid-area: at; } .lw-card-gap { grid-area: gap; }
+.lw-card-at.stale { font-weight: 700; text-decoration: underline wavy; }
 .lw-delta { display: inline-block; margin-left: 4px; font-size: 0.72rem; font-weight: 800; }
 .lw-delta.up { color: var(--green); }
 .lw-delta.down { color: var(--red); }
@@ -7702,14 +7703,13 @@ table.data.history-table tr.roster-row.picked td { box-shadow: inset 0 2px 0 var
   border: 2px solid var(--ink); border-radius: var(--radius-sm); background: var(--grad-btn); color: var(--fg-1);
   font: inherit; font-size: 0.68rem; font-weight: 700; letter-spacing: 0; text-transform: none; box-shadow: var(--bevel);
 }
-.lw-gchip.live { border-color: var(--green); }
 .lw-gchip.on { background: var(--grad-gold); color: var(--ink); border-color: var(--ink); }
 .lw-gchip-st { font-size: 0.64rem; font-weight: 600; color: var(--fg-3); }
 .lw-gchip.on .lw-gchip-st { color: var(--ink); }
 .lw-feed-block { display: flex; flex-direction: column; gap: 4px; }
 .lw-h { font-weight: 800; font-size: 0.78rem; color: var(--fg-1); }
 .lw-ev { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); gap: 6px; font-size: 0.74rem; color: var(--fg-1); padding: 3px 0; border-top: 1px solid color-mix(in oklab, var(--border) 25%, transparent); overflow-wrap: anywhere; }
-.lw-ev.big { background: color-mix(in oklab, var(--gold) 35%, transparent); }
+.lw-ev.big { font-weight: 700; box-shadow: inset 3px 0 0 var(--ink); padding-left: 6px; }
 .lw-ev-at { color: var(--fg-3); font-size: 0.68rem; }
 .lw-tag { display: inline-block; margin-left: 6px; padding: 0 5px; border: 1px solid var(--ink); border-radius: 999px; font-size: 0.64rem; font-weight: 700; }
 .lw-tag.pending { border-style: dashed; }

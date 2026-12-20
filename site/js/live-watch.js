@@ -24,15 +24,16 @@
   };
   const cvOf = pos => POS_CV[posGroup(pos)] || DEFAULT_CV;
 
-  // Share of an NFL game still to play: 1 before kickoff, 0 once final. Overtime and a
-  // missing game (bye) count as nothing left; game = { state, period, clock, done }.
+  // Share of an NFL game still to play: 1 before kickoff, 0 once final or on a bye
+  // (no game). Overtime counts its own clock against a regulation game, so a 10:00
+  // overtime has 600/3600 left. game = { state, period, clock, done }.
   function fracLeft(game) {
     if (!game) return 0;
     if (game.done || game.state === 'post') return 0;
     if (game.state !== 'in') return 1;
     const period = Number(game.period) || 1;
-    if (period > 4) return 0;
-    return Math.min(1, Math.max(0, ((4 - period) * 900 + (Number(game.clock) || 0)) / 3600));
+    const left = (period > 4 ? 0 : (4 - period) * 900) + (Number(game.clock) || 0);
+    return Math.min(1, Math.max(0, left / 3600));
   }
 
   function rng(seed) {
@@ -49,10 +50,15 @@
     while (u === 0) u = r();
     return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * r());
   }
-  // Marsaglia-Tsang gamma(shape, 1); shape < 1 uses the u^(1/shape) boost.
+  // gamma(shape, 1) as gamma(shape + 1) * u^(1/shape) for EVERY shape, Marsaglia-Tsang
+  // underneath. One code path, with u drawn first, keeps a draw smooth as the shape
+  // (share left) shrinks; switching methods at shape 1 made clock ticks jump the odds.
   function gamma(shape, r) {
     if (shape <= 0) return 0;
-    if (shape < 1) return gamma(shape + 1, r) * Math.pow(r() || 1e-12, 1 / shape);
+    const u = r() || 1e-12;
+    return mtGamma(shape + 1, r) * Math.pow(u, 1 / shape);
+  }
+  function mtGamma(shape, r) {
     const d = shape - 1 / 3, c = 1 / Math.sqrt(9 * d);
     for (;;) {
       let x, v;
@@ -75,6 +81,13 @@
   }
 
   const cents = x => Math.round(x * 100);
+  const strHash = s => {
+    let h = 0x811c9dc5;
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+    return h >>> 0;
+  };
+  // murmur3 finalizer: spreads (player, sim) into an unrelated seed.
+  const mix = h => { h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); return (h ^ (h >>> 16)) >>> 0; };
 
   // snap: { players: { pid: { pos, f } },
   //         matchups: [{ id, leagueId, sides: [mine, opp] }] } with each side
@@ -82,8 +95,12 @@
   // mean is the full-game pregame mean in that league's scoring. Already-scored points
   // are never re-projected: only mean * f is added on top of them.
   function simulate(snap, opts = {}) {
-    const sims = opts.sims || 8000, r = rng(opts.seed || 1);
+    const sims = opts.sims || 8000, seed = opts.seed || 1;
     const pids = Object.keys(snap.players || {});
+    // Common random numbers: each player's draw in sim s comes from its own stream keyed
+    // by (seed, pid, s), so changing one player's share left or position moves only his
+    // own draws. One shared stream let a change to any player shift every later draw.
+    const pseed = pids.map(p => mix(strHash(p) ^ seed));
     const idx = new Map(pids.map((p, i) => [p, i]));
     const draws = new Float64Array(pids.length);
     const ms = (snap.matchups || []).map(m => {
@@ -105,7 +122,7 @@
     for (let s = 0; s < sims; s++) {
       for (let i = 0; i < pids.length; i++) {
         const p = snap.players[pids[i]];
-        draws[i] = drawFactor(p.pos, p.f, r);
+        draws[i] = drawFactor(p.pos, p.f, rng(mix(pseed[i] ^ Math.imul(s + 1, 0x9E3779B1))));
       }
       for (const M of ms) {
         const tot = M.sides.map(side => side.pts + side.starters.reduce((t, x) => t + (x.i >= 0 && x.mean > 0 ? x.mean * draws[x.i] : 0), 0));
@@ -158,10 +175,11 @@
     return s * y;
   }
 
-  // Two concrete events per position, scored with one league's rules (Sleeper keys,
-  // same defaults as leagueScorePoints). Yardage bonuses are not modelled.
-  function eventPoints(pos, sc = {}) {
-    const g = (k, d) => (sc[k] != null ? Number(sc[k]) : d);
+  // Two concrete events per position, scored with one league's rules (Sleeper keys).
+  // strict mirrors leagueScorePoints signed in: a key the league leaves out scores 0;
+  // otherwise the shared defaults apply. Yardage bonuses are not modelled.
+  function eventPoints(pos, sc = {}, strict = false) {
+    const g = (k, d) => (sc[k] != null ? Number(sc[k]) : strict ? 0 : d);
     const p = posGroup(pos);
     if (p === 'QB') return [
       { key: 'td', label: 'a passing TD', pts: g('pass_td', 4) },
@@ -246,15 +264,18 @@
   // Estimated points still waiting on Sleeper, per player. A play stays pending until
   // Sleeper's total for that player moves off the value it had when the play arrived
   // (or `ttl` passes); after that Sleeper's own number includes it and the estimate is
-  // dropped, so nothing is counted twice. A correction lands the same way.
-  function pendingPoints(store, sleeperPts, score, now, ttl = 180000) {
+  // dropped, so nothing is counted twice. A correction lands the same way. lastChange(pid)
+  // is when his Sleeper total last moved: a move after the play happened (even before we
+  // first saw the play) may already include it, so no estimate is shown on top.
+  function pendingPoints(store, sleeperPts, score, now, ttl = 180000, lastChange = () => 0) {
     const out = {};
     for (const play of store.values()) {
       if (play.kind === 'void') continue;
       for (const x of Object.values(play.players)) {
         if (!x.pid) continue;
         const cur = sleeperPts(x.pid);
-        if (cur !== x.base || now - Math.min(play.seenAt, play.at ?? play.seenAt) > ttl) continue;
+        const at = Math.min(play.seenAt, play.at ?? play.seenAt);
+        if (cur !== x.base || now - at > ttl || (lastChange(x.pid) || 0) > at) continue;
         out[x.pid] = (out[x.pid] || 0) + score(x.pid, x.stats);
       }
     }
@@ -269,9 +290,11 @@
     if (!st.errors) return base;
     return Math.min(Math.max(base, SLOW_MS), base * 2 ** st.errors);
   }
-  // run() resolves { anyLive }. One request at a time: a tick during a fetch joins it.
+  // run() resolves { anyLive }. One request at a time: a tick during a fetch joins it;
+  // refresh() during a fetch queues one more run after it, for input that changed
+  // after the fetch started (a game picked mid-poll).
   function createPoller({ run, setTimer = setTimeout, clearTimer = clearTimeout, onState = () => {} }) {
-    const st = { anyLive: false, errors: 0, hidden: false, active: false, inflight: null, timer: null, lastOk: 0, lastError: null };
+    const st = { anyLive: false, errors: 0, hidden: false, active: false, inflight: null, timer: null, lastOk: 0, lastError: null, again: false };
     const schedule = () => {
       if (st.timer) clearTimer(st.timer);
       st.timer = null;
@@ -284,7 +307,11 @@
       if (st.inflight) return st.inflight;
       st.inflight = Promise.resolve().then(run).then(res => {
         st.errors = 0; st.anyLive = !!(res && res.anyLive); st.lastOk = Date.now(); st.lastError = null;
-      }, err => { st.errors++; st.lastError = err; }).then(() => { st.inflight = null; schedule(); });
+      }, err => { st.errors++; st.lastError = err; }).then(() => {
+        st.inflight = null;
+        if (st.again && st.active && !st.hidden) { st.again = false; return tick(); }
+        st.again = false; schedule();
+      });
       return st.inflight;
     }
     return {
@@ -298,6 +325,7 @@
         schedule();
       },
       tick,
+      refresh() { if (st.inflight) { st.again = true; return st.inflight; } return tick(); },
     };
   }
 
