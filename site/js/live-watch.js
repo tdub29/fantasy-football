@@ -309,7 +309,7 @@
         st.errors = 0; st.anyLive = !!(res && res.anyLive); st.lastOk = Date.now(); st.lastError = null;
       }, err => { st.errors++; st.lastError = err; }).then(() => {
         st.inflight = null;
-        if (st.again && st.active && !st.hidden) { st.again = false; return tick(); }
+        if (st.again && st.active && !st.hidden) { st.again = false; if (st.timer) clearTimer(st.timer); st.timer = null; return tick(); }
         st.again = false; schedule();
       });
       return st.inflight;

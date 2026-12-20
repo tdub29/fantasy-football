@@ -12442,8 +12442,8 @@
   // snapshots differ only by what actually changed (common random numbers).
   const LW_OPTS = { sims: LW_SIMS, seed: 7 };
   const lwKeep = (key, res) => { LIVE.cache.set(key, res); if (LIVE.cache.size > 24) LIVE.cache.delete(LIVE.cache.keys().next().value); };
-  // Main thread, same sims and seed as the worker, so a fallback mid-session shows no false swing.
-  const lwLocal = job => setTimeout(() => { const res = LW.simulate(job.snap, LW_OPTS); lwKeep(job.key, res); if (job.key === LIVE.want) job.done(res, job.key); }, 0);
+  // Main thread fallback runs fewer sims so a poll does not freeze the page (about 0.6 s at 10k).
+  const lwLocal = job => setTimeout(() => { const res = LW.simulate(job.snap, { ...LW_OPTS, sims: 4000 }); lwKeep(job.key, res); if (job.key === LIVE.want) job.done(res, job.key); }, 0);
   function lwOdds(snap, done) {
     const key = LW.snapKey(snap);
     LIVE.want = key;
@@ -12472,6 +12472,11 @@
       const ids = new Set(Object.values(pull.leagues).flatMap(L => [L?.mine, L?.opp].flatMap(s => s?.starters || [])));
       for (const pid of ids) if (lwSleeperKey(prevPull, pid) !== lwSleeperKey(pull, pid)) LIVE.sChange.set(pid, pull.at?.sleeper || Date.now());
     }
+    else if (!pull.build) {
+      // First live pull: Sleeper may already include a recent play, so no estimate on top of a nonzero total.
+      const at = pull.at?.sleeper || Date.now();
+      for (const L of Object.values(pull.leagues)) for (const side of [L?.mine, L?.opp]) for (const pid of side?.starters || []) if (Number(side.pp?.[pid])) LIVE.sChange.set(pid, at);
+    }
     LIVE.pull = pull;
     const snap = lwSnapshot(pull);
     lwOdds(snap, res => {
@@ -12487,8 +12492,8 @@
             const was = Number(k ? P?.opp?.pp?.[pid] : P?.mine?.pp?.[pid]) || 0, now = Number(s.pp?.[pid]) || 0;
             if (Math.abs(now - was) >= 0.05) contributors.push({ pid, d: now - was, side: k ? -1 : 1, team: (window.PLAYERS || {})[pid]?.team || pid });
           }));
-          // Only a Sleeper score change is an observed event. Clock drift between polls folds
-          // into the next one, and the card arrow keeps the last scoring change.
+          // Only a Sleeper score change is an observed event. Clock drift between polls is
+          // not attributed, and the card arrow keeps the last scoring change.
           if (!contributors.length) continue;
           const ev = { at: Date.now(), leagueId: id, league: lg?.short_name || lg?.name, before: a, after: b, d: b - a, w: lg ? lwWeight(lg) : 0, contributors };
           LIVE.delta[id] = ev;
