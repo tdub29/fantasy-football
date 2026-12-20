@@ -1630,7 +1630,7 @@
   {
    "sleeper_id": "11439",
    "name": "Jaleel McLaughlin",
-   "team": null,
+   "team": "LAC",
    "pos": "RB",
    "sleeper_stats": {
     "rush_yd": 40.0,
@@ -2384,7 +2384,7 @@
    "pp_stats": {
     "rush_yd": 607.09,
     "rec_yd": 2.5,
-    "rush_td": 7.55,
+    "rush_td": 7.51,
     "rec": 19.0,
     "rec_td": 1.0
    },
@@ -2671,7 +2671,7 @@
     "fum_lost": 1.0
    },
    "pp_stats": {
-    "rush_td": 10.8,
+    "rush_td": 10.83,
     "rush_yd": 304.0,
     "rec": 10.0,
     "rec_yd": 75.0,
@@ -3024,7 +3024,7 @@
     "rush_yd": 477.87,
     "rec_yd": 15.5,
     "rec": 2.5,
-    "rush_td": 6.17,
+    "rush_td": 6.2,
     "rec_td": 1.0
    },
    "pp_borrowed": [
@@ -9008,11 +9008,13 @@
     "rec_td": 4.0
    },
    "pp_stats": {
-    "rec_yd": 569.68,
+    "rec_yd": 37.5,
     "rec": 3.5,
-    "rec_td": 4.85
+    "rec_td": 4.0
    },
-   "pp_borrowed": []
+   "pp_borrowed": [
+    "rec_td"
+   ]
   },
   {
    "sleeper_id": "5133",
