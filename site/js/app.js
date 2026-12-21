@@ -10025,6 +10025,7 @@
       if (locked.has(pid) || bye(pid)) continue;
       const row = rows.get(pid), pos = P[pid]?.pos || row?.pos;
       if (!pos) return null;
+      if (!['QB', 'RB', 'WR', 'TE', 'K', 'DEF', 'DST'].includes(pos) && !LIVE_IDP_POS.has(pos)) continue;
       const group = projPosGroup(pos);
       if (!open.some(slot => SLOT_TAKES[slot.pos]?.includes(group))) continue;
       const v = points(pid);
