@@ -1087,14 +1087,21 @@
         rosters: Object.keys(L.now || {}).length ? L.now : same?.rosters || {} };
       lg.week = live.week;
       if (L.status) lg.status = L.status;
-      if (L.lastScored != null) lg.last_scored_leg = L.lastScored;
+      // account.js may have repaired the stamp past Sleeper's lagging one; never move it back.
+      if (L.lastScored != null) lg.last_scored_leg = Math.max(Number(lg.last_scored_leg) || 0, Number(L.lastScored) || 0);
       if (L.playoffStart != null) lg.playoff_week_start = L.playoffStart;
       if (L.playoffTeams != null) lg.playoff_teams = L.playoffTeams;
       if (L.playoffSeedType != null) lg.playoff_seed_type = L.playoffSeedType;
       if (L.playoffRoundType != null) lg.playoff_round_type = L.playoffRoundType;
       if (L.winnersBracket) lg.winners_bracket = L.winnersBracket;
       if (L.losersBracket) lg.losers_bracket = L.losersBracket;
-      if (L.poMatchups) lg.playoff_matchups = { ...(lg.playoff_matchups || {}), ...L.poMatchups };
+      if (L.poMatchups) {
+        lg.playoff_matchups = { ...(lg.playoff_matchups || {}), ...L.poMatchups };
+        // Totals read after their week ended are final; a cached mid-game snapshot is not.
+        const fin = new Set((lg.playoff_final_weeks || []).map(Number));
+        for (const w of Object.keys(L.poMatchups)) if (Number(w) < live.week) fin.add(Number(w));
+        lg.playoff_final_weeks = [...fin];
+      }
       if (L.avatars && Array.isArray(lg.users)) {
         for (const u of lg.users) if (L.avatars[String(u.user_id)]) u.avatar = L.avatars[String(u.user_id)];
       }
@@ -9797,13 +9804,14 @@
       const weeks = Array.from({ length: curWk - pws + 1 }, (_, i) => pws + i);
       const poRows = await Promise.all(weeks.map(w => get(`${base}/matchups/${w}`).catch(() => [])));
       const poMatchups = { ...(curLg.playoff_matchups || {}) };
+      const finWeeks = new Set((curLg.playoff_final_weeks || []).map(Number));
       weeks.forEach((w, idx) => {
         const pts = {};
         for (const m of poRows[idx] || []) if (m.roster_id != null && typeof m.points === 'number') pts[m.roster_id] = m.points;
-        if (Object.keys(pts).length) poMatchups[w] = pts;
+        if (Object.keys(pts).length) { poMatchups[w] = pts; if (w < curWk) finWeeks.add(w); }
       });
       if (meta?.status) curLg.status = meta.status;
-      if (meta?.settings?.last_scored_leg != null) curLg.last_scored_leg = meta.settings.last_scored_leg;
+      if (meta?.settings?.last_scored_leg != null) curLg.last_scored_leg = Math.max(Number(curLg.last_scored_leg) || 0, Number(meta.settings.last_scored_leg) || 0);
       if (meta?.settings?.playoff_week_start != null) curLg.playoff_week_start = meta.settings.playoff_week_start;
       if (meta?.settings?.playoff_teams != null) curLg.playoff_teams = meta.settings.playoff_teams;
       if (meta?.settings?.playoff_seed_type != null) curLg.playoff_seed_type = meta.settings.playoff_seed_type;
@@ -9812,6 +9820,7 @@
       if (wb) curLg.winners_bracket = wb;
       if (lb) curLg.losers_bracket = lb;
       if (Object.keys(poMatchups).length) curLg.playoff_matchups = poMatchups;
+      curLg.playoff_final_weeks = [...finWeeks];
       if (users && Array.isArray(curLg.users)) {
         const av = Object.fromEntries(users.filter(u => u.avatar).map(u => [String(u.user_id), u.avatar]));
         for (const u of curLg.users) if (av[String(u.user_id)]) u.avatar = av[String(u.user_id)];
@@ -17996,7 +18005,8 @@
     };
     const isWeekDone = (wk) => lg.status === 'complete'
       || (lg.last_scored_leg ?? 0) >= wk
-      || (Number(lg.week) > wk && ['post_season', 'complete'].includes(lg.status))
+      || (Number(lg.week) > wk && ['post_season', 'complete'].includes(lg.status)
+        && (lg.playoff_final_weeks || []).map(Number).includes(wk))
       || (lg.live_week && Number(lg.live_week.week) === wk && allGamesDone(lg.live_week.games))
       || (Array.isArray(lg.completed_playoff_weeks) && lg.completed_playoff_weeks.includes(wk));
     const hasStartedScores = (wk) => {

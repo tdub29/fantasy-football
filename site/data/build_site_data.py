@@ -532,6 +532,8 @@ for name, lid, buy_in in LEAGUES:
         "winners_bracket": wb,
         "losers_bracket": lb,
         "playoff_matchups": po_matchups or None,
+        # Past weeks fetched in this run are final; the current week is not.
+        "playoff_final_weeks": sorted(int(w) for w in (po_matchups or {}) if int(w) < NFL_WEEK),
         "users": [{"user_id": u["user_id"], "display_name": u.get("display_name"), "team_name": (u.get("metadata") or {}).get("team_name"), "avatar": u.get("avatar")} for u in users],
         "drafts": [{"draft_id": d["draft_id"], "type": d.get("type"), "status": d.get("status"), "season": d.get("season"), "start_time": d.get("start_time"), "draft_order": d.get("draft_order", {}), "settings": d.get("settings", {})} for d in drafts],
         "traded_picks": picks,
