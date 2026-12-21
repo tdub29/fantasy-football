@@ -8,14 +8,7 @@
   const SCORING = { 3:'pass_yd',4:'pass_td',19:'pass_2pt',20:'pass_int',24:'rush_yd',25:'rush_td',26:'rush_2pt',42:'rec_yd',43:'rec_td',44:'rec_2pt',53:'rec',68:'fum_lost' };
   const norm = n => String(n || '').normalize('NFKD').replace(/\b(jr|sr|ii|iii|iv|v)\b\.?/gi, '').replace(/[^a-z0-9]/gi, '').toLowerCase();
   const STALE = 15 * 60000;
-  function create({ storage, players, owner, season, sharedSeason, onChange, onStatus }) {
-    let preview = null, error = '', busy = false, revision = 0, controller = null;
-    const pending = new Map();
-    const cache = new Map();
-    const key = () => `ff-espn-links-v1::${owner() || 'disconnected'}`;
-    const read = () => { const k = key(); if (!cache.has(k)) { try { const saved = JSON.parse(storage.getItem(k) || '[]'); cache.set(k, Array.isArray(saved) ? saved.filter(l => l && /^\d{1,12}$/.test(l.id) && /^20\d{2}$/.test(l.season) && Array.isArray(l.snapshot?.league?.rosters) && Array.isArray(l.snapshot?.league?.import_limitations)).slice(0,8) : []); } catch { cache.set(k, []); } } return cache.get(k); };
-    const save = links => { cache.set(key(), links); try { storage.setItem(key(), JSON.stringify(links)); return true; } catch { error = 'Linked for this visit. This browser could not remember the league.'; return false; } };
-    const status = () => onStatus?.();
+  function playerResolver(players) {
     const names = new Map();
     for (const [id, p] of Object.entries(players || {})) { const n = norm(p.name || p.full_name); if (n) names.set(n, [...names.get(n) || [], { id, p }]); }
     function resolve(p) {
@@ -24,6 +17,17 @@
       const exact = candidates.filter(x => x.p.team === TEAMS[p.proTeamId]);
       return exact.length === 1 ? exact[0].id : candidates.length === 1 ? candidates[0].id : null;
     }
+    return resolve;
+  }
+  function create({ storage, players, owner, season, sharedSeason, onChange, onStatus }) {
+    let preview = null, error = '', busy = false, revision = 0, controller = null;
+    const pending = new Map();
+    const cache = new Map();
+    const key = () => `ff-espn-links-v1::${owner() || 'disconnected'}`;
+    const read = () => { const k = key(); if (!cache.has(k)) { try { const saved = JSON.parse(storage.getItem(k) || '[]'); cache.set(k, Array.isArray(saved) ? saved.filter(l => l && /^\d{1,12}$/.test(l.id) && /^20\d{2}$/.test(l.season) && Array.isArray(l.snapshot?.league?.rosters) && Array.isArray(l.snapshot?.league?.import_limitations)).slice(0,8) : []); } catch { cache.set(k, []); } } return cache.get(k); };
+    const save = links => { cache.set(key(), links); try { storage.setItem(key(), JSON.stringify(links)); return true; } catch { error = 'Linked for this visit. This browser could not remember the league.'; return false; } };
+    const status = () => onStatus?.();
+    const resolve = playerResolver(players);
     function parse(input) {
       let id = String(input || '').trim(), year = String(season());
       if (!/^\d{1,12}$/.test(id)) {
@@ -203,5 +207,5 @@
     }
     return { inspect, link, unlink, refresh, adopt, merge, reset, get links() { return read(); }, get preview() { return preview; }, get error() { return error; }, get busy() { return busy; } };
   }
-  window.FF_ESPN = { create };
+  window.FF_ESPN = { create, playerResolver, slots: SLOTS };
 })();
