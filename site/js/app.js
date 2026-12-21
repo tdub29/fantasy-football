@@ -5299,7 +5299,7 @@
   }
   const ord = (n) => `${n}${[, 'st', 'nd', 'rd'][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] || 'th'}`;
   function renderBracketBlock({ title = null, ms, winnersSide = true, byRid, myUid = null, nField = 0, nTeams = 0,
-    avatarOf = null, matchups = null, projections = null, live = false, seedTitle = 'Regular-season finish' }) {
+    avatarOf = null, matchups = null, projections = null, projectedWinners = null, live = false, seedTitle = 'Regular-season finish' }) {
     if (!ms || !ms.length) return null;
     const fmtScore = (n) => Number(n).toFixed(1);
     const rounds = Math.max(...ms.map(m => m.r));
@@ -5322,17 +5322,22 @@
       const prob = known ? (rid === x.t1 ? x.win1 : 1 - x.win1) : null;
       return [
         h('span', { class:'br-proj', title: known && x.final ? 'Final score' : Number.isFinite(pts) ? (approx ? 'Best available Sleeper projected lineup; some league scoring or player projections are incomplete' : 'Best legal Sleeper projected lineup') : 'Sleeper projection unavailable: incomplete scoring, lineup or game coverage' }, Number.isFinite(pts) ? (approx ? '~' : '') + fmtScore(pts) : '·'),
-        h('span', { class:'br-match-odds', title:'Matchup win odds' }, Number.isFinite(prob) ? (known && x.final ? (prob ? '100%' : '0%') : forecastPct(prob)) : '·'),
+        h('span', { class:'br-match-odds', title:'Matchup win odds' }, Number.isFinite(prob) ? (known && x.final ? (prob ? '100%' : '0%') : prob === 0 ? '<1%' : forecastPct(prob)) : '·'),
       ];
     };
     const side = (m, rid, sc, from) => {
-      const t = byRid.get(rid);
+      const advance = live && rid == null && from?.w ? projectedWinners?.[from.w] : null;
+      const t = byRid.get(rid ?? advance);
       if (!t) return h('div', { class:'br-team tbd' }, h('span', { class:'br-name' },
         from ? `${from.w ? 'Winner' : 'Loser'} of game ${from.w || from.l}` : 'TBD'), ...(live ? matchCols(m, null) : []));
       const win = winnerOf(m), won = win != null && win === rid;
       const lost = win != null && !won;
-      return h('div', { class:`br-team ${won ? 'won' : lost ? 'lost' : ''} ${isMe(t) ? 'you' : ''}` },
-        ava(t.uid), h('span', { class:'br-name' }, h('span', { class:'br-seed', title: seedTitle }, String(t.reg)), t.team),
+      const projected = live && rid != null && projectedWinners?.[m.m] === rid;
+      const stage = projected ? 'Projected win' : advance != null ? 'Projected' : null;
+      const seed = h('span', { class:'br-seed', title: seedTitle }, String(t.reg));
+      return h('div', { class:`br-team ${won ? 'won' : lost ? 'lost' : ''} ${isMe(t) ? 'you' : ''} ${projected ? 'projected-winner' : advance != null ? 'projected-team' : ''}` },
+        ava(t.uid), h('span', { class:'br-name', ...(stage ? {title:`${t.team} · ${stage}; official result pending`} : {}) },
+          ...(stage ? [h('span', {class:'br-team-name-text'}, seed, t.team), h('span', {class:'br-projected-status'}, stage)] : [seed, t.team])),
         ...(live ? matchCols(m, rid) : [h('span', { class:'br-score' }, sc == null ? '' : fmtScore(sc))]));
     };
     // Sleeper's p is the place the game decides; the consolation side counts on from the playoff field.
@@ -10274,10 +10279,22 @@
         p2: score(m.t2) ?? (official && Number.isFinite(raw.s2) ? raw.s2 : null),
         win1: m.w === m.t1 ? 1 : 0, final: true };
     }
+    // A projected advance is presentation only: use a current actual lead and
+    // the exact known matchup's existing odds, never settle or alter the plan.
+    const projectedWinners = {};
+    const lw = lg.live_week, liveWeek = Number(lw?.week);
+    if (liveWeek === Number(lg.week)) for (const m of plan.nodes) {
+      if (m.w != null || m.t1 == null || m.t2 == null || !plan.roundWeeks(m.r).includes(liveWeek)) continue;
+      const x = matchups[m.m], a = lw.rosters?.[m.t1]?.points, b = lw.rosters?.[m.t2]?.points;
+      if (!x || x.final || x.t1 !== m.t1 || x.t2 !== m.t2 || !Number.isFinite(x.win1)
+        || !Number.isFinite(a) || !Number.isFinite(b)) continue;
+      if (x.win1 >= 0.995 && a > b) projectedWinners[m.m] = m.t1;
+      else if (x.win1 <= 0.005 && b > a) projectedWinners[m.m] = m.t2;
+    }
     const blk = renderBracketBlock({
       ms: plan.nodes, winnersSide: true, byRid,
       myUid: String(leagueUserId(lg) || ''), avatarOf,
-      matchups, projections, live: true, seedTitle: 'Playoff seed',
+      matchups, projections, projectedWinners, live: true, seedTitle: 'Playoff seed',
     });
     if (blk) card.appendChild(blk.bracketWrap);
     if (Object.values(projections).some(x => Object.values(x).some(v => v?.approx))) card.appendChild(h('div', { class:'tip' }, '~ Best available Sleeper projection; some league scoring or player coverage is incomplete.'));
@@ -19340,7 +19357,7 @@
   function qualificationOdds(p, metric) {
     if (p !== 0 && p !== 1) return forecastPct(p);
     const label = `${metric === 'bye' ? 'Bye' : 'Playoff'} odds: ${p * 100}%`;
-    return h('span', { role:'img', 'aria-label':label, title:label, style:{ fontSize:'1.1rem', lineHeight:'1' } }, p === 1 ? '☑︎' : '☐︎');
+    return h('span', { class:`qualification-box${p === 1 ? ' is-checked' : ''}`, role:'img', 'aria-label':label, title:label }, p === 1 ? '✓' : '');
   }
   function projPosGroup(pos) {
     if (['QB', 'RB', 'WR', 'TE', 'K'].includes(pos)) return pos;
