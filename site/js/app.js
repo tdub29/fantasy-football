@@ -5153,7 +5153,7 @@
       const pts = known && x.final ? (rid === x.t1 ? x.p1 : x.p2) : projections?.[m.m]?.[rid];
       const prob = known ? (rid === x.t1 ? x.win1 : 1 - x.win1) : null;
       return [
-        h('span', { class:'br-proj', title: known && x.final ? 'Final score' : 'Best legal Sleeper projected lineup' }, Number.isFinite(pts) ? fmtScore(pts) : '·'),
+        h('span', { class:'br-proj', title: known && x.final ? 'Final score' : Number.isFinite(pts) ? 'Best legal Sleeper projected lineup' : 'Sleeper projection unavailable: incomplete scoring, lineup or game coverage' }, Number.isFinite(pts) ? fmtScore(pts) : '·'),
         h('span', { class:'br-match-odds', title:'Matchup win odds' }, Number.isFinite(prob) ? (known && x.final ? (prob ? '100%' : '0%') : forecastPct(prob)) : '·'),
       ];
     };
@@ -9924,37 +9924,95 @@
       if (path === 'league' && argId === id && (!tab || tab === 'standings')) queueStandingsRepaint(() => viewLeague(id, 'standings'), true);
     });
   }
+  // Supported counting stats are sparse in Sleeper projection rows: absence
+  // of a normal counting component is zero. A missing custom distance/bonus
+  // component, however, cannot be inferred from aggregate attempts or yardage.
+  const BRACKET_COMMON_STATS = new Set([
+    ...Object.keys(PPR_SCORING), ...Object.keys(YUH_IDP_SCORING),
+    'fum_rec', 'fum_rec_td', 'ff', 'int', 'sack', 'safe', 'blk_kick', 'def_td',
+    'def_2pt', 'st_td', 'st_ff', 'st_fum_rec', 'def_st_td', 'def_st_ff', 'def_st_fum_rec',
+    'fgm', 'fgmiss', 'xpm', 'xpmiss',
+  ]);
+  const BAKED_YUH_IDP_WEIGHTS = yuhIdpWeights(window.LEAGUES || []);
+  function bracketRawSleeperPoints(stats, pos, sc) {
+    if (!stats || !Object.keys(stats).length) return null;
+    const idp = LIVE_IDP_POS.has(pos), kicker = pos === 'K', defense = ['DEF', 'DST'].includes(pos);
+    const active = Object.entries(sc).filter(([k, weight]) => {
+      if (!weight) return false;
+      if (k.startsWith('idp_')) return idp || stats[k] != null;
+      if (idp) return k in PPR_SCORING; // idp_* is authoritative; legacy aliases double count.
+      if (k.startsWith('fg') || k.startsWith('xp')) return kicker;
+      if (k.startsWith('pts_allow') || k.startsWith('yds_allow')) return defense;
+      if (k.startsWith('bonus_rec_')) return k === `bonus_rec_${pos.toLowerCase()}`;
+      return true;
+    });
+    // At least one actual component from the relevant stat family must be present.
+    const core = idp ? Object.keys(YUH_IDP_SCORING)
+      : kicker ? ['fgm','xpm','fgm_0_19','fgm_20_29','fgm_30_39','fgm_40_49','fgm_50p','fgm_50_59','fgm_60p']
+      : defense ? ['sack','int','fum_rec','pts_allow','pts_allow_0','pts_allow_1_6','pts_allow_7_13','pts_allow_14_20','pts_allow_21_27','pts_allow_28_34','pts_allow_35p']
+      : Object.keys(PPR_SCORING);
+    if (!core.some(k => Number.isFinite(stats[k]))) return null;
+    const distanceCovered = (k) => {
+      // A sparse distribution is sufficient when its reported distance bands
+      // add up to the corresponding projected number of kicks.
+      const prefix = k.startsWith('fgmiss_') ? 'fgmiss' : 'fgm';
+      const bands = ['0_19', '20_29', '30_39', '40_49', ...(stats[`${prefix}_50p`] != null
+        ? ['50p'] : ['50_59', '60p'])];
+      const sum = bands.reduce((n, band) => n + (Number(stats[`${prefix}_${band}`]) || 0), 0);
+      return bands.includes(k.slice(prefix.length + 1)) && Number.isFinite(stats[prefix])
+        && Math.abs(sum - stats[prefix]) <= 0.02;
+    };
+    let total = 0;
+    for (const [k, weight] of active) {
+      if (k.startsWith('bonus_rec_')) total += (Number(stats.rec) || 0) * weight;
+      else if (Number.isFinite(stats[k])) total += stats[k] * weight;
+      else if (BRACKET_COMMON_STATS.has(k)) continue;
+      else if (kicker && (k.startsWith('fgm_') || k.startsWith('fgmiss_')) && distanceCovered(k)) continue;
+      else return null;
+    }
+    return total;
+  }
+  function bracketBakedSleeperPoints(row, pos, sc, week) {
+    const v = row?.sleeper?.[week - 1];
+    if (!Number.isFinite(v) || ['K','DEF','DST'].includes(pos)) return null;
+    // The build uses the PPR point total, and its exact yuH IDP weights for
+    // defensive players. An arbitrary custom score cannot use those totals.
+    if (!Object.entries(PPR_SCORING).every(([k, weight]) => (sc[k] ?? 0) === weight)) return null;
+    if (Object.entries(sc).some(([k, weight]) => weight && !BRACKET_COMMON_STATS.has(k)
+      && !k.startsWith('fg') && !k.startsWith('xp') && !k.startsWith('pts_allow') && !k.startsWith('yds_allow'))) return null;
+    if (LIVE_IDP_POS.has(pos)) {
+      const keys = new Set([...Object.keys(BAKED_YUH_IDP_WEIGHTS), ...Object.keys(sc).filter(k => k.startsWith('idp_'))]);
+      if ([...keys].some(k => (sc[k] || 0) !== (BAKED_YUH_IDP_WEIGHTS[k] || 0))) return null;
+    }
+    return v;
+  }
   function bracketSleeperWeek(lg, roster, week, rows, plan) {
     if (plan.isWeekDone(week)) return plan.scoreAtWeek(week, roster.roster_id);
+    if (lg.projection_unavailable || Number(lg.season) !== Number(window.WEEKLY_RANKINGS?.season)) return null;
     const P = window.PLAYERS || {}, sc = lg.scoring || {};
     const lw = Number(lg.live_week?.week) === week ? lg.live_week : null;
     const lr = lw?.rosters?.[roster.roster_id], current = Number(lg.week) === week;
-    if (current && lw && anyGameStarted(lw.games) && !lr) return null;
     const slots = seasonSlots(lg), open = slots.slice(), locked = new Set();
     const positions = (lg.roster_positions || []).filter(p => !['BN', 'IR', 'TAXI'].includes(p))
       .map(p => ({ DST: 'DEF', IDP: 'IDP_FLEX' }[p] || p));
-    const game = pid => lw?.games?.[nflTeam(P[pid]?.team || rows.get(pid)?.team || pid).code];
-    const bye = pid => (window.SOS_GRID?.bye_weeks?.[nflTeam(P[pid]?.team || rows.get(pid)?.team || pid).code] || []).includes(week);
+    const team = pid => nflTeam(P[pid]?.team || rows.get(pid)?.team || pid).code;
+    const game = pid => lw?.games?.[team(pid)];
+    const bye = pid => Number(window.SOS_GRID?.season) === Number(lg.season)
+      && (window.SOS_GRID?.bye_weeks?.[team(pid)] || []).includes(week);
+    const clockKnown = g => g && ['pre', 'in', 'post'].includes(g[0]);
     const points = pid => {
       const row = rows.get(pid), pos = P[pid]?.pos || row?.pos;
-      const stats = sleeperLiveRows[pid]?.[week];
-      if (stats && Object.keys(sc).some(k => stats[k] != null)) {
-        return weightedSleeperStats(stats, sc) + (pos === 'TE' ? (Number(stats.rec) || 0) * (sc.bonus_rec_te || 0) : 0);
-      }
-      const v = row?.sleeper?.[week - 1];
-      if (!Number.isFinite(v)) return null;
-      if (LIVE_IDP_POS.has(pos)) {
-        const weights = yuhIdpWeights(window.LEAGUES || []);
-        return Object.keys(weights).every(k => (sc[k] || 0) === weights[k]) ? v : null;
-      }
-      if (pos === 'K' || pos === 'DEF' || pos === 'DST') return v;
-      return Object.entries(PPR_SCORING).every(([k, weight]) => (sc[k] ?? weight) === weight)
-        && !sc.bonus_rec_te ? v : null;
+      if (!pos) return null;
+      return bracketRawSleeperPoints(sleeperLiveRows[pid]?.[week], pos, sc)
+        ?? bracketBakedSleeperPoints(row, pos, sc, week);
     };
     let fixed = 0;
     for (const [i, starter] of (lr?.starters || []).entries()) {
-      const pid = String(starter), g = game(pid);
-      if (!starter || pid === '0' || !g || g[0] === 'pre') continue;
+      const pid = String(starter);
+      if (!starter || pid === '0' || bye(pid)) continue;
+      const g = game(pid);
+      if (!clockKnown(g)) return null;
+      if (g[0] === 'pre') continue;
       const j = open.findIndex(slot => slot.pos === positions[i]);
       if (j < 0) continue;
       const actual = lr.pts?.[pid], left = gameLeft(g), projected = points(pid);
@@ -9962,18 +10020,30 @@
       locked.add(pid); open.splice(j, 1);
       fixed += actual + (projected == null || isSidelined(pid) ? 0 : projected * left);
     }
-    const available = [], missing = [];
+    const available = [];
     for (const pid of new Set(startableIds(roster))) {
-      if (locked.has(pid) || (game(pid) && game(pid)[0] !== 'pre') || bye(pid) || (current && isSidelined(pid))) continue;
+      if (locked.has(pid) || bye(pid)) continue;
       const row = rows.get(pid), pos = P[pid]?.pos || row?.pos;
-      if (!pos) continue;
-      const asset = { pos: projPosGroup(pos), v: points(pid) };
-      if (Number.isFinite(asset.v)) available.push(asset);
-      else if (!row || row.sleeper?.[week - 1] != null) missing.push({ ...asset, v: 0 });
+      if (!pos) return null;
+      const group = projPosGroup(pos);
+      if (!open.some(slot => SLOT_TAKES[slot.pos]?.includes(group))) continue;
+      const v = points(pid);
+      if (isSidelined(pid) && (current || v == null)) continue;
+      if (current) {
+        const g = game(pid);
+        if (!clockKnown(g)) return null;
+        if (g[0] !== 'pre') {
+          // Without posted starters, already-started players may be locked.
+          if (!lr) return null;
+          continue;
+        }
+      }
+      // No plausible projected value for an eligible active player means the
+      // maximum legal lineup cannot be established from this source.
+      if (!Number.isFinite(v)) return null;
+      available.push({ pos: group, v });
     }
-    const lineup = fillLineup(available, open);
-    if (fillLineup([...available, ...missing], open).length > lineup.length) return null;
-    return fixed + lineup.reduce((sum, a) => sum + a.v, 0);
+    return fixed + fillLineup(available, open).reduce((sum, a) => sum + a.v, 0);
   }
   function livePlayoffBracketPanel(lg, forecast) {
     const cfg = playoffSettings(lg);
@@ -17150,7 +17220,7 @@
     const weekly = new Map((window.WEEKLY_RANKINGS?.players || []).filter(p => set.has(String(p.id))).map(p => [String(p.id), p.sleeper]));
     const offense = projMap('offense'), defense = lg.is_idp ? projMap('defense') : new Map();
     const fields = (obj, keys) => keys.map(k => obj?.[k]);
-    const rosters = lg.rosters.map(r => fields(r, ['roster_id','players','starters','reserve','taxi','wins','losses','ties','fpts','fpts_against','ppts','division']));
+    const rosters = lg.rosters.map(r => fields(r, ['roster_id','is_me','players','starters','reserve','taxi','wins','losses','ties','fpts','fpts_against','ppts','division']));
     const players = ids.map(id => {
       const p = defense.get(id) || offense.get(id);
       return [id, fields(P[id], ['pos','age','team','injury_status','status']), weekly.get(id), ros.get(id),
@@ -17159,7 +17229,7 @@
     const rules = ['playoff_week_start','playoff_teams','playoff_seed_type','playoff_round_type','divisions','start_week','league_average_match','last_scored_leg'];
     const input = [lg.season, lg.status, lg.week, lg.type, lg.is_idp, lg.scoring, lg.roster_positions,
       rules.map(k => lg[k] ?? lg.settings?.[k]), lg.projection_unavailable, lg.forecast_unavailable,
-      rosters, players, lg.winners_bracket, lg.playoff_matchups, (lg.playoff_final_weeks || []).slice().sort(),
+      rosters, players, lg.winners_bracket, lg.losers_bracket, lg.playoff_matchups, (lg.playoff_final_weeks || []).slice().sort(),
       lg.live_week, window.FANTASY_SCHEDULE?.leagues?.[String(lg.id)], window.SOS_GRID?.bye_weeks,
       rookieOrderRule(lg), !!window.FF_ACCOUNT, document.querySelector('script[src*="js/app.js"]')?.getAttribute('src')];
     const json = JSON.stringify(input, (_, v) => v && typeof v === 'object' && !Array.isArray(v)
