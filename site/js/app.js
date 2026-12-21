@@ -1141,6 +1141,8 @@
           sides = Array.from({length:sides.length/2}, (_,i) => [byes[i] || {rid:null,from:null},{rid:null,from:null}]).flat();
         }
       }
+      const knownRound = new Set(sides.map(x => x.rid).filter(rid => rid != null));
+      const matchedGames = new Set();
       let officialMatches = 0, finalMatches = 0, matchCount = 0;
       for (let j = 0; j < sides.length; j += 2) {
         const a = sides[j], b = sides[j+1];
@@ -1152,7 +1154,7 @@
         const g = a.rid != null && b.rid != null && candidates.find(g =>
           (g.home.teamId === a.rid && g.away.teamId === b.rid) || (g.home.teamId === b.rid && g.away.teamId === a.rid));
         if (g) {
-          officialMatches++;
+          officialMatches++; matchedGames.add(Number(g.id));
           const hp = officialScore(g, 'home', roundWeek), ap = officialScore(g, 'away', roundWeek);
           if (roundWeek <= current && hp != null && ap != null) {
             const byWeek = points[roundWeek] ||= {};
@@ -1178,9 +1180,15 @@
         }
         next.push({rid:m.w ?? null, from:m.m});
       }
-      // The seed tree must match every posted first-round championship pairing.
-      // A customized or incomplete draw must not manufacture its own bracket.
-      if (round === 1 && officialMatches !== matchCount) return null;
+      // When official participants contradict the conditional tree, never
+      // continue showing the older guessed draw. Later records may include
+      // placement games; only a game involving a known survivor proves a conflict.
+      const contradictory = candidates.some(g => !matchedGames.has(Number(g.id))
+        && (knownRound.has(g.home.teamId) || knownRound.has(g.away.teamId)));
+      const unresolvedPosted = round > 1 && roundWeek <= period && candidates.length
+        && knownRound.size < sides.length && officialMatches < matchCount;
+      if ((round === 1 && officialMatches !== matchCount) || contradictory || unresolvedPosted)
+        return { unavailable:true };
       if (roundWeek < current && finalMatches === matchCount && matchCount > 0) finalWeeks.push(roundWeek);
       sides = next;
     }
@@ -1241,6 +1249,11 @@
         const E = live.espn?.[lg.id];
         if (!E) {
           if (live.espn && Object.hasOwn(live.espn, lg.id) && !lg.winners_bracket?.length) _liveBracketState.set(String(lg.id), 'error');
+          continue;
+        }
+        if (E.unavailable) {
+          lg.winners_bracket = null;
+          _liveBracketState.set(String(lg.id), 'error');
           continue;
         }
         _liveBracketState.set(String(lg.id), 'done');
