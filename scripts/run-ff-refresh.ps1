@@ -65,6 +65,10 @@ if ($diffExit -eq 1) {
     if ($LASTEXITCODE -ne 0) { Log 'git: data commit failed; deploy skipped'; exit 1 }
     $sha = (git rev-parse HEAD).Trim()
     if ($LASTEXITCODE -ne 0) { Log 'git: could not read data commit; deploy skipped'; exit 1 }
+    $dataPaths = @(git -c core.quotepath=false diff-tree --no-commit-id --name-only --no-renames -r $sha)
+    if ($LASTEXITCODE -ne 0 -or !$dataPaths.Count -or ($dataPaths | Where-Object { $_ -cnotmatch '^(site/data/.+\.js|projections/.+\.json)$' })) {
+        Log 'git: commit includes unexpected paths; deploy skipped'; exit 1
+    }
     # Local main may diverge from origin/main. Replay only this data commit.
     git fetch -q origin main *>> $log
     if ($LASTEXITCODE -ne 0) { Log 'git: fetch failed; deploy skipped'; exit 1 }
@@ -72,7 +76,23 @@ if ($diffExit -eq 1) {
     git worktree add -q --detach $wt refs/remotes/origin/main *>> $log
     if ($LASTEXITCODE -ne 0) { Log 'git: worktree creation failed; deploy skipped'; exit 1 }
     git -C $wt cherry-pick $sha *>> $log
-    if ($LASTEXITCODE -ne 0) { Log "git: cherry-pick failed; retained $wt; deploy skipped"; exit 1 }
+    if ($LASTEXITCODE -ne 0) {
+        $pick = git -C $wt rev-parse --verify CHERRY_PICK_HEAD 2>$null
+        if ($LASTEXITCODE -ne 0 -or $pick -ne $sha) {
+            Log "git: cherry-pick failed; retained $wt; deploy skipped"; exit 1
+        }
+        $conflicts = @(git -C $wt -c core.quotepath=false diff --name-only --diff-filter=U)
+        if ($LASTEXITCODE -ne 0 -or !$conflicts.Count -or ($conflicts | Where-Object { $dataPaths -cnotcontains $_ })) {
+            Log "git: unexpected cherry-pick conflict; retained $wt; deploy skipped"; exit 1
+        }
+        # Incoming generated data wins only for verified conflicts in this commit.
+        foreach ($path in $conflicts) {
+            git -C $wt --literal-pathspecs restore --source=$sha --staged --worktree -- $path *>> $log
+            if ($LASTEXITCODE -ne 0) { Log "git: could not restore $path; retained $wt; deploy skipped"; exit 1 }
+        }
+        git -C $wt -c core.editor=true cherry-pick --continue *>> $log
+        if ($LASTEXITCODE -ne 0) { Log "git: cherry-pick continuation failed; retained $wt; deploy skipped"; exit 1 }
+    }
     $published = (git -C $wt rev-parse HEAD).Trim()
     if ($LASTEXITCODE -ne 0) { Log "git: could not read replayed commit; retained $wt; deploy skipped"; exit 1 }
     git -C $wt push -q origin HEAD:main *>> $log
