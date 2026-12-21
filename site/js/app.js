@@ -3175,8 +3175,9 @@
             else if (o && k === 'record' && [o.expW, o.expL, o.expT].every(Number.isFinite))
               value = [o.expW, o.expL, o.expT].map(x => x.toFixed(1)).join('-');
             else if (o && k === 'ppw' && Number.isFinite(o.ppw)) value = fmt.decimal(o.ppw, 1);
-            else if (o && ['playoff', 'title', 'bye', 'first'].includes(k)) value = forecastPct(o[k]);
-            el.textContent = value;
+            else if (o && ['playoff', 'bye'].includes(k)) value = qualificationOdds(o[k], k);
+            else if (o && ['title', 'first'].includes(k)) value = forecastPct(o[k]);
+            el.replaceChildren(value);
             el.title = notApplicable ? (k === 'bye' ? 'No playoff byes' : 'Rookie order not modeled')
               : value === 'Unavailable' ? f.reason || 'Forecast data unavailable for this metric.' : '';
           }
@@ -3784,8 +3785,8 @@
       ...(forecast.ok ? [
         ...(ppwOf(lg.rosters[0].roster_id) != null ? [['Pts/wk', r => fmt.decimal(ppwOf(r.roster_id), 1), 'ppw']] : []),
         ['Proj', r => [fc(r.roster_id).expW, fc(r.roster_id).expL].map(x => x.toFixed(1)).join('-'), 'projected'],
-        ['Playoff', r => forecastPct(fc(r.roster_id).playoff), 'playoff'],
-        ...(forecast.byes ? [['Bye', r => forecastPct(fc(r.roster_id).bye), 'bye']] : []),
+        ['Playoff', r => qualificationOdds(fc(r.roster_id).playoff, 'playoff'), 'playoff'],
+        ...(forecast.byes ? [['Bye', r => qualificationOdds(fc(r.roster_id).bye, 'bye'), 'bye']] : []),
         ['Champ', r => forecastPct(fc(r.roster_id).title), 'title'],
         ...(projMaxPf ? [['Proj Max', r => fmt.decimal(fc(r.roster_id).maxPf, 0), 'projMaxPf']] : []),
         ...(lgDynasty && forecast.rookie ? [['1.01', r => forecastPct(fc(r.roster_id).first), 'first']] : []),
@@ -19335,6 +19336,11 @@
     if (p >= 0.995) return '>99%';
     if (p < 0.005) return '<1%';
     return `${Math.round(p * 100)}%`;
+  }
+  function qualificationOdds(p, metric) {
+    if (p !== 0 && p !== 1) return forecastPct(p);
+    const label = `${metric === 'bye' ? 'Bye' : 'Playoff'} odds: ${p * 100}%`;
+    return h('span', { role:'img', 'aria-label':label, title:label, style:{ fontSize:'1.1rem', lineHeight:'1' } }, p === 1 ? '☑︎' : '☐︎');
   }
   function projPosGroup(pos) {
     if (['QB', 'RB', 'WR', 'TE', 'K'].includes(pos)) return pos;
