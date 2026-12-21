@@ -7544,6 +7544,40 @@ table.data.history-table td > div { overflow: hidden; text-overflow: ellipsis; w
 }
 /* Placement games (3rd, 5th) sit apart from the title path, as on Sleeper. */
 .br-game.placement { margin-top: 26px; }
+/* Live brackets use equal game plates. Placement games occupy their own lower
+   row so they cannot shift the semifinals or the championship out of alignment. */
+.playoff-bracket-panel .bracket {
+  --br-card-height: 118px;
+  --br-card-gap: 12px;
+  grid-template-columns: none !important;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(210px, 1fr);
+}
+.playoff-bracket-panel .br-round-title { min-height: 36px; }
+.playoff-bracket-panel .br-games { justify-content: flex-start; gap: var(--br-card-gap); }
+.playoff-bracket-panel .br-game {
+  box-sizing: border-box;
+  height: var(--br-card-height);
+  flex: none;
+  justify-content: center;
+}
+.playoff-bracket-panel .br-game .br-team { min-height: 32px; flex: 0 0 32px; }
+.playoff-bracket-panel .br-game.bye { gap: 8px; }
+.playoff-bracket-panel .br-game.placement { margin-top: 30px; }
+.playoff-bracket-panel .bracket:has(> .br-round:nth-child(3):last-child):has(> .br-round:first-child .br-game:nth-child(4):last-child) .br-games {
+  display: grid;
+  grid-auto-rows: calc((var(--br-card-height) + var(--br-card-gap)) / 2);
+  gap: 0;
+  align-content: start;
+}
+.playoff-bracket-panel .bracket:has(> .br-round:nth-child(3):last-child):has(> .br-round:first-child .br-game:nth-child(4):last-child) .br-game {
+  grid-row: span 2;
+  align-self: start;
+}
+.playoff-bracket-panel .bracket:has(> .br-round:nth-child(3):last-child):has(> .br-round:first-child .br-game:nth-child(4):last-child) .br-round:nth-child(2) .br-game:first-child { grid-row: 2 / span 2; }
+.playoff-bracket-panel .bracket:has(> .br-round:nth-child(3):last-child):has(> .br-round:first-child .br-game:nth-child(4):last-child) .br-round:nth-child(2) .br-game:nth-child(2) { grid-row: 6 / span 2; }
+.playoff-bracket-panel .bracket:has(> .br-round:nth-child(3):last-child):has(> .br-round:first-child .br-game:nth-child(4):last-child) .br-round:nth-child(3) .br-game:first-child { grid-row: 4 / span 2; }
+.playoff-bracket-panel .bracket:has(> .br-round:nth-child(3):last-child):has(> .br-round:first-child .br-game:nth-child(4):last-child) .br-game.placement { grid-row: 9 / span 2; margin-top: 0; }
 /* Desktop: the league bar holds six tabs. They shrink to fit the row instead of
    growing a scrollbar; the phone keeps its swipe strip (max-width: 720px above). */
 @media (min-width: 721px) {
