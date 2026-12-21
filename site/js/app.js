@@ -3792,10 +3792,16 @@
     if (lgDynasty) {
       const metrics = {value:{label:'Dynasty lineup value',sort:'pv'},title:{label:'Championship odds',sort:'title'},playoff:{label:'Playoff odds',sort:'playoff'},bye:{label:'Bye odds',sort:'bye'},ppw:{label:'Projected pts/week',sort:'ppw'}};
       const key=accountKey(`standings-chart-metric:${lg.id}`);
-      let selected=forecast.ok?'title':'value', odds=null, run=null;
+      let selected='value', odds=null, chartEntry=null;
+      const chartId=String(lg.id);
+      const cachedChart=TITLE_CHART_CACHE.get(chartId);
+      if(cachedChart && cachedChart.print===oddsPrint(lg)) {
+        chartEntry=cachedChart;
+        if(chartEntry.rows.length===trajYears) odds=chartEntry.rows;
+      }
       const pointsAvailable=forecast.ok&&[...forecast.rows.values()].every(r=>Number.isFinite(r.ppw));
       const available=id=>id==='value'||(forecast.ok&&(id!=='ppw'||pointsAvailable)&&(id!=='bye'||forecast.byes>0));
-      try { const saved=localStorage.getItem(key); if(metrics[saved]&&available(saved)) selected=saved; } catch {}
+      try { const saved=localStorage.getItem(key); if(metrics[saved]&&available(saved)&&(saved==='value'||odds)) selected=saved; } catch {}
       const select=h('select',{class:'standings-chart-select','aria-label':'Rankings chart metric',onclick:e=>e.stopPropagation()},...Object.entries(metrics).map(([id,m])=>h('option',{value:id,selected:id===selected?'':null,disabled:!available(id)?'':null},m.label)));
       const note=h('p',{class:'tip standings-chart-note',role:'status','aria-live':'polite'});
       const trendTh=standings.querySelector('.standings-chart-head');
@@ -3805,15 +3811,31 @@
         trendTh.appendChild(h('div',{class:'standings-chart-th-inner'},select,chartSortBtn));
       }
       standings.insertBefore(note,standings.querySelector('.standings-table-wrap'));
-      const loadOdds=()=>run||(run=(async()=>{
-        const rows=[], steps=titleOddsSteps(lg,{years:trajYears,sims:2500,currentSims:4000});
-        for(let y=0;y<trajYears;y++){
-          await new Promise(resolve=>setTimeout(resolve,0));
-          if(!standings.isConnected) throw new Error('View closed');
-          rows.push(steps.next().value);
+      const loadOdds=async()=>{
+        if(!chartEntry){
+          chartEntry={print:oddsPrint(lg),rows:[],ranks:null,run:null};
+          TITLE_CHART_CACHE.set(chartId,chartEntry);
         }
-        odds=rows;
-      })().finally(()=>{run=null;}));
+        const entry=chartEntry;
+        entry.isCurrent=()=>standings.isConnected&&selected!=='value';
+        while(entry.isCurrent()&&entry.rows.length<trajYears){
+          if(!entry.run) entry.run=(async()=>{
+            await afterForecastPaint();
+            while(entry.isCurrent()&&entry.rows.length<trajYears){
+              const y=entry.rows.length,champions=[];
+              const opts=titleOddsRunOptions(y,{sims:2500,currentSims:4000},entry.ranks,champions);
+              const res=await championshipOddsAsync(lg,opts,()=>entry.isCurrent());
+              if(!res)return;
+              const year=titleOddsYear(res,y,champions);
+              entry.ranks=year.ranks;
+              entry.rows.push(year.row);
+            }
+          })().finally(()=>{entry.run=null;});
+          await entry.run;
+        }
+        if(entry.rows.length===trajYears) odds=entry.rows;
+        else throw new Error('Chart calculation paused');
+      };
       const draw=async()=>{
         const metric=selected, percentage=metric==='title'||metric==='playoff'||metric==='bye';
         activeChartSortKey=metrics[metric].sort;
@@ -5080,7 +5102,7 @@
   }
   const ord = (n) => `${n}${[, 'st', 'nd', 'rd'][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] || 'th'}`;
   function renderBracketBlock({ title = null, ms, winnersSide = true, byRid, myUid = null, nField = 0, nTeams = 0,
-    avatarOf = null, titleOdds = null, live = false, seedTitle = 'Regular-season finish' }) {
+    avatarOf = null, matchups = null, live = false, seedTitle = 'Regular-season finish' }) {
     if (!ms || !ms.length) return null;
     const fmtScore = (n) => Number(n).toFixed(1);
     const rounds = Math.max(...ms.map(m => m.r));
@@ -5094,35 +5116,36 @@
     const toilet = !winnersSide && decided.length && decided.filter(m => m.w === (m.s1 < m.s2 ? m.t1 : m.t2)).length * 2 > decided.length;
     const winnerOf = (m) => !toilet ? m.w : m.s1 == null || m.s2 == null || m.s1 === m.s2 ? null : m.s1 > m.s2 ? m.t1 : m.t2;
     const isMe = (t) => !!(t && (t.isMe || (myUid && t.uid === myUid)));
-    const oddsEl = (m, rid, win) => {
-      if (!live || !titleOdds || rid == null) return null;
-      const p = titleOdds.get(rid);
-      if (p == null) return null;
-      if (m && (m.p > 1 || (win != null && win !== rid))) return null;
-      if (p <= 0) return null;
-      return h('span', { class:'br-odds', title:'Championship odds' }, forecastPct(p));
+    const matchCols = (m, rid) => {
+      const x = matchups?.[m.m];
+      const known = x && x.t1 === m.t1 && x.t2 === m.t2 && rid != null;
+      const pts = known ? (rid === x.t1 ? x.p1 : x.p2) : null;
+      const prob = known ? (rid === x.t1 ? x.win1 : 1 - x.win1) : null;
+      return [
+        h('span', { class:'br-proj', title: known && x.final ? 'Final score' : 'Projected matchup score' }, Number.isFinite(pts) ? fmtScore(pts) : '·'),
+        h('span', { class:'br-match-odds', title:'Matchup win odds' }, Number.isFinite(prob) ? (known && x.final ? (prob ? '100%' : '0%') : forecastPct(prob)) : '·'),
+      ];
     };
     const side = (m, rid, sc, from) => {
       const t = byRid.get(rid);
       if (!t) return h('div', { class:'br-team tbd' }, h('span', { class:'br-name' },
-        from ? `${from.w ? 'Winner' : 'Loser'} of game ${from.w || from.l}` : 'TBD'));
+        from ? `${from.w ? 'Winner' : 'Loser'} of game ${from.w || from.l}` : 'TBD'), ...(live ? matchCols(m, null) : []));
       const win = winnerOf(m), won = win != null && win === rid;
-      const lost = (win != null && !won) || (live && titleOdds && titleOdds.get(rid) === 0 && win == null && !m.p);
+      const lost = win != null && !won;
       return h('div', { class:`br-team ${won ? 'won' : lost ? 'lost' : ''} ${isMe(t) ? 'you' : ''}` },
         ava(t.uid), h('span', { class:'br-name' }, h('span', { class:'br-seed', title: seedTitle }, String(t.reg)), t.team),
-        h('span', { class:'br-score' }, sc == null ? '' : fmtScore(sc)),
-        oddsEl(m, rid, win));
+        ...(live ? matchCols(m, rid) : [h('span', { class:'br-score' }, sc == null ? '' : fmtScore(sc))]));
     };
     // Sleeper's p is the place the game decides; the consolation side counts on from the playoff field.
     const tag = (m) => !m.p ? null : winnersSide ? (m.p === 1 ? 'Championship' : `${ord(m.p)} place`) : toilet ? `${ord(nTeams - m.p)} place` : `${ord(m.p + nField)} place`;
     const game = (m) => h('div', { class:`br-game ${winnersSide && m.p > 1 ? 'placement' : ''}` }, tag(m) ? h('div', { class:'br-tag' }, tag(m)) : null,
+      live ? h('div', { class:'br-match-head' }, h('span', { class:'br-name' }), h('span', { class:'br-proj' }, 'Proj'), h('span', { class:'br-match-odds' }, 'Odds')) : null,
       side(m, m.t1, m.s1, m.t1From || m.t1_from), side(m, m.t2, m.s2, m.t2From || m.t2_from));
     const bye = (rid) => {
       const t = byRid.get(rid);
       return h('div', { class:'br-game bye' },
         h('div', { class:`br-team ${isMe(t) ? 'you' : ''}` }, ava(t.uid),
-          h('span', { class:'br-name' }, h('span', { class:'br-seed', title: seedTitle }, String(t.reg)), t.team),
-          oddsEl(null, rid, null)),
+          h('span', { class:'br-name' }, h('span', { class:'br-seed', title: seedTitle }, String(t.reg)), t.team)),
         h('div', { class:'br-bye' }, 'BYE'));
     };
     // Round 1 runs in the order its winners meet in round 2, with byes in their slots, as Sleeper draws it.
@@ -9884,11 +9907,22 @@
       reg: seedMap.get(Number(r.roster_id)) || '·',
     }]));
     const avatarOf = new Map((lg.users || []).filter(u => u.avatar).map(u => [String(u.user_id), u.avatar]));
-    const titleOdds = forecast?.ok ? new Map([...forecast.rows].map(([rid, row]) => [Number(rid), row.title])) : null;
+    const matchups = { ...(forecast?.ok ? forecast.matchups : {}) };
+    for (const m of plan.nodes) {
+      if (m.w == null || m.t1 == null || m.t2 == null) continue;
+      const raw = lg.winners_bracket.find(x => Number(x.m) === m.m);
+      const confirmed = plan.roundWeeks(m.r).every(w => plan.matchDone(w, m.t1, m.t2));
+      const score = rid => confirmed ? plan.roundWeeks(m.r).reduce((sum, w) => sum + plan.scoreAtWeek(w, rid), 0) : null;
+      const official = raw?.w === m.w && raw.t1 === m.t1 && raw.t2 === m.t2;
+      matchups[m.m] = { t1: m.t1, t2: m.t2,
+        p1: score(m.t1) ?? (official && Number.isFinite(raw.s1) ? raw.s1 : null),
+        p2: score(m.t2) ?? (official && Number.isFinite(raw.s2) ? raw.s2 : null),
+        win1: m.w === m.t1 ? 1 : 0, final: true };
+    }
     const blk = renderBracketBlock({
       ms: plan.nodes, winnersSide: true, byRid,
       myUid: String(leagueUserId(lg) || ''), avatarOf,
-      titleOdds, live: lg.status !== 'complete', seedTitle: 'Playoff seed',
+      matchups, live: true, seedTitle: 'Playoff seed',
     });
     if (blk) card.appendChild(blk.bracketWrap);
     return card;
@@ -16987,7 +17021,8 @@
   // Title odds cost a few seconds of Monte Carlo, so they're computed on demand
   // and cached against the exact inputs that produced them. The key includes the
   // what-if set: change the hypothetical, get a fresh number, not a stale one.
-  const ODDS_CACHE = new Map(), ODDS_STORE = 'ff-odds-v6:';
+  const TITLE_CHART_CACHE = new Map();
+  const ODDS_CACHE = new Map(), ODDS_STORE = 'ff-odds-v7:';
   // The base run (no what-if) also persists across reloads: 4000 sims with Max PF cost about
   // 10 s of main thread a league, and the dashboard ran five on every load. The sim is seeded,
   // so the answer only moves when an input does. The print hashes every input that can change
@@ -17840,19 +17875,27 @@
   // forward model as titleEquity (age the league, slot next year's picks by
   // this year's simulated finish), but it keeps all teams, because a trade has
   // two sides and titleEquity only tracks mine.
-  function* titleOddsSteps(lg, { years = 3, sims = 2500, currentSims = sims, whatIf = null, seed = 20260807 } = {}) {
+  function titleOddsRunOptions(y, { sims = 2500, currentSims = sims, whatIf = null, seed = 20260807 }, ranks, champions) {
+    return { sims:y ? sims : currentSims, whatIf, seed: seed + y * 101, yearsOut: y, strengthRanks: ranks, champions };
+  }
+  function titleOddsYear(res, y, champions) {
+    return { ranks: new Map(res.slice().sort((a, b) => b.expPts - a.expPts).map((o, i) => [o.rosterId, i + 1])),
+      row: { season: CURRENT_SEASON + y, byRoster: new Map(res.map(o => [o.rosterId, o.title || 0])),
+        playoff: new Map(res.map(o => [o.rosterId,o.playoff])),
+        bye: new Map(res.map(o => [o.rosterId,res.meta.byes ? o.bye : null])),
+        ppw: new Map(res.map(o => [o.rosterId,(res.meta.regularWeeks-res.meta.played)>0 ? (o.expPts-(res.meta.played ? o.roster.fpts||0 : 0))/(res.meta.regularWeeks-res.meta.played) : null])),
+        ranks: new Map(res.map(o => [o.rosterId,1+res.filter(other=>other.title>o.title).length])), champions } };
+  }
+  function* titleOddsSteps(lg, { years = 3, ...opts } = {}) {
     // Redraft rosters do not carry over, so there is no second season to price.
     if (!isDynastyLeague(lg)) years = 1;
     let ranks = null;
     for (let y = 0; y < years; y++) {
       const champions = [];
-      const res = championshipOdds(lg, { sims:y ? sims : currentSims, whatIf, seed: seed + y * 101, yearsOut: y, strengthRanks: ranks, champions });
-      ranks = new Map(res.slice().sort((a, b) => b.expPts - a.expPts).map((o, i) => [o.rosterId, i + 1]));
-      yield { season: CURRENT_SEASON + y, byRoster: new Map(res.map(o => [o.rosterId, o.title || 0])),
-        playoff: new Map(res.map(o => [o.rosterId,o.playoff])),
-        bye: new Map(res.map(o => [o.rosterId,res.meta.byes ? o.bye : null])),
-        ppw: new Map(res.map(o => [o.rosterId,(res.meta.regularWeeks-res.meta.played)>0 ? (o.expPts-(res.meta.played ? o.roster.fpts||0 : 0))/(res.meta.regularWeeks-res.meta.played) : null])),
-        ranks: new Map(res.map(o => [o.rosterId,1+res.filter(other=>other.title>o.title).length])), champions };
+      const res = championshipOdds(lg, titleOddsRunOptions(y, opts, ranks, champions));
+      const year = titleOddsYear(res,y,champions);
+      ranks = year.ranks;
+      yield year.row;
     }
   }
   function titleOddsByYear(lg, options) { return [...titleOddsSteps(lg, options)]; }
@@ -18202,6 +18245,9 @@
       ? resolvePlayoffBracket(lg.losers_bracket, lg, cfg, seedOrderRids) : null;
     const idxOf = new Map(rosters.map((r, i) => [r.roster_id, i]));
     const simFirstWeek = lw ? liveWeekNum : firstActiveWeek;
+    const matchupStats = new Map((wbPlan?.champNodes || [])
+      .filter(m => m.w == null && m.t1 != null && m.t2 != null)
+      .map(m => [m.m, { t1:m.t1, t2:m.t2, p1:0, p2:0, wins:0, n:0 }]));
     const simPlan = (plan, s) => {
       const simW = new Map(), simL = new Map();
       const clones = plan.nodes.map(m => ({ ...m }));
@@ -18251,6 +18297,13 @@
             }
           }
           const wRid = p1 > p2 ? t1 : p2 > p1 ? t2 : (plan.seedRank(t1) <= plan.seedRank(t2) ? t1 : t2);
+          const x = plan === wbPlan && matchupStats.get(m.m);
+          if (x && i1 != null && i2 != null && Number.isFinite(p1) && Number.isFinite(p2)
+            && ((x.t1 === t1 && x.t2 === t2) || (x.t1 === t2 && x.t2 === t1))) {
+            x.p1 += x.t1 === t1 ? p1 : p2;
+            x.p2 += x.t1 === t1 ? p2 : p1;
+            x.wins += Number(wRid === x.t1); x.n++;
+          }
           simW.set(m.m, wRid); simL.set(m.m, wRid === t1 ? t2 : t1);
         }
       }
@@ -18469,6 +18522,8 @@
     res.meta = { sims, src, played, first, rookie, liveWeek: lw ? first : null, maxPfScale, regularWeeks: cfg.regularWeeks, median, teams: cfg.teams,
       byes: (1 << Math.ceil(Math.log2(cfg.teams))) - cfg.teams,
       scheduledWeeks: pairsByWeek.filter(Boolean).length,
+      matchups: Object.fromEntries([...matchupStats].filter(([,x]) => x.n > 0).map(([m,x]) =>
+        [m,{t1:x.t1,t2:x.t2,p1:x.p1/x.n,p2:x.p2/x.n,win1:x.wins/x.n,n:x.n}])),
       // stake -> rosterId -> P(I get it | they win this week) minus P(... | they lose).
       // Stakes: playoff (make the field), bye, seed1 (the 1 seed).
       swing: swingOn ? Object.fromEntries(['playoff', 'bye', 'seed1'].map((stake, k) => [stake, Object.fromEntries(rosters.map((r, i) => [r.roster_id,
@@ -18522,7 +18577,7 @@
           // Simulated points per remaining week: expPts carries the accrued PF once weeks are played.
           ppw: fw.remaining.length ? (o.expPts - (meta.played ? o.roster.fpts || 0 : 0)) / fw.remaining.length : null });
       }
-      return { ...fw, sims, src, byes: meta.byes, rookie: meta.rookie, rows };
+      return { ...fw, sims, src, byes: meta.byes, rookie: meta.rookie, rows, matchups: meta.matchups || {} };
     }
   }
   // Tooltip for the 1.01 column: the rule, its unconfirmed parts, and who holds the pick.
