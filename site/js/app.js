@@ -956,24 +956,65 @@
   // each. Promise.all on purpose: one failed week read as all-null would bench
   // the whole league, so any failure drops the pull and the build stands.
   const LIVE_POS = ['QB', 'RB', 'WR', 'TE', 'K', 'DEF'].map(p => `position%5B%5D=${p}`).join('&');
-  async function fetchLive(get, leagueIds, now) {
+  async function fetchLive(get, leagueIds, now, opts = null) {
     const st = await get('https://api.sleeper.app/v1/state/nfl');
     const season = Number(st.season), week = Math.max(1, Math.min(18, Number(st.week) || 1));
     const leagues = {}, lines = {}, meta = {};
+    const wantExtra = !!opts?.leagues;
+    const byLgId = new Map((opts?.leagues || []).map(l => [String(l.id), l]));
     await Promise.all(leagueIds.map(async id => {
-      const [rosters, matchups] = await Promise.all([
-        get(`https://api.sleeper.app/v1/league/${id}/rosters`),
+      const base = `https://api.sleeper.app/v1/league/${id}`;
+      const [rosters, matchups, lgMeta] = await Promise.all([
+        get(`${base}/rosters`),
         // No matchups posted yet is normal (bye week, offseason): no opponent.
-        get(`https://api.sleeper.app/v1/league/${id}/matchups/${week}`).catch(() => []),
+        get(`${base}/matchups/${week}`).catch(() => []),
+        wantExtra ? get(base).catch(() => null) : Promise.resolve(null),
       ]);
       // A matchup is a pair; anything else has no single opponent (build_site_data).
-      const sides = {}, opp = {}, now = {};
+      const sides = {}, opp = {}, now = {}, curPts = {};
       for (const m of matchups || []) if (m.matchup_id != null) (sides[m.matchup_id] = sides[m.matchup_id] || []).push(m.roster_id);
       // The week in progress, for the title sim: who started and what each has scored.
-      for (const m of matchups || []) if (m.roster_id != null) now[m.roster_id] = { starters: m.starters || [], pts: m.players_points || {} };
+      for (const m of matchups || []) if (m.roster_id != null) {
+        now[m.roster_id] = { starters: m.starters || [], pts: m.players_points || {},
+          ...(typeof m.points === 'number' ? { points: m.points } : {}) };
+        if (typeof m.points === 'number') curPts[m.roster_id] = m.points;
+      }
       for (const s of Object.values(sides)) if (s.length === 2) { opp[s[0]] = s[1]; opp[s[1]] = s[0]; }
-      leagues[id] = { opp, now, rosters: (rosters || []).map(r => ({ id: r.roster_id, players: r.players || [], starters: r.starters || [],
+      const entry = { opp, now, rosters: (rosters || []).map(r => ({ id: r.roster_id, players: r.players || [], starters: r.starters || [],
         taxi: r.taxi || [], reserve: r.reserve || [], s: r.settings || {} })) };
+      if (wantExtra) {
+        const lg0 = byLgId.get(String(id)) || {}, ms = lgMeta?.settings || {};
+        const status = lgMeta?.status || lg0.status;
+        const playoffStart = Number(ms.playoff_week_start || lg0.playoff_week_start) || 15;
+        if (status) entry.status = status;
+        if (ms.last_scored_leg != null) entry.lastScored = ms.last_scored_leg;
+        if (ms.playoff_week_start != null) entry.playoffStart = ms.playoff_week_start;
+        if (ms.playoff_teams != null) entry.playoffTeams = ms.playoff_teams;
+        if (ms.playoff_seed_type != null) entry.playoffSeedType = ms.playoff_seed_type;
+        if (ms.playoff_round_type != null) entry.playoffRoundType = ms.playoff_round_type;
+        if (['post_season', 'complete'].includes(status) || week >= playoffStart) {
+          const priorWeeks = Array.from({ length: Math.max(0, week - playoffStart) }, (_, i) => playoffStart + i);
+          const needAvatars = !(lg0.users || []).some(u => u.avatar);
+          const [wb, lb, users, ...prior] = await Promise.all([
+            get(`${base}/winners_bracket`).catch(() => null),
+            get(`${base}/losers_bracket`).catch(() => null),
+            needAvatars ? get(`${base}/users`).catch(() => null) : Promise.resolve(null),
+            ...priorWeeks.map(w => get(`${base}/matchups/${w}`).catch(() => [])),
+          ]);
+          if (wb) entry.winnersBracket = wb;
+          if (lb) entry.losersBracket = lb;
+          if (users) entry.avatars = Object.fromEntries((users || []).filter(u => u.avatar).map(u => [String(u.user_id), u.avatar]));
+          const poMatchups = {};
+          priorWeeks.forEach((w, idx) => {
+            const pts = {};
+            for (const m of prior[idx] || []) if (m.roster_id != null && typeof m.points === 'number') pts[m.roster_id] = m.points;
+            if (Object.keys(pts).length) poMatchups[w] = pts;
+          });
+          if (week >= playoffStart && Object.keys(curPts).length) poMatchups[week] = curPts;
+          if (Object.keys(poMatchups).length) entry.poMatchups = poMatchups;
+        }
+      }
+      leagues[id] = entry;
     }));
     await Promise.all(Array.from({ length: 19 - week }, (_, i) => week + i).map(async w => {
       for (const row of await get(`https://api.sleeper.com/projections/nfl/${season}/${w}?season_type=regular&${LIVE_POS}`) || []) {
@@ -1010,7 +1051,7 @@
   // after the build empties his season. Designations come from the current week,
   // so an activation clears one too. A player the build never had a line for (a
   // backup promoted by the injury) joins the feed.
-  function applyLive(live, wr, players, leagues) {
+  function applyLive(live, wr, players, leagues, opts = null) {
     if (!wr?.players || Number(wr.season) !== live.season) return false;
     const have = new Set();
     for (const p of wr.players) {
@@ -1045,6 +1086,19 @@
       lg.live_week = { week: live.week, games: live.games || same?.games || {},
         rosters: Object.keys(L.now || {}).length ? L.now : same?.rosters || {} };
       lg.week = live.week;
+      if (L.status) lg.status = L.status;
+      if (L.lastScored != null) lg.last_scored_leg = L.lastScored;
+      if (L.playoffStart != null) lg.playoff_week_start = L.playoffStart;
+      if (L.playoffTeams != null) lg.playoff_teams = L.playoffTeams;
+      if (L.playoffSeedType != null) lg.playoff_seed_type = L.playoffSeedType;
+      if (L.playoffRoundType != null) lg.playoff_round_type = L.playoffRoundType;
+      if (L.winnersBracket) lg.winners_bracket = L.winnersBracket;
+      if (L.losersBracket) lg.losers_bracket = L.losersBracket;
+      if (L.poMatchups) lg.playoff_matchups = { ...(lg.playoff_matchups || {}), ...L.poMatchups };
+      if (L.avatars && Array.isArray(lg.users)) {
+        for (const u of lg.users) if (L.avatars[String(u.user_id)]) u.avatar = L.avatars[String(u.user_id)];
+      }
+      if (opts?.keepRosters) continue;
       for (const r of lg.rosters || []) {
         const x = L.rosters.find(y => y.id === r.roster_id), s = x?.s;
         if (!x) continue;
@@ -1064,15 +1118,51 @@
   }
   // ---- end live sleeper
 
-  // A pull newer than the build paints first; one older than 30 minutes is then
+  function kickoffGamesFallback(wr, week, nowMs = Date.now()) {
+    if (!wr?.games || Number(wr.currentWeek) !== Number(week)) return null;
+    const out = {};
+    for (const [ab, g] of Object.entries(wr.games)) {
+      const ko = Date.parse(g?.kickoff);
+      if (!Number.isFinite(ko)) continue;
+      const el = nowMs - ko;
+      if (el <= 0) out[ab] = ['pre', 0, 0, false];
+      else if (el >= 4 * 3600000) out[ab] = ['post', 4, 0, true];
+      else {
+        const period = Math.min(4, 1 + Math.floor(el / 3600000));
+        const clock = Math.max(0, Math.round((1 - (el % 3600000) / 3600000) * 900));
+        out[ab] = ['in', period, clock, false];
+      }
+    }
+    return Object.keys(out).length ? out : null;
+  }
+  function mergeKickoffGames(existing, fallback) {
+    if (!fallback) return existing || {};
+    if (!existing) return fallback;
+    const out = { ...existing };
+    for (const [ab, fb] of Object.entries(fallback)) {
+      const cur = out[ab];
+      if (!cur || (!cur[3] && (cur[0] === 'pre' || fb[3]))) out[ab] = fb;
+    }
+    return out;
+  }
+
+  // A pull newer than the build paints first; one older than TTL is then
   // refetched and repaints in place. Playwright (verify-app) stays on the build,
   // or every feature assert would chase live rosters.
-  const LIVE_KEY = 'ff-live-sleeper', LIVE_TTL_MS = 30 * 60 * 1000;
+  const LIVE_KEY = 'ff-live-sleeper', LIVE_TTL_MS = 30 * 60 * 1000, LIVE_ACTIVE_TTL_MS = 5 * 60 * 1000;
+  let _livePull = null;
   function liveRefresh() {
-    if (window.FF_ACCOUNT || navigator.webdriver) return;
+    if (navigator.webdriver) return;
     const leagues = (window.LEAGUES || []).filter(lg => lg.platform !== 'espn');
-    const apply = live => {
-      if (!applyLive(live, window.WEEKLY_RANKINGS, window.PLAYERS || {}, leagues)) return false;
+    if (!leagues.length) return;
+    const withGameFallback = (live, lgs) => {
+      if (live.games && Object.keys(live.games).length) return live;
+      const base = lgs.find(lg => Number(lg.live_week?.week) === live.week)?.live_week?.games || {};
+      const fb = kickoffGamesFallback(window.WEEKLY_RANKINGS, live.week);
+      return fb ? { ...live, games: mergeKickoffGames(base, fb) } : live;
+    };
+    const apply = (live, opts = null) => {
+      if (!applyLive(withGameFallback(live, leagues), window.WEEKLY_RANKINGS, window.PLAYERS || {}, leagues, opts)) return false;
       _rosPts = null;
       ODDS_CACHE.clear(); _bracketSlots.clear();
       return true;
@@ -1080,13 +1170,27 @@
     let cached = null;
     try { cached = JSON.parse(localStorage.getItem(accountKey(LIVE_KEY)) || 'null'); } catch {}
     const built = Date.parse(window.BUILD_INFO?.files?.['leagues.js'] || '') || 0;
-    if (cached && cached.at > built) apply(cached);
-    if (cached && Date.now() - cached.at < LIVE_TTL_MS) return;
+    const acctAt = window.FF_ACCOUNT?.syncedAt || 0;
+    if (cached && cached.at > built) apply(cached, acctAt > cached.at ? { keepRosters: true } : null);
+    const active = leagues.some(lg => ['in_season', 'post_season'].includes(lg.status));
+    const missingLive = leagues.some(lg => ['in_season', 'post_season'].includes(lg.status)
+      && (!lg.live_week || (lg.status === 'post_season' && !lg.winners_bracket)));
+    const ttl = active ? LIVE_ACTIVE_TTL_MS : LIVE_TTL_MS;
+    if (!missingLive && cached && cached.at > built && Date.now() - cached.at < ttl) return;
+    const idsKey = leagues.map(lg => lg.id).join(',');
+    if (_livePull && _livePull.key === idsKey) return;
     const get = u => fetch(u).then(r => { if (!r.ok) throw new Error(`Sleeper ${r.status}: ${u}`); return r.json(); });
-    fetchLive(get, leagues.map(lg => lg.id), Date.now()).then(live => {
+    const req = fetchLive(get, leagues.map(lg => lg.id), Date.now(), { leagues }).then(live => {
       try { localStorage.setItem(accountKey(LIVE_KEY), JSON.stringify(live)); } catch {}
-      if (apply(live)) { const y = window.scrollY; route(); window.scrollTo(0, y); }
-    }).catch(e => console.warn('Live Sleeper pull failed; odds are on the build.', e));
+      // Re-read live leagues in case FF_ACCOUNT swapped window.LEAGUES while fetching.
+      const curLeagues = (window.LEAGUES || []).filter(lg => lg.platform !== 'espn');
+      if (applyLive(withGameFallback(live, curLeagues), window.WEEKLY_RANKINGS, window.PLAYERS || {}, curLeagues)) {
+        _rosPts = null; ODDS_CACHE.clear(); _bracketSlots.clear();
+        const y = window.scrollY; route(); window.scrollTo(0, y);
+      }
+    }).catch(e => console.warn('Live Sleeper pull failed; odds are on the build.', e))
+      .finally(() => { if (_livePull?.req === req) _livePull = null; });
+    _livePull = { key: idsKey, req };
   }
 
   // Replacement level on the SAME rest-of-season basis, or the comparison is
@@ -3736,7 +3840,7 @@
     } else {
       applyStandingsSort();
     }
-    const sp = fantasySosPanel(lg);
+    const sp = fantasySosPanel(lg, forecast);
     if (sp) main.appendChild(sp);
     } // end standings tab
 
@@ -4962,6 +5066,70 @@
     rows.sort((a, b) => (a.place || 99) - (b.place || 99) || a.reg - b.reg);
     return rows;
   }
+  const ord = (n) => `${n}${[, 'st', 'nd', 'rd'][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] || 'th'}`;
+  function renderBracketBlock({ title = null, ms, winnersSide = true, byRid, myUid = null, nField = 0, nTeams = 0,
+    avatarOf = null, titleOdds = null, live = false, seedTitle = 'Regular-season finish' }) {
+    if (!ms || !ms.length) return null;
+    const fmtScore = (n) => Number(n).toFixed(1);
+    const rounds = Math.max(...ms.map(m => m.r));
+    const label = (r) => winnersSide && r === rounds ? 'Finals' : `Round ${r}`;
+    const ava = (uid) => avatarOf && avatarOf.get(uid)
+      ? h('img', { class:'draft-head-avatar', alt:'', loading:'lazy', src:`https://sleepercdn.com/avatars/thumbs/${avatarOf.get(uid)}` })
+      : h('span', { class:'draft-head-avatar' });
+    // A toilet bowl (yuH) sends the LOWER scorer on, and Sleeper's w follows: there w
+    // is the game's loser and p=1 decides last place. Detect it from the scores.
+    const decided = ms.filter(m => m.w != null && m.s1 != null && m.s2 != null && m.s1 !== m.s2);
+    const toilet = !winnersSide && decided.length && decided.filter(m => m.w === (m.s1 < m.s2 ? m.t1 : m.t2)).length * 2 > decided.length;
+    const winnerOf = (m) => !toilet ? m.w : m.s1 == null || m.s2 == null || m.s1 === m.s2 ? null : m.s1 > m.s2 ? m.t1 : m.t2;
+    const isMe = (t) => !!(t && (t.isMe || (myUid && t.uid === myUid)));
+    const oddsEl = (m, rid, win) => {
+      if (!live || !titleOdds || rid == null) return null;
+      const p = titleOdds.get(rid);
+      if (p == null) return null;
+      if (m && (m.p > 1 || (win != null && win !== rid))) return null;
+      if (p <= 0) return null;
+      return h('span', { class:'br-odds', title:'Championship odds' }, forecastPct(p));
+    };
+    const side = (m, rid, sc, from) => {
+      const t = byRid.get(rid);
+      if (!t) return h('div', { class:'br-team tbd' }, h('span', { class:'br-name' },
+        from ? `${from.w ? 'Winner' : 'Loser'} of game ${from.w || from.l}` : 'TBD'));
+      const win = winnerOf(m), won = win != null && win === rid;
+      const lost = (win != null && !won) || (live && titleOdds && titleOdds.get(rid) === 0 && win == null && !m.p);
+      return h('div', { class:`br-team ${won ? 'won' : lost ? 'lost' : ''} ${isMe(t) ? 'you' : ''}` },
+        ava(t.uid), h('span', { class:'br-name' }, h('span', { class:'br-seed', title: seedTitle }, String(t.reg)), t.team),
+        h('span', { class:'br-score' }, sc == null ? '' : fmtScore(sc)),
+        oddsEl(m, rid, win));
+    };
+    // Sleeper's p is the place the game decides; the consolation side counts on from the playoff field.
+    const tag = (m) => !m.p ? null : winnersSide ? (m.p === 1 ? 'Championship' : `${ord(m.p)} place`) : toilet ? `${ord(nTeams - m.p)} place` : `${ord(m.p + nField)} place`;
+    const game = (m) => h('div', { class:`br-game ${winnersSide && m.p > 1 ? 'placement' : ''}` }, tag(m) ? h('div', { class:'br-tag' }, tag(m)) : null,
+      side(m, m.t1, m.s1, m.t1From || m.t1_from), side(m, m.t2, m.s2, m.t2From || m.t2_from));
+    const bye = (rid) => {
+      const t = byRid.get(rid);
+      return h('div', { class:'br-game bye' },
+        h('div', { class:`br-team ${isMe(t) ? 'you' : ''}` }, ava(t.uid),
+          h('span', { class:'br-name' }, h('span', { class:'br-seed', title: seedTitle }, String(t.reg)), t.team),
+          oddsEl(null, rid, null)),
+        h('div', { class:'br-bye' }, 'BYE'));
+    };
+    // Round 1 runs in the order its winners meet in round 2, with byes in their slots, as Sleeper draws it.
+    const inRound = (r) => ms.filter(m => m.r === r).sort((a, b) => (a.p || 0) - (b.p || 0) || a.m - b.m);
+    const col1 = [], used = new Set();
+    for (const g of inRound(2)) for (const [rid, from] of [[g.t1, g.t1From || g.t1_from], [g.t2, g.t2From || g.t2_from]]) {
+      const src = from && ms.find(x => x.r === 1 && x.m === (from.w || from.l));
+      if (src && !used.has(src.m)) { used.add(src.m); col1.push(game(src)); }
+      else if (!from && rid != null && byRid.has(rid)) col1.push(bye(rid));
+    }
+    inRound(1).filter(m => !used.has(m.m)).forEach(m => col1.push(game(m)));
+    const wkOf = (r) => (ms.find(m => m.r === r) || {}).wk;
+    const heading = title ? h('div', { class:'card-title', style:{ marginTop:'16px' } }, toilet ? title.replace('consolation bracket', 'toilet bowl') : title) : null;
+    const bracketWrap = h('div', { class:'bracket-wrap' }, h('div', { class:'bracket', style:{ gridTemplateColumns:`repeat(${rounds}, minmax(150px, 1fr))` } },
+      ...Array.from({ length: rounds }, (_, i) => i + 1).map(r => h('div', { class:'br-round' },
+        h('div', { class:'br-round-title' }, label(r), wkOf(r) ? h('div', { class:'tip' }, `Week ${wkOf(r)}`) : null),
+        h('div', { class:'br-games' }, ...(r === 1 ? col1 : inRound(r).map(game)))))));
+    return { heading, bracketWrap, toilet };
+  }
   function renderLeagueHistory(main, lg) {
     main.appendChild(h('h2', { class:'page-title', style:{ fontSize:'1.2rem', margin:'8px 0 0' } }, 'League history'));
     const wrap = h('div', { class:'card league-history' },
@@ -4970,7 +5138,6 @@
     const myUid = String(leagueUserId(lg));
     const fmt = (n) => n.toFixed(1);
     const rec = (t) => `${t.w}-${t.l}${t.t ? `-${t.t}` : ''}`;
-    const ord = (n) => `${n}${[, 'st', 'nd', 'rd'][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] || 'th'}`;
     const teamCell = (t) => h('td', null, h('div', null, t.team), t.owner ? h('div', { class:'tip' }, t.owner) : null);
     const table = (heads, rows, cls = '') => h('div', { class:'table-wrap' }, h('table', { class:`data history-table ${cls}` },
       h('thead', null, h('tr', null, ...heads.map(([label, num, title]) => h('th', { class: num ? 'num' : '', title: title || null }, label)))),
@@ -5172,49 +5339,12 @@
         wrap.appendChild(rosterPanel);
         const teamOf = new Map(s.nameOf), avatarOf = new Map(s.avatarOf || []);
         const byRid = new Map(fin.map(t => [t.rid, t]));
-        const ava = (uid) => avatarOf.get(uid) ? h('img', { class:'draft-head-avatar', alt:'', loading:'lazy',
-          src:`https://sleepercdn.com/avatars/thumbs/${avatarOf.get(uid)}` }) : h('span', { class:'draft-head-avatar' });
         const bracketBlock = (title, ms, winnersSide) => {
-          if (!ms || !ms.length) return;
-          const rounds = Math.max(...ms.map(m => m.r));
-          const label = (r) => winnersSide && r === rounds ? 'Finals' : `Round ${r}`;
-          const nField = (s.field || []).length, nTeams = s.teams.length;
-          // A toilet bowl (yuH) sends the LOWER scorer on, and Sleeper's w follows: there w
-          // is the game's loser and p=1 decides last place. Detect it from the scores.
-          const decided = ms.filter(m => m.w != null && m.s1 != null && m.s2 != null && m.s1 !== m.s2);
-          const toilet = !winnersSide && decided.length && decided.filter(m => m.w === (m.s1 < m.s2 ? m.t1 : m.t2)).length * 2 > decided.length;
-          const winnerOf = (m) => !toilet ? m.w : m.s1 == null || m.s2 == null || m.s1 === m.s2 ? null : m.s1 > m.s2 ? m.t1 : m.t2;
-          const side = (m, rid, sc, from) => {
-            const t = byRid.get(rid);
-            if (!t) return h('div', { class:'br-team tbd' }, h('span', { class:'br-name' },
-              from ? `${from.w ? 'Winner' : 'Loser'} of game ${from.w || from.l}` : 'TBD'));
-            const win = winnerOf(m), won = win != null && win === rid;
-            return h('div', { class:`br-team ${won ? 'won' : win != null ? 'lost' : ''} ${t.uid === myUid ? 'you' : ''}` },
-              ava(t.uid), h('span', { class:'br-name' }, h('span', { class:'br-seed', title:'Regular-season finish' }, String(t.reg)), t.team),
-              h('span', { class:'br-score' }, sc == null ? '' : fmt(sc)));
-          };
-          // Sleeper's p is the place the game decides; the consolation side counts on from the playoff field.
-          const tag = (m) => !m.p ? null : winnersSide ? (m.p === 1 ? 'Championship' : `${ord(m.p)} place`) : toilet ? `${ord(nTeams - m.p)} place` : `${ord(m.p + nField)} place`;
-          const game = (m) => h('div', { class:`br-game ${winnersSide && m.p > 1 ? 'placement' : ''}` }, tag(m) ? h('div', { class:'br-tag' }, tag(m)) : null,
-            side(m, m.t1, m.s1, m.t1From), side(m, m.t2, m.s2, m.t2From));
-          const bye = (rid) => { const t = byRid.get(rid); return h('div', { class:'br-game bye' },
-            h('div', { class:`br-team ${t.uid === myUid ? 'you' : ''}` }, ava(t.uid),
-              h('span', { class:'br-name' }, h('span', { class:'br-seed' }, String(t.reg)), t.team)), h('div', { class:'br-bye' }, 'BYE')); };
-          // Round 1 runs in the order its winners meet in round 2, with byes in their slots, as Sleeper draws it.
-          const inRound = (r) => ms.filter(m => m.r === r).sort((a, b) => (a.p || 0) - (b.p || 0) || a.m - b.m);
-          const col1 = [], used = new Set();
-          for (const g of inRound(2)) for (const [rid, from] of [[g.t1, g.t1From], [g.t2, g.t2From]]) {
-            const src = from && ms.find(x => x.r === 1 && x.m === (from.w || from.l));
-            if (src && !used.has(src.m)) { used.add(src.m); col1.push(game(src)); }
-            else if (!from && rid != null && byRid.has(rid)) col1.push(bye(rid));
-          }
-          inRound(1).filter(m => !used.has(m.m)).forEach(m => col1.push(game(m)));
-          const wkOf = (r) => (ms.find(m => m.r === r) || {}).wk;
-          wrap.appendChild(h('div', { class:'card-title', style:{ marginTop:'16px' } }, toilet ? title.replace('consolation bracket', 'toilet bowl') : title));
-          wrap.appendChild(h('div', { class:'bracket-wrap' }, h('div', { class:'bracket', style:{ gridTemplateColumns:`repeat(${rounds}, minmax(150px, 1fr))` } },
-            ...Array.from({ length: rounds }, (_, i) => i + 1).map(r => h('div', { class:'br-round' },
-              h('div', { class:'br-round-title' }, label(r), wkOf(r) ? h('div', { class:'tip' }, `Week ${wkOf(r)}`) : null),
-              h('div', { class:'br-games' }, ...(r === 1 ? col1 : inRound(r).map(game))))))));
+          const blk = renderBracketBlock({
+            title, ms, winnersSide, byRid, myUid, avatarOf,
+            nField: (s.field || []).length, nTeams: s.teams.length,
+          });
+          if (blk) { wrap.appendChild(blk.heading); wrap.appendChild(blk.bracketWrap); }
         };
         if (s.brackets) {
           bracketBlock(`${s.season} playoff bracket`, s.brackets.winners, true);
@@ -9638,7 +9768,118 @@
     return out;
   }
 
-  function fantasySosPanel(lg) {
+  const _liveBracketState = new Map();
+  function isLeagueInPlayoffs(lg) {
+    if (!lg || lg.platform === 'espn') return false;
+    if (lg.status === 'post_season') return true;
+    const start = playoffSettings(lg).startWeek;
+    return lg.status === 'in_season' && Number(lg.week) >= start
+      && Array.isArray(lg.winners_bracket) && lg.winners_bracket.length > 0;
+  }
+  function loadLiveBracket(lg) {
+    const id = String(lg.id);
+    if (_liveBracketState.get(id)) return;
+    _liveBracketState.set(id, 'pending');
+    const get = u => fetch(u).then(r => { if (!r.ok) throw new Error(`Sleeper ${r.status}`); return r.json(); });
+    (async () => {
+      const base = `https://api.sleeper.app/v1/league/${id}`;
+      const [meta, wb, lb, users, st] = await Promise.all([
+        get(base).catch(() => null),
+        get(`${base}/winners_bracket`),
+        get(`${base}/losers_bracket`).catch(() => null),
+        get(`${base}/users`).catch(() => null),
+        get('https://api.sleeper.app/v1/state/nfl').catch(() => null),
+      ]);
+      const curLg = (typeof window !== 'undefined' && Array.isArray(window.LEAGUES)
+        ? window.LEAGUES.find(x => String(x.id) === id) : null) || lg;
+      const pws = Number(meta?.settings?.playoff_week_start || curLg.playoff_week_start) || 15;
+      const curWk = Math.max(pws, Math.min(18, Number(st?.week || curLg.week) || pws));
+      const weeks = Array.from({ length: curWk - pws + 1 }, (_, i) => pws + i);
+      const poRows = await Promise.all(weeks.map(w => get(`${base}/matchups/${w}`).catch(() => [])));
+      const poMatchups = { ...(curLg.playoff_matchups || {}) };
+      weeks.forEach((w, idx) => {
+        const pts = {};
+        for (const m of poRows[idx] || []) if (m.roster_id != null && typeof m.points === 'number') pts[m.roster_id] = m.points;
+        if (Object.keys(pts).length) poMatchups[w] = pts;
+      });
+      if (meta?.status) curLg.status = meta.status;
+      if (meta?.settings?.last_scored_leg != null) curLg.last_scored_leg = meta.settings.last_scored_leg;
+      if (meta?.settings?.playoff_week_start != null) curLg.playoff_week_start = meta.settings.playoff_week_start;
+      if (meta?.settings?.playoff_teams != null) curLg.playoff_teams = meta.settings.playoff_teams;
+      if (meta?.settings?.playoff_seed_type != null) curLg.playoff_seed_type = meta.settings.playoff_seed_type;
+      if (meta?.settings?.playoff_round_type != null) curLg.playoff_round_type = meta.settings.playoff_round_type;
+      curLg.week = curWk;
+      if (wb) curLg.winners_bracket = wb;
+      if (lb) curLg.losers_bracket = lb;
+      if (Object.keys(poMatchups).length) curLg.playoff_matchups = poMatchups;
+      if (users && Array.isArray(curLg.users)) {
+        const av = Object.fromEntries(users.filter(u => u.avatar).map(u => [String(u.user_id), u.avatar]));
+        for (const u of curLg.users) if (av[String(u.user_id)]) u.avatar = av[String(u.user_id)];
+      }
+      // Also refresh live_week from the latest matchups + ESPN scoreboard (with schedule kickoff
+      // fallback if ESPN fails) so finished NFL games lock even if leagues.js predated kickoff.
+      const curIdx = weeks.indexOf(curWk);
+      if (curIdx >= 0 && (poRows[curIdx] || []).length) {
+        const season = Number(st?.season || curLg.season || CURRENT_SEASON);
+        const board = await get(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week=${curWk}&dates=${season}`).catch(() => null);
+        const rostersNow = {};
+        for (const m of poRows[curIdx]) if (m.roster_id != null) rostersNow[m.roster_id] = {
+          starters: m.starters || [], pts: m.players_points || {},
+          ...(typeof m.points === 'number' ? { points: m.points } : {}) };
+        if (Object.keys(rostersNow).length) {
+          const baseGames = Number(curLg.live_week?.week) === curWk ? curLg.live_week.games : {};
+          const games = board ? espnGames(board) : mergeKickoffGames(baseGames, kickoffGamesFallback(window.WEEKLY_RANKINGS, curWk));
+          curLg.live_week = { week: curWk, games, rosters: rostersNow };
+        }
+      }
+      _liveBracketState.set(id, 'done');
+      ODDS_CACHE.clear(); _bracketSlots.clear();
+      const [path, argId, tab] = location.hash.replace(/^#/, '').split('/');
+      if (path === 'league' && argId === id && (!tab || tab === 'standings')) viewLeague(id, 'standings');
+    })().catch(() => {
+      _liveBracketState.set(id, 'error');
+      const [path, argId, tab] = location.hash.replace(/^#/, '').split('/');
+      if (path === 'league' && argId === id && (!tab || tab === 'standings')) viewLeague(id, 'standings');
+    });
+  }
+  function livePlayoffBracketPanel(lg, forecast) {
+    const cfg = playoffSettings(lg);
+    const card = h('div', { class:'card playoff-bracket-panel' },
+      h('div', { class:'sos-panel-head' },
+        h('div', { class:'card-title', style:{ margin:0 } }, `Playoff Bracket (W${cfg.startWeek}-${cfg.lastWeek})`),
+        h('a', { href:'#methodology', class:'standings-method-link' }, 'How it works →')
+      ),
+    );
+    if (!Array.isArray(lg.winners_bracket) || !lg.winners_bracket.length) {
+      const st = _liveBracketState.get(String(lg.id));
+      if (st === 'error') {
+        card.appendChild(h('div', { class:'tip' }, 'Playoff bracket unavailable from Sleeper right now.'));
+      } else {
+        card.appendChild(h('div', { class:'tip' }, 'Loading playoff bracket from Sleeper…'));
+        loadLiveBracket(lg);
+      }
+      return card;
+    }
+    const seedOrder = regularSeedOrder(lg);
+    const seedMap = new Map(seedOrder.map((rid, i) => [Number(rid), i + 1]));
+    const plan = resolvePlayoffBracket(lg.winners_bracket, lg, cfg, seedOrder);
+    const byRid = new Map((lg.rosters || []).map(r => [r.roster_id, {
+      rid: r.roster_id, uid: String(r.owner_id || ''), isMe: !!r.is_me,
+      team: r.team_name || r.owner_name || `Roster ${r.roster_id}`,
+      reg: seedMap.get(Number(r.roster_id)) || '·',
+    }]));
+    const avatarOf = new Map((lg.users || []).filter(u => u.avatar).map(u => [String(u.user_id), u.avatar]));
+    const titleOdds = forecast?.ok ? new Map([...forecast.rows].map(([rid, row]) => [Number(rid), row.title])) : null;
+    const blk = renderBracketBlock({
+      ms: plan.nodes, winnersSide: true, byRid,
+      myUid: String(leagueUserId(lg) || ''), avatarOf,
+      titleOdds, live: lg.status !== 'complete', seedTitle: 'Playoff seed',
+    });
+    if (blk) card.appendChild(blk.bracketWrap);
+    return card;
+  }
+  function fantasySosPanel(lg, forecast = null) {
+    if (isLeagueInPlayoffs(lg)) return livePlayoffBracketPanel(lg, forecast);
     const d = fantasySos(lg);
     if (!d || !d.rows.length) return null;
     const cap = Math.max(...d.rows.map(r => r.remaining || 0), 1);
@@ -17402,9 +17643,12 @@
       return { ...out, reason: 'Division membership is missing.' };
     if (!sched || !!rule('league_average_match') !== median)
       return { ...out, reason: 'Median-game rules or schedule are missing.' };
-    const regularWeeks = playoffStart - 1, completed = rule('last_scored_leg');
-    if (!Number.isInteger(completed) || completed < 0 || completed > regularWeeks)
+    const regularWeeks = playoffStart - 1, rawCompleted = rule('last_scored_leg');
+    if (!Number.isInteger(rawCompleted) || rawCompleted < 0)
       return { ...out, reason: 'Completed-week coverage is missing.' };
+    if (rawCompleted > regularWeeks && !['post_season', 'complete'].includes(lg.status))
+      return { ...out, reason: 'Completed-week coverage is missing.' };
+    const completed = Math.min(regularWeeks, rawCompleted);
     const remaining = Array.from({ length: regularWeeks - completed }, (_, i) => completed + i + 1);
     Object.assign(out, { completed, firstRemaining: completed + 1, regularWeeks, remaining,
       playoffWeeks: Array.from({ length: Math.ceil(Math.log2(teams)) }, (_, i) => playoffStart + i) });
@@ -17684,6 +17928,149 @@
     }
     return null;
   }
+  function regularSeedOrder(lg) {
+    const rosters = lg.rosters || [], cfg = playoffSettings(lg);
+    const order = rosters.slice().sort((a, b) =>
+      ((b.wins || 0) + (b.ties || 0) / 2 - ((a.wins || 0) + (a.ties || 0) / 2))
+      || ((b.fpts || 0) - (a.fpts || 0))
+      || ((b.fpts_against || 0) - (a.fpts_against || 0))
+      || (a.roster_id - b.roster_id));
+    const heads = [];
+    if (cfg.divisions > 1) for (const r of order) if (!heads.some(h => h.division === r.division)) heads.push(r);
+    return heads.concat(order.filter(r => !heads.includes(r))).map(r => r.roster_id);
+  }
+  function assignReseedRound(matches, prevMain, seedRank, wOf, lOf) {
+    const placed = new Set(matches.filter(m => !m.p).flatMap(m => [m.t1, m.t2]).filter(t => t != null));
+    const avail = prevMain.map(wOf).filter(rid => rid != null && !placed.has(rid))
+      .sort((a, b) => seedRank(a) - seedRank(b));
+    const open = matches.filter(m => !m.p && (m.t1 == null || m.t2 == null) && !m.t1From && !m.t2From)
+      .sort((a, b) => Math.min(seedRank(a.t1), seedRank(a.t2)) - Math.min(seedRank(b.t1), seedRank(b.t2)));
+    for (const m of open) {
+      if (m.t1 == null && avail.length) m.t1 = avail.shift();
+      if (m.t2 == null && avail.length) m.t2 = avail.pop();
+    }
+    const placeOpen = matches.filter(m => m.p > 1 && (m.t1 == null || m.t2 == null) && !m.t1From && !m.t2From);
+    if (placeOpen.length) {
+      const placedLosers = new Set(matches.filter(m => m.p > 1).flatMap(m => [m.t1, m.t2]).filter(t => t != null));
+      const losers = prevMain.map(lOf).filter(rid => rid != null && !placedLosers.has(rid));
+      for (const m of placeOpen) {
+        if (m.t1 == null && losers.length) m.t1 = losers.shift();
+        if (m.t2 == null && losers.length) m.t2 = losers.pop();
+      }
+    }
+  }
+  function resolvePlayoffBracket(msRaw, lg, cfg, seedOrderRids) {
+    const ms = (msRaw || []).map(m => ({
+      r: Number(m.r), m: Number(m.m), p: m.p ?? null,
+      t1: m.t1 ?? null, t2: m.t2 ?? null,
+      t1From: m.t1_from || m.t1From || null, t2From: m.t2_from || m.t2From || null,
+      w: m.w ?? null, l: m.l ?? null, s1: m.s1 ?? null, s2: m.s2 ?? null, wk: m.wk ?? null,
+    }));
+    const nRounds = Math.max(0, ...ms.map(m => m.r || 0));
+    const rt = lg.playoff_round_type ?? lg.settings?.playoff_round_type ?? 0;
+    const roundWeeks = (r) => rt === 2 ? [cfg.startWeek + 2 * (r - 1), cfg.startWeek + 2 * (r - 1) + 1]
+      : rt === 1 && r === nRounds ? [cfg.startWeek + r - 1, cfg.startWeek + r] : [cfg.startWeek + r - 1];
+    const seedOrderMap = new Map((seedOrderRids || []).map((rid, i) => [Number(rid), i]));
+    const seedRank = (rid) => rid == null ? 999 : (seedOrderMap.get(Number(rid)) ?? 999);
+    const allGamesDone = (games) => !!games && Object.keys(games).length > 0
+      && Object.values(games).every(g => Array.isArray(g) && (g[3] || g[0] === 'post'));
+    const anyGameStarted = (games) => !!games
+      && Object.values(games).some(g => Array.isArray(g) && (g[3] || g[0] === 'in' || g[0] === 'post'));
+    const scoreAtWeek = (wk, rid) => {
+      if (rid == null) return null;
+      const po = lg.playoff_matchups?.[wk] ?? lg.playoff_matchups?.[String(wk)];
+      if (po) {
+        const v = po[rid] ?? po[String(rid)];
+        if (v != null && Number.isFinite(Number(v))) return Number(v);
+      }
+      if (lg.live_week && Number(lg.live_week.week) === wk) {
+        const lr = lg.live_week.rosters?.[rid] ?? lg.live_week.rosters?.[String(rid)];
+        if (lr) {
+          if (lr.points != null && Number.isFinite(Number(lr.points))) return Number(lr.points);
+          if (lr.pts && Object.keys(lr.pts).length && (lr.starters || []).length) {
+            return lr.starters.reduce((sum, pid) => sum + (Number(lr.pts[String(pid)]) || 0), 0);
+          }
+        }
+      }
+      return null;
+    };
+    const isWeekDone = (wk) => lg.status === 'complete'
+      || (lg.last_scored_leg ?? 0) >= wk
+      || (Number(lg.week) > wk && ['post_season', 'complete'].includes(lg.status))
+      || (lg.live_week && Number(lg.live_week.week) === wk && allGamesDone(lg.live_week.games))
+      || (Array.isArray(lg.completed_playoff_weeks) && lg.completed_playoff_weeks.includes(wk));
+    const hasStartedScores = (wk) => {
+      if (isWeekDone(wk)) return true;
+      if (wk === Number(lg.live_week?.week) && anyGameStarted(lg.live_week?.games)) return true;
+      const po = lg.playoff_matchups?.[wk] ?? lg.playoff_matchups?.[String(wk)];
+      if (po && Object.values(po).some(v => Number(v) > 0)) return true;
+      if (wk === Number(lg.live_week?.week)) {
+        return Object.values(lg.live_week?.rosters || {}).some(r => (Number(r.points) || 0) > 0
+          || Object.values(r.pts || {}).some(v => Number(v) > 0));
+      }
+      return false;
+    };
+    const byM = new Map(ms.map(m => [m.m, m]));
+    for (let r = 1; r <= nRounds; r++) {
+      const inR = ms.filter(m => m.r === r).sort((a, b) => (a.p || 0) - (b.p || 0) || a.m - b.m);
+      for (const m of inR) {
+        if (m.t1 == null && m.t1From) {
+          const src = byM.get(m.t1From.w || m.t1From.l);
+          if (src && src.w != null) m.t1 = m.t1From.w ? src.w : src.l;
+        }
+        if (m.t2 == null && m.t2From) {
+          const src = byM.get(m.t2From.w || m.t2From.l);
+          if (src && src.w != null) m.t2 = m.t2From.w ? src.w : src.l;
+        }
+      }
+      if (cfg.reseed && r > 1) {
+        const prevMain = ms.filter(x => x.r === r - 1 && !x.p);
+        if (prevMain.length && prevMain.every(x => x.w != null)) {
+          assignReseedRound(inR, prevMain, seedRank, x => x.w, x => x.l);
+        }
+      }
+      const wks = roundWeeks(r);
+      const startedWks = wks.filter(hasStartedScores);
+      for (const m of inR) {
+        if (!m.wk) m.wk = wks.join('-');
+        if (startedWks.length) {
+          const sumIf = (rid) => {
+            if (rid == null) return null;
+            const vals = startedWks.map(w => scoreAtWeek(w, rid));
+            return vals.every(v => v != null) ? vals.reduce((a, b) => a + b, 0) : null;
+          };
+          if (m.s1 == null) m.s1 = sumIf(m.t1);
+          if (m.s2 == null) m.s2 = sumIf(m.t2);
+        }
+        if (m.w != null) {
+          if (m.l == null && m.t1 != null && m.t2 != null) m.l = m.t1 === m.w ? m.t2 : m.t1;
+          continue;
+        }
+        if (m.t1 != null && m.t2 != null && wks.every(isWeekDone)) {
+          const s1s = wks.map(w => scoreAtWeek(w, m.t1)), s2s = wks.map(w => scoreAtWeek(w, m.t2));
+          if (s1s.every(v => v != null) && s2s.every(v => v != null)) {
+            const p1 = s1s.reduce((a, b) => a + b, 0), p2 = s2s.reduce((a, b) => a + b, 0);
+            const po0 = lg.playoff_matchups?.[wks[0]] ?? lg.playoff_matchups?.[String(wks[0])];
+            if (p1 > 0 || p2 > 0 || (po0 && (po0[m.t1] != null || po0[String(m.t1)] != null))) {
+              m.w = p1 > p2 ? m.t1 : p2 > p1 ? m.t2 : (seedRank(m.t1) <= seedRank(m.t2) ? m.t1 : m.t2);
+              m.l = m.w === m.t1 ? m.t2 : m.t1;
+            }
+          }
+        }
+      }
+    }
+    const finalMatch = ms.find(m => m.p === 1)
+      || ms.filter(m => m.r === nRounds && !m.p).sort((a, b) => a.m - b.m)[0]
+      || ms.filter(m => m.r === nRounds).sort((a, b) => a.m - b.m)[0] || null;
+    const champNodes = ms.filter(m => !m.p || m === finalMatch).sort((a, b) => a.r - b.r || a.m - b.m);
+    const champFieldRids = new Set(champNodes.flatMap(m => [m.t1, m.t2]).filter(t => t != null));
+    const r1Teams = new Set(champNodes.filter(m => m.r === 1).flatMap(m => [m.t1, m.t2]).filter(t => t != null));
+    const byeRids = [...champFieldRids].filter(rid => !r1Teams.has(rid));
+    const undecided = champNodes.filter(m => m.w == null);
+    const firstUndecidedWeek = undecided.length ? Math.min(...undecided.flatMap(m => roundWeeks(m.r))) : null;
+    return { nodes: ms, nRounds, roundWeeks, isWeekDone, scoreAtWeek, finalMatch, champNodes,
+      fieldRids: champFieldRids, byeRids, firstUndecidedWeek, seedRank };
+  }
   function* championshipRun(lg, { sims = 4000, src = null, whatIf = null, seed = 20260807, yearsOut = 0, strengthRanks = null, champions = null, withMaxPf = false } = {}) {
     const rosters = lg.rosters || [];
     const n = rosters.length;
@@ -17721,6 +18108,13 @@
     const games = rosters.reduce((s, r) => s + (r.wins || 0) + (r.losses || 0) + (r.ties || 0), 0);
     const played = weeksIn && games === n * weeksIn * (median ? 2 : 1) ? weeksIn : 0;
     const first = played + 1;
+    const hasBracket = !yearsOut && Array.isArray(lg.winners_bracket) && lg.winners_bracket.length > 0
+      && (['post_season', 'complete'].includes(lg.status) || lg.winners_bracket.some(m => m.w != null)
+        || Object.keys(lg.playoff_matchups || {}).length > 0 || (lg.last_scored_leg ?? 0) >= cfg.startWeek);
+    const seedOrderRids = hasBracket ? regularSeedOrder(lg) : null;
+    const wbPlan = hasBracket ? resolvePlayoffBracket(lg.winners_bracket, lg, cfg, seedOrderRids) : null;
+    const firstActiveWeek = wbPlan ? (wbPlan.firstUndecidedWeek ?? (cfg.lastWeek + 1)) : first;
+    const rollPlayed = Math.max(played, firstActiveWeek - 1);
     // The week in progress (lg.live_week, from the build or the live pull). A player whose
     // NFL game has kicked off is locked: actual points so far plus his projection for the
     // part still to play. A locked starter keeps his Sleeper slot, a locked bench body
@@ -17731,7 +18125,9 @@
     // only his played points. Upgrade if a mid-week trade question turns on it.
     // No scores on file (a failed matchups read) means no lock: clocks alone would score
     // every kicked-off player at zero.
-    const lw = !yearsOut && ['in_season', 'post_season'].includes(lg.status) && lg.live_week && Number(lg.live_week.week) === first
+    const liveWeekNum = Number(lg.live_week?.week);
+    const lw = !yearsOut && ['in_season', 'post_season'].includes(lg.status) && lg.live_week
+      && Number.isFinite(liveWeekNum) && liveWeekNum >= first && liveWeekNum <= cfg.lastWeek
       && Object.keys(lg.live_week.rosters || {}).length ? lg.live_week : null;
     const live = rosters.map(() => null);
     if (lw) {
@@ -17745,7 +18141,7 @@
           const f = left(a.pid);
           if (f >= 1) continue;
           // No line this week, or ruled out: nothing more to come from him.
-          const gone = (a.weekly && a.weekly[first - 1] == null) || OUT_INJURY.has(P[a.pid]?.injury_status);
+          const gone = (a.weekly && a.weekly[liveWeekNum - 1] == null) || OUT_INJURY.has(P[a.pid]?.injury_status);
           a.live = { pts: ptsOf.get(a.pid) || 0, left: gone ? 0 : f };
         }
         const open = slots.slice(), locked = [];
@@ -17760,7 +18156,7 @@
           if (a) locked.push(a); else fixed += ptsOf.get(pid) || 0;
         });
         const bench = pools[i].filter(a => a.live && !locked.includes(a));
-        if (locked.length || bench.length || fixed) live[i] = { week: first, open: open.length === slots.length ? slots : open, locked, bench, fixed };
+        if (locked.length || bench.length || fixed) live[i] = { week: liveWeekNum, open: open.length === slots.length ? slots : open, locked, bench, fixed };
       });
     }
     // Max PF = accrued Max PF plus every remaining week's hindsight-best lineup.
@@ -17776,7 +18172,63 @@
     if (rookie === 'maxpf' && !hasMaxPf) rookie = null;
     if (rookie === 'lottery' && n - cfg.teams !== LOTTERY_WEIGHTS.length) rookie = null;
     if (rookie === 'toiletbowl' && n - cfg.teams !== 4) rookie = null;
+    const lbPlan = hasBracket && rookie === 'toiletbowl' && Array.isArray(lg.losers_bracket) && lg.losers_bracket.length > 0
+      ? resolvePlayoffBracket(lg.losers_bracket, lg, cfg, seedOrderRids) : null;
     const idxOf = new Map(rosters.map((r, i) => [r.roster_id, i]));
+    const simFirstWeek = lw ? liveWeekNum : firstActiveWeek;
+    const simPlan = (plan, s) => {
+      const simW = new Map(), simL = new Map();
+      const clones = plan.nodes.map(m => ({ ...m }));
+      const byM = new Map(clones.map(m => [m.m, m]));
+      const planFinalM = plan.finalMatch?.m;
+      for (let r = 1; r <= plan.nRounds; r++) {
+        const inR = clones.filter(m => m.r === r).sort((a, b) => (a.p || 0) - (b.p || 0) || a.m - b.m);
+        for (const m of inR) {
+          if (m.t1 == null && m.t1From) {
+            const src = byM.get(m.t1From.w || m.t1From.l);
+            if (src) {
+              const w = src.w ?? simW.get(src.m), l = src.l ?? simL.get(src.m);
+              m.t1 = m.t1From.w ? w : l;
+            }
+          }
+          if (m.t2 == null && m.t2From) {
+            const src = byM.get(m.t2From.w || m.t2From.l);
+            if (src) {
+              const w = src.w ?? simW.get(src.m), l = src.l ?? simL.get(src.m);
+              m.t2 = m.t2From.w ? w : l;
+            }
+          }
+        }
+        if (cfg.reseed && r > 1) {
+          const prevMain = clones.filter(x => x.r === r - 1 && !x.p);
+          if (prevMain.length) assignReseedRound(inR, prevMain, plan.seedRank, x => x.w ?? simW.get(x.m), x => x.l ?? simL.get(x.m));
+        }
+        const wks = plan.roundWeeks(r);
+        for (const m of inR) {
+          if (m.p && m.m !== planFinalM) continue;
+          if (m.w != null) {
+            simW.set(m.m, m.w); simL.set(m.m, m.l);
+            continue;
+          }
+          const t1 = m.t1, t2 = m.t2;
+          if (t1 == null || t2 == null) continue;
+          const i1 = idxOf.get(t1), i2 = idxOf.get(t2);
+          let p1 = 0, p2 = 0;
+          for (const wk of wks) {
+            const s1 = plan.isWeekDone(wk) ? plan.scoreAtWeek(wk, t1) : null;
+            const s2 = plan.isWeekDone(wk) ? plan.scoreAtWeek(wk, t2) : null;
+            if (s1 != null && s2 != null) { p1 += s1; p2 += s2; }
+            else {
+              if (i1 != null) p1 += simWeek(pools[i1], slots, wk, s, teamKeys[i1], simFirstWeek, null, live[i1]);
+              if (i2 != null) p2 += simWeek(pools[i2], slots, wk, s, teamKeys[i2], simFirstWeek, null, live[i2]);
+            }
+          }
+          const wRid = p1 > p2 ? t1 : p2 > p1 ? t2 : (plan.seedRank(t1) <= plan.seedRank(t2) ? t1 : t2);
+          simW.set(m.m, wRid); simL.set(m.m, wRid === t1 ? t2 : t1);
+        }
+      }
+      return { clones, simW, simL };
+    };
     const pairsByWeek = [];
     for (let w = first; w <= cfg.regularWeeks && !yearsOut; w++) {
       const wk = sched?.weeks?.[w];
@@ -17805,7 +18257,7 @@
       const maxFut = rosters.map(() => 0);
       const against = rosters.map(r => played ? (r.fpts_against || 0) : 0);
       const startWins = wins.slice();
-      for (const pool of pools) rollSeason(pool, s, played);
+      for (const pool of pools) rollSeason(pool, s, rollPlayed);
       for (let w = first; w <= cfg.regularWeeks; w++) {
         const scores = pools.map((p, i) => simWeek(p, slots, w, s, teamKeys[i], first, hasMaxPf ? mx[i] : null, live[i]));
         for (let i = 0; i < n; i++) { pts[i] += scores[i]; if (hasMaxPf) maxFut[i] += mx[i].pts; }
@@ -17833,7 +18285,8 @@
       const heads = [];
       if (cfg.divisions > 1) for (const i of order) if (!heads.some(j => rosters[j].division === rosters[i].division)) heads.push(i);
       const seeded = heads.concat(order.filter(i => !heads.includes(i)));
-      const field = seeded.slice(0, cfg.teams);
+      const field = wbPlan ? [...wbPlan.fieldRids].map(rid => idxOf.get(rid)).filter(i => i != null) : seeded.slice(0, cfg.teams);
+      const fieldSet = new Set(field);
       for (let i = 0; i < n; i++) { stat[i].wins += wins[i]; stat[i].ties += ties[i]; stat[i].pts += pts[i]; if (hasMaxPf) stat[i].maxPf += maxFut[i]; }
       for (const i of field) stat[i].playoff++;
       if (swingOn) {
@@ -17853,56 +18306,90 @@
         if (at >= 0) { b.playoff++; if (at < (1 << Math.ceil(Math.log2(cfg.teams))) - cfg.teams) b.bye++; }
       }
       // 1.01 goes to a non-playoff team (playoff order is not overridden).
-      const out = seeded.slice(cfg.teams);
+      const out = wbPlan ? seeded.filter(i => !fieldSet.has(i)) : seeded.slice(cfg.teams);
       if (rookie === 'lottery') out.reverse().forEach((i, k) => { stat[i].first += LOTTERY_WEIGHTS[k]; });
       else if (rookie === 'maxpf') { outs.push(out); futs.push(maxFut); }
       else if (rookie === 'toiletbowl') {
-        // yuH: winners pick earlier, so the toilet bowl champion takes 1.01.
-        // shortcut: assumes 7v10 and 8v9 seeding, winners meet the next week; confirm seeding with Trevor.
-        // Every slot: champ 1, runner-up 2, first-round losers 3-4 (better seed first, assumed).
-        const tb = (a, b, wk) => simWeek(pools[a], slots, wk, s, teamKeys[a], 1, null, live[a]) >= simWeek(pools[b], slots, wk, s, teamKeys[b], 1, null, live[b]) ? a : b;
-        const w1 = tb(out[0], out[3], cfg.startWeek), w2 = tb(out[1], out[2], cfg.startWeek), champ = tb(w1, w2, cfg.startWeek + 1);
-        const losers1 = out.filter(i => i !== w1 && i !== w2);
-        [champ, champ === w1 ? w2 : w1, ...losers1].forEach((i, k) => { stat[i].slots[k]++; });
-        stat[champ].first++;
+        if (lbPlan && lbPlan.finalMatch) {
+          const { clones, simW, simL } = simPlan(lbPlan, s);
+          const fm = clones.find(m => m.m === lbPlan.finalMatch.m);
+          const champIdx = idxOf.get(simW.get(fm.m)), runIdx = idxOf.get(simL.get(fm.m));
+          const rest = out.filter(i => i !== champIdx && i !== runIdx);
+          [champIdx, runIdx, ...rest].forEach((i, k) => { if (i != null) stat[i].slots[k]++; });
+          if (champIdx != null) stat[champIdx].first++;
+        } else {
+          // yuH: winners pick earlier, so the toilet bowl champion takes 1.01.
+          // shortcut: assumes 7v10 and 8v9 seeding, winners meet the next week; confirm seeding with Trevor.
+          // Every slot: champ 1, runner-up 2, first-round losers 3-4 (better seed first, assumed).
+          const tb = (a, b, wk) => simWeek(pools[a], slots, wk, s, teamKeys[a], simFirstWeek, null, live[a]) >= simWeek(pools[b], slots, wk, s, teamKeys[b], simFirstWeek, null, live[b]) ? a : b;
+          const w1 = tb(out[0], out[3], cfg.startWeek), w2 = tb(out[1], out[2], cfg.startWeek), champ = tb(w1, w2, cfg.startWeek + 1);
+          const losers1 = out.filter(i => i !== w1 && i !== w2);
+          [champ, champ === w1 ? w2 : w1, ...losers1].forEach((i, k) => { stat[i].slots[k]++; });
+          stat[champ].first++;
+        }
       } else if (rookie && out.length) stat[out[out.length - 1]].first++;
 
-      // Bracket: byes to the seeds above the nearest power of two, then single
-      // elimination, one week per round. A fixed bracket keeps the slots: top seed
-      // meets the 4/5 winner, 2 seed the 3/6 winner.
-      const bracketSize = 1 << Math.ceil(Math.log2(cfg.teams));
-      const byes = bracketSize - cfg.teams;
-      for (let i = 0; i < byes; i++) stat[field[i]].bye++;
-      let alive = field.slice();
-      let week = cfg.startWeek;
-      const reach = new Map(field.map(i => [i, 0]));
-      if (byes > 0) {
-        const playIn = alive.slice(byes);
-        const winners = [];
-        for (let i = 0; i < playIn.length / 2; i++) {
-          const a = playIn[i], b = playIn[playIn.length - 1 - i];
-          winners.push(simWeek(pools[a], slots, week, s, teamKeys[a], 1, null, live[a]) >= simWeek(pools[b], slots, week, s, teamKeys[b], 1, null, live[b]) ? a : b);
+      // Bracket: when Sleeper's winners_bracket exists, respect its pairings and already
+      // decided rounds, and simulate only the remaining games. Otherwise derive seeds and run
+      // a standard fixed/reseeded bracket from cfg.startWeek.
+      let champIdx = null;
+      if (wbPlan && wbPlan.finalMatch) {
+        for (const rid of wbPlan.byeRids) { const bi = idxOf.get(rid); if (bi != null) stat[bi].bye++; }
+        const reach = new Map([...wbPlan.fieldRids].map(rid => [rid, wbPlan.byeRids.includes(rid) ? 1 : 0]));
+        const { clones, simW } = simPlan(wbPlan, s);
+        const wbFinalM = wbPlan.finalMatch.m;
+        for (const m of clones) {
+          if (m.p && m.m !== wbFinalM) continue;
+          const wRid = simW.get(m.m);
+          if (wRid != null) reach.set(wRid, m.r === 1 ? 1 : (reach.get(wRid) || 0) + 1);
         }
-        alive = alive.slice(0, byes).concat(winners);
-        for (const t of alive) reach.set(t, 1);
-        week++;
-      }
-      while (alive.length > 1) {
-        if (cfg.reseed) alive.sort((a, b) => field.indexOf(a) - field.indexOf(b));
-        const next = [];
-        for (let i = 0; i < alive.length / 2; i++) {
-          const a = alive[i], b = alive[alive.length - 1 - i];
-          next.push(simWeek(pools[a], slots, week, s, teamKeys[a], 1, null, live[a]) >= simWeek(pools[b], slots, week, s, teamKeys[b], 1, null, live[b]) ? a : b);
+        const fm = clones.find(m => m.m === wbFinalM);
+        if (fm) {
+          if (fm.t1 != null && idxOf.has(fm.t1)) stat[idxOf.get(fm.t1)].final++;
+          if (fm.t2 != null && idxOf.has(fm.t2)) stat[idxOf.get(fm.t2)].final++;
+          champIdx = idxOf.get(simW.get(fm.m));
         }
-        if (alive.length === 2) for (const t of alive) stat[t].final++;
-        for (const t of next) reach.set(t, reach.get(t) + 1);
-        alive = next; week++;
+        if (rookie === 'toiletbowl') {
+          field.slice().sort((a, b) => ((reach.get(rosters[b].roster_id) || 0) - (reach.get(rosters[a].roster_id) || 0))
+            || (wbPlan.seedRank(rosters[a].roster_id) - wbPlan.seedRank(rosters[b].roster_id)))
+            .forEach((i, k) => { stat[i].slots[out.length + k]++; });
+        }
+      } else {
+        const bracketSize = 1 << Math.ceil(Math.log2(cfg.teams));
+        const byes = bracketSize - cfg.teams;
+        for (let i = 0; i < byes; i++) stat[field[i]].bye++;
+        let alive = field.slice();
+        let week = cfg.startWeek;
+        const reach = new Map(field.map(i => [i, 0]));
+        if (byes > 0) {
+          const playIn = alive.slice(byes);
+          const winners = [];
+          for (let i = 0; i < playIn.length / 2; i++) {
+            const a = playIn[i], b = playIn[playIn.length - 1 - i];
+            winners.push(simWeek(pools[a], slots, week, s, teamKeys[a], simFirstWeek, null, live[a]) >= simWeek(pools[b], slots, week, s, teamKeys[b], simFirstWeek, null, live[b]) ? a : b);
+          }
+          alive = alive.slice(0, byes).concat(winners);
+          for (const t of alive) reach.set(t, 1);
+          week++;
+        }
+        while (alive.length > 1) {
+          if (cfg.reseed) alive.sort((a, b) => field.indexOf(a) - field.indexOf(b));
+          const next = [];
+          for (let i = 0; i < alive.length / 2; i++) {
+            const a = alive[i], b = alive[alive.length - 1 - i];
+            next.push(simWeek(pools[a], slots, week, s, teamKeys[a], simFirstWeek, null, live[a]) >= simWeek(pools[b], slots, week, s, teamKeys[b], simFirstWeek, null, live[b]) ? a : b);
+          }
+          if (alive.length === 2) for (const t of alive) stat[t].final++;
+          for (const t of next) reach.set(t, reach.get(t) + 1);
+          alive = next; week++;
+        }
+        champIdx = alive[0];
+        // yuH playoff slots follow the toilet bowl's: deeper run, earlier pick, so the
+        // champion takes the first playoff slot. Same-round exits order by seed (assumed).
+        if (rookie === 'toiletbowl') field.slice().sort((a, b) => (reach.get(b) - reach.get(a)) || (field.indexOf(a) - field.indexOf(b)))
+          .forEach((i, k) => { stat[i].slots[out.length + k]++; });
       }
-      // yuH playoff slots follow the toilet bowl's: deeper run, earlier pick, so the
-      // champion takes the first playoff slot. Same-round exits order by seed (assumed).
-      if (rookie === 'toiletbowl') field.slice().sort((a, b) => (reach.get(b) - reach.get(a)) || (field.indexOf(a) - field.indexOf(b)))
-        .forEach((i, k) => { stat[i].slots[out.length + k]++; });
-      stat[alive[0]].title++;
+      if (champIdx != null) stat[champIdx].title++;
       // Every team's own first-round slot this sim, kept with this week's results, so the
       // pick stake can ask how ANY game moves ANY pick (JoeysYIDS making the field lifts
       // another team's pick in a Max PF league). The toilet bowl assigns its own slots; Max PF
@@ -17918,7 +18405,7 @@
         }
         simSlots.push({ wk: wk1.slice(), slotOf, field });
       }
-      if (champions) champions.push(rosters[alive[0]].roster_id);
+      if (champions) champions.push(rosters[champIdx ?? 0].roster_id);
     }
 
     const left = cfg.regularWeeks - played;
@@ -18348,6 +18835,7 @@
   }
   function forecastPct(p) {
     if (!Number.isFinite(p)) return 'Unavailable';
+    if (p <= 0) return '0%';
     if (p >= 0.995) return '>99%';
     if (p < 0.005) return '<1%';
     return `${Math.round(p * 100)}%`;
@@ -23300,10 +23788,11 @@
       state.settings = loadSettings();
       invalidateRankIndex();
       _vorLevelCache.clear(); _rosBoardCache.clear(); _rosRankCache.clear();
-      _sosCache.clear(); ODDS_CACHE.clear(); _bracketSlots.clear(); FINDER_RESULTS.clear();
+      _sosCache.clear(); ODDS_CACHE.clear(); _bracketSlots.clear(); _liveBracketState.clear(); FINDER_RESULTS.clear();
       _rosPts = null; _marks = null;
       _myRanks = null; _myRanksUndo = []; _myDrafts = null; _myDraftsPromise = null;
       partnerCache.clear(); partnerPending.clear();
+      liveRefresh();
       const y = window.scrollY; route(); window.scrollTo(0, y);
     });
     liveRefresh();

@@ -31,7 +31,7 @@ def current_nfl_week():
         return 1, SEASON
 
 def sleeper_matchups(league_id, week):
-    """Return (opponents_by_roster, starters_by_roster, points_by_roster) for this week.
+    """Return (opponents_by_roster, starters_by_roster, points_by_roster, totals_by_roster) for this week.
     points_by_roster is Sleeper's live players_points, scored under the league's rules,
     so the title sim can lock in what has already been played mid-week.
     Sleeper's /rosters endpoint can lag behind /matchups/{week} for active starters,
@@ -41,9 +41,9 @@ def sleeper_matchups(league_id, week):
         rows = fetch_json(f"https://api.sleeper.app/v1/league/{league_id}/matchups/{week}")
     except Exception as e:
         print(f"  matchups fetch failed for {league_id}: {e}")
-        return {}, {}, {}
+        return {}, {}, {}, {}
     by_matchup = {}
-    starters, points = {}, {}
+    starters, points, totals = {}, {}, {}
     for row in rows or []:
         rid = row.get("roster_id")
         if rid is None:
@@ -52,6 +52,8 @@ def sleeper_matchups(league_id, week):
             starters[rid] = list(row["starters"])
         if row.get("players_points"):
             points[rid] = {str(k): v for k, v in row["players_points"].items() if isinstance(v, (int, float))}
+        if isinstance(row.get("points"), (int, float)):
+            totals[rid] = float(row["points"])
         mid = row.get("matchup_id")
         if mid is not None:
             by_matchup.setdefault(mid, []).append(rid)
@@ -62,7 +64,28 @@ def sleeper_matchups(league_id, week):
         # picking one arbitrarily.
         if len(sides) == 2:
             opponents[sides[0]], opponents[sides[1]] = sides[1], sides[0]
-    return opponents, starters, points
+    return opponents, starters, points, totals
+
+def sleeper_playoff_data(league_id, start_week, current_week, cur_totals):
+    """Fetch Sleeper winners_bracket, losers_bracket, and playoff week matchup totals."""
+    def opt(path):
+        try:
+            return fetch_json(f"https://api.sleeper.app/v1/league/{league_id}{path}")
+        except Exception as e:
+            print(f"  {path} fetch failed for {league_id}: {e}")
+            return None
+    wb = opt("/winners_bracket")
+    lb = opt("/losers_bracket")
+    po = {}
+    for w in range(start_week, current_week + 1):
+        if w == current_week:
+            if cur_totals:
+                po[str(w)] = {str(rid): pts for rid, pts in cur_totals.items()}
+            continue
+        _, _, _, tots = sleeper_matchups(league_id, w)
+        if tots:
+            po[str(w)] = {str(rid): pts for rid, pts in tots.items()}
+    return wb, lb, po
 
 NFL_WEEK, NFL_SEASON = current_nfl_week()
 
@@ -397,7 +420,7 @@ for name, lid, buy_in in LEAGUES:
     picks    = json.loads((folder / "traded_picks.json").read_text())
 
     user_by_id = {u["user_id"]: u for u in users}
-    opponents, week_starters, week_points = sleeper_matchups(lid, NFL_WEEK)
+    opponents, week_starters, week_points, week_totals = sleeper_matchups(lid, NFL_WEEK)
 
     out_rosters = []
     for r in sorted(rosters, key=lambda x: x.get("roster_id", 0)):
@@ -456,6 +479,10 @@ for name, lid, buy_in in LEAGUES:
                 print(f"  draft fetch failed: {e}")
 
     settings = league.get("settings", {})
+    pws = settings.get("playoff_week_start") or 15
+    wb, lb, po_matchups = (None, None, {})
+    if league.get("status") in ("post_season", "complete") or NFL_WEEK >= pws:
+        wb, lb, po_matchups = sleeper_playoff_data(lid, pws, NFL_WEEK, week_totals)
     league_out = {
         "id": lid,
         "name": league.get("name", name),
@@ -500,9 +527,12 @@ for name, lid, buy_in in LEAGUES:
         # No scores (a failed matchups read) means no live week: clocks alone would lock
         # every kicked-off player at zero.
         "live_week": {"week": NFL_WEEK, "games": NFL_GAMES,
-                      "rosters": {str(rid): {"starters": week_starters.get(rid) or [], "pts": week_points.get(rid) or {}}
+                      "rosters": {str(rid): {"starters": week_starters.get(rid) or [], "pts": week_points.get(rid) or {}, "points": week_totals.get(rid)}
                                   for rid in {r["roster_id"] for r in out_rosters}}} if week_points else None,
-        "users": [{"user_id": u["user_id"], "display_name": u.get("display_name"), "team_name": (u.get("metadata") or {}).get("team_name")} for u in users],
+        "winners_bracket": wb,
+        "losers_bracket": lb,
+        "playoff_matchups": po_matchups or None,
+        "users": [{"user_id": u["user_id"], "display_name": u.get("display_name"), "team_name": (u.get("metadata") or {}).get("team_name"), "avatar": u.get("avatar")} for u in users],
         "drafts": [{"draft_id": d["draft_id"], "type": d.get("type"), "status": d.get("status"), "season": d.get("season"), "start_time": d.get("start_time"), "draft_order": d.get("draft_order", {}), "settings": d.get("settings", {})} for d in drafts],
         "traded_picks": picks,
     }
