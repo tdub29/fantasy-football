@@ -1044,7 +1044,7 @@
     const owned = new Set([
       ...Object.values(leagues).flatMap(l => l.rosters.flatMap(r => r.players)),
       ...(opts?.leagues || []).filter(lg => lg.platform === 'espn').flatMap(lg => lg.rosters.flatMap(r => r.players || [])),
-      ...Object.values(espn).flatMap(l => l.rosters.flatMap(r => r.players || [])),
+      ...Object.values(espn).flatMap(l => (l?.rosters || []).flatMap(r => r.players || [])),
     ].map(String));
     const idpWeights = yuhIdpWeights(opts?.leagues || []);
     await Promise.all(Array.from({ length: 19 - week }, (_, i) => week + i).map(async w => {
@@ -1158,13 +1158,18 @@
             const byWeek = points[roundWeek] ||= {};
             byWeek[g.home.teamId] = hp; byWeek[g.away.teamId] = ap;
           }
-          if (['HOME','AWAY'].includes(g.winner)) {
-            m.w = g.winner === 'HOME' ? g.home.teamId : g.away.teamId;
+          const scoreWinner = scoreGames.get(Number(g.id))?.winner;
+          // The active schedule feed can contain 2-0 placeholders. Accept a
+          // posted score-view winner, or the completed schedule period once
+          // ESPN has advanced and no contradictory score-view winner exists.
+          const winner = scoreWinner ?? (roundWeek < nflWeek && roundWeek < period ? g.winner : null);
+          if (['HOME','AWAY'].includes(winner)) {
+            m.w = winner === 'HOME' ? g.home.teamId : g.away.teamId;
             m.l = m.w === a.rid ? b.rid : a.rid;
             m.s1 = a.rid === g.home.teamId ? hp : ap;
             m.s2 = a.rid === g.home.teamId ? ap : hp;
           }
-          if (hp != null && ap != null && (roundWeek < nflWeek || ['HOME','AWAY'].includes(g.winner))) finalMatches++;
+          if (hp != null && ap != null && (roundWeek < nflWeek || ['HOME','AWAY'].includes(winner))) finalMatches++;
           if (roundWeek === nflWeek) for (const side of ['home','away']) {
             const x = scoreGames.get(Number(g.id))?.[side], actual = side === 'home' ? hp : ap;
             const r = readRoster(x?.rosterForCurrentScoringPeriod?.entries);
