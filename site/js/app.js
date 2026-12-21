@@ -1198,7 +1198,7 @@
       const curLeagues = (window.LEAGUES || []).filter(lg => lg.platform !== 'espn');
       if (applyLive(withGameFallback(live, curLeagues), window.WEEKLY_RANKINGS, window.PLAYERS || {}, curLeagues)) {
         _rosPts = null; ODDS_CACHE.clear(); _bracketSlots.clear();
-        const y = window.scrollY; route(); window.scrollTo(0, y);
+        refreshCurrentRoute();
       }
     }).catch(e => console.warn('Live Sleeper pull failed; odds are on the build.', e))
       .finally(() => { if (_livePull?.req === req) _livePull = null; });
@@ -3571,7 +3571,9 @@
           console.error(e);
           return { ok: false, reason: 'Forecast failed.' };
         })
-        .then(result => { if (result && isCurrent()) viewLeague(leagueId, tabArg, result); });
+        .then(result => {
+          if (result && isCurrent()) queueStandingsRepaint(() => viewLeague(leagueId, tabArg, result));
+        });
     }
     const sortState = { key: lgDynasty && forecast.ok ? 'title' : byPts ? 'ppw' : 'pv', dir:'desc' };
     // Redraft has no future lineup, so "future" would sort by the same number.
@@ -5138,7 +5140,8 @@
     };
     // Sleeper's p is the place the game decides; the consolation side counts on from the playoff field.
     const tag = (m) => !m.p ? null : winnersSide ? (m.p === 1 ? 'Championship' : `${ord(m.p)} place`) : toilet ? `${ord(nTeams - m.p)} place` : `${ord(m.p + nField)} place`;
-    const game = (m) => h('div', { class:`br-game ${winnersSide && m.p > 1 ? 'placement' : ''}` }, tag(m) ? h('div', { class:'br-tag' }, tag(m)) : null,
+    const game = (m) => h('div', { class:`br-game ${winnersSide && m.p > 1 ? 'placement' : ''}`,
+      ...(live ? { dataset:{ matchId:String(m.m) } } : {}) }, tag(m) ? h('div', { class:'br-tag' }, tag(m)) : null,
       live ? h('div', { class:'br-match-head' }, h('span', { class:'br-name' }), h('span', { class:'br-proj' }, 'Proj'), h('span', { class:'br-match-odds' }, 'Odds')) : null,
       side(m, m.t1, m.s1, m.t1From || m.t1_from), side(m, m.t2, m.s2, m.t2From || m.t2_from));
     const bye = (rid) => {
@@ -9873,11 +9876,11 @@
       _liveBracketState.set(id, 'done');
       ODDS_CACHE.clear(); _bracketSlots.clear();
       const [path, argId, tab] = location.hash.replace(/^#/, '').split('/');
-      if (path === 'league' && argId === id && (!tab || tab === 'standings')) viewLeague(id, 'standings');
+      if (path === 'league' && argId === id && (!tab || tab === 'standings')) queueStandingsRepaint(() => viewLeague(id, 'standings'), true);
     })().catch(() => {
       _liveBracketState.set(id, 'error');
       const [path, argId, tab] = location.hash.replace(/^#/, '').split('/');
-      if (path === 'league' && argId === id && (!tab || tab === 'standings')) viewLeague(id, 'standings');
+      if (path === 'league' && argId === id && (!tab || tab === 'standings')) queueStandingsRepaint(() => viewLeague(id, 'standings'), true);
     });
   }
   function livePlayoffBracketPanel(lg, forecast) {
@@ -23660,13 +23663,72 @@
     }
   }
 
-  function route() {
+  let standingsPaint = null, standingsPaintTimer = null, standingsQuietUntil = 0, standingsTouching = false;
+  function onStandingsRoute() {
+    const [path, id, tab] = location.hash.replace(/^#/, '').split('/');
+    return path === 'league' && !!id && (!tab || tab === 'standings');
+  }
+  function cancelStandingsRepaint() {
+    clearTimeout(standingsPaintTimer);
+    standingsPaint = standingsPaintTimer = null;
+    standingsQuietUntil = 0; standingsTouching = false;
+  }
+  function repaintStandings(render) {
+    const main = $('#main');
+    const y = window.scrollY, x = window.scrollX;
+    const strips = '.standings-table-wrap, .bracket-wrap, .tbl-scroll';
+    const horizontal = [...main.querySelectorAll(strips)].map(el => el.scrollLeft);
+    // Keep the visible roster or bracket game in place if the cards above it change height.
+    const visibleAtTop = el => {
+      const b = el.getBoundingClientRect();
+      return b.width > 0 && b.left < window.innerWidth && b.right > 0 && b.top <= 80 && b.bottom > 80;
+    };
+    const row = [...main.querySelectorAll('.standings-table tbody tr[data-roster-id], .playoff-bracket-panel .br-game[data-match-id]')].find(visibleAtTop);
+    const section = !row && [...main.querySelectorAll('.standings-list, .playoff-bracket-panel')].find(visibleAtTop);
+    const selector = row ? (row.dataset.rosterId ? `.standings-table tbody tr[data-roster-id="${CSS.escape(row.dataset.rosterId)}"]`
+      : `.playoff-bracket-panel .br-game[data-match-id="${CSS.escape(row.dataset.matchId)}"]`)
+      : section ? (section.classList.contains('standings-list') ? '.standings-list' : '.playoff-bracket-panel') : null;
+    const top = (row || section)?.getBoundingClientRect().top;
+    render();
+    wrapDataTables(); collapseFiltersOnPhone(); focusScrollRegions();
+    main.querySelectorAll(strips).forEach((el, i) => { if (horizontal[i] != null) el.scrollLeft = horizontal[i]; });
+    const anchor = selector && main.querySelector(selector);
+    window.scrollTo({ left:x, top:anchor && top != null ? window.scrollY + anchor.getBoundingClientRect().top - top : y, behavior:'instant' });
+  }
+  function queueStandingsRepaint(render, fresh = false) {
+    const hash = location.hash;
+    if (!onStandingsRoute()) return;
+    // A source refresh supersedes an odds result still priced on the prior data.
+    if (!standingsPaint || standingsPaint.hash !== hash || fresh || !standingsPaint.fresh)
+      standingsPaint = { render, hash, fresh };
+    if (standingsPaintTimer != null) return;
+    const flush = () => {
+      standingsPaintTimer = null;
+      if (!standingsPaint || standingsPaint.hash !== location.hash) { standingsPaint = null; return; }
+      const wait = standingsQuietUntil - performance.now();
+      if (standingsTouching || wait > 0) {
+        standingsPaintTimer = setTimeout(flush, standingsTouching ? 200 : Math.ceil(wait));
+        return;
+      }
+      const next = standingsPaint; standingsPaint = null;
+      repaintStandings(next.render);
+    };
+    standingsPaintTimer = setTimeout(flush, Math.max(0, standingsQuietUntil - performance.now()));
+  }
+  function refreshCurrentRoute() {
+    if (onStandingsRoute()) queueStandingsRepaint(() => route({ preserveScroll:true }), true);
+    else { const y = window.scrollY; route(); window.scrollTo(0, y); }
+  }
+  function route(opts = null) {
     teardownDraftView();
     renderSidebar();
     setActiveNav();
     setMobileNav(false);
-    window.scrollTo(0, 0);
-    requestAnimationFrame(() => { wrapDataTables(); collapseFiltersOnPhone(); focusScrollRegions(); });
+    if (!opts?.preserveScroll) {
+      cancelStandingsRepaint();
+      window.scrollTo(0, 0);
+      requestAnimationFrame(() => { wrapDataTables(); collapseFiltersOnPhone(); focusScrollRegions(); });
+    }
     const hash = location.hash || '#dashboard';
     const [path, ...rest] = hash.replace(/^#/, '').split('/');
     if (window.FF_ACCOUNT && !(window.LEAGUES || []).length &&
@@ -23852,6 +23914,16 @@
     if (navScrim)  navScrim.addEventListener('click',  () => setMobileNav(false, true));
 
     window.addEventListener('hashchange', route);
+    const noteStandingsScroll = () => { if (onStandingsRoute()) standingsQuietUntil = performance.now() + 200; };
+    document.addEventListener('scroll', noteStandingsScroll, { capture:true, passive:true });
+    document.addEventListener('wheel', noteStandingsScroll, { capture:true, passive:true });
+    document.addEventListener('touchstart', () => {
+      if (onStandingsRoute()) { standingsTouching = true; noteStandingsScroll(); }
+    }, { passive:true });
+    for (const event of ['touchend', 'touchcancel']) document.addEventListener(event, e => {
+      standingsTouching = e.touches.length > 0 && onStandingsRoute();
+      noteStandingsScroll();
+    }, { passive:true });
     window.matchMedia(PHONE_Q).addEventListener('change', () => {
       collapseFiltersOnPhone();
       focusScrollRegions();
@@ -23875,7 +23947,7 @@
       _myRanks = null; _myRanksUndo = []; _myDrafts = null; _myDraftsPromise = null;
       partnerCache.clear(); partnerPending.clear();
       liveRefresh();
-      const y = window.scrollY; route(); window.scrollTo(0, y);
+      refreshCurrentRoute();
     });
     liveRefresh();
     route();

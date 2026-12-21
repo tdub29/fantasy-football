@@ -3175,7 +3175,7 @@ textarea { resize: vertical; min-height: 80px; }
 .hb-shot { line-height: 0; margin: -6px -4px -2px 0; }
 /* Playoff bracket, drawn like Sleeper's: a column per round, later games centered
    between the games that feed them, byes as their own plate in round 1. */
-.bracket-wrap { overflow-x: auto; padding-bottom: 4px; }
+.bracket-wrap { overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; touch-action: pan-x pan-y; }
 .bracket { display: grid; gap: 10px; }
 .br-round { display: flex; flex-direction: column; }
 .br-round-title { text-align: center; font-weight: 800; font-size: 0.8rem; margin-bottom: 6px; }
