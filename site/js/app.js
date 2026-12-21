@@ -959,6 +959,10 @@
   async function fetchLive(get, leagueIds, now, opts = null) {
     const st = await get('https://api.sleeper.app/v1/state/nfl');
     const season = Number(st.season), week = Math.max(1, Math.min(18, Number(st.week) || 1));
+    // Read the authoritative clock before scores, so a newly final game cannot
+    // certify a score snapshot taken while it was still in progress.
+    const board = await get(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week=${week}&dates=${season}`).catch(() => null);
+    const games = board ? espnGames(board) : null;
     const leagues = {}, lines = {}, meta = {};
     const wantExtra = !!opts?.leagues;
     const byLgId = new Map((opts?.leagues || []).map(l => [String(l.id), l]));
@@ -1028,9 +1032,7 @@
         }
       }
     }));
-    // Game clocks (ESPN, CORS open). A failed read keeps the build's clocks for this week.
-    const board = await get(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week=${week}&dates=${season}`).catch(() => null);
-    return { at: now, season, week, leagues, lines, meta, games: board ? espnGames(board) : null };
+    return { at: now, season, week, leagues, lines, meta, games, settlementGames: games };
   }
   // {team: [state, period, clockSeconds, completed]} in Sleeper abbreviations; the same
   // shape build_site_data.py `nfl_games` bakes. `gameLeft` reads it.
@@ -1083,8 +1085,10 @@
       // A failed read keeps the build's half for this week: clocks without scores would
       // lock every kicked-off player at zero.
       const same = Number(lg.live_week?.week) === live.week ? lg.live_week : null;
+      const hasScores = Object.keys(L.now || {}).length > 0;
       lg.live_week = { week: live.week, games: live.games || same?.games || {},
-        rosters: Object.keys(L.now || {}).length ? L.now : same?.rosters || {} };
+        rosters: hasScores ? L.now : same?.rosters || {},
+        settlementGames: hasScores ? live.settlementGames || null : null };
       lg.week = live.week;
       if (L.status) lg.status = L.status;
       // account.js may have repaired the stamp past Sleeper's lagging one; never move it back.
@@ -1181,7 +1185,8 @@
     if (cached && cached.at > built) apply(cached, acctAt > cached.at ? { keepRosters: true } : null);
     const active = leagues.some(lg => ['in_season', 'post_season'].includes(lg.status));
     const missingLive = leagues.some(lg => ['in_season', 'post_season'].includes(lg.status)
-      && (!lg.live_week || (lg.status === 'post_season' && !lg.winners_bracket)));
+      && (!lg.live_week || (lg.status === 'post_season' && !lg.winners_bracket)
+        || (lg.week >= playoffSettings(lg).startWeek && !lg.live_week.settlementGames)));
     const ttl = active ? LIVE_ACTIVE_TTL_MS : LIVE_TTL_MS;
     if (!missingLive && cached && cached.at > built && Date.now() - cached.at < ttl) return;
     const idsKey = leagues.map(lg => lg.id).join(',');
@@ -9802,6 +9807,9 @@
       const pws = Number(meta?.settings?.playoff_week_start || curLg.playoff_week_start) || 15;
       const curWk = Math.max(pws, Math.min(18, Number(st?.week || curLg.week) || pws));
       const weeks = Array.from({ length: curWk - pws + 1 }, (_, i) => pws + i);
+      const season = Number(st?.season || curLg.season || CURRENT_SEASON);
+      const board = await get(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week=${curWk}&dates=${season}`).catch(() => null);
+      const settlementGames = board ? espnGames(board) : null;
       const poRows = await Promise.all(weeks.map(w => get(`${base}/matchups/${w}`).catch(() => [])));
       const poMatchups = { ...(curLg.playoff_matchups || {}) };
       const finWeeks = new Set((curLg.playoff_final_weeks || []).map(Number));
@@ -9829,16 +9837,14 @@
       // fallback if ESPN fails) so finished NFL games lock even if leagues.js predated kickoff.
       const curIdx = weeks.indexOf(curWk);
       if (curIdx >= 0 && (poRows[curIdx] || []).length) {
-        const season = Number(st?.season || curLg.season || CURRENT_SEASON);
-        const board = await get(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?seasontype=2&week=${curWk}&dates=${season}`).catch(() => null);
         const rostersNow = {};
         for (const m of poRows[curIdx]) if (m.roster_id != null) rostersNow[m.roster_id] = {
           starters: m.starters || [], pts: m.players_points || {},
           ...(typeof m.points === 'number' ? { points: m.points } : {}) };
         if (Object.keys(rostersNow).length) {
           const baseGames = Number(curLg.live_week?.week) === curWk ? curLg.live_week.games : {};
-          const games = board ? espnGames(board) : mergeKickoffGames(baseGames, kickoffGamesFallback(window.WEEKLY_RANKINGS, curWk));
-          curLg.live_week = { week: curWk, games, rosters: rostersNow };
+          const games = settlementGames || mergeKickoffGames(baseGames, kickoffGamesFallback(window.WEEKLY_RANKINGS, curWk));
+          curLg.live_week = { week: curWk, games, rosters: rostersNow, settlementGames };
         }
       }
       _liveBracketState.set(id, 'done');
@@ -17981,17 +17987,17 @@
       : rt === 1 && r === nRounds ? [cfg.startWeek + r - 1, cfg.startWeek + r] : [cfg.startWeek + r - 1];
     const seedOrderMap = new Map((seedOrderRids || []).map((rid, i) => [Number(rid), i]));
     const seedRank = (rid) => rid == null ? 999 : (seedOrderMap.get(Number(rid)) ?? 999);
-    const allGamesDone = (games) => !!games && Object.keys(games).length > 0
-      && Object.values(games).every(g => Array.isArray(g) && (g[3] || g[0] === 'post'));
     const anyGameStarted = (games) => !!games
       && Object.values(games).some(g => Array.isArray(g) && (g[3] || g[0] === 'in' || g[0] === 'post'));
+    // A scoring stamp can advance while a failed fetch leaves old playoff totals.
+    // Only totals fetched after the week ended can settle from the stored history.
+    const isWeekDone = (wk) => (lg.playoff_final_weeks || []).map(Number).includes(wk)
+      && Number(lg.week) > wk;
     const scoreAtWeek = (wk, rid) => {
       if (rid == null) return null;
-      const po = lg.playoff_matchups?.[wk] ?? lg.playoff_matchups?.[String(wk)];
-      if (po) {
-        const v = po[rid] ?? po[String(rid)];
-        if (v != null && Number.isFinite(Number(v))) return Number(v);
-      }
+      const v = lg.playoff_matchups?.[wk]?.[rid];
+      const stored = v != null && Number.isFinite(Number(v)) ? Number(v) : null;
+      if (isWeekDone(wk)) return stored;
       if (lg.live_week && Number(lg.live_week.week) === wk) {
         const lr = lg.live_week.rosters?.[rid] ?? lg.live_week.rosters?.[String(rid)];
         if (lr) {
@@ -18001,26 +18007,27 @@
           }
         }
       }
-      return null;
+      return stored;
     };
-    const isWeekDone = (wk) => lg.status === 'complete'
-      || (lg.last_scored_leg ?? 0) >= wk
-      || (Number(lg.week) > wk && ['post_season', 'complete'].includes(lg.status)
-        && (lg.playoff_final_weeks || []).map(Number).includes(wk))
-      || (lg.live_week && Number(lg.live_week.week) === wk && allGamesDone(lg.live_week.games))
-      || (Array.isArray(lg.completed_playoff_weeks) && lg.completed_playoff_weeks.includes(wk));
-    // A matchup is settled once every starter on that side has finished his NFL game,
-    // so a Monday night game that neither side uses does not hold the round open.
     const teamDone = (wk, rid) => {
-      const lw = lg.live_week, games = lw?.games;
-      if (!lw || Number(lw.week) !== wk || !games || !Object.keys(games).length) return false;
-      const lr = lw.rosters?.[rid] ?? lw.rosters?.[String(rid)];
-      const st = (lr?.starters || []).filter(pid => pid && pid !== '0');
-      if (!st.length) return false;
-      const P = window.PLAYERS || {};
-      return st.every(pid => { const g = games[P[pid]?.team || pid]; return !g || gameLeft(g) === 0; });
+      const lw = lg.live_week, games = lw?.settlementGames;
+      if (!lw || Number(lw.week) !== wk || Number(lg.week) !== wk || !games || !Object.keys(games).length) return false;
+      const lr = lw.rosters?.[rid];
+      if (!Number.isFinite(lr?.points) || !lr.starters?.length) return false;
+      const P = window.PLAYERS || {}, schedule = window.SOS_GRID;
+      return lr.starters.every(pid => {
+        if (!pid || String(pid) === '0') return true;
+        const team = nflTeam(P[pid]?.team || pid).code;
+        if (!team) return false;
+        const g = games[team];
+        if (g) return Array.isArray(g) && (g[3] === true || g[0] === 'post');
+        return parseInt(schedule?.season, 10) === Number(lg.season)
+          && (schedule?.bye_weeks?.[team] || []).includes(wk);
+      });
     };
-    const matchDone = (wk, t1, t2) => isWeekDone(wk) || (teamDone(wk, t1) && teamDone(wk, t2));
+    // Use the same finality rule for bracket rendering and every simulation.
+    const matchDone = (wk, t1, t2) => scoreAtWeek(wk, t1) != null && scoreAtWeek(wk, t2) != null
+      && (isWeekDone(wk) || (teamDone(wk, t1) && teamDone(wk, t2)));
     const hasStartedScores = (wk) => {
       if (isWeekDone(wk)) return true;
       if (wk === Number(lg.live_week?.week) && anyGameStarted(lg.live_week?.games)) return true;
@@ -18068,15 +18075,12 @@
           if (m.l == null && m.t1 != null && m.t2 != null) m.l = m.t1 === m.w ? m.t2 : m.t1;
           continue;
         }
-        if (m.t1 != null && m.t2 != null && wks.every(isWeekDone)) {
+        if (m.t1 != null && m.t2 != null && wks.every(w => matchDone(w, m.t1, m.t2))) {
           const s1s = wks.map(w => scoreAtWeek(w, m.t1)), s2s = wks.map(w => scoreAtWeek(w, m.t2));
           if (s1s.every(v => v != null) && s2s.every(v => v != null)) {
             const p1 = s1s.reduce((a, b) => a + b, 0), p2 = s2s.reduce((a, b) => a + b, 0);
-            const po0 = lg.playoff_matchups?.[wks[0]] ?? lg.playoff_matchups?.[String(wks[0])];
-            if (p1 > 0 || p2 > 0 || (po0 && (po0[m.t1] != null || po0[String(m.t1)] != null))) {
-              m.w = p1 > p2 ? m.t1 : p2 > p1 ? m.t2 : (seedRank(m.t1) <= seedRank(m.t2) ? m.t1 : m.t2);
-              m.l = m.w === m.t1 ? m.t2 : m.t1;
-            }
+            m.w = p1 > p2 ? m.t1 : p2 > p1 ? m.t2 : (seedRank(m.t1) <= seedRank(m.t2) ? m.t1 : m.t2);
+            m.l = m.w === m.t1 ? m.t2 : m.t1;
           }
         }
       }
