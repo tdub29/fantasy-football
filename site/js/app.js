@@ -18016,7 +18016,7 @@
       if (!Number.isFinite(lr?.points) || !lr.starters?.length) return false;
       const P = window.PLAYERS || {}, schedule = window.SOS_GRID;
       return lr.starters.every(pid => {
-        if (!pid || String(pid) === '0') return true;
+        if (!pid || String(pid) === '0') return false;
         const team = nflTeam(P[pid]?.team || pid).code;
         if (!team) return false;
         const g = games[team];
