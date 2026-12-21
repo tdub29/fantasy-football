@@ -18009,6 +18009,18 @@
         && (lg.playoff_final_weeks || []).map(Number).includes(wk))
       || (lg.live_week && Number(lg.live_week.week) === wk && allGamesDone(lg.live_week.games))
       || (Array.isArray(lg.completed_playoff_weeks) && lg.completed_playoff_weeks.includes(wk));
+    // A matchup is settled once every starter on that side has finished his NFL game,
+    // so a Monday night game that neither side uses does not hold the round open.
+    const teamDone = (wk, rid) => {
+      const lw = lg.live_week, games = lw?.games;
+      if (!lw || Number(lw.week) !== wk || !games || !Object.keys(games).length) return false;
+      const lr = lw.rosters?.[rid] ?? lw.rosters?.[String(rid)];
+      const st = (lr?.starters || []).filter(pid => pid && pid !== '0');
+      if (!st.length) return false;
+      const P = window.PLAYERS || {};
+      return st.every(pid => { const g = games[P[pid]?.team || pid]; return !g || gameLeft(g) === 0; });
+    };
+    const matchDone = (wk, t1, t2) => isWeekDone(wk) || (teamDone(wk, t1) && teamDone(wk, t2));
     const hasStartedScores = (wk) => {
       if (isWeekDone(wk)) return true;
       if (wk === Number(lg.live_week?.week) && anyGameStarted(lg.live_week?.games)) return true;
@@ -18078,7 +18090,7 @@
     const byeRids = [...champFieldRids].filter(rid => !r1Teams.has(rid));
     const undecided = champNodes.filter(m => m.w == null);
     const firstUndecidedWeek = undecided.length ? Math.min(...undecided.flatMap(m => roundWeeks(m.r))) : null;
-    return { nodes: ms, nRounds, roundWeeks, isWeekDone, scoreAtWeek, finalMatch, champNodes,
+    return { nodes: ms, nRounds, roundWeeks, isWeekDone, matchDone, scoreAtWeek, finalMatch, champNodes,
       fieldRids: champFieldRids, byeRids, firstUndecidedWeek, seedRank };
   }
   function* championshipRun(lg, { sims = 4000, src = null, whatIf = null, seed = 20260807, yearsOut = 0, strengthRanks = null, champions = null, withMaxPf = false } = {}) {
@@ -18225,8 +18237,9 @@
           const i1 = idxOf.get(t1), i2 = idxOf.get(t2);
           let p1 = 0, p2 = 0;
           for (const wk of wks) {
-            const s1 = plan.isWeekDone(wk) ? plan.scoreAtWeek(wk, t1) : null;
-            const s2 = plan.isWeekDone(wk) ? plan.scoreAtWeek(wk, t2) : null;
+            const done = plan.matchDone(wk, t1, t2);
+            const s1 = done ? plan.scoreAtWeek(wk, t1) : null;
+            const s2 = done ? plan.scoreAtWeek(wk, t2) : null;
             if (s1 != null && s2 != null) { p1 += s1; p2 += s2; }
             else {
               if (i1 != null) p1 += simWeek(pools[i1], slots, wk, s, teamKeys[i1], simFirstWeek, null, live[i1]);
