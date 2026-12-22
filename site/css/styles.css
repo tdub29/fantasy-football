@@ -7031,7 +7031,6 @@ table.data.prm-table .name-cell > * { display: block; max-width: 100%; overflow:
   font-size: 0.72rem; font-weight: 700; text-decoration: none;
 }
 .standings-method-link:hover { background: var(--bg-2); }
-.standings-cols-btn { display: none; }
 .standings-table-wrap { overflow-x: auto; margin: 0 -4px; padding-right: 12px; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; touch-action: pan-x pan-y; scrollbar-width: thin; }
 .standings-table { border-collapse: collapse; width: 100%; font-size: .85rem; }
 .standings-table th { font-size: .62rem; text-transform: uppercase; letter-spacing: .04em; color: var(--fg-2); text-align: right; padding: 6px 8px; white-space: nowrap; }
@@ -7076,8 +7075,6 @@ table.data.prm-table .name-cell > * { display: block; max-width: 100%; overflow:
 .standings-table .str-spark .sp-bar-val { display: none; }
 .standings-table .str-spark .sp-bar { width: 12px; }
 @media (max-width: 600px) {
-  /* Phones start on # / Team / Trend / W-L / PF, which fit; the All columns button shows the rest. */
-  .standings-list:not(.all-cols) .col-extra { display: none; }
   .standings-meta-row { margin: 2px 0 4px; }
   /* Floating phone browser bars sit over the page bottom; clear them so the last rows stay tappable. */
   .standings-list { padding-bottom: max(72px, calc(env(safe-area-inset-bottom) + 56px)); }
@@ -7677,6 +7674,11 @@ table.data.history-table th.sortable[aria-sort="descending"] { color: var(--ink)
 /* Save image row under any table, bracket or draft card (js/export-image.js). */
 .export-img-row { display: flex; justify-content: flex-end; margin-top: 8px; padding: 0 10px 8px; }
 .export-img-row .toggle { flex: 0 0 auto; font-size: 0.78rem; padding: 4px 10px; white-space: nowrap; }
+.playoff-bracket-panel .export-img-row .toggle {
+  background: transparent; color: var(--fg-2); border: 0; box-shadow: none;
+  font-size: 0.7rem; font-weight: 600; padding: 4px 8px; min-height: 28px;
+}
+.playoff-bracket-panel .export-img-row .toggle:hover { color: var(--fg-0); text-decoration: underline; }
 /* League history: tap a team row to open its roster for that season below the table. */
 table.data.history-table tr.roster-row { cursor: pointer; }
 table.data.history-table tr.roster-row:hover td { background: var(--bg-2); }
@@ -7803,8 +7805,6 @@ table.data.history-table tr.roster-row.picked td { box-shadow: inset 0 2px 0 var
    the live bracket's 210px auto-columns and the 138px trend picker are what made the view pan. */
 @media (max-width: 600px) {
   .standings-chart-select { max-width: 80px; padding: 2px 3px; }
-  .standings-cols-btn { display: inline-flex; align-items: center; min-height: 0; padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; }
-  .standings-cols-btn[aria-pressed="true"] { background: var(--grad-gold); color: var(--ink); }
   .standings-table-wrap { padding-right: 0; }
   .standings-table th, .standings-table td, .standings-table td.trend { padding-left: 4px; padding-right: 4px; }
   .standings-table .th-sort-btn { padding: 6px 4px; }

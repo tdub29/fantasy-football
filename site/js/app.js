@@ -1903,7 +1903,6 @@
   // Sub-tab is the trailing path segment after a primary view's required args.
   // `viewRoster` parses #roster/:lg/:rid/:tab, `viewLeague` parses #league/:id/:tab,
   // `viewDashboard` parses #dashboard/:tab. Always falls back to the first tab.
-  let standingsAllCols = false; // phone standings: kept across the repaint when the forecast lands
 
   function tabBar(tabs, activeKey, hashFor) {
     const active = activeKey || tabs[0].key;
@@ -3777,9 +3776,8 @@
     // Redraft has no future lineup, so "future" would sort by the same number.
     // Max PF only matters where it sets the rookie draft order, so redraft hides it.
     const projMaxPf = lgDynasty && forecast.ok && [...forecast.rows.values()].every(f => Number.isFinite(f.maxPf));
-    // Every width gets the teams as a table: one line each, aligned columns,
-    // phones hiding .col-extra until "All columns" is tapped. The cards stay hidden in the DOM
-    // because the sort and the chart read their data.
+    // Every width gets the complete horizontally scrollable standings table.
+    // The cards stay hidden in the DOM for sort and chart data.
     const fc = id => forecast.rows.get(id);
     const tableCols = [
       ['W-L', r => `${r.wins ?? 0}-${r.losses ?? 0}${r.ties ? `-${r.ties}` : ''}`, 'record'],
@@ -3845,26 +3843,19 @@
       else { sortState.key = key; sortState.dir = standingDefaultDir(key); }
       applyStandingsSort();
     };
-    const makeSortTh = (label, key, extraClass) => {
-      if (!key) return h('th', { class: extraClass || null }, label);
+    const makeSortTh = (label, key) => {
+      if (!key) return h('th', null, label);
       const icon = h('span', { class:'sort-dir-icon', 'aria-hidden':'true' }, '⇅');
       const btn = h('button', { type:'button', class:'th-sort-btn', onclick:() => toggleColSort(key) },
         h('span', null, label), icon);
-      const th = h('th', { class: extraClass ? `${extraClass} sortable-th` : 'sortable-th' }, btn);
+      const th = h('th', { class:'sortable-th' }, btn);
       sortHeaders.push({ th, key, icon });
       return th;
     };
-    // Phones start on the columns that fit; this brings the rest (odds, PV/FV, scenarios) back.
-    const colsBtn = h('button', { type:'button', class:'standings-cols-btn', 'aria-pressed':String(standingsAllCols), onclick: () => {
-      standingsAllCols = !standingsAllCols;
-      standings.classList.toggle('all-cols', standingsAllCols);
-      colsBtn.setAttribute('aria-pressed', String(standingsAllCols));
-    } }, 'All columns');
-    standings.classList.toggle('all-cols', standingsAllCols);
-    standings.appendChild(h('div', { class:'standings-meta-row' }, colsBtn,
+    standings.appendChild(h('div', { class:'standings-meta-row' },
       h('a', { href:'#methodology', class:'standings-method-link' }, 'Methodology & ROS basis →')));
     standings.appendChild(h('div', { class:'standings-table-wrap' }, h('table', { class:'standings-table' },
-      h('thead', null, h('tr', null, h('th', null, '#'), h('th', { class:'team' }, 'Team'), lgDynasty ? h('th', { class:'standings-chart-head', title:'Selected chart metric, now through five years out' }, 'Trend') : null, ...tableCols.map(([label, , sortKey], ci) => makeSortTh(label, sortKey, ci > 1 ? 'col-extra' : null)), scenFor ? h('th', { class:'col-extra' }, 'Scenarios') : null)),
+      h('thead', null, h('tr', null, h('th', null, '#'), h('th', { class:'team' }, 'Team'), lgDynasty ? h('th', { class:'standings-chart-head', title:'Selected chart metric, now through five years out' }, 'Trend') : null, ...tableCols.map(([label, , sortKey]) => makeSortTh(label, sortKey)), scenFor ? h('th', null, 'Scenarios') : null)),
       tableBody)));
     computed.forEach((row, i) => {
       const r = row.r, s = row.s, st = row.st;
@@ -3990,8 +3981,8 @@
         h('td', { class:'rank' }), h('td', { class:'team' }, r.team_name),
         // Same bars as the card; it has no listeners, so a clone is safe.
         lgDynasty ? h('td', { class:'trend' }, spark.cloneNode(true)) : null,
-        ...tableCols.map(([, value], ci) => h('td', { class: ci > 1 ? 'tnum col-extra' : 'tnum' }, value(r, st, { fv: row.fv, pvShare, fvShare, pvCls, fvCls, tLabel, tColor }))),
-        scenToggle ? h('td', { class:'scen-cell col-extra' }, scenToggle) : null);
+        ...tableCols.map(([, value]) => h('td', { class:'tnum' }, value(r, st, { fv: row.fv, pvShare, fvShare, pvCls, fvCls, tLabel, tColor }))),
+        scenToggle ? h('td', { class:'scen-cell' }, scenToggle) : null);
       tableBody.appendChild(teamRow);
     });
     main.appendChild(standings);
@@ -4712,10 +4703,12 @@
         if (v == null) return h('td', { class:'right tnum' }, emptyValue());
         const filled = (weekly.vegasBorrowed || []).includes(c.k);
         const source = weekly.vegasStatSources?.[c.k] || (filled ? 'Sleeper' : 'BettingPros');
+        const pm = source === 'Polymarket US' ? weekly.polymarketProps?.[c.k] : null;
+        const quote = pm ? ` · ${pm.lineLabel || pm.line + '+'}, ${fmt.decimal(pm.yesProbability * 100, 1)}% midpoint yes` : '';
         return h('td', { class:'right tnum', style: filled ? { color:'var(--fg-3)' } : null,
           title: filled
             ? `${c.label} ${fmt.decimal(v, c.dp)} (Sleeper fill)`
-            : `${c.label} ${fmt.decimal(v, c.dp)} (${source === 'Sleeper' ? 'BettingPros' : source})` },
+            : `${c.label} ${fmt.decimal(v, c.dp)} (${source})${quote}` },
           fmt.decimal(v, c.dp));
       };
       const pointCell = (value, title) => h('td', { class:'right tnum', title },
@@ -4865,7 +4858,7 @@
               sortHdr('idp-slp', 'Slp yuH', { right:true, title:`Sleeper W${currentWeek} projection scored under yuH rules` }),
               sortHdr('idp-ytd', 'YTD', { right:true, title:'2026 season YTD PPG in yuH scoring' }),
             ] : [
-              isRosView ? null : sortHdr('weekly-vegas', 'Vegas pts', { right:true, title:'BettingPros / PrizePicks market composite (Sleeper-filled when missing)' }),
+              isRosView ? null : sortHdr('weekly-vegas', 'Vegas pts', { right:true, title:'BettingPros (or sportsbook fallback), Polymarket US, PrizePicks, then Sleeper fills' }),
               isRosView ? null : sortHdr('weekly-sleeper', 'Sleeper pts', { right:true, title:'Sleeper weekly PPR projection' }),
               isRosView ? null : sortHdr('weekly-vsdelta', 'V−S', { right:true, title:`Wk ${currentWeek} Vegas minus Sleeper (+ = market higher; * = heavy Sleeper fill)` }),
               isRosView ? null : sortHdr('weekly-ecr', 'FP ECR', { right:true, title:'FantasyPros weekly PPR consensus' }),
@@ -4946,13 +4939,15 @@
                 isRosView ? null : pointCell(weekly.vegas,
                   `${weeklyData.sources?.vegas || 'Market estimate'}`
                   + `${weekly.vegasBorrowed?.length ? ` · Sleeper fill: ${weekly.vegasBorrowed.join(', ')}` : ''}`
-                  + `${weekly.prizepicksFantasy != null ? ` · PP line: ${fmt.decimal(weekly.prizepicksFantasy, 1)}` : ''}`),
+                  + `${Object.values(weekly.vegasStatSources || {}).includes('Polymarket US') ? ` · Polymarket US: ${Object.entries(weekly.vegasStatSources).filter(([,src]) => src === 'Polymarket US').map(([stat]) => stat).join(', ')}` : ''}`
+                  + `${weekly.prizepicksFantasy != null ? ` · PrizePicks fantasy line: ${fmt.decimal(weekly.prizepicksFantasy, 1)}` : ''}`
+                  + `${weekly.polymarketFantasy ? ` · Polymarket US PPR market line: ${weekly.polymarketFantasy.lineLabel || weekly.polymarketFantasy.line} (${fmt.decimal(weekly.polymarketFantasy.yesProbability * 100, 1)}% midpoint yes)` : ''}`),
                 isRosView ? null : pointCell(weekly.sleeper?.[currentWeek - 1], `Sleeper W${currentWeek} PPR`),
                 isRosView ? null : (() => {
                   const d = vsDelta(weekly);
                   if (d == null) {
                     return h('td', { class:'right tnum', title: weekly.vegas == null
-                      ? 'No BettingPros line'
+                      ? 'No market projection'
                       : `No Sleeper W${currentWeek} projection` }, emptyValue());
                   }
                   const share = weekly.vegasBorrowedShare;
@@ -5111,6 +5106,7 @@
             ? `ROS PPR (${rosMeta.available ? `${coverage.rosPlayers || 0} as of ${rosMeta.updated}` : 'unavailable'}${rosStale ? ', stale' : ''}); other cols W${currentWeek}. `
             : '')
           + `W${currentWeek} PPR · ${rows.length} shown · Vegas ${coverage.vegasPlayers || 0}`
+          + `${coverage.polymarket ? ` · Polymarket US ${coverage.polymarket.addedComponents || 0} stat fills on ${coverage.polymarket.addedComponentPlayers || 0} players, ${coverage.polymarket.successfulGames || 0}/${coverage.polymarket.requestedGames || 0} games` : ''}`
           + ` · ECR ${ecrCoverage.available ? coverage.ecrPlayers || 0 : 'unavailable'}`
           + ` · Gibbs ${gibbsCoverage.available ? `${coverage.gibbsPlayers || 0} (${gibbsCoverage.updated})` : 'unavailable'}${limitNote}`
           + ` · ROS ${rosMeta.available ? `${coverage.rosPlayers || 0} (${rosMeta.updated})` : 'unavailable'}${rosStale ? ' stale' : ''}`
@@ -8762,7 +8758,7 @@
       ),
       h('div', { class:'card-title', style:{ marginTop:'14px' } }, 'Weekly, ROS & Position Boards'),
       h('ul', { class:'tip', style:{ margin:'6px 0 10px 18px', padding:0, display:'flex', flexDirection:'column', gap:'6px' } },
-        h('li', null, h('strong', null, 'Vegas pts & V-S: '), 'Builds full-PPR expectations from BettingPros props, then PrizePicks lines, then Sleeper projections. An asterisk (*) marks heavy Sleeper fill where V-S is less market-driven.'),
+        h('li', null, h('strong', null, 'Vegas pts & V-S: '), 'Builds full-PPR expectations from BettingPros consensus or sportsbook fallback, then Polymarket US price-adjusted props, PrizePicks lines, and Sleeper projections. Direct PPR market lines are shown separately in tooltips. An asterisk (*) marks heavy Sleeper fill.'),
         h('li', null, h('strong', null, 'Gibbs* Conversions: '), 'Adds +0.5 per projected catch to Jacob Gibbs\'s half-PPR RB, WR, and TE boards and re-sorts (QBs unchanged). FantasyPros expert columns reflect each analyst\'s latest update.'),
         h('li', null, h('strong', null, 'Freshness & Coverage: '), 'FantasyPros ROS boards dim as stale at 8+ days old and cover the top ranked players at each position.'),
         h('li', null, h('strong', null, 'Kickers & IDP DVP: '), 'Kickers use implied team points (<0.5 pt gaps are practical ties); Floor, Ceiling, and 15+ use a separate kicker scoring range estimate. IDP matchups blend prior and current league scoring.'),
