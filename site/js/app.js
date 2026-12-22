@@ -91,29 +91,41 @@
     catch { return Object.assign({}, defaults); }
   }
   function saveSettings() { try { localStorage.setItem(accountKey(SETTINGS_KEY), JSON.stringify(state.settings)); } catch {} }
-  function leagueLabel(lg, compact = true, fallback = null) {
-    const nickname = state.settings.leagueNicknames?.[String(lg?.id)];
-    if (typeof nickname === 'string' && nickname.trim()) return nickname.trim();
+  function defaultLeagueLabel(lg, compact = true, fallback = null) {
     if (String(lg?.id) === '1532688686' || String(lg?.name || '').trim() === 'Washington Football League') return 'WFL';
     return String(fallback || (compact ? lg?.short_name : lg?.name) || lg?.name || lg?.short_name || 'League').trim();
+  }
+  function leagueLabel(lg, compact = true, fallback = null) {
+    const nickname = state.settings.leagueNicknames?.[String(lg?.id)];
+    return typeof nickname === 'string' && nickname.trim() ? nickname.trim() : defaultLeagueLabel(lg, compact, fallback);
+  }
+  function saveLeagueSettings(account, edits) {
+    if (accountKey(SETTINGS_KEY) !== account) return false;
+    const current = new Set((window.LEAGUES || []).map(lg => String(lg.id)));
+    if (edits.some(e => !current.has(String(e.id)) || typeof e.nickname !== 'string' || e.nickname.trim().length > 40)) return false;
+    const names = { ...(state.settings.leagueNicknames || {}) };
+    const hidden = new Set(state.settings.hiddenLeagues);
+    for (const edit of edits) {
+      const id = String(edit.id), name = edit.nickname.trim();
+      if (name) names[id] = name; else delete names[id];
+      if (edit.hidden) hidden.add(id); else hidden.delete(id);
+    }
+    state.settings.leagueNicknames = names;
+    state.settings.hiddenLeagues = [...hidden];
+    saveSettings();
+    return true;
   }
   function editLeagueSettings(lg) {
     const id = String(lg.id), account = accountKey(SETTINGS_KEY);
     const input = h('input', { id:'league-nickname', type:'text', maxlength:40,
-      value:state.settings.leagueNicknames?.[id] || '', placeholder:'Default league name', autocomplete:'off',
+      value:state.settings.leagueNicknames?.[id] || '', placeholder:defaultLeagueLabel(lg,false), autocomplete:'off',
       oninput:e => e.target.setCustomValidity('') });
     const hidden = h('input', { id:'league-hidden', type:'checkbox', checked:isLeagueHidden(lg) ? '' : null, style:{ width:'auto', minHeight:'0' } });
     const close = () => { backdrop.remove(); };
     const save = value => {
-      if (accountKey(SETTINGS_KEY) !== account) { close(); return; }
       const nickname = value.trim();
       if (nickname.length > 40) { input.setCustomValidity('Use 40 characters or fewer.'); input.reportValidity(); return; }
-      const names = { ...(state.settings.leagueNicknames || {}) };
-      if (nickname) names[id] = nickname; else delete names[id];
-      state.settings.leagueNicknames = names;
-      const hiddenLeagues = state.settings.hiddenLeagues.filter(x => x !== id);
-      state.settings.hiddenLeagues = hidden.checked ? [...hiddenLeagues, id] : hiddenLeagues;
-      saveSettings();
+      if (!saveLeagueSettings(account, [{id,nickname,hidden:hidden.checked}])) { close(); return; }
       close();
       refreshCurrentRoute();
     };
@@ -145,16 +157,24 @@
   function toggleLeagueHidden(lg) {
     const id = String(lg.id), hidden = state.settings.hiddenLeagues;
     if (!hidden.includes(id) && !confirm(`Hide ${leagueLabel(lg)}? Restore anytime in Profile.`)) return;
-    state.settings.hiddenLeagues = hidden.includes(id) ? hidden.filter(x => x !== id) : [...hidden, id];
-    saveSettings();
+    if (!saveLeagueSettings(accountKey(SETTINGS_KEY), [{
+      id, nickname:state.settings.leagueNicknames?.[id] || '', hidden:!hidden.includes(id)
+    }])) return;
     if (isLeagueHidden(lg)) toast(`${leagueLabel(lg)} hidden (restore in Profile).`);
     route();
   }
-  // The profile panel (account.js) lists hidden leagues so they stay findable.
+  // Profile and the league page share the same account-scoped settings.
   window.FF_LEAGUE_VIS = {
     label: leagueLabel,
-    hidden: () => (window.LEAGUES || []).filter(isLeagueHidden),
-    show: lg => { if (isLeagueHidden(lg)) toggleLeagueHidden(lg); },
+    settings: () => ({ account:accountKey(SETTINGS_KEY), leagues:(window.LEAGUES || []).map(lg => ({
+      id:String(lg.id), name:defaultLeagueLabel(lg,false),
+      nickname:state.settings.leagueNicknames?.[String(lg.id)] || '', hidden:isLeagueHidden(lg)
+    })) }),
+    save: (account, edits) => {
+      if (!saveLeagueSettings(account, edits)) return false;
+      refreshCurrentRoute();
+      return true;
+    },
   };
 
   // Toast notification
@@ -3683,6 +3703,12 @@
     });
     titleWrap.appendChild(titleEl);
 
+    const platformName = lg.platform === 'espn' ? 'ESPN' : 'Sleeper';
+    const platformLink = className => h('a', { class:className, href:lg.external_url || `https://sleeper.com/leagues/${lg.id}/standings`,
+      target:'_blank', rel:'noopener noreferrer', title:`Open in ${platformName}`, 'aria-label':`Open in ${platformName}` },
+      h('img', { src:lg.platform === 'espn' ? 'https://a.espncdn.com/favicon.ico' : 'https://sleeper.com/favicon.ico', alt:'', width:20, height:20, loading:'lazy' }),
+      h('span', { 'aria-hidden':'true' }, '↗'));
+
     main.appendChild(h('div', { class:'page-header' },
       h('div', null,
         h('div', { class:'page-eyebrow' },
@@ -3693,19 +3719,7 @@
         titleWrap,
         h('p', { class:'page-sub' }, `${me?.team_name || ''} · ${lg.total_rosters}-team`)
       ),
-      h('div', { class:'page-actions' },
-        me ? h('a', { href:`#roster/${lg.id}/${me.roster_id}` }, h('button', { class:'primary' }, 'My Roster →')) : null,
-        h('div', { class:'btn-group' },
-          // Trade Lab moved into the tab bar beside Standings / Players /
-          // Transactions, so it is not also a header button.
-          h('a', { href:lg.external_url || `https://sleeper.com/leagues/${lg.id}/standings`, target:'_blank', rel:'noopener' },
-            // The platform's own icon, loaded from its site, stands in for the label.
-            h('button', { class:'ghost platform-link', title:`Open in ${lg.platform === 'espn' ? 'ESPN' : 'Sleeper'}`,
-              'aria-label':`Open in ${lg.platform === 'espn' ? 'ESPN' : 'Sleeper'}` },
-              h('img', { src: lg.platform === 'espn' ? 'https://a.espncdn.com/favicon.ico' : 'https://sleeper.com/favicon.ico',
-                alt:'', width:20, height:20, loading:'lazy' }), h('span', { 'aria-hidden':'true' }, '↗'))),
-        )
-      )
+      h('div', { class:'page-actions league-platform-actions' }, platformLink('platform-link league-platform-header-link'))
     ));
 
     const leagueTabs = [
@@ -3725,6 +3739,7 @@
     // the view, so it sits beside its siblings without a second implementation.
     leagueTabs.push({ key:'trade', label:'Trade Lab', icon:'⇄', href:`#trade/${lg.id}` });
     if (lg.platform !== 'espn') leagueTabs.push({ key:'history', label:'History', icon:'⏳' });
+    if (me) leagueTabs.push({ key:'my-roster', label:'My Roster', icon:'◇', href:`#roster/${lg.id}/${me.roster_id}` });
     const leagueTabBar = tabBar(leagueTabs, tab, (k) => {
       const t = leagueTabs.find(x => x.key === k);
       if (t && t.href) return t.href;
@@ -3732,6 +3747,7 @@
     });
     // Every league tab gets the class so the phone wrap layout does not jump between tabs.
     leagueTabBar.classList.add('standings-tab-bar');
+    leagueTabBar.appendChild(platformLink('tab platform-link league-platform-tab'));
     main.appendChild(leagueTabBar);
 
     if (tab === 'standings') {

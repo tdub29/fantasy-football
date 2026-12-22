@@ -46,3 +46,13 @@
 .acct-sync summary { cursor: pointer; font-weight: 700; min-height: 44px; }
 .acct-footer { display: flex; justify-content: flex-end; border-top: 1px solid var(--border); margin-top: 20px; padding-top: 12px; }
 .acct-signout { min-height: 44px; font-size: .82rem; color: var(--fg-2); }
+
+.acct-league-settings { margin-top: 8px; }
+.acct-league-edit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto;
+  align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+.acct-league-settings .acct-league-name { margin: 0; font-size: .82rem; overflow-wrap: anywhere; }
+.acct-league-edit input[type="text"] { width: 100%; min-width: 0; min-height: 36px; font-size: 16px; }
+.acct-league-settings .acct-league-hide { display: inline-flex; align-items: center; gap: 5px; margin: 0;
+  min-height: 36px; font-size: .75rem; cursor: pointer; }
+.acct-league-hide input { width: 18px; height: 18px; min-height: 0; margin: 0; }
+.acct-league-settings .acct-actions { align-items: center; margin-top: 10px; }
