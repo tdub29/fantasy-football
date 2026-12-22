@@ -29,10 +29,11 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 SITE = ROOT / "site" / "data"
 OUT_JS = SITE / "idp-xstats.js"
-# yuh-idp-xstats-v1 is research only (FP ECR beats it on rank order; registry). The full
-# model payload goes to a non-site file; the site file keeps only what app.js reads.
+# Keep the full research payload outside the site. The weekly yuH comparison
+# exposes v3 points and neutral component estimates alongside FantasyPros and Sleeper.
 RESEARCH_JSON = HERE / "idp-xstats-research.json"
-SITE_PLAYER_FIELDS = ("n", "p", "t", "opp", "gp", "ytd", "fpWk", "fpDyn")
+SITE_PLAYER_FIELDS = ("n", "p", "t", "opp", "inj", "gp", "ytd", "fpWk", "fpDyn",
+                      "xWk", "xNeut", "xSnp", "xSk")
 
 
 # Hyperparameters locked strictly <= 2025 in yuh-idp-xstats-v1 evaluation
@@ -1097,7 +1098,8 @@ def main() -> int:
     site_payload = {
         "generated": payload["generated"], "season": payload["season"], "week": payload["week"],
         "throughWeek": payload["throughWeek"], "league": payload["league"],
-        # Sorted by id, not by model rank, so the file order leaks nothing either.
+        "modelId": payload["modelId"],
+        # Keep ID order; the weekly table can sort on its chosen comparison source.
         "players": {sid: {k: r[k] for k in SITE_PLAYER_FIELDS if r.get(k) is not None}
                     for sid, r in sorted(payload["players"].items())},
     }
