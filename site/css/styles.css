@@ -7811,9 +7811,9 @@ table.data.history-table tr.roster-row.picked td { box-shadow: inset 0 2px 0 var
   .standings-table td.team { overflow-wrap: anywhere; }
   /* The browser-bar clearance is only for a card that ends the page. */
   .standings-list:not(:last-child) { padding-bottom: 4px; }
-  /* League tabs: three to a row, all on screen. */
-  .standings-tab-bar { flex-wrap: wrap; overflow-x: visible; mask-image: none; }
-  .standings-tab-bar .tab { flex: 1 1 30%; min-width: 0; justify-content: center; padding-inline: 4px; gap: 4px; font-size: 0.72rem; letter-spacing: 0.02em; }
+  /* League tabs stay on one row, with horizontal scrolling on narrow screens. */
+  .standings-tab-bar { flex-wrap: nowrap; overflow-x: auto; mask-image: none; }
+  .standings-tab-bar .tab { flex: 0 0 auto; min-width: 0; justify-content: center; padding-inline: 8px; gap: 4px; font-size: 0.72rem; letter-spacing: 0.02em; }
   .standings-tab-bar .tab-icon { display: none; }
   .playoff-bracket-panel .bracket { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: minmax(0, 1fr) !important; }
   /* Stacked rounds need no spacer rows; flex ignores the grid-row the desktop tree sets inline. */
@@ -7828,8 +7828,4 @@ table.data.history-table tr.roster-row.picked td { box-shadow: inset 0 2px 0 var
 @media (max-width: 720px) {
   .page-header > .league-platform-actions { display: none; }
   .standings-tab-bar .league-platform-tab { display: flex; flex: 0 0 auto; justify-content: center; padding-inline: 5px; }
-}
-@media (max-width: 600px) {
-  /* Leave room for the platform icon alongside the last three normal tabs. */
-  .standings-tab-bar:has(.league-platform-tab) .tab:not(.league-platform-tab) { flex-basis: calc((100% - 56px) / 3); }
 }
