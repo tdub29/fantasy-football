@@ -3593,17 +3593,19 @@
       id: r.roster_id,
       score: startingStrength(r, league),
     })).sort((a, b) => b.score - a.score);
-    const rank = scored.findIndex(x => x.id === roster.roster_id) + 1;
     const total = scored.length;
-    const pct = total > 1 ? (rank - 1) / (total - 1) : 0;
-    let stance;
-    if (pct < 0.20) stance = 'contender';
-    else if (pct < 0.40) stance = 'buyer';
-    else if (pct < 0.60) stance = 'mid';
-    else if (pct < 0.80) stance = 'seller';
-    else stance = 'tank';
-    _stanceCache.set(cacheKey, stance);
-    return stance;
+    scored.forEach(({ id }, index) => {
+      const pct = total > 1 ? index / (total - 1) : 0;
+      let stance;
+      if (pct < 0.20) stance = 'contender';
+      else if (pct < 0.40) stance = 'buyer';
+      else if (pct < 0.60) stance = 'mid';
+      else if (pct < 0.80) stance = 'seller';
+      else stance = 'tank';
+      _stanceCache.set(`${league.id}::${id}`, stance);
+    });
+    if (!_stanceCache.has(cacheKey)) _stanceCache.set(cacheKey, 'contender');
+    return _stanceCache.get(cacheKey);
   }
   let leaguePlatformFitCleanup = null;
   function fitLeaguePlatformLink(header, titleWrap, tabs) {
@@ -3639,7 +3641,10 @@
     };
   }
 
+  let leaguePlayersCleanup = null;
   function viewLeague(leagueId, tabArg, readyForecast = null) {
+    leaguePlayersCleanup?.();
+    leaguePlayersCleanup = null;
     leaguePlatformFitCleanup?.();
     leaguePlatformFitCleanup = null;
     const main = $('#main');
@@ -4219,7 +4224,7 @@
   }
 
   function playerMatchesScopes(scopes, ownerRoster) {
-    const selected = new Set(Array.isArray(scopes) && scopes.length ? scopes : ['all']);
+    const selected = scopes instanceof Set ? scopes : new Set(Array.isArray(scopes) && scopes.length ? scopes : ['all']);
     if (selected.has('all')) return true;
     return (selected.has('rostered') && !!ownerRoster)
       || (selected.has('free') && !ownerRoster)
@@ -4475,6 +4480,16 @@
 
     const kickerProjectionFor = (player) => kickerForecastFor(player._sleeperId,
       currentWeek, lg, teamOfP(player));
+    const matchupCache = new Map(), weatherCache = new Map();
+    const playerMatchup = (team, pos) => {
+      const key = `${team}|${pos}`;
+      if (!matchupCache.has(key)) matchupCache.set(key, weeklyMatchupFor(team, pos, currentWeek));
+      return matchupCache.get(key);
+    };
+    const cachedWeather = team => {
+      if (!weatherCache.has(team)) weatherCache.set(team, gameWeatherFor(team));
+      return weatherCache.get(team);
+    };
     // Opponent's Vegas implied points, the main defense streaming signal. The
     // kicker model already carries each team's implied total for its week, so
     // it is reused only when that week is this week; a team it has no kicker
@@ -4521,19 +4536,33 @@
       return null;
     };
 
+    // Sort and filter the full player pool, but create visible weekly rows in
+    // bounded batches. The rest of the list remains available through scrolling
+    // or an explicit button, rather than rebuilding hundreds of image-heavy rows.
+    const WEEKLY_ROW_BATCH = 24;
+    let weeklyTailObserver = null;
+    leaguePlayersCleanup = () => {
+      weeklyTailObserver?.disconnect();
+      weeklyTailObserver = null;
+    };
     function render() {
+      weeklyTailObserver?.disconnect();
+      weeklyTailObserver = null;
+      const scrollLeft = tableWrap.querySelector('.rankings-table-scroll .tbl-scroll')?.scrollLeft
+        || tableWrap.querySelector('.rankings-table-scroll')?.scrollLeft || 0;
       tableWrap.innerHTML = '';
       if (weeklyView && !weeklyPlayers.length) {
         tableWrap.appendChild(h('div', { class:'empty' }, 'Weekly data unavailable.'));
         return;
       }
+      const selectedScopes = new Set(filter.scopes.length ? filter.scopes : ['all']);
       const filtered = (weeklyView ? weeklyPlayers : idx.all).filter(p => {
         if (!leaguePlayerRowFits(lg, posOptions, filter.pos, p.pos, filter.view)) return false;
         if (filter.view === 'stats' && filter.cat !== 'ALL' && p.category !== filter.cat) return false;
         if (filter.team !== 'ALL' && teamOfP(p) !== filter.team) return false;
         if (filter.q && !norm(p.name).includes(norm(filter.q))) return false;
         const ownerRoster = p._sleeperId ? ownerByPid.get(p._sleeperId) : null;
-        if (!playerMatchesScopes(filter.scopes, ownerRoster)) return false;
+        if (!playerMatchesScopes(selectedScopes, ownerRoster)) return false;
         if (filter.view === 'sos' && !ownerRoster && !(restOfSeasonPpg(p._sleeperId) >= SOS_FA_FLOOR)) return false;
         return true;
       });
@@ -4719,7 +4748,7 @@
         }
       };
       const sorted = filtered.slice().sort(cmp);
-      const limit = weeklyView ? sorted.length : 250;
+      const limit = weeklyTable ? WEEKLY_ROW_BATCH : weeklyView ? sorted.length : 250;
       const rows = sorted.slice(0, limit);
 
       const sortHdr = (key, label, opts={}) => {
@@ -4876,7 +4905,7 @@
       const weeklyOpponentCell = (p) => {
         const team = teamOfP(p);
         const pos = String(p.pos || '').toUpperCase();
-        const game = weeklyMatchupFor(team, pos, currentWeek);
+        const game = playerMatchup(team, pos);
         if (!team || team === 'FA') return h('td', { class:'center muted weekly-opp' }, '·');
         if (!game) return h('td', { class:'center muted weekly-opp' }, 'BYE');
         const idpGrp = isIdpPos(pos) ? projPosGroup(pos) : null;
@@ -4899,8 +4928,8 @@
       const WX_LABEL = { wind:'Windy', 'rain/snow':'Rain or snow', cold:'Cold' };
       const weeklyWeatherCell = (p) => {
         const team = teamOfP(p);
-        const game = team && team !== 'FA' ? weeklyMatchupFor(team, String(p.pos || '').toUpperCase(), currentWeek) : null;
-        const wx = game && window.WEATHER && window.WEATHER.week === currentWeek ? gameWeatherFor(team) : null;
+        const game = team && team !== 'FA' ? playerMatchup(team, String(p.pos || '').toUpperCase()) : null;
+        const wx = game && window.WEATHER && window.WEATHER.week === currentWeek ? cachedWeather(team) : null;
         if (!wx) return h('td', { class:'center muted weekly-wx' }, '·');
         const indoor = wx.reason === 'indoors' || wx.roof === 'dome' || wx.roof === 'closed';
         const isRetractClosed = wx.roof === 'retractable' && (wx.precip_prob >= 50 || (wx.note && wx.note.includes('closed')));
@@ -4932,78 +4961,13 @@
       // the ROS view, never both: a weekly rank beside a ROS rank under the
       // same heading is how a WR16 for this week read as his ROS opinion.
       const isRosView = filter.view === 'ros';
-      let tbl;
+      let tbl, appendWeeklyRows = null;
       if (weeklyTable) {
-        tbl = h('table', { class:'data weekly-rankings-table' },
-          h('thead', null, h('tr', null,
-            h('th', { class:'right', style:{ width:'46px' } }, '#'),
-            h('th', null, 'Player'), h('th', null, 'Pos'), h('th', null, 'Team'),
-            h('th', { class:'center', title:`Week ${currentWeek} opponent and defense-vs-position rank` }, 'Opp'),
-            h('th', { class:'center', title:`Week ${currentWeek} game-day forecast; hover an icon for the numbers` }, 'Wx'),
-            h('th', null, 'Owner'),
-            ...(kickerOnly ? [
-              sortHdr('weekly-sleeper', 'Sleeper pts', { right:true, title:'Sleeper weekly kicker projection.' }),
-              sortHdr('kicker-exp', 'K Proj', { right:true, title:`Wk ${currentWeek} kicker projection (<0.5 pts = tie)` }),
-              sortHdr('kicker-floor', 'Floor', { right:true, title:'P20 outcome' }),
-              sortHdr('kicker-ceil', 'Ceil', { right:true, title:'P90 outcome' }),
-              sortHdr('kicker-pGe15', '15+', { right:true, title:'Chance of 15+ pts' }),
-              sortHdr('kicker-impliedTotal', 'Impl', { right:true, title:'Team Vegas implied points (ridge input: implied_total)' }),
-              sortHdr('kicker-oppImplied', 'Opp impl', { right:true, title:'Opponent Vegas implied points (ridge input: opp_implied_total)' }),
-              sortHdr('kicker-closeness', 'Close', { right:true, title:'Game closeness -|spread| (ridge input: closeness; 0 = pickem)' }),
-              sortHdr('kicker-tFgAttL8', 'Tm FGA8', { right:true, title:'Team FG attempts/g over last 8 games (ridge input: t_fg_att_l8)' }),
-              sortHdr('kicker-tPatAttL8', 'Tm PAT8', { right:true, title:'Team PAT attempts/g over last 8 games (ridge input: t_pat_att_l8)' }),
-              sortHdr('kicker-tScoreL8', 'Tm Pts8', { right:true, title:'Team points/g over last 8 games (ridge input: t_team_score_l8)' }),
-              sortHdr('kicker-goRate', 'Go%', { right:true, title:'Prior coach 4th-down go-for-it rate (ridge input: prev_go_rate)' }),
-              sortHdr('kicker-tFgShareL8', 'FG Shr8', { right:true, title:'Team FG share of kicking attempts, L8 (ridge input: t_fg_share_l8)' }),
-              sortHdr('kicker-kFgPct', 'K FG%', { right:true, title:'Kicker career FG% (ridge input: k_fg_pct_career)' }),
-              sortHdr('kicker-kFgAttL8', 'K FGA8', { right:true, title:'Kicker FG attempts/g, L8 (ridge input: k_fg_att_l8)' }),
-              sortHdr('kicker-kPtsL8', 'K Pts8', { right:true, title:'Kicker fantasy pts/g, L8 (ridge input: k_fantasy_points_l8)' }),
-            ] : defOnly ? [
-              sortHdr('weekly-sleeper', 'Sleeper pts', { right:true, title:'Sleeper DEF projection' }),
-              sortHdr('def-oppImplied', 'Opp impl', { right:true, title:`Wk ${currentWeek} opponent implied team pts (lower = better)` }),
-              sortHdr('def-pa', 'Proj PA', { right:true, title:'Sleeper projected points allowed (lower = better)' }),
-              sortHdr('def-sack', 'Proj Sack', { right:true, title:'Sleeper projected sacks' }),
-              sortHdr('def-int', 'Proj INT', { right:true, title:'Sleeper projected interceptions' }),
-              sortHdr('def-fr', 'Proj FR', { right:true, title:'Sleeper projected fumble recoveries' }),
-              sortHdr('def-to', 'Proj TO', { right:true, title:'Sleeper projected takeaways (INT + FR)' }),
-              sortHdr('def-td', 'Proj TD', { right:true, title:'Sleeper projected defense + ST TDs' }),
-              sortHdr('def-press', 'Press%', { right:true, title:'Season YTD defensive pressure rate' }),
-            ] : idpWeeklyOnly ? [
-              sortHdr('idp-fp', isRosView ? 'FP Dyn' : 'FP ECR', { right:true, title: isRosView ? 'FantasyPros Dynasty IDP ECR' : `FantasyPros W${currentWeek} IDP ECR` }),
-              sortHdr('idp-slp', 'Sleeper', { right:true, title:`Sleeper W${currentWeek} projection scored under yuH rules` }),
-              ...(showYuhXstats ? [
-                sortHdr('idp-xstats', 'xStats', { right:true, title:`xStats v3, yuH scoring, Week ${currentWeek}; model estimate with matchup adjustment` }),
-                sortHdr('idp-xsnaps', 'xSnaps', { right:true, title:'Expected defensive snaps in a neutral matchup (xStats v3)' }),
-                sortHdr('idp-xsacks', 'xSacks', { right:true, title:'Expected sacks in a neutral matchup (xStats v3)' }),
-                sortHdr('idp-matchup', 'Matchup Δ', { right:true, title:'Opponent-adjusted xStats points minus neutral-matchup points; unavailable for inactive players or byes' }),
-              ] : []),
-              sortHdr('idp-ytd', 'YTD', { right:true, title:'2026 season YTD PPG in yuH scoring' }),
-            ] : [
-              isRosView ? null : sortHdr('weekly-vegas', 'Vegas pts', { right:true, title:'BettingPros (or sportsbook fallback), Polymarket US, PrizePicks, then Sleeper fills' }),
-              isRosView ? null : sortHdr('weekly-sleeper', 'Sleeper pts', { right:true, title:'Sleeper weekly PPR projection' }),
-              isRosView ? null : sortHdr('weekly-vsdelta', 'V−S', { right:true, title:`Wk ${currentWeek} Vegas minus Sleeper (+ = market higher; * = heavy Sleeper fill)` }),
-              isRosView ? null : sortHdr('weekly-ecr', 'FP ECR', { right:true, title:'FantasyPros weekly PPR consensus' }),
-              // The view says Weekly or ROS, so no header repeats it: FP ECR
-              // is the week's consensus on Weekly and the ROS consensus on ROS.
-              isRosView ? sortHdr('weekly-ros', 'FP ECR', { right:true, title:rosTitle }) : null,
-              ...trackedExperts.map(t => sortHdr(`weekly-x:${t.key}`, t.label, { right:true,
-                title:`${t.name} (#${t.id}, ${t.players} ranked)` })),
-
-            // Every rank on this table is PPR. An asterisk marks one this site
-            // converted from half-PPR data, so the only thing a header has to
-            // say is whether it was converted.
-            gibbsRosPosted && window.GIBBS_PPR_ROS && isRosView ? sortHdr('weekly-gibbs-x', 'Gibbs*', { right:true,
-              title:`PPR-converted from Gibbs half-PPR ROS (${gibbsRosPosted}${gibbsRosThrough ? ` thru ${gibbsRosThrough}` : ''}). See Methodology for details.` }) : null,
-            gibbsWeekPosted && !isRosView ? sortHdr('weekly-gibbs-wk', `Gibbs W${currentWeek}*`, { right:true,
-              title:`PPR-converted from Gibbs half-PPR W${currentWeek} (${gibbsWeekDepth} ranked; updated ${gibbsWeekPosted}). See Methodology for details.` }) : null,
-              ...(isRosView ? [] : VEGAS_COMPONENTS).map(c => sortHdr(`wc:${c.k}`, c.label, { right:true,
-                title:`${c.label} market projection (greyed = Sleeper fill)` })),
-            ]))),
-          h('tbody', null, ...rows.map((p, i) => {
+        const renderWeeklyRow = (p, i) => {
             const o = ownerInfo(p._sleeperId), weekly = p._weekly;
             return h('tr', { class:o.isMine ? 'you' : '', onclick:()=>openPlayerDetail(p.name, p._sleeperId) },
               h('td', { class:'right tnum muted' }, i + 1), weeklyNameCell(p),
-              h('td', null, posChip(p.pos)), h('td', null, teamChip(teamOfP(p))),
+              h('td', null, posChip(p.pos)), defOnly ? null : h('td', null, teamChip(teamOfP(p))),
               weeklyOpponentCell(p), weeklyWeatherCell(p), h('td', null, o.cell),
               ...(kickerOnly ? (() => {
                 const kicker = kickerProjectionFor(p);
@@ -5126,7 +5090,79 @@
               })() : null,
                 ...(isRosView ? [] : VEGAS_COMPONENTS).map(c => componentCell(weekly, c)),
               ]));
-          })));
+        };
+        const body = h('tbody', null, ...rows.map(renderWeeklyRow));
+        tbl = h('table', { class:'data weekly-rankings-table' },
+          h('thead', null, h('tr', null,
+            h('th', { class:'right', style:{ width:'46px' } }, '#'),
+            h('th', null, 'Player'), h('th', null, 'Pos'), defOnly ? null : h('th', null, 'Team'),
+            h('th', { class:'center', title:`Week ${currentWeek} opponent and defense-vs-position rank` }, 'Opp'),
+            h('th', { class:'center', title:`Week ${currentWeek} game-day forecast; hover an icon for the numbers` }, 'Wx'),
+            h('th', null, 'Owner'),
+            ...(kickerOnly ? [
+              sortHdr('weekly-sleeper', 'Sleeper pts', { right:true, title:'Sleeper weekly kicker projection.' }),
+              sortHdr('kicker-exp', 'K Proj', { right:true, title:`Wk ${currentWeek} kicker projection (<0.5 pts = tie)` }),
+              sortHdr('kicker-floor', 'Floor', { right:true, title:'P20 outcome' }),
+              sortHdr('kicker-ceil', 'Ceil', { right:true, title:'P90 outcome' }),
+              sortHdr('kicker-pGe15', '15+', { right:true, title:'Chance of 15+ pts' }),
+              sortHdr('kicker-impliedTotal', 'Impl', { right:true, title:'Team Vegas implied points (ridge input: implied_total)' }),
+              sortHdr('kicker-oppImplied', 'Opp impl', { right:true, title:'Opponent Vegas implied points (ridge input: opp_implied_total)' }),
+              sortHdr('kicker-closeness', 'Close', { right:true, title:'Game closeness -|spread| (ridge input: closeness; 0 = pickem)' }),
+              sortHdr('kicker-tFgAttL8', 'Tm FGA8', { right:true, title:'Team FG attempts/g over last 8 games (ridge input: t_fg_att_l8)' }),
+              sortHdr('kicker-tPatAttL8', 'Tm PAT8', { right:true, title:'Team PAT attempts/g over last 8 games (ridge input: t_pat_att_l8)' }),
+              sortHdr('kicker-tScoreL8', 'Tm Pts8', { right:true, title:'Team points/g over last 8 games (ridge input: t_team_score_l8)' }),
+              sortHdr('kicker-goRate', 'Go%', { right:true, title:'Prior coach 4th-down go-for-it rate (ridge input: prev_go_rate)' }),
+              sortHdr('kicker-tFgShareL8', 'FG Shr8', { right:true, title:'Team FG share of kicking attempts, L8 (ridge input: t_fg_share_l8)' }),
+              sortHdr('kicker-kFgPct', 'K FG%', { right:true, title:'Kicker career FG% (ridge input: k_fg_pct_career)' }),
+              sortHdr('kicker-kFgAttL8', 'K FGA8', { right:true, title:'Kicker FG attempts/g, L8 (ridge input: k_fg_att_l8)' }),
+              sortHdr('kicker-kPtsL8', 'K Pts8', { right:true, title:'Kicker fantasy pts/g, L8 (ridge input: k_fantasy_points_l8)' }),
+            ] : defOnly ? [
+              sortHdr('weekly-sleeper', 'Sleeper pts', { right:true, title:'Sleeper DEF projection' }),
+              sortHdr('def-oppImplied', 'Opp impl', { right:true, title:`Wk ${currentWeek} opponent implied team pts (lower = better)` }),
+              sortHdr('def-pa', 'Proj PA', { right:true, title:'Sleeper projected points allowed (lower = better)' }),
+              sortHdr('def-sack', 'Proj Sack', { right:true, title:'Sleeper projected sacks' }),
+              sortHdr('def-int', 'Proj INT', { right:true, title:'Sleeper projected interceptions' }),
+              sortHdr('def-fr', 'Proj FR', { right:true, title:'Sleeper projected fumble recoveries' }),
+              sortHdr('def-to', 'Proj TO', { right:true, title:'Sleeper projected takeaways (INT + FR)' }),
+              sortHdr('def-td', 'Proj TD', { right:true, title:'Sleeper projected defense + ST TDs' }),
+              sortHdr('def-press', 'Press%', { right:true, title:'Season YTD defensive pressure rate' }),
+            ] : idpWeeklyOnly ? [
+              sortHdr('idp-fp', isRosView ? 'FP Dyn' : 'FP ECR', { right:true, title: isRosView ? 'FantasyPros Dynasty IDP ECR' : `FantasyPros W${currentWeek} IDP ECR` }),
+              sortHdr('idp-slp', 'Sleeper', { right:true, title:`Sleeper W${currentWeek} projection scored under yuH rules` }),
+              ...(showYuhXstats ? [
+                sortHdr('idp-xstats', 'xStats', { right:true, title:`xStats v3, yuH scoring, Week ${currentWeek}; model estimate with matchup adjustment` }),
+                sortHdr('idp-xsnaps', 'xSnaps', { right:true, title:'Expected defensive snaps in a neutral matchup (xStats v3)' }),
+                sortHdr('idp-xsacks', 'xSacks', { right:true, title:'Expected sacks in a neutral matchup (xStats v3)' }),
+                sortHdr('idp-matchup', 'Matchup Δ', { right:true, title:'Opponent-adjusted xStats points minus neutral-matchup points; unavailable for inactive players or byes' }),
+              ] : []),
+              sortHdr('idp-ytd', 'YTD', { right:true, title:'2026 season YTD PPG in yuH scoring' }),
+            ] : [
+              isRosView ? null : sortHdr('weekly-vegas', 'Vegas pts', { right:true, title:'BettingPros (or sportsbook fallback), Polymarket US, PrizePicks, then Sleeper fills' }),
+              isRosView ? null : sortHdr('weekly-sleeper', 'Sleeper pts', { right:true, title:'Sleeper weekly PPR projection' }),
+              isRosView ? null : sortHdr('weekly-vsdelta', 'V−S', { right:true, title:`Wk ${currentWeek} Vegas minus Sleeper (+ = market higher; * = heavy Sleeper fill)` }),
+              isRosView ? null : sortHdr('weekly-ecr', 'FP ECR', { right:true, title:'FantasyPros weekly PPR consensus' }),
+              // The view says Weekly or ROS, so no header repeats it: FP ECR
+              // is the week's consensus on Weekly and the ROS consensus on ROS.
+              isRosView ? sortHdr('weekly-ros', 'FP ECR', { right:true, title:rosTitle }) : null,
+              ...trackedExperts.map(t => sortHdr(`weekly-x:${t.key}`, t.label, { right:true,
+                title:`${t.name} (#${t.id}, ${t.players} ranked)` })),
+
+            // Every rank on this table is PPR. An asterisk marks one this site
+            // converted from half-PPR data, so the only thing a header has to
+            // say is whether it was converted.
+            gibbsRosPosted && window.GIBBS_PPR_ROS && isRosView ? sortHdr('weekly-gibbs-x', 'Gibbs*', { right:true,
+              title:`PPR-converted from Gibbs half-PPR ROS (${gibbsRosPosted}${gibbsRosThrough ? ` thru ${gibbsRosThrough}` : ''}). See Methodology for details.` }) : null,
+            gibbsWeekPosted && !isRosView ? sortHdr('weekly-gibbs-wk', `Gibbs W${currentWeek}*`, { right:true,
+              title:`PPR-converted from Gibbs half-PPR W${currentWeek} (${gibbsWeekDepth} ranked; updated ${gibbsWeekPosted}). See Methodology for details.` }) : null,
+              ...(isRosView ? [] : VEGAS_COMPONENTS).map(c => sortHdr(`wc:${c.k}`, c.label, { right:true,
+                title:`${c.label} market projection (greyed = Sleeper fill)` })),
+            ]))),
+          body);
+        appendWeeklyRows = (from, to) => {
+          const fragment = document.createDocumentFragment();
+          for (let i = from; i < to; i++) fragment.appendChild(renderWeeklyRow(sorted[i], i));
+          body.appendChild(fragment);
+        };
       } else if (filter.view === 'sleeper-weeks') {
         const weeks = Array.from({ length:18 }, (_, index) => index + 1);
         tbl = h('table', { class:'data sleeper-weeks-table' },
@@ -5222,22 +5258,52 @@
         const ix = [...tbl.querySelectorAll('thead th')].findIndex(th => /^(Team|Tm)$/.test(th.textContent.trim()));
         if (ix >= 0) for (const tr of tbl.querySelectorAll('tr')) tr.children[ix]?.remove();
       }
-      tableWrap.appendChild(h('div', { class:weeklyView ? 'rankings-table-scroll' : '', style:{ overflowX:'auto' } }, tbl));
+      const scrollBox = h('div', { class:weeklyView ? 'rankings-table-scroll' : '', style:{ overflowX:'auto' } }, tbl);
+      tableWrap.appendChild(scrollBox);
+      if (scrollLeft) scrollBox.scrollLeft = scrollLeft;
+      if (appendWeeklyRows && rows.length < sorted.length) {
+        let shown = rows.length;
+        const status = h('span', { class:'tnum', 'aria-live':'polite' }, `Showing ${shown} of ${sorted.length} players`);
+        const more = h('button', { type:'button', class:'ghost', onclick:loadNext }, 'Show more');
+        const controls = h('div', { class:'tip', style:{ padding:'8px 14px', display:'flex', alignItems:'center', justifyContent:'space-between', gap:'12px' } }, status, more);
+        const observeTail = () => {
+          weeklyTailObserver?.disconnect();
+          if (shown < sorted.length && typeof IntersectionObserver !== 'undefined') {
+            const observer = new IntersectionObserver(entries => {
+              if (!controls.isConnected || observer !== weeklyTailObserver) { observer.disconnect(); return; }
+              if (entries.some(entry => entry.isIntersecting)) loadNext();
+            }, { rootMargin:'240px 0px' });
+            weeklyTailObserver = observer;
+            observer.observe(tbl.tBodies[0].lastElementChild);
+          }
+        };
+        function loadNext() {
+          if (!controls.isConnected || shown >= sorted.length) return;
+          const next = Math.min(shown + WEEKLY_ROW_BATCH, sorted.length);
+          appendWeeklyRows(shown, next);
+          shown = next;
+          status.textContent = `Showing ${shown} of ${sorted.length} players`;
+          more.hidden = shown >= sorted.length;
+          observeTail();
+        }
+        tableWrap.appendChild(controls);
+        observeTail();
+      }
       if (weeklyTable) {
         const coverage = weeklyData.coverage || {};
         const ecrCoverage = coverage.ecr || {}, gibbsCoverage = coverage.gibbs || {};
         const limitNote = ecrCoverage.limited && ecrCoverage.limitPerPosition
           ? ` (FP top ${ecrCoverage.limitPerPosition}/pos)` : '';
         const sourceNote = kickerOnly
-          ? `Week ${currentWeek} kickers · ${rows.length} shown · K Proj uses the 16-input volume-aware ridge (inputs shown right of 15+); Floor/Ceil/15+ use a separate count model.`
+          ? `Week ${currentWeek} kickers · ${sorted.length} players · K Proj uses the 16-input volume-aware ridge (inputs shown right of 15+); Floor/Ceil/15+ use a separate count model.`
           : defOnly
-          ? `Week ${currentWeek} D/ST · ${rows.length} shown · Sleeper component projections + Vegas opp implied pts + YTD pressure%.`
+          ? `Week ${currentWeek} D/ST · ${sorted.length} players · Sleeper component projections + Vegas opp implied pts + YTD pressure%.`
           : idpWeeklyOnly
-          ? `${isRosView ? 'Dynasty' : `W${currentWeek}`} IDP · ${rows.length} shown · FantasyPros IDP ECR; Sleeper scored under yuH IDP settings.`
+          ? `${isRosView ? 'Dynasty' : `W${currentWeek}`} IDP · ${sorted.length} players · FantasyPros IDP ECR; Sleeper scored under yuH IDP settings.`
           : (filter.view === 'ros'
             ? `ROS PPR (${rosMeta.available ? `${coverage.rosPlayers || 0} as of ${rosMeta.updated}` : 'unavailable'}${rosStale ? ', stale' : ''}); other cols W${currentWeek}. `
             : '')
-          + `W${currentWeek} PPR · ${rows.length} shown · Vegas ${coverage.vegasPlayers || 0}`
+          + `W${currentWeek} PPR · ${sorted.length} players · Vegas ${coverage.vegasPlayers || 0}`
           + `${coverage.polymarket ? ` · Polymarket US ${coverage.polymarket.addedComponents || 0} stat fills on ${coverage.polymarket.addedComponentPlayers || 0} players, ${coverage.polymarket.successfulGames || 0}/${coverage.polymarket.requestedGames || 0} games` : ''}`
           + ` · ECR ${ecrCoverage.available ? coverage.ecrPlayers || 0 : 'unavailable'}`
           + ` · Gibbs ${gibbsCoverage.available ? `${coverage.gibbsPlayers || 0} (${gibbsCoverage.updated})` : 'unavailable'}${limitNote}`
@@ -5250,7 +5316,7 @@
         tableWrap.appendChild(h('div', { class:'tip rankings-source-note' },
           `${rows.length} ${filter.pos === 'DEF' ? 'D/STs' : 'players'} · Click week heading to sort.`));
       }
-      if (filtered.length > rows.length) {
+      if (!weeklyTable && filtered.length > rows.length) {
         tableWrap.appendChild(h('div', { class:'tip', style:{ padding:'10px 14px' } },
           `${rows.length} of ${filtered.length} shown`));
       }
@@ -13775,7 +13841,7 @@
     if (!lg || !leagueFitsPos(lg, window.PLAYERS?.[pid]?.pos)) return null;
     const mine = lg.rosters.find(r => r.is_me);
     if (!mine) return null;
-    return (mine.players || []).map(String).includes(String(pid)) ? 'block' : 'target';
+    return (mine.players || []).some(id => String(id) === String(pid)) ? 'block' : 'target';
   }
 
   // The toggle itself: a star for a man you want, a tag for one you will move.
@@ -24291,6 +24357,8 @@
     else { const y = window.scrollY; route(); window.scrollTo(0, y); }
   }
   function route(opts = null) {
+    leaguePlayersCleanup?.();
+    leaguePlayersCleanup = null;
     leaguePlatformFitCleanup?.();
     leaguePlatformFitCleanup = null;
     teardownDraftView();
