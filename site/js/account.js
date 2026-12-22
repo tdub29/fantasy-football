@@ -489,7 +489,7 @@
       const hidden = win.FF_LEAGUE_VIS?.hidden() || [];
       if (hidden.length) body.append(el('h3', { class: 'acct-h', id: 'acct-hidden' }, 'Hidden leagues'),
         el('p', { class: 'acct-note' }, 'Kept out of the menu and My Leagues. Their pages and search still work.'),
-        el('ul', { class: 'acct-users' }, hidden.map(lg => el('li', {}, lg.name.trim(), ' ',
+        el('ul', { class: 'acct-users' }, hidden.map(lg => el('li', {}, win.FF_LEAGUE_VIS?.label?.(lg) || lg.name.trim(), ' ',
           el('button', { type: 'button', class: 'ghost', onclick: () => { win.FF_LEAGUE_VIS.show(lg); renderPanel(); } }, 'Show')))));
       const meta = el('dl', { class: 'acct-meta' });
       if (a) {
@@ -537,11 +537,11 @@
         const choose = el('select', { id:'acct-espn-team', required:true }, el('option', { value:'' }, 'Choose your team'),
           E.preview.raw.teams.map(t => el('option', { value:t.id }, t.name || t.abbrev || `Team ${t.id}`)));
         section.append(el('form', { class:'acct-form', onsubmit:e => { e.preventDefault(); E.link(choose.value); } },
-          el('label', { for:'acct-espn-team' }, E.preview.raw.settings.name),
+          el('label', { for:'acct-espn-team' }, win.FF_LEAGUE_VIS?.label?.({ id:E.preview.raw.id, name:E.preview.raw.settings.name }) || E.preview.raw.settings.name),
           el('div', { class:'acct-row' }, choose, el('button', { type:'submit', class:'primary' }, 'Link league'))));
       }
       for (const item of E?.links || []) section.append(el('div', { class:'acct-espn-linked' },
-        el('div', {}, el('strong', {}, item.snapshot.league.name),
+        el('div', {}, el('strong', {}, win.FF_LEAGUE_VIS?.label?.(item.snapshot.league) || item.snapshot.league.name),
           el('p', { class:'acct-note' }, `${item.season}. ${item.snapshot.league.rosters.find(r => r.is_me)?.team_name || 'Team unavailable'}. Synced ${new Date(item.snapshot.syncedAt).toLocaleString()}.`),
           item.error ? el('p', { class:'acct-status err', role:'status' }, `${item.error} Showing your last saved update.`) : null,
           item.snapshot.league.import_limitations.length ? el('p', { class:'acct-note' }, item.snapshot.league.import_limitations.join('. ')) : null),

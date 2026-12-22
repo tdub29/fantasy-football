@@ -83,6 +83,7 @@
     customSources: [],     // user-added sources, same shape as built-ins
     retiredGibbsHalfCol: false, // one-shot migration marker, see ensureExpertColDefaults
     hiddenLeagues: [],     // league ids kept out of the sidebar and My Leagues
+    leagueNicknames: {},   // league id -> account-scoped display name
     tank: { '1314860638501076992': 90 }, // league id -> tank %, What to Look For counts (100 - N)% of the buy-in
   };
   function loadSettings() {
@@ -90,6 +91,44 @@
     catch { return Object.assign({}, defaults); }
   }
   function saveSettings() { try { localStorage.setItem(accountKey(SETTINGS_KEY), JSON.stringify(state.settings)); } catch {} }
+  function leagueLabel(lg, compact = true, fallback = null) {
+    const nickname = state.settings.leagueNicknames?.[String(lg?.id)];
+    if (typeof nickname === 'string' && nickname.trim()) return nickname.trim();
+    if (String(lg?.id) === '1532688686' || String(lg?.name || '').trim() === 'Washington Football League') return 'WFL';
+    return String(fallback || (compact ? lg?.short_name : lg?.name) || lg?.name || lg?.short_name || 'League').trim();
+  }
+  function editLeagueNickname(lg) {
+    const id = String(lg.id), account = accountKey(SETTINGS_KEY);
+    const input = h('input', { id:'league-nickname', type:'text', maxlength:40,
+      value:state.settings.leagueNicknames?.[id] || '', placeholder:leagueLabel(lg, false), autocomplete:'off',
+      oninput:e => e.target.setCustomValidity('') });
+    const close = () => { backdrop.remove(); };
+    const save = value => {
+      if (accountKey(SETTINGS_KEY) !== account) { close(); return; }
+      const nickname = value.trim();
+      if (nickname.length > 40) { input.setCustomValidity('Use 40 characters or fewer.'); input.reportValidity(); return; }
+      const names = { ...(state.settings.leagueNicknames || {}) };
+      if (nickname) names[id] = nickname; else delete names[id];
+      state.settings.leagueNicknames = names;
+      saveSettings();
+      close();
+      refreshCurrentRoute();
+    };
+    const backdrop = h('div', { class:'modal-backdrop', onclick:e => { if (e.target === e.currentTarget) close(); },
+      onkeydown:e => { if (e.key === 'Escape') close(); } },
+      h('div', { class:'modal', role:'dialog', 'aria-modal':'true', 'aria-labelledby':'league-nickname-heading',
+        style:{ position:'relative', maxWidth:'420px' } },
+        h('button', { class:'close-btn', type:'button', 'aria-label':'Close', onclick:close }, '×'),
+        h('h2', { id:'league-nickname-heading', style:{ marginTop:0 } }, 'League nickname'),
+        h('form', { onsubmit:e => { e.preventDefault(); save(input.value); } },
+          h('label', { for:'league-nickname' }, 'Display name'),
+          input,
+          h('div', { class:'page-actions', style:{ marginTop:'12px' } },
+            h('button', { type:'submit', class:'primary' }, 'Save'),
+            h('button', { type:'button', class:'ghost', onclick:() => save('') }, 'Reset to default')))));
+    document.body.appendChild(backdrop);
+    input.focus();
+  }
   // Hiding only declutters navigation: the league page, search and every
   // cross-league model still see it. ponytail: per-browser, not profile-synced.
   const isLeagueHidden = lg => state.settings.hiddenLeagues.includes(String(lg.id));
@@ -100,14 +139,15 @@
   }
   function toggleLeagueHidden(lg) {
     const id = String(lg.id), hidden = state.settings.hiddenLeagues;
-    if (!hidden.includes(id) && !confirm(`Hide ${lg.name.trim()}? Restore anytime in Profile.`)) return;
+    if (!hidden.includes(id) && !confirm(`Hide ${leagueLabel(lg)}? Restore anytime in Profile.`)) return;
     state.settings.hiddenLeagues = hidden.includes(id) ? hidden.filter(x => x !== id) : [...hidden, id];
     saveSettings();
-    if (isLeagueHidden(lg)) toast(`${lg.name.trim()} hidden (restore in Profile).`);
+    if (isLeagueHidden(lg)) toast(`${leagueLabel(lg)} hidden (restore in Profile).`);
     route();
   }
   // The profile panel (account.js) lists hidden leagues so they stay findable.
   window.FF_LEAGUE_VIS = {
+    label: leagueLabel,
     hidden: () => (window.LEAGUES || []).filter(isLeagueHidden),
     show: lg => { if (isLeagueHidden(lg)) toggleLeagueHidden(lg); },
   };
@@ -584,7 +624,7 @@
     const color = v >= 30 ? 'var(--green)' : v >= 0 ? 'var(--fg-1)' : 'var(--red)';
     const pos = ros ? rosPointsByPid(lg).get(String(pid))?.pos : projByPid().get(String(pid))?.p?.pos;
     return h('span', { class: 'tnum', style: { color, fontWeight: 600 },
-      title: `VOR: ${v > 0 ? '+' : ''}${v} ${ros ? 'ROS' : 'proj'} pts above ${ros ? 'top FA' : 'replacement'} ${pos || ''} in ${lg.short_name || lg.name}.` },
+      title: `VOR: ${v > 0 ? '+' : ''}${v} ${ros ? 'ROS' : 'proj'} pts above ${ros ? 'top FA' : 'replacement'} ${pos || ''} in ${leagueLabel(lg)}.` },
       `${v > 0 ? '+' : ''}${fmt.decimal(v, 0)}`);
   }
   // Small colored chip for the mispricing gap. +N green (produces above price),
@@ -1998,7 +2038,7 @@
     const lnav = h('div', { class:'nav' });
     for (const lg of group.leagues) {
       const me = (lg.rosters || []).find(r => r.is_me);
-      const myTeam = me ? me.team_name : lg.short_name;
+      const myTeam = leagueLabel(lg, true, me?.team_name);
       const isActive = lg.id === activeLgId;
       // The dot carries the format instead of a text badge: shape is the lineup
       // (diamond superflex, square TE premium, circle standard) and color is the
@@ -2019,7 +2059,7 @@
       const a = h('a', {
         href:`#league/${lg.id}`,
         class: isActive ? 'is-context' : '',
-        title: `${lg.name}: ${formatWords}`,
+        title: `${leagueLabel(lg, false)}: ${formatWords}`,
         onclick: () => setMobileNav(false),
       },
         h('span', { class:`nav-shape nav-shape-${shape} ${redraft ? 'is-redraft' : 'is-dynasty'}`,
@@ -2442,7 +2482,7 @@
         onclick: () => navigate(`#roster/${league.id}/${roster.roster_id}`),
       },
         h('div', { class:'heatmap-cell heatmap-leaguecell' },
-          h('div', { class:'heatmap-leaguename' }, league.short_name),
+          h('div', { class:'heatmap-leaguename' }, leagueLabel(league)),
           h('div', { class:'heatmap-team tip' }, roster.team_name + (league.is_superflex ? ' · SF' : league.is_idp ? ' · IDP' : '')),
         ),
         ...GRADE_KEYS.map(k => heatGradeCell(k, g[k], league)),
@@ -2542,7 +2582,7 @@
           onclick: () => navigate(`#roster/${league.id}/${roster.roster_id}`),
         },
           h('div', { class:'traj-cell traj-leaguecell' },
-            h('div', { class:'traj-leaguename' }, league.short_name),
+            h('div', { class:'traj-leaguename' }, leagueLabel(league)),
             h('div', { class:'traj-team tip' }, roster.team_name + (league.is_superflex ? ' · SF' : league.is_idp ? ' · IDP' : '')),
           ),
           h('div', { class:'traj-cell traj-pvcell' },
@@ -2598,7 +2638,7 @@
               h('span', { class:'name' }, w.p.name),
             )),
             ...expertCells(w.p.name, w.p._sleeperId),
-            h('td', null, `age ${w.p.age || '?'} · ${w.league.short_name}`),
+            h('td', null, `age ${w.p.age || '?'} · ${leagueLabel(w.league)}`),
             h('td', { class:'right tnum' }, fmt.decimal(w.curve[0], 0)),
             h('td', { class:'right tnum', style:{ color: 'var(--fg-2)' } }, fmt.decimal(w.curve[PROJECTION_YEARS - 1], 0)),
             h('td', { class:'right tnum', style:{ color: 'var(--red)', fontWeight: 700 } },
@@ -2635,7 +2675,7 @@
             )),
             ...expertCells(c.player.name, c.player._sleeperId),
             h('td', null, ourTierChip(c.player._sleeperId) || tierChip(c.player.tier, c.player.category)),
-            h('td', null, c.league.short_name, sup ? h('span', { class:'badge', style:{ marginLeft:'6px' } }, 'SF Bonus') : null),
+            h('td', null, leagueLabel(c.league), sup ? h('span', { class:'badge', style:{ marginLeft:'6px' } }, 'SF Bonus') : null),
             h('td', { class:'right tnum' }, fmt.decimal(c.value, 1))
           );
         }))
@@ -2656,8 +2696,8 @@
       const rp = getRosterPlayers(roster);
       for (const pos of ['QB','RB','WR','TE']) {
         const g = gradePosition(rp, pos, league);
-        if (!best || g > best.g) best = { g, pos, league: league.short_name };
-        if (!worst || g < worst.g) worst = { g, pos, league: league.short_name };
+        if (!best || g > best.g) best = { g, pos, league: leagueLabel(league) };
+        if (!worst || g < worst.g) worst = { g, pos, league: leagueLabel(league) };
       }
     }
     if (best) insights.push({
@@ -2703,7 +2743,7 @@
       const cs = s.rankedPlayers.filter(p => p.ranked.category === 'cornerstone').length;
       const tier = classifyValueTier(s, rk, league.total_rosters, cs);
       const arch = classifyValueArchetype(rp);
-      return { league: league.short_name, tier: tier.tier, arch: arch.tag, stance: stanceOf(tier.tier, arch.tag) };
+      return { league: leagueLabel(league), tier: tier.tier, arch: arch.tag, stance: stanceOf(tier.tier, arch.tag) };
     });
     const contendCount = stances.filter(s => s.stance === 'contend').length;
     const rebuildCount = stances.filter(s => s.stance === 'rebuild').length;
@@ -2859,7 +2899,7 @@
         for (const r of lg.rosters || []) {
           for (const pid of (r.players || [])) {
             (ownerMap.get(pid) || ownerMap.set(pid, []).get(pid))
-              .push({ league: lg.short_name, leagueId: lg.id, team: r.team_name, owner: r.owner_name, isMe: r.is_me, stance: rosterStance(r, lg) });
+              .push({ league: leagueLabel(lg), leagueId: lg.id, team: r.team_name, owner: r.owner_name, isMe: r.is_me, stance: rosterStance(r, lg) });
           }
         }
       }
@@ -2883,7 +2923,7 @@
           h('th', { class:'right', title:'Value rank minus projection rank (+ buy, - sell).' }, 'Gap'),
           h('th', { class:'right' }, 'Own%'),
           h('th', { class:'right' }, 'Start%'),
-          h('th', { title:`Rostered leagues (gold = yours): ${(window.LEAGUES || []).map(l => `${leagueCode(l.short_name)} ${l.short_name}`).join(', ')}` }, 'Owners'),
+          h('th', { title:`Rostered leagues (gold = yours): ${(window.LEAGUES || []).map(l => `${leagueCode(leagueLabel(l))} ${leagueLabel(l)}`).join(', ')}` }, 'Owners'),
         )),
         h('tbody', null, ...filtered.map((p, i) => {
           posCounters[p.pos] = (posCounters[p.pos] || 0) + 1;
@@ -3009,7 +3049,7 @@
         for (const r of lg.rosters || []) {
           for (const pid of (r.players || [])) {
             (ownerMap.get(pid) || ownerMap.set(pid, []).get(pid))
-              .push({ league: lg.short_name, leagueId: lg.id, team: r.team_name, owner: r.owner_name, isMe: r.is_me });
+              .push({ league: leagueLabel(lg), leagueId: lg.id, team: r.team_name, owner: r.owner_name, isMe: r.is_me });
           }
         }
       }
@@ -3132,7 +3172,7 @@
           h('tbody', null, ...rowsData.map(d => h('tr', { style:{ cursor:'pointer' }, onclick:()=>navigate(`#league/${d.lg.id}`) },
             h('td', null, h('div', { class:'name-cell' },
               h('span', { class:'name' }, d.me.team_name),
-              h('span', { class:'league-table-meta tip' }, `${d.lg.short_name} · ${d.format}`),
+              h('span', { class:'league-table-meta tip' }, `${leagueLabel(d.lg)} · ${d.format}`),
             )),
             h('td', { class:'tip' }, `${d.format} · ${d.lg.total_rosters}tm`),
             h('td', { class:'right tnum' }, d.rec),
@@ -3150,7 +3190,7 @@
             h('td', { class:'tnum', style:{ color: d.need ? gradeColor(d.needGrade) : 'var(--fg-3)', fontWeight:600 },
               title: d.need ? `Weakest position grade: ${d.need} ${d.needGrade.toFixed(1)}/10.` : null },
               d.need ? `${d.need} ${d.needGrade.toFixed(1)}` : 'Unavailable'),
-            h('td', null, h('button', { class:'ghost', title:`Hide ${d.lg.name} from the sidebar and My Leagues`,
+            h('td', null, h('button', { class:'ghost', title:`Hide ${leagueLabel(d.lg,false)} from the sidebar and My Leagues`,
               onclick:e => { e.stopPropagation(); toggleLeagueHidden(d.lg); } }, 'Hide')),
           ))),
         )
@@ -3186,7 +3226,7 @@
       })();
     }
     if (hiddenLgs.length) main.appendChild(h('p', { class:'source-note' }, 'Hidden: ',
-      ...hiddenLgs.map(lg => h('button', { class:'ghost', title:'Show this league again', onclick:() => toggleLeagueHidden(lg) }, `${lg.name.trim()} ↺`))));
+      ...hiddenLgs.map(lg => h('button', { class:'ghost', title:'Show this league again', onclick:() => toggleLeagueHidden(lg) }, `${leagueLabel(lg)} ↺`))));
 
   }
 
@@ -3555,7 +3595,7 @@
 
     main.appendChild(breadcrumbs([
       { label:'My Leagues', hash:'#dashboard' },
-      { label: lg.short_name || lg.name },
+      { label: leagueLabel(lg) },
     ]));
     if (lg.account_source === 'linked' && lg.import_limitations?.length) main.appendChild(h('details', { class:'source-note' },
       h('summary', null, lg.projection_unavailable ? 'ESPN coverage: league-scored analysis unavailable' : 'ESPN coverage'),
@@ -3576,7 +3616,7 @@
       tabindex: '0',
       'aria-haspopup': 'true',
       'aria-expanded': 'false',
-    }, lg.name, h('span', { class: 'title-dropdown-arrow', 'aria-hidden': 'true' }, '▾'));
+    }, leagueLabel(lg,false), h('span', { class: 'title-dropdown-arrow', 'aria-hidden': 'true' }, '▾'));
 
     let menuEl = null;
     const closeMenu = () => {
@@ -3610,7 +3650,7 @@
                 role: 'menuitem',
                 onclick: () => closeMenu(),
               },
-                h('span', { class: 'team-item-name' }, other.name),
+                h('span', { class: 'team-item-name' }, leagueLabel(other,false)),
                 myRoster?.team_name ? h('span', { class: 'team-item-owner' }, myRoster.team_name) : null,
                 h('span', { class: 'badge', style: { fontSize: '0.62rem' } }, tag),
               );
@@ -3649,6 +3689,7 @@
       ),
       h('div', { class:'page-actions' },
         me ? h('a', { href:`#roster/${lg.id}/${me.roster_id}` }, h('button', { class:'primary' }, 'My Roster →')) : null,
+        h('button', { class:'ghost', onclick:() => editLeagueNickname(lg) }, 'Nickname'),
         h('button', { class:'ghost', onclick:() => toggleLeagueHidden(lg) }, isLeagueHidden(lg) ? 'Unhide league' : 'Hide league'),
         h('div', { class:'btn-group' },
           // Trade Lab moved into the tab bar beside Standings / Players /
@@ -6754,7 +6795,7 @@
 
     main.appendChild(breadcrumbs([
       { label:'My Leagues', hash:'#dashboard' },
-      { label: lg.short_name || lg.name, hash:`#league/${lg.id}` },
+      { label: leagueLabel(lg), hash:`#league/${lg.id}` },
       { label: r.team_name },
     ]));
 
@@ -6765,7 +6806,7 @@
           r.is_me ? h('span', { class:'page-eyebrow-tag', style:{ background:'rgba(45,212,191,.18)', color:'var(--cat-cornerstone)' } }, 'YOU') : null
         ),
         h('h1', { class:'page-title' }, r.team_name),
-        h('p', { class:'page-sub' }, `${r.owner_name} · ${lg.name} · ${lg.total_rosters}-team ${lg.is_superflex ? 'SF' : '1QB'} · ${Number(lg.scoring?.rec || 0) === 1 ? 'PPR' : Number(lg.scoring?.rec || 0) === 0.5 ? 'Half PPR' : Number(lg.scoring?.rec || 0) === 0 ? 'Non-PPR' : 'Custom scoring'}`)
+        h('p', { class:'page-sub' }, `${r.owner_name} · ${leagueLabel(lg,false)} · ${lg.total_rosters}-team ${lg.is_superflex ? 'SF' : '1QB'} · ${Number(lg.scoring?.rec || 0) === 1 ? 'PPR' : Number(lg.scoring?.rec || 0) === 0.5 ? 'Half PPR' : Number(lg.scoring?.rec || 0) === 0 ? 'Non-PPR' : 'Custom scoring'}`)
       ),
       h('div', { class:'page-actions' },
         h('a', { href:`#trade/${lg.id}` }, h('button', { class:'ghost' }, 'Trade Lab ⇄')),
@@ -8592,7 +8633,7 @@
     }).filter(Boolean).sort((a,b) => b.exp - a.exp);
     const card = h('div', {class:'card'},
       h('div', {class:'card-title'}, `Week ${d.week} kicker projections`),
-      nearOk ? h('p', {class:'tip'}, `${league?.short_name || league?.name || 'League'} rare-kick bonus gap <0.5 pts; verify availability.`) : null,
+      nearOk ? h('p', {class:'tip'}, `${leagueLabel(league)} rare-kick bonus gap <0.5 pts; verify availability.`) : null,
       h('p', {class:'tip'}, `FG ${d.scoring.fg_made.join('/')} · PAT ${d.scoring.pat_made} · miss FG ${d.scoring.fg_missed} · miss PAT ${d.scoring.pat_missed} (gaps <0.5 pts are ties; Floor/Ceil/15+ are range estimates).`));
     const body = h('tbody', null, ...rows.map((k,i) => h('tr', null,
       h('td', null, String(i+1)), h('td', {title:k.reason}, k.name),
@@ -8623,7 +8664,7 @@
     const host = h('div');
     const selector = h('select', { 'aria-label':'Kicker league scoring', onchange:() => {
       league = choices.find(lg => String(lg.id) === selector.value); draw();
-    }}, ...choices.map(lg => h('option', {value:String(lg.id)}, lg.short_name || lg.name)));
+    }}, ...choices.map(lg => h('option', {value:String(lg.id)}, leagueLabel(lg))));
     if (league) selector.value = String(league.id);
     main.appendChild(h('label', null, 'League scoring ', selector));
     main.appendChild(host);
@@ -10909,7 +10950,7 @@
     // Per league where the league is known, because budgets run 201, 200, 150 and
     // 100 and a dollar does not mean the same thing in two of them: yuH's median
     // claim is 10.3% of its budget against 4.5% in Password is taco.
-    const lgName = lg ? String(lg.short_name || lg.name || '').trim() : '';
+    const lgName = lg ? String(leagueLabel(lg) || '').trim() : '';
     const lgRec = faabLeagueRecord(data, lg);
     const dims = lgRec?.dims || null;
     if (!dims) return null;
@@ -11248,7 +11289,7 @@
 
     main.appendChild(breadcrumbs([
       { label:'Tools' },
-      { label: lg.short_name || lg.name, hash:`#league/${lg.id}` },
+      { label: leagueLabel(lg), hash:`#league/${lg.id}` },
       { label: 'Trade Lab' },
     ]));
     main.appendChild(h('div', { class:'page-header' },
@@ -11681,7 +11722,7 @@
   function leagueSelector(currentId, onChange) {
     const sel = h('select', { 'aria-label':'Select an option', onchange: (e) => onChange(e.target.value) });
     for (const lg of window.LEAGUES || []) {
-      sel.appendChild(h('option', { value:lg.id, selected: lg.id===currentId ? '' : null }, lg.name + (lg.is_superflex?' (SF)':lg.is_idp?' (IDP)':' (1QB)')));
+      sel.appendChild(h('option', { value:lg.id, selected: lg.id===currentId ? '' : null }, leagueLabel(lg,false) + (lg.is_superflex?' (SF)':lg.is_idp?' (IDP)':' (1QB)')));
     }
     return h('div', { class:'group' }, h('label', null, 'League'), sel);
   }
@@ -12785,15 +12826,15 @@
       const opp = oppId == null ? null : (lg.rosters || []).find(r => r.roster_id === oppId);
       // Unknown is not $0: a league with no buy-in on file sits out, named under the key,
       // instead of blanking the board for every other league.
-      if (lg.buy_in == null) { if (opp) unknown.push(lg.short_name || lg.name); continue; }
+      if (lg.buy_in == null) { if (opp) unknown.push(leagueLabel(lg)); continue; }
       // Tanking: the whole league fades, my starters and his alike; at 100% it drops off.
       const tank = tankOf(lg);
-      if (tank >= 100) { if (opp) tanking.push(lg.short_name || lg.name); continue; }
+      if (tank >= 100) { if (opp) tanking.push(leagueLabel(lg)); continue; }
       const fullBuyIn = Number(lg.buy_in) || 0, buyIn = fullBuyIn * (100 - tank) / 100;
       const lgWeek = Number(lg.week) || week;
       if (lg.week) week = lgWeek;
       leagues.push({
-        id: lg.id, name: lg.short_name || lg.name, buyIn, fullBuyIn, tank, week: lgWeek,
+        id: lg.id, name: leagueLabel(lg), buyIn, fullBuyIn, tank, week: lgWeek,
         color: leagueSwatch(lg.id), me, opp,
         oppName: opp ? (opp.team_name || opp.owner_name) : null,
       });
@@ -12807,7 +12848,7 @@
         row.proj = Math.max(row.proj, proj.pts);
         const weight = side * buyIn * proj.pts / 100;
         row.entries.push({
-          leagueId: lg.id, league: lg.short_name || lg.name, color: leagueSwatch(lg.id),
+          leagueId: lg.id, league: leagueLabel(lg), color: leagueSwatch(lg.id),
           buyIn, tank, side, proj: proj.pts, projSource: proj.source, weight, ...(extra || {}),
         });
         row.index += weight;
@@ -13163,7 +13204,7 @@
           // Only a Sleeper score change is an observed event. Clock drift between polls is
           // not attributed, and the card arrow keeps the last scoring change.
           if (!contributors.length) continue;
-          const ev = { at: Date.now(), leagueId: id, league: lg?.short_name || lg?.name, before: a, after: b, d: b - a, w: lg ? lwWeight(lg) : 0, contributors };
+          const ev = { at: Date.now(), leagueId: id, league: leagueLabel(lg), before: a, after: b, d: b - a, w: lg ? lwWeight(lg) : 0, contributors };
           LIVE.delta[id] = ev;
           LIVE.events.unshift(ev);
         }
@@ -13194,7 +13235,7 @@
         if (!row) rows.set(pid, row = { pid, entries: [], weighted: 0, raw: 0, f, hasW: false });
         const sw = r.swing[pid] || 0, w = lwWeight(lg);
         if (w) row.hasW = true;
-        row.entries.push({ id, league: lg.short_name || lg.name, color: leagueSwatch(lg.id), side, swing: sw, w, events, pts: Number(s.pp?.[pid]) || 0 });
+        row.entries.push({ id, league: leagueLabel(lg), color: leagueSwatch(lg.id), side, swing: sw, w, events, pts: Number(s.pp?.[pid]) || 0 });
         row.weighted += w * sw; row.raw += sw;
       }));
     }
@@ -13233,7 +13274,7 @@
     const out = [], idle = [];
     for (const lg of lwLeagues()) {
       const id = String(lg.id), L = pull?.leagues?.[id];
-      if (!L?.mine || !L.opp) { idle.push(lg.short_name || lg.name); continue; }
+      if (!L?.mine || !L.opp) { idle.push(leagueLabel(lg)); continue; }
       const r = odds[id], dl = LIVE.delta[id];
       const left = s => s.starters.filter(p => p && p !== '0' && (snap?.players?.[p]?.f || 0) > 0).length;
       // Silent zeros made visible: a starter with no game found (bye or an unmatched team
@@ -13251,7 +13292,7 @@
       const pick = () => { LIVE.filter = on ? null : id; lwRender(); };
       out.push(h('div', { role: 'button', tabindex: '0', 'data-lw-key': `card-${id}`, class: `lw-card${on ? ' on' : ''}`, style: { '--lg': leagueSwatch(lg.id) }, 'aria-pressed': on ? 'true' : 'false',
         onclick: pick, onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } } },
-        h('span', { class: 'lw-card-lg' }, h('span', { class: 'watch-key-dot' }), lg.short_name || lg.name, lwWeight(lg) ? null : h('span', { class: 'lw-unw' }, 'unweighted')),
+        h('span', { class: 'lw-card-lg' }, h('span', { class: 'watch-key-dot' }), leagueLabel(lg), lwWeight(lg) ? null : h('span', { class: 'lw-unw' }, 'unweighted')),
         h('span', { class: 'lw-card-score tnum' }, `${fmt.decimal(L.mine.pts, 1)} - ${fmt.decimal(L.opp.pts, 1)}`),
         h('span', { class: 'lw-card-opp' }, `vs ${L.opp.name}`),
         h('span', { class: 'lw-card-win tnum' }, r ? lwPct(r.win) : '...',
@@ -13262,7 +13303,7 @@
           pull.build ? 'Build data' : `${stale ? 'Stale, last read' : 'Updated'} ${lwTime(at || null)}`),
         gaps ? h('span', { class: 'lw-card-gap' }, `Scored as 0: ${gaps}`) : null));
     }
-    const espn = (window.LEAGUES || []).filter(lg => lg.platform === 'espn' && (lg.rosters || []).some(r => r.is_me)).map(lg => lg.short_name || lg.name);
+    const espn = (window.LEAGUES || []).filter(lg => lg.platform === 'espn' && (lg.rosters || []).some(r => r.is_me)).map(lg => leagueLabel(lg));
     return h('div', { class: 'lw-cards-wrap' },
       out.length ? h('div', { class: 'lw-cards' }, ...out) : h('p', { class: 'lw-note' }, 'No live matchup of yours this week.'),
       idle.length ? h('p', { class: 'lw-note' }, `No matchup this week: ${idle.join(', ')}.`) : null,
@@ -13325,7 +13366,7 @@
     const big = ev.slice().sort((a, b) => Math.abs(b.d * b.w) - Math.abs(a.d * a.w) || Math.abs(b.d) - Math.abs(a.d)).slice(0, 3);
     const evLine = (e, hi) => h('div', { class: `lw-ev${hi ? ' big' : ''}` },
       h('span', { class: 'lw-ev-at tnum' }, lwTime(e.at)),
-      h('span', {}, h('b', {}, e.league), ` ${lwPct(e.before)} to ${lwPct(e.after)} `, h('span', { class: `lw-delta ${e.d > 0 ? 'up' : 'down'}` }, `${e.d > 0 ? '▲' : '▼'}${fmt.decimal(Math.abs(e.d) * 100, 1)}`),
+      h('span', {}, h('b', {}, leagueLabel((window.LEAGUES || []).find(lg => String(lg.id) === String(e.leagueId)), true, e.league)), ` ${lwPct(e.before)} to ${lwPct(e.after)} `, h('span', { class: `lw-delta ${e.d > 0 ? 'up' : 'down'}` }, `${e.d > 0 ? '▲' : '▼'}${fmt.decimal(Math.abs(e.d) * 100, 1)}`),
         ` after ${e.contributors.map(c => `${lwName(c.pid)} ${c.d > 0 ? '+' : ''}${fmt.decimal(c.d, 1)}${c.side < 0 ? ' (opp)' : ''}`).join(', ')}`,
       e.w ? null : h('span', { class: 'lw-unw' }, ' unweighted')));
     if (big.length) out.push(h('div', { class: 'lw-feed-block' }, h('div', { class: 'lw-h' }, 'Biggest observed swings'), ...big.map(e => evLine(e, true))));
@@ -13362,7 +13403,7 @@
           const pe = pendIn(x.lg)[x.pid];
           return h('span', { class: `watch-chip ${x.side > 0 ? 'for' : 'against'}`, style: { '--lg': leagueSwatch(x.lg.id) },
             title: 'Sleeper points of record, league scoring' + (pe ? `; +${fmt.decimal(pe, 1)} estimated from plays Sleeper has not posted yet` : '') },
-            `${lwName(x.pid)} ${fmt.decimal(x.pts, 1)}${pe ? ` (+${fmt.decimal(pe, 1)} est)` : ''} ${x.lg.short_name || x.lg.name}`);
+            `${lwName(x.pid)} ${fmt.decimal(x.pts, 1)}${pe ? ` (+${fmt.decimal(pe, 1)} est)` : ''} ${leagueLabel(x.lg)}`);
         })) : h('p', { class: 'lw-note' }, 'None of your matchup starters play in this game.')));
       const plays = LIVE.playsGame === g.id ? [...LIVE.plays.values()].reverse().slice(0, 12) : [];
       const unmapped = new Set();
@@ -13710,7 +13751,7 @@
         body.appendChild(h('tr', { class: 'clickable', onclick: () => openPlayerDetail(r.name, r.pid) },
           h('td', { class: 'sr-name' }, h('span', { class: 'hs-row' }, headshot(r.pid, 22), r.name, r.pid ? injuryChip(r.pid) : null)),
           h('td', { class: 'sr-pos' }, r.pos ? posChip(r.pos) : null),
-          h('td', null, h('span', { class: 'tip' }, r.lg.short_name || r.lg.name)),
+          h('td', null, h('span', { class: 'tip' }, leagueLabel(r.lg))),
           h('td', null, kind === 'target'
             ? h('span', { class: 'tip' }, r.owner ? (r.owner.team_name || r.owner.owner_name) : 'free agent')
             : h('span', { class: 'tip' }, 'yours')),
@@ -14268,7 +14309,7 @@
           fmt.decimal(market != null ? market : model, 1),
           h('div', { class:'tw-sub' }, market != null ? 'market'
             : isK && kForecast ? 'K Proj'
-            : idpLg ? `${idpLg.short_name || idpLg.name} per game` : 'model')),
+            : idpLg ? `${leagueLabel(idpLg)} per game` : 'model')),
         isK && kForecast && kForecast.floor != null && kForecast.ceil != null
           ? cell('range', `${fmt.decimal(kForecast.floor, 0)}-${fmt.decimal(kForecast.ceil, 0)}`,
               h('div', { class:'tw-sub' }, 'P20-P90 exp'))
@@ -14742,7 +14783,7 @@
               at,
               badge: 'TRADE',
               badgeCls: 'badge',
-              league: lg.short_name || lg.name,
+              league: leagueLabel(lg),
               when: `${tr.season} W${tr.week}${at ? ` · ${fmtDate(at)}` : ''}`,
               summary: `${dir} ${p.name || 'partner'}`,
               detail: `Got: ${gotList} · Sent: ${sentList}`,
@@ -14769,7 +14810,7 @@
             at: Number(pk.at) || Date.UTC(Number(pk.season) || 2023, 7, 15),
             badge: 'DRAFTED',
             badgeCls: pk.isMe ? 'badge you' : 'badge',
-            league: lg.short_name || lg.name,
+            league: leagueLabel(lg),
             when: `${pk.season} Draft · Pick ${pickLabel}`,
             summary: `Drafted by ${pk.teamName || 'manager'}${pk.isMe ? ' (YOU)' : ''}`,
             detail: null,
@@ -14807,7 +14848,7 @@
             at,
             badge: t.type === 'trade' ? 'TRADE' : act,
             badgeCls: 'badge',
-            league: lg.short_name || lg.name,
+            league: leagueLabel(lg),
             when: `W${t.week || '?'}${at ? ` · ${fmtDate(at)}` : ''}`,
             summary: sum,
             detail: null,
@@ -14835,7 +14876,7 @@
               : type === 'commissioner' ? (to ? `Commissioner moved him to ${to}` : `Commissioner took him off ${from || 'a roster'}`)
               : t.adds[pid] ? `Added by ${to || 'a manager'}` : `Dropped by ${from || 'a manager'}`;
             evs.push({
-              at: t.at, badge, badgeCls: 'badge', league: lg.short_name || lg.name,
+              at: t.at, badge, badgeCls: 'badge', league: leagueLabel(lg),
               when: `${s.season}${t.wk ? ` W${t.wk}` : ''}${t.at ? ` · ${fmtDate(t.at)}` : ''}`,
               summary, detail: null,
             });
@@ -14847,7 +14888,7 @@
     const histByLg = new Map();
 
     const body = h('div', { class:'tx-hist-body' });
-    const titleEl = h('div', { class:'card-title', style:{ margin:0 } }, `Transactions & Trade History · ${activeLg.short_name || activeLg.name}`);
+    const titleEl = h('div', { class:'card-title', style:{ margin:0 } }, `Transactions & Trade History · ${leagueLabel(activeLg)}`);
     const lgSel = allLeagues.length > 1 ? h('select', {
       'aria-label':'Transaction history league',
       style:{ fontSize:'0.72rem', padding:'2px 6px', maxWidth:'160px' },
@@ -14855,10 +14896,10 @@
         const picked = allLeagues.find(l => String(l.id) === e.target.value);
         if (!picked) return;
         activeLg = picked;
-        titleEl.textContent = `Transactions & Trade History · ${activeLg.short_name || activeLg.name}`;
+        titleEl.textContent = `Transactions & Trade History · ${leagueLabel(activeLg)}`;
         syncLeague(activeLg);
       },
-    }, ...allLeagues.map(l => h('option', { value:String(l.id), selected:String(l.id) === String(activeLg.id) ? '' : null }, l.short_name || l.name))) : null;
+    }, ...allLeagues.map(l => h('option', { value:String(l.id), selected:String(l.id) === String(activeLg.id) ? '' : null }, leagueLabel(l)))) : null;
     const card = h('div', { class:'card' },
       h('div', { style:{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:'8px', flexWrap:'wrap', marginBottom:'8px' } }, titleEl, lgSel),
       body
@@ -14869,7 +14910,7 @@
       body.innerHTML = '';
       if (!evs.length) {
         body.appendChild(h('div', { class:'tip' },
-          loading ? `Checking ${activeLg.short_name || activeLg.name} history…` : `No trades or transactions recorded in ${activeLg.short_name || activeLg.name}.`));
+          loading ? `Checking ${leagueLabel(activeLg)} history…` : `No trades or transactions recorded in ${leagueLabel(activeLg)}.`));
         return;
       }
       for (const ev of evs.slice(0, 20)) {
@@ -15051,7 +15092,7 @@
     // 5. VOR, the only cell that answers "above what".
     const vor = vorForSleeper(sleeper);
     if (vor) {
-      const lbl = vor.league.short_name || vor.league.name;
+      const lbl = leagueLabel(vor.league);
       const color = vor.v >= 30 ? 'var(--green)' : vor.v >= 0 ? 'var(--fg-1)' : 'var(--red)';
       cells.push(cell('VOR', (vor.v > 0 ? '+' : '') + fmt.decimal(vor.v, 0), lbl,
         { color, title: 'Points over replacement starter in ' + lbl + '.' }));
@@ -15297,7 +15338,7 @@
         }
       }
     }
-    const myOwned = ownerRows.filter(o => o.roster.is_me).map(o => o.league.short_name || o.league.name);
+    const myOwned = ownerRows.filter(o => o.roster.is_me).map(o => leagueLabel(o.league));
     const ownedSummary = myOwned.length
       ? `You own in ${myOwned.join(', ')}`
       : `Owned in ${ownerRows.length}/${(window.LEAGUES || []).length} leagues`;
@@ -15313,7 +15354,7 @@
             const mk = sleeper?.id ? markButton(o.league.id, sleeper.id, sleeper.name) : null;
             if (o.isFa) {
               return h('tr', { class: 'fa-row', onclick: () => { close(); navigate(`#league/${o.league.id}`); } },
-                h('td', null, o.league.short_name || o.league.name),
+                h('td', null, leagueLabel(o.league)),
                 h('td', { class: 'tip' }, 'Free Agent'),
                 h('td', { class: 'owned-owner tip' }, '-'),
                 h('td', null, h('span', { class: 'badge' }, 'FA')),
@@ -15321,7 +15362,7 @@
                 h('td', { class: 'tip' }, '-'));
             }
             return h('tr', { class: o.roster.is_me ? 'you' : '', onclick: () => { close(); navigate(`#roster/${o.league.id}/${o.roster.roster_id}`); } },
-              h('td', null, o.league.short_name),
+              h('td', null, leagueLabel(o.league)),
               h('td', null, o.roster.team_name, o.roster.is_me ? h('span', { class: 'badge you', style: { marginLeft: '6px' } }, 'YOU') : null),
               h('td', { class: 'owned-owner' }, o.roster.owner_name),
               h('td', null, o.isStarter ? h('span', { class: 'badge' }, 'STARTER') : o.isTaxi ? h('span', { class: 'badge' }, 'TAXI') : o.isReserve ? h('span', { class: 'badge' }, 'IR') : h('span', { class: 'badge' }, 'BENCH')),
@@ -19554,7 +19595,7 @@
       h('div', { class: 'page-actions' }, leagueSelector(lg.id, (id) => { PROJ_STATE.leagueId = id; navigate(`#projections/${id}`); }))
     ));
     if (lg.projection_unavailable) {
-      main.appendChild(h('div', { class: 'empty' }, `Scoring rules unsupported for ${lg.short_name || lg.name}; rosters/records remain on league pages.`));
+      main.appendChild(h('div', { class: 'empty' }, `Scoring rules unsupported for ${leagueLabel(lg)}; rosters/records remain on league pages.`));
       return;
     }
 
@@ -19588,7 +19629,7 @@
     if (isDef && idpN === 0) {
       main.appendChild(h('div', { class: 'card', style: { marginBottom: '18px' } },
         h('div', { class: 'card-title' }, 'Team defense'),
-        h('div', { class: 'tip' }, `${lg.name} has no IDP slots (informational only).`)));
+        h('div', { class: 'tip' }, `${leagueLabel(lg,false)} has no IDP slots (informational only).`)));
     } else {
       // Baseline board (no hypotheticals) so every row can show its own delta
       // and its own rank change, not just mine.
@@ -20138,7 +20179,7 @@
       h('label', { class:'stats-lab-toggle' }, 'Min snap% ',
         h('select', { 'aria-label':'Minimum snap share', onchange:(e) => { prefs.idpMinSnap = Number(e.target.value); saveStatsLabPrefs(prefs); viewStats('IDP'); } },
           ...[0, 0.3, 0.5, 0.7].map(v => h('option', { value:String(v), selected:minSnap === v }, `${v * 100}%`)))),
-      h('span', { class:'muted' }, `${I.league && I.league.name ? I.league.name : 'IDP league'} scoring.`)));
+      h('span', { class:'muted' }, `${I.league ? leagueLabel(I.league) : 'IDP league'} scoring.`)));
     const rows = Object.entries(I.players).filter(([, v]) => (grp === 'ALL' || v.p === grp) && (v.snp_pct || 0) >= minSnap)
       .map(([sid, v]) => {
         const xs = xMap[sid] || null;
@@ -22204,7 +22245,7 @@
     const winNote = win.kind === 'remaining'
       ? (!win.weeks.length ? 'no games left after Week 18' : curWeek <= 1 ? `${win.label}, no weeks completed yet` : `${win.label}; ${curWeek === 2 ? 'W1' : `W1-${curWeek - 1}`} completed and not counted`)
       : win.kind === 'playoffs'
-        ? `${win.label}, ${pExplicit ? `${plg.name} playoffs` : 'custom window; league round settings unavailable or unsupported'}`
+        ? `${win.label}, ${pExplicit ? `${leagueLabel(plg,false)} playoffs` : 'custom window; league round settings unavailable or unsupported'}`
         : `${win.label}, every week`;
     main.appendChild(h('p', { class: 'tip sos-window-note' }, `${winName}: ${winNote}.`));
 
@@ -24242,9 +24283,9 @@
     items.push({ kind:'route', label:'Gibbs Aug 22 Update', hint:'Reference · ranks 85-200 of his new top 200, re-ranked delta',
       icon:'▤', url:'gibbs-update-2026-08-22.html' });
     for (const lg of window.LEAGUES || []) {
-      items.push({ kind:'league', label:lg.name, hint:`League · ${lg.is_superflex?'SF':lg.is_idp?'IDP':'1QB'}`, icon:'⚑', hash:`#league/${lg.id}` });
+      items.push({ kind:'league', label:leagueLabel(lg,false), alias:lg.name, hint:`League · ${lg.is_superflex?'SF':lg.is_idp?'IDP':'1QB'}`, icon:'⚑', hash:`#league/${lg.id}` });
       for (const r of lg.rosters) {
-        items.push({ kind:'roster', label:r.team_name, hint:`${r.owner_name} · ${lg.short_name}${r.is_me?' · YOU':''}`, icon:r.is_me?'★':'◇', hash:`#roster/${lg.id}/${r.roster_id}` });
+        items.push({ kind:'roster', label:r.team_name, hint:`${r.owner_name} · ${leagueLabel(lg)}${r.is_me?' · YOU':''}`, icon:r.is_me?'★':'◇', hash:`#roster/${lg.id}/${r.roster_id}` });
       }
     }
     for (const p of idx.all) {
@@ -24294,7 +24335,7 @@
         return items.filter(i => i.kind === 'route' || (i.kind === 'roster' && i.hint.includes('YOU'))).slice(0, 12);
       }
       const nq = norm(q);
-      return items.filter(i => norm(i.label).includes(nq) || norm(i.hint).includes(nq)).slice(0, 30);
+      return items.filter(i => norm(i.label).includes(nq) || norm(i.hint).includes(nq) || (i.alias && norm(i.alias).includes(nq))).slice(0, 30);
     }
     function render() {
       results.innerHTML = '';
