@@ -1,7 +1,8 @@
 """Build the weekly comparison data used by the player rankings table.
 
 Sleeper supplies PPR projections for weeks 1 through 18. The current-week row also
-combines price-adjusted BettingPros player props with Sleeper fills, FantasyPros ECR,
+combines price-adjusted BettingPros and Polymarket US player props, PrizePicks
+lines, Sleeper fills, FantasyPros ECR,
 and Jacob Gibbs' isolated weekly ranking (expert id 1576).
 
 Usage:
@@ -20,6 +21,7 @@ import pathlib
 import re
 import time
 import unicodedata
+import urllib.error
 import urllib.parse
 import urllib.request
 from zoneinfo import ZoneInfo
@@ -137,16 +139,16 @@ def load_dotenv():
         os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
 
 
-def get_json(url, headers=None, timeout=20):
+def get_json(url, headers=None, timeout=20, attempts=3):
     request_headers = {"User-Agent": "Mozilla/5.0 FantasyHub/1.0", "Accept": "application/json"}
     request_headers.update(headers or {})
     req = urllib.request.Request(url, headers=request_headers)
-    for attempt in range(3):
+    for attempt in range(attempts):
         try:
             with urllib.request.urlopen(req, timeout=timeout) as response:
                 return json.load(response)
         except Exception:
-            if attempt == 2:
+            if attempt == attempts - 1:
                 raise
             time.sleep(1.5 * (attempt + 1))
 
@@ -371,6 +373,186 @@ def odds_api_props(week):
     return props
 
 
+POLYMARKET_API = "https://gateway.polymarket.us/v1/events/slug"
+POLYMARKET_TYPES = {
+    "football_player_passing_yards": "pass_yd",
+    "football_player_passing_touchdowns": "pass_td",
+    "football_player_interceptions_thrown": "pass_int",
+    "football_player_rushing_yards": "rush_yd",
+    "football_player_receiving_yards": "rec_yd",
+    "football_player_receptions": "rec",
+    "football_player_fantasy_points_ppr": "ppr_line",
+}
+
+
+def polymarket_weekly(players, games, week):
+    """Quote-backed upcoming full-game Polymarket US props and PPR references."""
+    now = datetime.datetime.now(datetime.timezone.utc)
+    eastern = ZoneInfo("America/New_York")
+    index = player_name_index(players)
+    out_ros = load_out_ros_players(week)
+    selected = {}
+    accepted = []
+    errors = []
+    requests = successes = requested_games = rejected = 0
+
+    def team_code(value):
+        value = str(value or "").upper()
+        return NFL_TEAM_ALIASES.get(value, value)
+
+    def timestamp(value):
+        return datetime.datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+
+    def american(probability):
+        return (-100 * probability / (1 - probability) if probability >= 0.5
+                else 100 * (1 - probability) / probability)
+
+    for home, game in games.items():
+        if not game.get("home") or not game.get("kickoff"):
+            continue
+        kickoff = timestamp(game["kickoff"])
+        if kickoff <= now:
+            continue
+        away = game["opp"]
+        expected = {away, home}
+        date = kickoff.astimezone(eastern).date().isoformat()
+        slug = f"nfl-{away.lower()}-{home.lower()}-{date}"
+        slugs = [slug]
+        if "JAX" in expected:
+            slugs.append(slug.replace("-jax-", "-jac-"))
+        requested_games += 1
+        event = None
+        for candidate in slugs:
+            requests += 1
+            try:
+                # A secondary source outage cannot spend the entire daily refresh budget.
+                event = get_json(f"{POLYMARKET_API}/{candidate}", timeout=5, attempts=1).get("event")
+                slug = candidate
+                break
+            except urllib.error.HTTPError as exc:
+                if exc.code == 404 and candidate != slugs[-1]:
+                    continue
+                errors.append({"slug": candidate, "reason": f"HTTP {exc.code}"})
+            except Exception as exc:
+                errors.append({"slug": candidate, "reason": type(exc).__name__})
+                break
+        if not isinstance(event, dict) or not event:
+            if not any(error["slug"] in slugs for error in errors):
+                errors.append({"slug": slug, "reason": "missing event"})
+            continue
+        try:
+            teams = {str(t["id"]): team_code(t.get("abbreviation")) for t in event["teams"]}
+            valid_event = (event.get("slug") == slug and set(teams.values()) == expected
+                           and timestamp(event.get("startTime") or event.get("startDate")) == kickoff
+                           and event.get("active") is True and event.get("closed") is False
+                           and event.get("hidden") is False and not event.get("liveStartTime")
+                           and event.get("period") in (None, "", "NS"))
+        except (KeyError, TypeError, ValueError):
+            valid_event = False
+        if not valid_event:
+            errors.append({"slug": slug, "reason": "event identity, kickoff or pregame status mismatch"})
+            continue
+        markets = event.get("markets")
+        if not isinstance(markets, list):
+            errors.append({"slug": slug, "reason": "missing market list"})
+            continue
+        successes += 1
+        for market in markets:
+            if not isinstance(market, dict):
+                rejected += 1
+                continue
+            stat = POLYMARKET_TYPES.get(market.get("sportsMarketType"))
+            if not stat:
+                continue
+            meta = market.get("metadata") or {}
+            if not isinstance(meta, dict):
+                rejected += 1
+                continue
+            line_slug = market.get("slug") or ""
+            label = str(meta.get("lineLabel") or "")
+            sides = market.get("marketSides") or []
+            try:
+                bid = float(market["bestBidQuote"]["value"])
+                ask = float(market["bestAskQuote"]["value"])
+                line = float(market["line"])
+                threshold_match = re.search(r"-gte(\d+(?:[.p]\d+)?)$", line_slug)
+                quoted_threshold = (float(threshold_match.group(1).replace("p", "."))
+                                    if threshold_match else None)
+                valid = (
+                    market.get("active") is True and market.get("closed") is False
+                    and market.get("hidden") is False and market.get("status") == "MARKET_STATUS_OPEN"
+                    and market.get("period") in (None, "", "FULL_GAME")
+                    and line_slug.startswith(f"astatc-{slug}-")
+                    and timestamp(market["gameStartTime"]) == kickoff
+                    and math.isfinite(bid) and math.isfinite(ask) and 0 < bid <= ask < 1
+                    and ask - bid <= 0.20 + 1e-9
+                    and math.isfinite(line) and line > 0 and quoted_threshold == line
+                    and len(sides) == 2 and {str(side.get("description")).lower() for side in sides} == {"yes", "no"}
+                    and any(side.get("long") is True and str(side.get("description")).lower() == "yes" for side in sides)
+                )
+                if stat != "ppr_line":
+                    valid = valid and line.is_integer() and label == f"{line:g}+"
+            except (KeyError, TypeError, ValueError, AttributeError):
+                valid = False
+            if not valid:
+                rejected += 1
+                continue
+            side_teams = {team_code((side.get("team") or {}).get("abbreviation"))
+                          for side in sides if (side.get("team") or {}).get("abbreviation")}
+            metadata_team = teams.get(str(meta.get("teamId")))
+            if len(side_teams) > 1 or (metadata_team and side_teams and metadata_team not in side_teams):
+                rejected += 1
+                continue
+            team = metadata_team or next(iter(side_teams), None)
+            name = meta.get("playerName")
+            if not isinstance(name, str):
+                rejected += 1
+                continue
+            eligible = [
+                pid for pid in index.get(norm(name), [])
+                if players[pid].get("pos") in {"QB", "RB", "WR", "TE"}
+                and team_code(players[pid].get("team")) == team and team in expected
+                and out_ros.get(pid, 19) > week
+            ]
+            if len(eligible) != 1:
+                rejected += 1
+                continue
+            pid = eligible[0]
+            midpoint = (bid + ask) / 2
+            quote = {"line": line, "lineLabel": label, "yesProbability": round(midpoint, 4),
+                     "bid": bid, "ask": ask, "slug": line_slug}
+            if stat != "ppr_line":
+                mean, _, method = devig.market_mean(
+                    stat, line - 0.5, american(midpoint), american(1 - midpoint))
+                if mean is None or not math.isfinite(mean) or method == "line-only":
+                    rejected += 1
+                    continue
+                quote["mean"] = mean
+            key = (pid, stat)
+            priority = (abs(midpoint - 0.5), ask - bid, line, line_slug)
+            accepted.append((pid, stat))
+            if key not in selected or priority < selected[key][0]:
+                selected[key] = (priority, quote)
+
+    stats, fantasy, provenance = {}, {}, {}
+    for (pid, stat), (_, quote) in selected.items():
+        if stat == "ppr_line":
+            fantasy[pid] = quote
+        else:
+            stats.setdefault(pid, {})[stat] = quote["mean"]
+            provenance.setdefault(pid, {})[stat] = quote
+    report = {
+        "available": bool(selected), "fetchedAt": now.isoformat(timespec="seconds"),
+        "requestedGames": requested_games, "successfulGames": successes, "requests": requests,
+        "errors": errors, "acceptedMarkets": len(accepted),
+        "acceptedStatMarkets": sum(stat != "ppr_line" for _, stat in accepted),
+        "acceptedPprMarkets": sum(stat == "ppr_line" for _, stat in accepted),
+        "rejectedMarkets": rejected, "matchedPlayers": len({pid for pid, _ in accepted}),
+        "selectedComponents": sum(map(len, stats.values())), "fantasyPlayers": len(fantasy),
+    }
+    return stats, fantasy, provenance, report
+
+
 def prizepicks_weekly(players, games, from_file=None):
     """Import a full-game board; never carry a prior game's props into this week."""
     path = pathlib.Path(from_file) if from_file else PRIZEPICKS_PATH
@@ -457,7 +639,7 @@ def prizepicks_weekly(players, games, from_file=None):
                             "unmatched": sorted(unmatched | set(report.get("unmatched", [])))}
 
 
-def vegas_projection(props, players, sleeper_stats, week, pp_stats=None, component_sources=None):
+def vegas_projection(props, players, sleeper_stats, week, pp_stats=None, component_sources=None, pm_stats=None):
     index = player_name_index(players)
     market_stats = {}
     for prop in props:
@@ -480,6 +662,10 @@ def vegas_projection(props, players, sleeper_stats, week, pp_stats=None, compone
         if mean is not None:
             market_stats.setdefault(pid, {})[stat] = mean
 
+    # Players with a secondary market line can also get a market estimate.
+    for pid in (pm_stats or {}):
+        market_stats.setdefault(pid, {})
+
     # A player PrizePicks prices and BettingPros does not still gets a market read.
     # Measured 2026-09-16, week 2: 196 projections against 187 from consensus alone,
     # so the board is mostly overlap and its real contribution is per-stat fills on
@@ -497,6 +683,11 @@ def vegas_projection(props, players, sleeper_stats, week, pp_stats=None, compone
         filled = dict(stats)
         origins = {key: VEGAS_SOURCE for key in stats}
         fills = []
+        pm = (pm_stats or {}).get(pid) or {}
+        for key in SCORE_KEYS:
+            if key not in filled and pm.get(key) is not None:
+                filled[key] = pm[key]
+                origins[key] = "Polymarket US"
         pp = (pp_stats or {}).get(pid) or {}
         for key in SCORE_KEYS:
             if key not in filled and pp.get(key) is not None:
@@ -512,7 +703,7 @@ def vegas_projection(props, players, sleeper_stats, week, pp_stats=None, compone
             component_sources[pid] = origins
         points = ppr_score(filled)
         if points is not None:
-            # Market half of the total is consensus plus PrizePicks. Counting a
+            # The market half includes consensus, Polymarket US and PrizePicks. Counting a
             # PrizePicks line as a Sleeper borrow would understate real market
             # coverage, which is the number the table uses to flag a soft row.
             market_only = ppr_score({k: v for k, v in filled.items() if k not in fills}) or 0.0
@@ -788,10 +979,23 @@ def main():
         global VEGAS_SOURCE
         props, VEGAS_SOURCE = odds_api_props(current_week), "Sportsbooks"
         print(f"  BettingPros empty; The Odds API books: {len(props)} props")
+    pm_stats, pm_fantasy, pm_provenance, pm_meta = polymarket_weekly(players, games, current_week)
     pp_stats, pp_fantasy, pp_meta = prizepicks_weekly(players, games, args.prizepicks_file)
     vegas_sources = {}
     vegas, vegas_borrowed, vegas_borrowed_share, vegas_components = vegas_projection(
-        props, players, stats, current_week, pp_stats, vegas_sources)
+        props, players, stats, current_week, pp_stats, vegas_sources, pm_stats)
+    pm_used = {pid: origins for pid, origins in vegas_sources.items()
+               if pid in vegas and "Polymarket US" in origins.values()}
+    pm_meta.update({
+        "addedComponents": sum(list(origins.values()).count("Polymarket US") for origins in pm_used.values()),
+        "addedComponentPlayers": len(pm_used),
+        "addedPlayers": sum(pid not in pp_stats and VEGAS_SOURCE not in origins.values()
+                            for pid, origins in pm_used.items()),
+    })
+    print(f"  Polymarket US: {pm_meta['successfulGames']}/{pm_meta['requestedGames']} games, "
+          f"{pm_meta['acceptedMarkets']} accepted markets, {pm_meta['matchedPlayers']} players, "
+          f"{pm_meta['addedComponents']} components for {pm_meta['addedComponentPlayers']} players, "
+          f"{pm_meta['addedPlayers']} new Vegas players")
     print(f"  {len(props)} props, "
           f"{len(vegas)} player point projections; PrizePicks stats for {len(pp_stats)} players")
 
@@ -866,6 +1070,8 @@ def main():
         row["vegasStats"] = vegas_components.get(pid)
         row["vegasStatSources"] = vegas_sources.get(pid, {})
         row["prizepicksFantasy"] = pp_fantasy.get(pid)
+        row["polymarketProps"] = pm_provenance.get(pid, {})
+        row["polymarketFantasy"] = pm_fantasy.get(pid)
         # Share of the Vegas projection that came from Sleeper fills, 0 to 1.
         row["vegasBorrowedShare"] = vegas_borrowed_share.get(pid)
         row["ecr"] = ecr.get(pid)
@@ -886,7 +1092,7 @@ def main():
         "games": games,
         "sources": {
             "schedule": "nflverse current NFL schedule, kickoff converted from Eastern to UTC",
-            "vegas": "Full-PPR estimate from price-adjusted BettingPros consensus props; missing yardage/receptions use current-game standard PrizePicks lines, then Sleeper fills. PrizePicks fantasy-score lines are shown separately in the tooltip.",
+            "vegas": "Full-PPR estimate from price-adjusted BettingPros consensus (or sportsbook fallback), then Polymarket US quotes, current-game standard PrizePicks lines, and Sleeper fills. Direct Polymarket US PPR and PrizePicks fantasy-score lines are separate market references.",
             "sleeper": "Sleeper weekly pts_ppr (offense/K/DEF), yuH IDP scoring (IDP), and D/ST component projections",
             "ecr": "FantasyPros weekly expert consensus rankings",
             "gibbs": f"FantasyPros weekly {tracked_scoring.get('gibbs', 'PPR')} ranking for Jacob Gibbs, expert {GIBBS_EXPERT_ID}",
@@ -897,7 +1103,7 @@ def main():
         "coverage": {
             "sleeperPlayers": len(output_players), "bettingProsProps": len(props),
             "vegasPlayers": len(vegas),
-            "prizepicks": pp_meta,
+            "prizepicks": pp_meta, "polymarket": pm_meta,
             "ecrPlayers": len(ecr), "gibbsPlayers": len(gibbs),
             "rosPlayers": len(ros), "gibbsRosPlayers": len(gibbs_ros),
             "ecr": ecr_meta, "gibbs": gibbs_meta, "ros": ros_meta, "gibbsRos": gibbs_ros_meta,

@@ -39,6 +39,40 @@ def publish(sha):
         run("git", "worktree", "remove", "--force", str(wt))
 
 
+def deployment_mode(revision):
+    """Patch only a weekly-file delta whose base matches the published mirror."""
+    mirror = ROOT.parent / "deploy" / "trevor-apps-source"
+    full = ["-FantasyFootballOnly", "-FantasyFootballRef", revision]
+    published_path = "site/ff/data/weekly-rankings.js"
+    try:
+        run("git", "-C", str(mirror), "fetch", "-q", "origin", "main")
+        published = run("git", "-C", str(mirror), "rev-parse", "--verify",
+                        f"refs/remotes/origin/main:{published_path}", capture=True).strip()
+        parent = run("git", "rev-parse", revision + "^", capture=True).strip()
+        # A failed previous deploy may leave the published file several data commits
+        # behind. Locate the ancestor that introduced that exact blob.
+        candidates = [parent]
+        if run("git", "rev-parse", f"{parent}:{TARGET}", capture=True).strip() != published:
+            candidates.extend(run("git", "log", "--format=%H", f"--find-object={published}",
+                                  parent, "--", TARGET, capture=True).splitlines())
+        known_base = False
+        for base in dict.fromkeys(candidates):
+            if run("git", "rev-parse", f"{base}:{TARGET}", capture=True).strip() != published:
+                continue
+            known_base = True
+            status = run("git", "diff", "--no-renames", "--name-status", base, revision,
+                         capture=True).splitlines()
+            if status == [f"M\t{TARGET}"]:
+                return ["-PatchOnly", "-PatchApp", "ff", "-PatchBase", base, "-PatchRef", revision]
+    except subprocess.CalledProcessError as exc:
+        raise RuntimeError(f"Cannot establish published FF data lineage for {revision}: {exc}") from exc
+    if known_base:
+        # A known merged ancestor matches the published file, but other merged
+        # source changes intervened. The existing full-FF route applies its gates.
+        return full
+    raise RuntimeError(f"Published weekly data blob {published} has no matching ancestor of {revision}; deployment stopped.")
+
+
 def main():
     STATE.mkdir(parents=True, exist_ok=True)
     # ponytail: one local writer; the existing deployment command also locks its bundle.
@@ -73,7 +107,7 @@ def main():
         evidence = STATE / dt.datetime.now().strftime("deploy-%Y%m%d-%H%M%S")
         run("powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
             str(ROOT.parent / ".agents/scripts/deploy-phone-apps.ps1"),
-            "-Deploy", "-FantasyFootballOnly", "-FantasyFootballRef", revision,
+            "-Deploy", *deployment_mode(revision),
             "-EvidenceDir", str(evidence))
         (STATE / "status.json").write_text(json.dumps({
             "status": "deployed", "completed": dt.datetime.now(dt.timezone.utc).isoformat(),
