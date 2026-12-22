@@ -3214,7 +3214,7 @@
             let value = 'Unavailable';
             if (notApplicable) value = 'N/A';
             else if (o && k === 'record' && [o.expW, o.expL, o.expT].every(Number.isFinite))
-              value = [o.expW, o.expL, o.expT].map(x => x.toFixed(1)).join('-');
+              value = [o.expW, o.expL, o.expT].map(x => Number(x.toFixed(1))).join('-');
             else if (o && k === 'ppw' && Number.isFinite(o.ppw)) value = fmt.decimal(o.ppw, 1);
             else if (o && ['playoff', 'bye'].includes(k)) value = qualificationOdds(o[k], k);
             else if (o && ['title', 'first'].includes(k)) value = forecastPct(o[k]);
@@ -3826,7 +3826,7 @@
       ...(lgDynasty && lg.rosters.some(x => Number.isFinite(x.ppts)) ? [['Max PF', r => Number.isFinite(r.ppts) ? fmt.decimal(r.ppts, 0) : '-', 'maxPf']] : []),
       ...(forecast.ok ? [
         ...(ppwOf(lg.rosters[0].roster_id) != null ? [['Pts/wk', r => fmt.decimal(ppwOf(r.roster_id), 1), 'ppw']] : []),
-        ['Proj', r => [fc(r.roster_id).expW, fc(r.roster_id).expL].map(x => x.toFixed(1)).join('-'), 'projected'],
+        ['Proj', r => [fc(r.roster_id).expW, fc(r.roster_id).expL].map(x => Number(x.toFixed(1))).join('-'), 'projected'],
         ['Playoff', r => qualificationOdds(fc(r.roster_id).playoff, 'playoff'), 'playoff'],
         ...(forecast.byes ? [['Bye', r => qualificationOdds(fc(r.roster_id).bye, 'bye'), 'bye']] : []),
         ['Champ', r => forecastPct(fc(r.roster_id).title), 'title'],
@@ -3999,7 +3999,7 @@
         lgDynasty ? h('div', { class:'str-traj' }, spark) : null,
         h('div', { class:'standings-forecast', 'aria-label':'Season forecast' },
           ...[...(lgDynasty && forecast.ok && ppwOf(r.roster_id) != null ? [['Proj pts/wk', fmt.decimal(ppwOf(r.roster_id), 1), 'Simulated Pts/wk remaining']] : []),
-            ['Projected W-L-T', forecast.ok ? (() => { const f = forecast.rows.get(r.roster_id); return [f.expW, f.expL, f.expT].map(x => x.toFixed(1)).join('-'); })() : 'Unavailable'],
+            ['Projected W-L-T', forecast.ok ? (() => { const f = forecast.rows.get(r.roster_id); return [f.expW, f.expL, f.expT].map(x => Number(x.toFixed(1))).join('-'); })() : 'Unavailable'],
             ['Playoff %', forecast.ok ? forecastPct(forecast.rows.get(r.roster_id).playoff) : 'Unavailable'],
             ['Bye %', forecast.ok ? (forecast.byes ? forecastPct(forecast.rows.get(r.roster_id).bye) : 'N/A') : 'Unavailable'],
             ['Champ %', forecast.ok ? forecastPct(forecast.rows.get(r.roster_id).title) : 'Unavailable', 'Simulated title odds'],
