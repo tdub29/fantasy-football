@@ -436,6 +436,7 @@ Folder tabs. Each tab is a `--grad-btn` plate with a 2px ink outline and no bott
 corners rounded. The active tab lightens to the panel's own lavender face (the folder exception to
 gold), which is what joins it to the panel below. The old 3px ink bar under the row was removed on
 purpose: it ran across the turf as a detached black line and forced a scrollbar on a 46px row.
+On a phone the league tabs (`.standings-tab-bar`) wrap three to a row so every tab is on screen.
 
 ### UI patterns
 

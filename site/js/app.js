@@ -1903,6 +1903,8 @@
   // Sub-tab is the trailing path segment after a primary view's required args.
   // `viewRoster` parses #roster/:lg/:rid/:tab, `viewLeague` parses #league/:id/:tab,
   // `viewDashboard` parses #dashboard/:tab. Always falls back to the first tab.
+  let standingsAllCols = false; // phone standings: kept across the repaint when the forecast lands
+
   function tabBar(tabs, activeKey, hashFor) {
     const active = activeKey || tabs[0].key;
     return h('nav', { class:'tab-bar', role:'tablist' },
@@ -3684,7 +3686,8 @@
       if (t && t.href) return t.href;
       return k === 'standings' ? `#league/${lg.id}` : `#league/${lg.id}/${k}`;
     });
-    if (tab === 'standings') leagueTabBar.classList.add('standings-tab-bar');
+    // Every league tab gets the class so the phone wrap layout does not jump between tabs.
+    leagueTabBar.classList.add('standings-tab-bar');
     main.appendChild(leagueTabBar);
 
     if (tab === 'standings') {
@@ -3775,7 +3778,7 @@
     // Max PF only matters where it sets the rookie draft order, so redraft hides it.
     const projMaxPf = lgDynasty && forecast.ok && [...forecast.rows.values()].every(f => Number.isFinite(f.maxPf));
     // Every width gets the teams as a table: one line each, aligned columns,
-    // sideways scroll inside the table only. The cards stay hidden in the DOM
+    // phones hiding .col-extra until "All columns" is tapped. The cards stay hidden in the DOM
     // because the sort and the chart read their data.
     const fc = id => forecast.rows.get(id);
     const tableCols = [
@@ -3851,11 +3854,17 @@
       sortHeaders.push({ th, key, icon });
       return th;
     };
-    standings.appendChild(h('div', { class:'standings-meta-row' },
-      h('p', { class:'standings-swipe' }, 'Swipe sideways for more columns ›'),
+    // Phones start on the columns that fit; this brings the rest (odds, PV/FV, scenarios) back.
+    const colsBtn = h('button', { type:'button', class:'standings-cols-btn', 'aria-pressed':String(standingsAllCols), onclick: () => {
+      standingsAllCols = !standingsAllCols;
+      standings.classList.toggle('all-cols', standingsAllCols);
+      colsBtn.setAttribute('aria-pressed', String(standingsAllCols));
+    } }, 'All columns');
+    standings.classList.toggle('all-cols', standingsAllCols);
+    standings.appendChild(h('div', { class:'standings-meta-row' }, colsBtn,
       h('a', { href:'#methodology', class:'standings-method-link' }, 'Methodology & ROS basis →')));
     standings.appendChild(h('div', { class:'standings-table-wrap' }, h('table', { class:'standings-table' },
-      h('thead', null, h('tr', null, h('th', null, '#'), h('th', { class:'team' }, 'Team'), lgDynasty ? h('th', { class:'standings-chart-head', title:'Selected chart metric, now through five years out' }, 'Trend') : null, ...tableCols.map(([label, , sortKey]) => makeSortTh(label, sortKey)), scenFor ? h('th', null, 'Scenarios') : null)),
+      h('thead', null, h('tr', null, h('th', null, '#'), h('th', { class:'team' }, 'Team'), lgDynasty ? h('th', { class:'standings-chart-head', title:'Selected chart metric, now through five years out' }, 'Trend') : null, ...tableCols.map(([label, , sortKey], ci) => makeSortTh(label, sortKey, ci > 1 ? 'col-extra' : null)), scenFor ? h('th', { class:'col-extra' }, 'Scenarios') : null)),
       tableBody)));
     computed.forEach((row, i) => {
       const r = row.r, s = row.s, st = row.st;
@@ -3981,8 +3990,8 @@
         h('td', { class:'rank' }), h('td', { class:'team' }, r.team_name),
         // Same bars as the card; it has no listeners, so a clone is safe.
         lgDynasty ? h('td', { class:'trend' }, spark.cloneNode(true)) : null,
-        ...tableCols.map(([, value]) => h('td', { class:'tnum' }, value(r, st, { fv: row.fv, pvShare, fvShare, pvCls, fvCls, tLabel, tColor }))),
-        scenToggle ? h('td', { class:'scen-cell' }, scenToggle) : null);
+        ...tableCols.map(([, value], ci) => h('td', { class: ci > 1 ? 'tnum col-extra' : 'tnum' }, value(r, st, { fv: row.fv, pvShare, fvShare, pvCls, fvCls, tLabel, tColor }))),
+        scenToggle ? h('td', { class:'scen-cell col-extra' }, scenToggle) : null);
       tableBody.appendChild(teamRow);
     });
     main.appendChild(standings);

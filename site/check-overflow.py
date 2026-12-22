@@ -68,7 +68,8 @@ PROBE = """(sel) => {
     // (a raised active tab is offset, not wrapped).
     const rects = [...g.children].filter(visible).map(k => k.getBoundingClientRect());
     const firstBottom = Math.min(...rects.map(r => r.bottom));
-    if (rects.some(r => r.top >= firstBottom - 1)) out.push(`group wraps to a second row: ${g.className}`);
+    // League tabs wrap three to a row on a phone (DESIGN.md).
+    if (rects.some(r => r.top >= firstBottom - 1) && !(innerWidth <= 600 && g.matches('.standings-tab-bar'))) out.push(`group wraps to a second row: ${g.className}`);
     const c = card(g);
     if (c && g.getBoundingClientRect().right > c.getBoundingClientRect().right + 1) out.push(`group runs past its card: ${g.className}`);
   }
