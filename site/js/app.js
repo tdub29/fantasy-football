@@ -4586,9 +4586,19 @@
       }
       const idpWeeklyOnly = weeklyTable && isIdpPosFilter(filter.pos);
       const xstatOf = (pid) => window.IDP_XSTATS?.players?.[String(pid)] || null;
-      // yuh-idp-xstats-v1 is research only (FP ECR beats it on rank order), so a
-      // saved sort on one of its old columns falls back to ECR.
-      if (idpWeeklyOnly && !['idp-fp', 'idp-slp', 'idp-ytd'].includes(filter.sort)) {
+      // The v3 weekly projection is a comparison source in yuH, with its own
+      // scoring and week. Neither FantasyPros ranks nor Sleeper points are replaced.
+      const showYuhXstats = idpWeeklyOnly && filter.view === 'weekly' && String(lg.id) === '1312276370583220224';
+      const xstats = window.IDP_XSTATS;
+      const xstatsCurrent = showYuhXstats && xstats?.modelId === 'yuh-idp-xstats-v3'
+        && xstats.league === 'yuH' && Number(xstats.season) === Number(lg.season)
+        && Number(xstats.season) === Number(weeklyData.season)
+        && Number(xstats.week) === Number(currentWeek)
+        && Number(weeklyData.liveWeek || currentWeek) === Number(currentWeek)
+        && Number(xstats.throughWeek) === Number(currentWeek) - 1;
+      const idpSorts = ['idp-fp', 'idp-slp', 'idp-ytd'];
+      if (showYuhXstats) idpSorts.push('idp-xstats', 'idp-xsnaps', 'idp-xsacks', 'idp-matchup');
+      if (idpWeeklyOnly && !idpSorts.includes(filter.sort)) {
         filter.sort = 'idp-fp'; filter.dir = 'asc'; persist();
       } else if (!idpWeeklyOnly && String(filter.sort).startsWith('idp-')) {
         filter.sort = filter.view === 'ros' ? 'weekly-ros' : 'weekly-sleeper';
@@ -4620,6 +4630,12 @@
         if (key === 'idp-slp') return player._weekly?.sleeper?.[currentWeek - 1];
         if (key === 'idp-ytd') return x?.ytd;
         if (key === 'idp-fp') return isRos ? x?.fpDyn : x?.fpWk;
+        if (!xstatsCurrent || !x) return null;
+        if (key === 'idp-xstats') return x.opp && Number.isFinite(x.xWk) ? x.xWk : null;
+        if (key === 'idp-xsnaps') return Number.isFinite(x.xSnp) ? x.xSnp : null;
+        if (key === 'idp-xsacks') return Number.isFinite(x.xSk) ? x.xSk : null;
+        if (key === 'idp-matchup' && x.opp && Number.isFinite(x.xWk) && x.xWk > 0 && Number.isFinite(x.xNeut)
+            && !['IR', 'PUP', 'NA', 'Sus', 'Out'].includes(x.inj)) return x.xWk - x.xNeut;
         return null;
       };
       const cmp = (a, b) => {
@@ -4955,6 +4971,12 @@
             ] : idpWeeklyOnly ? [
               sortHdr('idp-fp', isRosView ? 'FP Dyn' : 'FP ECR', { right:true, title: isRosView ? 'FantasyPros Dynasty IDP ECR' : `FantasyPros W${currentWeek} IDP ECR` }),
               sortHdr('idp-slp', 'Slp yuH', { right:true, title:`Sleeper W${currentWeek} projection scored under yuH rules` }),
+              ...(showYuhXstats ? [
+                sortHdr('idp-xstats', 'xStats v3', { right:true, title:`xStats v3, yuH scoring, Week ${currentWeek}; model estimate with matchup adjustment` }),
+                sortHdr('idp-xsnaps', 'xSnaps', { right:true, title:'Expected defensive snaps in a neutral matchup (xStats v3)' }),
+                sortHdr('idp-xsacks', 'xSacks', { right:true, title:'Expected sacks in a neutral matchup (xStats v3)' }),
+                sortHdr('idp-matchup', 'Matchup Δ', { right:true, title:'Opponent-adjusted xStats points minus neutral-matchup points; unavailable for inactive players or byes' }),
+              ] : []),
               sortHdr('idp-ytd', 'YTD', { right:true, title:'2026 season YTD PPG in yuH scoring' }),
             ] : [
               isRosView ? null : sortHdr('weekly-vegas', 'Vegas pts', { right:true, title:'BettingPros (or sportsbook fallback), Polymarket US, PrizePicks, then Sleeper fills' }),
@@ -5028,10 +5050,21 @@
               })() : idpWeeklyOnly ? (() => {
                 const x = xstatOf(p._sleeperId) || {};
                 const fpVal = isRosView ? x.fpDyn : x.fpWk;
+                const xCell = (key, dp, title, signed = false) => {
+                  const value = idpWeeklyValue(p, key);
+                  return h('td', { class:'right tnum', title }, Number.isFinite(value)
+                    ? `${signed && value > 0 ? '+' : ''}${fmt.decimal(value, dp)}` : emptyValue());
+                };
                 return [
                   h('td', { class:'right tnum', title: isRosView ? 'FantasyPros Dynasty IDP ECR' : `FantasyPros W${currentWeek} IDP ECR` },
                     fpVal == null ? emptyValue() : `#${Math.round(fpVal)}`),
                   pointCell(weekly.sleeper?.[currentWeek - 1], `Sleeper W${currentWeek} in yuH scoring`),
+                  ...(showYuhXstats ? [
+                    xCell('idp-xstats', 2, xstatsCurrent ? `xStats v3 W${currentWeek}, yuH scoring${x.inj ? ` (${x.inj})` : ''}` : `xStats v3 data unavailable for W${currentWeek}`),
+                    xCell('idp-xsnaps', 1, 'Expected defensive snaps in a neutral matchup'),
+                    xCell('idp-xsacks', 3, 'Expected sacks in a neutral matchup'),
+                    xCell('idp-matchup', 2, 'Opponent-adjusted points minus neutral-matchup points', true),
+                  ] : []),
                   h('td', { class:'right tnum', title: x.gp ? `${x.gp} games played` : 'YTD PPG' }, x.ytd == null ? emptyValue() : fmt.decimal(x.ytd, 1)),
                 ];
               })() : [
