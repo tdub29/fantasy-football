@@ -3605,7 +3605,43 @@
     _stanceCache.set(cacheKey, stance);
     return stance;
   }
+  let leaguePlatformFitCleanup = null;
+  function fitLeaguePlatformLink(header, titleWrap, tabs) {
+    const actions = header.querySelector('.league-platform-actions');
+    const format = header.querySelector('.page-eyebrow');
+    const subtitle = header.querySelector('.page-sub');
+    let disposed = false;
+    const update = () => {
+      if (disposed || !header.isConnected) return;
+      // The action is always positioned out of flow, even while hidden, so
+      // measurement cannot cause wrapping or toggle its own available space.
+      const button = actions.getBoundingClientRect();
+      const subtitleRange = document.createRange();
+      subtitleRange.selectNodeContents(subtitle);
+      const occupied = [titleWrap.getBoundingClientRect(), format.getBoundingClientRect(),
+        ...subtitleRange.getClientRects()];
+      const gap = 8;
+      const fits = button.width > 0 && !occupied.some(box => box.width > 0 && box.height > 0
+        && box.top < button.bottom && box.bottom > button.top
+        && box.right + gap > button.left && box.left < button.right + gap);
+      header.classList.toggle('platform-link-fits', fits);
+      tabs.classList.toggle('platform-link-fits', fits);
+    };
+    update();
+    const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(update) : null;
+    if (observer) for (const el of [header, titleWrap, format, subtitle, actions]) observer.observe(el);
+    else window.addEventListener('resize', update);
+    document.fonts?.ready.then(update);
+    leaguePlatformFitCleanup = () => {
+      disposed = true;
+      observer?.disconnect();
+      if (!observer) window.removeEventListener('resize', update);
+    };
+  }
+
   function viewLeague(leagueId, tabArg, readyForecast = null) {
+    leaguePlatformFitCleanup?.();
+    leaguePlatformFitCleanup = null;
     const main = $('#main');
     const lg = (window.LEAGUES || []).find(l => l.id === leagueId);
     if (!lg) { main.innerHTML = ''; main.appendChild(h('div', { class:'empty' }, 'League not found.')); return; }
@@ -3709,7 +3745,7 @@
       h('img', { src:lg.platform === 'espn' ? 'https://a.espncdn.com/favicon.ico' : 'https://sleeper.com/favicon.ico', alt:'', width:20, height:20, loading:'lazy' }),
       h('span', { 'aria-hidden':'true' }, '↗'));
 
-    main.appendChild(h('div', { class:'page-header' },
+    const leagueHeader = h('div', { class:'page-header league-page-header' },
       h('div', null,
         h('div', { class:'page-eyebrow' },
           'LEAGUE',
@@ -3720,7 +3756,8 @@
         h('p', { class:'page-sub' }, `${me?.team_name || ''} · ${lg.total_rosters}-team`)
       ),
       h('div', { class:'page-actions league-platform-actions' }, platformLink('platform-link league-platform-header-link'))
-    ));
+    );
+    main.appendChild(leagueHeader);
 
     const leagueTabs = [
       { key:'standings', label:'Standings', icon:'⚑', count: lg.total_rosters },
@@ -3749,6 +3786,7 @@
     leagueTabBar.classList.add('standings-tab-bar');
     leagueTabBar.appendChild(platformLink('tab platform-link league-platform-tab'));
     main.appendChild(leagueTabBar);
+    fitLeaguePlatformLink(leagueHeader, titleWrap, leagueTabBar);
 
     if (tab === 'standings') {
     if (lg.projection_unavailable) {
@@ -24220,6 +24258,8 @@
     else { const y = window.scrollY; route(); window.scrollTo(0, y); }
   }
   function route(opts = null) {
+    leaguePlatformFitCleanup?.();
+    leaguePlatformFitCleanup = null;
     teardownDraftView();
     renderSidebar();
     setActiveNav();
