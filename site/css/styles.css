@@ -7031,8 +7031,8 @@ table.data.prm-table .name-cell > * { display: block; max-width: 100%; overflow:
   font-size: 0.72rem; font-weight: 700; text-decoration: none;
 }
 .standings-method-link:hover { background: var(--bg-2); }
+.standings-cols-btn { display: none; }
 .standings-table-wrap { overflow-x: auto; margin: 0 -4px; padding-right: 12px; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; touch-action: pan-x pan-y; scrollbar-width: thin; }
-.standings-swipe { display: none; }
 .standings-table { border-collapse: collapse; width: 100%; font-size: .85rem; }
 .standings-table th { font-size: .62rem; text-transform: uppercase; letter-spacing: .04em; color: var(--fg-2); text-align: right; padding: 6px 8px; white-space: nowrap; }
 /* Rank, team and trend hug their content; the stat columns share the slack evenly. */
@@ -7076,16 +7076,18 @@ table.data.prm-table .name-cell > * { display: block; max-width: 100%; overflow:
 .standings-table .str-spark .sp-bar-val { display: none; }
 .standings-table .str-spark .sp-bar { width: 12px; }
 @media (max-width: 600px) {
-  .standings-swipe { display: block; margin: 0; font-size: .7rem; color: var(--fg-1); background: var(--bg-1); padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border); }
+  /* Phones start on # / Team / Trend / W-L / PF, which fit; the All columns button shows the rest. */
+  .standings-list:not(.all-cols) .col-extra { display: none; }
+  .standings-meta-row { margin: 2px 0 4px; }
   /* Floating phone browser bars sit over the page bottom; clear them so the last rows stay tappable. */
   .standings-list { padding-bottom: max(72px, calc(env(safe-area-inset-bottom) + 56px)); }
   .standings-table { font-size: .8rem; }
   .standings-table th { padding: 6px 7px; }
   .standings-table td { padding: 0 7px; }
   /* Wrap long team names at word breaks instead of cutting them mid-word. */
-  .standings-table td.team { white-space: normal; overflow-wrap: normal; text-overflow: clip; min-width: 7.5rem; max-width: 40vw; line-height: 1.15; padding-top: 4px; padding-bottom: 4px; }
-  .standings-table .str-spark { width: 92px; }
-  .standings-table .str-spark .sp-bar { width: 10px; }
+  .standings-table td.team { white-space: normal; overflow-wrap: normal; text-overflow: clip; min-width: 6rem; max-width: 40vw; line-height: 1.15; padding-top: 4px; padding-bottom: 4px; }
+  .standings-table .str-spark { width: 72px; }
+  .standings-table .str-spark .sp-bar { width: 8px; }
 }
 /* Headshots beside player names across views. */
 .hs-name { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
@@ -7795,4 +7797,27 @@ table.data.history-table tr.roster-row.picked td { box-shadow: inset 0 2px 0 var
   .lw-card { padding: 6px 7px; }
   .lw-card-win { font-size: 1.2rem; }
   .lw-card-score { font-size: 0.95rem; }
+}
+
+/* Phone standings fit the screen (T-0150). These sit last so they beat the desktop rules above:
+   the live bracket's 210px auto-columns and the 138px trend picker are what made the view pan. */
+@media (max-width: 600px) {
+  .standings-chart-select { max-width: 80px; padding: 2px 3px; }
+  .standings-cols-btn { display: inline-flex; align-items: center; min-height: 0; padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; }
+  .standings-cols-btn[aria-pressed="true"] { background: var(--grad-gold); color: var(--ink); }
+  .standings-table-wrap { padding-right: 0; }
+  .standings-table th, .standings-table td, .standings-table td.trend { padding-left: 4px; padding-right: 4px; }
+  .standings-table .th-sort-btn { padding: 6px 4px; }
+  .standings-table td.team { overflow-wrap: anywhere; }
+  /* The browser-bar clearance is only for a card that ends the page. */
+  .standings-list:not(:last-child) { padding-bottom: 4px; }
+  /* League tabs: three to a row, all on screen. */
+  .standings-tab-bar { flex-wrap: wrap; overflow-x: visible; mask-image: none; }
+  .standings-tab-bar .tab { flex: 1 1 30%; min-width: 0; justify-content: center; padding-inline: 4px; gap: 4px; font-size: 0.72rem; letter-spacing: 0.02em; }
+  .standings-tab-bar .tab-icon { display: none; }
+  .playoff-bracket-panel .bracket { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: minmax(0, 1fr) !important; }
+  /* Stacked rounds need no spacer rows; flex ignores the grid-row the desktop tree sets inline. */
+  .playoff-bracket-panel .br-round, .playoff-bracket-panel .br-game { width: 100%; max-width: none; }
+  .playoff-bracket-panel .br-games { display: flex; justify-content: flex-start; gap: 10px; }
+  .playoff-bracket-panel .br-game { height: auto; }
 }
