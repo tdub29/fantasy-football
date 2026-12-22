@@ -97,11 +97,12 @@
     if (String(lg?.id) === '1532688686' || String(lg?.name || '').trim() === 'Washington Football League') return 'WFL';
     return String(fallback || (compact ? lg?.short_name : lg?.name) || lg?.name || lg?.short_name || 'League').trim();
   }
-  function editLeagueNickname(lg) {
+  function editLeagueSettings(lg) {
     const id = String(lg.id), account = accountKey(SETTINGS_KEY);
     const input = h('input', { id:'league-nickname', type:'text', maxlength:40,
-      value:state.settings.leagueNicknames?.[id] || '', placeholder:leagueLabel(lg, false), autocomplete:'off',
+      value:state.settings.leagueNicknames?.[id] || '', placeholder:'Default league name', autocomplete:'off',
       oninput:e => e.target.setCustomValidity('') });
+    const hidden = h('input', { id:'league-hidden', type:'checkbox', checked:isLeagueHidden(lg) ? '' : null, style:{ width:'auto', minHeight:'0' } });
     const close = () => { backdrop.remove(); };
     const save = value => {
       if (accountKey(SETTINGS_KEY) !== account) { close(); return; }
@@ -110,22 +111,26 @@
       const names = { ...(state.settings.leagueNicknames || {}) };
       if (nickname) names[id] = nickname; else delete names[id];
       state.settings.leagueNicknames = names;
+      const hiddenLeagues = state.settings.hiddenLeagues.filter(x => x !== id);
+      state.settings.hiddenLeagues = hidden.checked ? [...hiddenLeagues, id] : hiddenLeagues;
       saveSettings();
       close();
       refreshCurrentRoute();
     };
     const backdrop = h('div', { class:'modal-backdrop', onclick:e => { if (e.target === e.currentTarget) close(); },
       onkeydown:e => { if (e.key === 'Escape') close(); } },
-      h('div', { class:'modal', role:'dialog', 'aria-modal':'true', 'aria-labelledby':'league-nickname-heading',
+      h('div', { class:'modal', role:'dialog', 'aria-modal':'true', 'aria-labelledby':'league-settings-heading',
         style:{ position:'relative', maxWidth:'420px' } },
         h('button', { class:'close-btn', type:'button', 'aria-label':'Close', onclick:close }, '×'),
-        h('h2', { id:'league-nickname-heading', style:{ marginTop:0 } }, 'League nickname'),
+        h('h2', { id:'league-settings-heading', style:{ marginTop:0 } }, 'League settings'),
         h('form', { onsubmit:e => { e.preventDefault(); save(input.value); } },
-          h('label', { for:'league-nickname' }, 'Display name'),
+          h('label', { for:'league-nickname' }, 'Nickname'),
           input,
+          h('label', { for:'league-hidden', style:{ display:'flex', alignItems:'center', gap:'8px', marginTop:'16px' } },
+            hidden, 'Hide league from sidebar and My Leagues'),
           h('div', { class:'page-actions', style:{ marginTop:'12px' } },
             h('button', { type:'submit', class:'primary' }, 'Save'),
-            h('button', { type:'button', class:'ghost', onclick:() => save('') }, 'Reset to default')))));
+            h('button', { type:'button', class:'ghost', onclick:() => { input.value = ''; input.focus(); } }, 'Reset nickname')))));
     document.body.appendChild(backdrop);
     input.focus();
   }
@@ -3190,8 +3195,8 @@
             h('td', { class:'tnum', style:{ color: d.need ? gradeColor(d.needGrade) : 'var(--fg-3)', fontWeight:600 },
               title: d.need ? `Weakest position grade: ${d.need} ${d.needGrade.toFixed(1)}/10.` : null },
               d.need ? `${d.need} ${d.needGrade.toFixed(1)}` : 'Unavailable'),
-            h('td', null, h('button', { class:'ghost', title:`Hide ${leagueLabel(d.lg,false)} from the sidebar and My Leagues`,
-              onclick:e => { e.stopPropagation(); toggleLeagueHidden(d.lg); } }, 'Hide')),
+            h('td', null, h('button', { class:'ghost', title:`League settings for ${leagueLabel(d.lg,false)}`, 'aria-label':`League settings for ${leagueLabel(d.lg,false)}`,
+              onclick:e => { e.stopPropagation(); editLeagueSettings(d.lg); } }, '⚙')),
           ))),
         )
       ));
@@ -3639,6 +3644,7 @@
       titleEl.setAttribute('aria-expanded', 'true');
       const otherLeagues = (window.LEAGUES || []).filter(other => other.id !== lg.id && !isLeagueHidden(other));
       const list = h('div', { class: 'league-team-dropdown', role: 'menu' },
+        h('button', { type:'button', class:'league-team-item ghost', role:'menuitem', onclick:() => { closeMenu(); editLeagueSettings(lg); } }, 'League settings'),
         h('div', { class: 'league-team-dropdown-header' }, `My Leagues (${otherLeagues.length})`),
         otherLeagues.length
           ? otherLeagues.map(other => {
@@ -3689,8 +3695,6 @@
       ),
       h('div', { class:'page-actions' },
         me ? h('a', { href:`#roster/${lg.id}/${me.roster_id}` }, h('button', { class:'primary' }, 'My Roster →')) : null,
-        h('button', { class:'ghost', onclick:() => editLeagueNickname(lg) }, 'Nickname'),
-        h('button', { class:'ghost', onclick:() => toggleLeagueHidden(lg) }, isLeagueHidden(lg) ? 'Unhide league' : 'Hide league'),
         h('div', { class:'btn-group' },
           // Trade Lab moved into the tab bar beside Standings / Players /
           // Transactions, so it is not also a header button.
