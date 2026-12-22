@@ -471,6 +471,12 @@
       if (oldEspn) espnValue = oldEspn.value;
       const espnOpen = body.querySelector('.acct-espn')?.open;
       const syncOpen = body.querySelector('.acct-sync')?.open;
+      const leagueSettings = win.FF_LEAGUE_VIS?.settings?.();
+      const oldLeagues = body.querySelector('.acct-league-settings');
+      const leagueDraft = new Map(oldLeagues && leagueSettings && oldLeagues.dataset.account === leagueSettings.account
+        ? Array.from(oldLeagues.querySelectorAll('.acct-league-edit'), row => [row.dataset.leagueId, {
+          nickname:row.querySelector('input[type="text"]').value, hidden:row.querySelector('input[type="checkbox"]').checked
+        }]) : []);
       body.replaceChildren();
       const built = win.BUILD_INFO && win.BUILD_INFO.files && win.BUILD_INFO.files['leagues.js'];
       const synced = profileState !== undefined;
@@ -486,11 +492,34 @@
         el('li', {}, el('strong', {}, a.username), ' (your login)'),
         S.extras.map(x => el('li', {}, x.username, ' ',
           el('button', { type: 'button', class: 'ghost', disabled: S.status === 'loading', onclick: () => { A.unlink(x.user_id); saveProfile(); } }, 'Remove')))));
-      const hidden = win.FF_LEAGUE_VIS?.hidden() || [];
-      if (hidden.length) body.append(el('h3', { class: 'acct-h', id: 'acct-hidden' }, 'Hidden leagues'),
-        el('p', { class: 'acct-note' }, 'Kept out of the menu and My Leagues. Their pages and search still work.'),
-        el('ul', { class: 'acct-users' }, hidden.map(lg => el('li', {}, win.FF_LEAGUE_VIS?.label?.(lg) || lg.name.trim(), ' ',
-          el('button', { type: 'button', class: 'ghost', onclick: () => { win.FF_LEAGUE_VIS.show(lg); renderPanel(); } }, 'Show')))));
+      if (leagueSettings?.leagues.length) {
+        const edits = leagueSettings.leagues.map(lg => {
+          const draft = leagueDraft.get(lg.id) || lg;
+          const nickname = el('input', { type:'text', id:`acct-league-name-${lg.id}`, maxlength:40,
+            value:draft.nickname, placeholder:lg.name, autocomplete:'off', 'aria-label':`${lg.name} nickname` });
+          const hide = el('input', { type:'checkbox', checked:draft.hidden, 'aria-label':`Hide ${lg.name}` });
+          return { id:lg.id, nickname, hide, node:el('div', { class:'acct-league-edit',
+            'data-league-id':lg.id, 'data-league-hidden':String(lg.hidden) },
+            el('label', { class:'acct-league-name', for:nickname.id }, lg.name),
+            nickname, el('label', { class:'acct-league-hide' }, hide, 'Hide')) };
+        });
+        const status = el('span', { id:'acct-league-status', class:'acct-status', role:'status', 'aria-live':'polite' });
+        body.append(el('h3', { class:'acct-h', id:'acct-hidden' }, 'League settings'),
+          el('p', { class:'acct-note' }, 'Leave the nickname blank to use the default. Hide removes a league from the sidebar and My Leagues.'),
+          el('form', { class:'acct-form acct-league-settings', 'data-account':leagueSettings.account, onsubmit:e => {
+            e.preventDefault();
+            if (!win.FF_LEAGUE_VIS.save(leagueSettings.account, edits.map(x => ({
+              id:x.id, nickname:x.nickname.value, hidden:x.hide.checked
+            })))) {
+              status.textContent = 'The account or league list changed. Reopen settings and try again.';
+              return;
+            }
+            renderPanel();
+            const saved = dialog.querySelector('#acct-league-status');
+            if (saved) saved.textContent = 'Saved.';
+          } }, edits.map(x => x.node),
+            el('div', { class:'acct-actions' }, el('button', { type:'submit', class:'primary' }, 'Save league settings'), status)));
+      }
       const meta = el('dl', { class: 'acct-meta' });
       if (a) {
         meta.append(el('dt', {}, 'Last Sleeper sync'), el('dd', { class: 'tnum' }, snap ? `${new Date(snap.syncedAt).toLocaleString()} (${ago(Date.now() - snap.syncedAt)})` : 'not yet'));
@@ -569,7 +598,7 @@
       const f = dialog.querySelector('#acct-user');
       if (f && !A.S.active) f.focus();
       if (platform === 'espn') { dialog.querySelector('.acct-espn').open = true; dialog.querySelector('#acct-espn-link').focus(); }
-      if (platform === 'hidden') dialog.querySelector('#acct-hidden + p + ul button')?.focus();
+      if (platform === 'hidden') dialog.querySelector('.acct-league-edit[data-league-hidden="true"] input[type="checkbox"]')?.focus();
     }
 
     function onStatus() {

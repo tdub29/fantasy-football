@@ -7821,3 +7821,15 @@ table.data.history-table tr.roster-row.picked td { box-shadow: inset 0 2px 0 var
   .playoff-bracket-panel .br-games { display: flex; justify-content: flex-start; gap: 10px; }
   .playoff-bracket-panel .br-game { height: auto; }
 }
+
+.league-platform-actions { flex: 0 0 auto; }
+.league-platform-header-link { min-height: 34px; text-decoration: none; }
+.standings-tab-bar .league-platform-tab { display: none; }
+@media (max-width: 720px) {
+  .page-header > .league-platform-actions { display: none; }
+  .standings-tab-bar .league-platform-tab { display: flex; flex: 0 0 auto; justify-content: center; padding-inline: 5px; }
+}
+@media (max-width: 600px) {
+  /* Leave room for the platform icon alongside the last three normal tabs. */
+  .standings-tab-bar:has(.league-platform-tab) .tab:not(.league-platform-tab) { flex-basis: calc((100% - 56px) / 3); }
+}
