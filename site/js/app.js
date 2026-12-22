@@ -4970,9 +4970,9 @@
               sortHdr('def-press', 'Press%', { right:true, title:'Season YTD defensive pressure rate' }),
             ] : idpWeeklyOnly ? [
               sortHdr('idp-fp', isRosView ? 'FP Dyn' : 'FP ECR', { right:true, title: isRosView ? 'FantasyPros Dynasty IDP ECR' : `FantasyPros W${currentWeek} IDP ECR` }),
-              sortHdr('idp-slp', 'Slp yuH', { right:true, title:`Sleeper W${currentWeek} projection scored under yuH rules` }),
+              sortHdr('idp-slp', 'Sleeper', { right:true, title:`Sleeper W${currentWeek} projection scored under yuH rules` }),
               ...(showYuhXstats ? [
-                sortHdr('idp-xstats', 'xStats v3', { right:true, title:`xStats v3, yuH scoring, Week ${currentWeek}; model estimate with matchup adjustment` }),
+                sortHdr('idp-xstats', 'xStats', { right:true, title:`xStats v3, yuH scoring, Week ${currentWeek}; model estimate with matchup adjustment` }),
                 sortHdr('idp-xsnaps', 'xSnaps', { right:true, title:'Expected defensive snaps in a neutral matchup (xStats v3)' }),
                 sortHdr('idp-xsacks', 'xSacks', { right:true, title:'Expected sacks in a neutral matchup (xStats v3)' }),
                 sortHdr('idp-matchup', 'Matchup Δ', { right:true, title:'Opponent-adjusted xStats points minus neutral-matchup points; unavailable for inactive players or byes' }),
