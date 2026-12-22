@@ -4230,18 +4230,22 @@ body::after {
    .page-actions there is no card, only turf, so they read as plain text and
    nothing says they are tappable. They get the standard plate here, with
    .primary still gold so the one main action stays obvious. */
-.page-actions button.ghost {
+.page-actions button.ghost,
+.league-page-header .page-actions > .league-platform-header-link {
   background: var(--grad-btn);
   border: var(--plate-edge);
   box-shadow: var(--bevel), var(--shadow-1);
   color: var(--fg-0);
   text-shadow: none;
 }
-.page-actions button.ghost:hover {
+.page-actions button.ghost:hover,
+.league-page-header .page-actions > .league-platform-header-link:hover {
   background: linear-gradient(180deg, oklch(91% 0.05 285), oklch(82% 0.065 285));
   border-color: var(--ink);
+  color: var(--fg-0);
 }
-.page-actions button.ghost:active { transform: translateY(2px); box-shadow: var(--bevel-in); }
+.page-actions button.ghost:active,
+.league-page-header .page-actions > .league-platform-header-link:active { transform: translateY(2px); box-shadow: var(--bevel-in); }
 /* The anchor wrapping each one was given chalk header text, which the button
    must not inherit now that it has its own light plate. */
 .page-header .page-actions > a { text-shadow: none; }
@@ -7828,6 +7832,6 @@ table.data.history-table tr.roster-row.picked td { box-shadow: inset 0 2px 0 var
   visibility: hidden; pointer-events: none;
 }
 .league-page-header.platform-link-fits > .league-platform-actions { visibility: visible; pointer-events: auto; }
-.league-platform-header-link { min-height: 34px; padding-inline: 5px; text-decoration: none; }
+.league-platform-header-link { min-height: 34px; padding-inline: 5px; border-radius: var(--radius-sm); text-decoration: none; }
 .standings-tab-bar .league-platform-tab { display: flex; flex: 0 0 auto; justify-content: center; padding-inline: 5px; }
 .standings-tab-bar.platform-link-fits .league-platform-tab { display: none; }
