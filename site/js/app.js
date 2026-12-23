@@ -55,6 +55,20 @@
   const shotImg = (src, size) => h('img', { class:'headshot', src, alt:'', width:size, height:size,
     loading:'lazy', decoding:'async', onerror:(e) => { e.target.style.visibility = 'hidden'; } });
   const headshot = (pid, size = 28) => pid ? shotImg(headshotUrl(pid, size), size) : null;
+  // Player table labels are compact on a phone. Keep the canonical name in
+  // the accessible text, title, and the data used by sorting/search/detail.
+  function tablePlayerName(name, pos, pid, { tag = 'span', class: cls = 'name', ...attrs } = {}) {
+    const full = String(name ?? '');
+    const [first, ...rest] = full.trim().split(/\s+/);
+    const isTeam = ['DEF', 'DST'].includes(String(pos || '').toUpperCase()) || /^[A-Z]{2,3}$/.test(String(pid || ''));
+    const props = { class: cls, title: full, ...attrs };
+    // Keep existing initials (A.J., AJ), single names and non-player labels.
+    if (isTeam || !rest.length || /^[A-Z]{2,3}$/.test(first) || !/^\p{L}+(?:[-'’]\p{L}+)*$/u.test(first))
+      return h(tag, props, full);
+    const initial = first.split('-').map(part => `${Array.from(part)[0]}.`).join('-');
+    return h(tag, props, h('span', { class:'table-player-full' }, full),
+      h('span', { class:'table-player-short', 'aria-hidden':'true' }, `${initial} ${rest.join(' ')}`));
+  }
   // Any prospect-model row: drafted rows carry the Sleeper id, college rows the ESPN cid.
   const playerShot = (r, size = 28) => !r ? null : r.id ? headshot(r.id, size) : r.cid != null ? shotImg(collegeShotUrl(r.cid, size), size) : null;
   const fmt = {
@@ -2660,7 +2674,7 @@
             h('td', null, h('div', { class:'name-cell' },
               headshot(w.p._sleeperId, 22),
               posChip(w.p.pos),
-              h('span', { class:'name' }, w.p.name),
+              tablePlayerName(w.p.name, w.p.pos, w.p._sleeperId),
             )),
             ...expertCells(w.p.name, w.p._sleeperId),
             h('td', null, `age ${w.p.age || '?'} · ${leagueLabel(w.league)}`),
@@ -2696,7 +2710,7 @@
           return h('tr', { onclick:()=>openPlayerDetail(c.player.name, c.player._sleeperId) },
             h('td', null, h('div', { class:'name-cell' },
               headshot(c.player._sleeperId, 22), posChip(c.player.pos), teamChip(c.player.team),
-              h('span', { class:'name' }, c.player.name)
+              tablePlayerName(c.player.name, c.player.pos, c.player._sleeperId)
             )),
             ...expertCells(c.player.name, c.player._sleeperId),
             h('td', null, ourTierChip(c.player._sleeperId) || tierChip(c.player.tier, c.player.category)),
@@ -2973,7 +2987,7 @@
             h('td', { class:'right tnum', style:{ color:'var(--fg-2)' } }, consensus.get(String(sleeperId)) || '·'),
             h('td', null, h('div', { class:'name-cell' },
               headshot(sleeperId, 22),
-              h('span', { class:'name' }, p.name),
+              tablePlayerName(p.name, p.pos, p._sleeperId || p.id),
               injuryChip(sleeperId),
               p.rookie ? h('span', { class:'badge rookie', style:{ marginLeft:'4px' } }, 'Rookie') : null,
               p.uncertain ? h('span', { class:'badge uncertain', style:{ marginLeft:'4px' } }, 'Verify') : null,
@@ -3119,7 +3133,7 @@
           return h('tr', { onclick: ()=>openPlayerDetail(p.name, pid) },
             h('td', null, h('div', { class:'name-cell' },
               headshot(pid, 22),
-              h('span', { class:'name' }, p.name),
+              tablePlayerName(p.name, p.pos, p._sleeperId || p.id),
               p.age ? h('span', { class:'muted' }, ` · ${p.age}`) : null,
             )),
             ...expertCells(p.name, pid),
@@ -4807,7 +4821,7 @@
       const idCells = (p, i) => [
         h('td', { class:'right tnum', style:{ color:'var(--fg-3)' } }, String(i + 1)),
         h('td', { class:'right tnum', style:{ fontWeight:700 } }, String(p._overallRank || i+1)),
-        h('td', null, h('div', { class:'name-cell' }, headshot(p._sleeperId || p.id, 22), h('span', { class:'name' }, p.name),
+        h('td', null, h('div', { class:'name-cell' }, headshot(p._sleeperId || p.id, 22), tablePlayerName(p.name, p.pos, p._sleeperId || p.id),
           p.rookie ? h('span', { class:'badge rookie', style:{ marginLeft:'4px' } }, 'Rookie') : null,
           markButton(lg.id, p._sleeperId || p.id, p.name))),
         h('td', null, h('div', { style:{ display:'flex', alignItems:'center', gap:'6px' } }, posChip(p.pos),
@@ -4816,10 +4830,10 @@
         h('td', null, teamChip(teamOfP(p)), ' ', envChip(teamOf(p._sleeperId) || p.team)),
       ];
       const weeklyNameCell = (p) => h('td', null, h('div', { class:'name-cell' }, headshot(p._sleeperId, 22),
-        h('button', {
-          type:'button', class:'name player-name-button',
+        tablePlayerName(p.name, p.pos, p._sleeperId, {
+          tag:'button', type:'button', class:'name player-name-button',
           onclick:(event)=>{ event.stopPropagation(); openPlayerDetail(p.name, p._sleeperId); },
-        }, p.name),
+        }),
         injuryChip(p._sleeperId),
         // Star him if he is not yours, block him if he is. One click from the list.
         markButton(lg.id, p._sleeperId, p.name)));
@@ -5100,7 +5114,7 @@
             h('th', { class:'center', title:`Week ${currentWeek} game-day forecast; hover an icon for the numbers` }, 'Wx'),
             h('th', null, 'Owner'),
             ...(kickerOnly ? [
-              sortHdr('weekly-sleeper', 'Sleeper pts', { right:true, title:'Sleeper weekly kicker projection.' }),
+              sortHdr('weekly-sleeper', 'Sleeper', { right:true, title:'Sleeper weekly kicker projection.' }),
               sortHdr('kicker-exp', 'K Proj', { right:true, title:`Wk ${currentWeek} kicker projection (<0.5 pts = tie)` }),
               sortHdr('kicker-floor', 'Floor', { right:true, title:'P20 outcome' }),
               sortHdr('kicker-ceil', 'Ceil', { right:true, title:'P90 outcome' }),
@@ -5117,7 +5131,7 @@
               sortHdr('kicker-kFgAttL8', 'K FGA8', { right:true, title:'Kicker FG attempts/g, L8 (ridge input: k_fg_att_l8)' }),
               sortHdr('kicker-kPtsL8', 'K Pts8', { right:true, title:'Kicker fantasy pts/g, L8 (ridge input: k_fantasy_points_l8)' }),
             ] : defOnly ? [
-              sortHdr('weekly-sleeper', 'Sleeper pts', { right:true, title:'Sleeper DEF projection' }),
+              sortHdr('weekly-sleeper', 'Sleeper', { right:true, title:'Sleeper DEF projection' }),
               sortHdr('def-oppImplied', 'Opp impl', { right:true, title:`Wk ${currentWeek} opponent implied team pts (lower = better)` }),
               sortHdr('def-pa', 'Proj PA', { right:true, title:'Sleeper projected points allowed (lower = better)' }),
               sortHdr('def-sack', 'Proj Sack', { right:true, title:'Sleeper projected sacks' }),
@@ -5137,8 +5151,8 @@
               ] : []),
               sortHdr('idp-ytd', 'YTD', { right:true, title:'2026 season YTD PPG in yuH scoring' }),
             ] : [
-              isRosView ? null : sortHdr('weekly-vegas', 'Vegas pts', { right:true, title:'BettingPros (or sportsbook fallback), Polymarket US, PrizePicks, then Sleeper fills' }),
-              isRosView ? null : sortHdr('weekly-sleeper', 'Sleeper pts', { right:true, title:'Sleeper weekly PPR projection' }),
+              isRosView ? null : sortHdr('weekly-vegas', 'Vegas', { right:true, title:'BettingPros (or sportsbook fallback), Polymarket US, PrizePicks, then Sleeper fills' }),
+              isRosView ? null : sortHdr('weekly-sleeper', 'Sleeper', { right:true, title:'Sleeper weekly PPR projection' }),
               isRosView ? null : sortHdr('weekly-vsdelta', 'V−S', { right:true, title:`Wk ${currentWeek} Vegas minus Sleeper (+ = market higher; * = heavy Sleeper fill)` }),
               isRosView ? null : sortHdr('weekly-ecr', 'FP ECR', { right:true, title:'FantasyPros weekly PPR consensus' }),
               // The view says Weekly or ROS, so no header repeats it: FP ECR
@@ -5191,7 +5205,7 @@
             const sm = schedFor(teamOf(p._sleeperId) || p.team);
             return h('tr', { class: o.isMine ? 'you' : '', onclick:() => openPlayerDetail(p.name, p._sleeperId) },
               h('td', { class:'right tnum muted' }, String(i + 1)),
-              h('td', null, h('span', { class:'hs-name' }, headshot(p._sleeperId, 20), h('span', { class:'name' }, p.name))),
+              h('td', null, h('span', { class:'hs-name' }, headshot(p._sleeperId, 20), tablePlayerName(p.name, p.pos, p._sleeperId || p.id))),
               h('td', null, posChip(p.pos)),
               h('td', null, teamChip(p.team)),
               h('td', null, o.r ? h('span', { class:'badge sos-owner' + (o.isMine ? ' you' : ''),
@@ -7006,7 +7020,7 @@
           h('tbody', null, ...ids.map(pid => {
             const p = window.PLAYERS[pid];
             return h('tr', null,
-              h('td', null, p ? h('span', { class:'hs-name' }, headshot(pid, 20), h('button', { class:'ghost', onclick:()=>openPlayerDetail(p.name, pid) }, p.name)) : `Unknown ${pid}`),
+              h('td', null, p ? h('span', { class:'hs-name' }, headshot(pid, 20), tablePlayerName(p.name, p.pos, pid, { tag:'button', class:'ghost', onclick:()=>openPlayerDetail(p.name, pid) })) : `Unknown ${pid}`),
               h('td', null, p ? posChip(p.pos) : 'Unavailable'), h('td', null, p ? teamChip(p.team) : 'Unavailable'));
           }))
         )));
@@ -7292,7 +7306,7 @@
                 onclick: (e) => { e.stopPropagation(); openPlayerDetail(name); },
               }, name),
             ]).filter(Boolean))
-        : h('span', { class:'slot-bar-name' }, s.player);
+        : s.pid ? tablePlayerName(s.player, window.PLAYERS?.[s.pid]?.pos, s.pid, { class:'slot-bar-name' }) : h('span', { class:'slot-bar-name' }, s.player);
 
       const INJ_SHORT = { Questionable: 'Q', Doubtful: 'D', Out: 'OUT', IR: 'IR',
                           PUP: 'PUP', 'Injured Reserve': 'IR', Sus: 'SUS', COV: 'COV' };
@@ -7700,7 +7714,7 @@
               return h('tr', { onclick:()=>openPlayerDetail(sp.name, pid) },
                 h('td', null, h('div', { class:'name-cell' },
                   headshot(pid),
-                  h('span', { class:'name' }, sp.name),
+                  tablePlayerName(sp.name, sp.pos, pid),
                   markButton(lg.id, pid, sp.name))),
                 ...expertCells(sp.name, pid),
                 h('td', null, posChip(sp.pos)),
@@ -8662,7 +8676,7 @@
           h('tbody', null, ...list.map(g => h('tr', {
             class: 'clickable', onclick: () => openPlayerDetail(g.name, g.pid),
           },
-            h('td', { class: 'sr-name' }, h('span', { class: 'hs-row' }, headshot(g.pid, 22), g.name),
+            h('td', { class: 'sr-name' }, h('span', { class: 'hs-row' }, headshot(g.pid, 22), tablePlayerName(g.name, g.pos, g.pid, { class:null })),
               g.team ? h('span', { class: 'muted' }, ` · ${g.team}`) : null),
             h('td', { class: 'sr-pos' }, posChip(g.pos)),
             h('td', { class: 'sr-num tnum' }, `${g.pos}${g.rank}`),
@@ -8793,7 +8807,7 @@
       nearOk ? h('p', {class:'tip'}, `${leagueLabel(league)} rare-kick bonus gap <0.5 pts; verify availability.`) : null,
       h('p', {class:'tip'}, `FG ${d.scoring.fg_made.join('/')} · PAT ${d.scoring.pat_made} · miss FG ${d.scoring.fg_missed} · miss PAT ${d.scoring.pat_missed} (gaps <0.5 pts are ties; Floor/Ceil/15+ are range estimates).`));
     const body = h('tbody', null, ...rows.map((k,i) => h('tr', null,
-      h('td', null, String(i+1)), h('td', {title:k.reason}, k.name),
+      h('td', null, String(i+1)), h('td', {title:k.reason}, tablePlayerName(k.name, 'K', k.id, { class:null })),
       h('td', null, teamChip(k.team)), h('td', null, teamChip(k.opp,true)),
       h('td', {class:'sr-num tnum',title:k.reason}, fmt.decimal(k.exp,1)),
       h('td', {class:'sr-num tnum',title:k.marketReason ?? k.reason}, fmt.decimal(k.marketExp ?? k.exp,1)),
@@ -8956,7 +8970,7 @@
       ),
       h('div', { class:'card-title', style:{ marginTop:'14px' } }, 'Weekly, ROS & Position Boards'),
       h('ul', { class:'tip', style:{ margin:'6px 0 10px 18px', padding:0, display:'flex', flexDirection:'column', gap:'6px' } },
-        h('li', null, h('strong', null, 'Vegas pts & V-S: '), 'Builds full-PPR expectations from BettingPros consensus or sportsbook fallback, then Polymarket US price-adjusted props, PrizePicks lines, and Sleeper projections. Direct PPR market lines are shown separately in tooltips. An asterisk (*) marks heavy Sleeper fill.'),
+        h('li', null, h('strong', null, 'Vegas & V-S: '), 'Builds full-PPR expectations from BettingPros consensus or sportsbook fallback, then Polymarket US price-adjusted props, PrizePicks lines, and Sleeper projections. Direct PPR market lines are shown separately in tooltips. An asterisk (*) marks heavy Sleeper fill.'),
         h('li', null, h('strong', null, 'Gibbs* Conversions: '), 'Adds +0.5 per projected catch to Jacob Gibbs\'s half-PPR RB, WR, and TE boards and re-sorts (QBs unchanged). FantasyPros expert columns reflect each analyst\'s latest update.'),
         h('li', null, h('strong', null, 'Freshness & Coverage: '), 'FantasyPros ROS boards dim as stale at 8+ days old and cover the top ranked players at each position.'),
         h('li', null, h('strong', null, 'Kickers & IDP DVP: '), 'Kickers use implied team points (<0.5 pt gaps are practical ties); Floor, Ceiling, and 15+ use a separate kicker scoring range estimate. IDP matchups blend prior and current league scoring.'),
@@ -11206,7 +11220,7 @@
           h('span', { class: 'faab-pct tnum' }, r.medianPct != null ? `${r.medianPct}%` : ''),
           h('span', { class: 'faab-n tnum' }, `n=${r.n}`)));
         const historyRows = claims.map(c => h('tr', null,
-          h('td', null, h('span', { class:'name' }, c.player),
+          h('td', null, tablePlayerName(c.player, c.position, null),
             c.team ? h('span', { class:'muted' }, ` · ${c.team}`) : null),
           h('td', { class:'tnum' }, `${c.season} W${c.week}`),
           h('td', { class:'faab-claim-profile' },
@@ -13906,7 +13920,7 @@
         const val = ranked ? tierValue(ranked, r.lg) : null;
         const ros = rosPointsByPid(r.lg).get(String(r.pid))?.pts;
         body.appendChild(h('tr', { class: 'clickable', onclick: () => openPlayerDetail(r.name, r.pid) },
-          h('td', { class: 'sr-name' }, h('span', { class: 'hs-row' }, headshot(r.pid, 22), r.name, r.pid ? injuryChip(r.pid) : null)),
+          h('td', { class: 'sr-name' }, h('span', { class: 'hs-row' }, headshot(r.pid, 22), tablePlayerName(r.name, r.pos, r.pid, { class:null }), r.pid ? injuryChip(r.pid) : null)),
           h('td', { class: 'sr-pos' }, r.pos ? posChip(r.pos) : null),
           h('td', null, h('span', { class: 'tip' }, leagueLabel(r.lg))),
           h('td', null, kind === 'target'
@@ -16588,8 +16602,8 @@
       // A real button, so the card opens from the keyboard too; the row click is the mouse shortcut.
       // Capped width with an ellipsis, so the full name, school and pick ride in the title.
       if (k === 'n') return h('div', { class:'hs-cell' }, playerShot(r, 22), h('div', { class:'name-cell', title:[v, r.sch, r.id ? `${r.y} pick ${r.pk}` : null].filter(Boolean).join(', ') },
-        h('button', { type:'button', class:'name player-name-button',
-          onclick:(e) => { e.stopPropagation(); openRow(r); } }, v),
+        tablePlayerName(v, r.p, r.id, { tag:'button', type:'button', class:'name player-name-button',
+          onclick:(e) => { e.stopPropagation(); openRow(r); } }),
         r.sch || (hist && !r.id) ? h('span', { class:'muted prm-school' },
           hist && !r.id ? h('span', { class:'prm-future-tag' }, 'Future') : null, r.sch || '') : null));
       if (k.startsWith('st.')) return stat.find(s => `st.${s[0]}` === k)[2](v);
@@ -19936,7 +19950,7 @@
           const vor = vorForPlayer(p, lg, PROJ_STATE.unit, src);
           return h('tr', p.id ? { onclick: () => openPlayerDetail(p.name, p.id), style: { cursor: 'pointer' } } : {},
             h('td', { class: 'tnum', style: { textAlign: 'right', color: 'var(--fg-3)' } }, String(i + 1)),
-            h('td', null, h('span', { class: 'hs-cell' }, headshot(p.id, 22), h('span', { class: 'name' }, p.name))),
+            h('td', null, h('span', { class: 'hs-cell' }, headshot(p.id, 22), tablePlayerName(p.name, p.pos, p.id))),
             h('td', null, posChip(p.pos)),
             h('td', { class: 'tnum', style: { color: 'var(--fg-2)' } }, pr ? `${pr.group}${pr.rank}` : '·'),
             h('td', null, teamChip(p.team)),
@@ -20185,7 +20199,7 @@
       h('thead', null, h('tr', null, h('th', { class:'right' }, '#'), h('th', null, rowName), ...cols.map(head))),
       h('tbody', null, ...rows.map((r, i) => h('tr', { class:r._mine ? 'you' : '', onclick:onRow ? () => onRow(r) : null },
         h('td', { class:'right tnum muted' }, String(i + 1)),
-        h('td', { class:'stats-lab-name' }, h('span', { class:'hs-cell' }, headshot(r._sid, 20), r._label)),
+        h('td', { class:'stats-lab-name' }, h('span', { class:'hs-cell' }, headshot(r._sid, 20), r._sid ? tablePlayerName(r._label, window.PLAYERS?.[r._sid]?.pos, r._sid, { class:null }) : r._label)),
         ...cols.map(c => h('td', { class:`right tnum ${c.tone ? c.tone(r) || '' : ''}` },
           c.show ? c.show(r) : statFmt(c.get(r), c.fmt)))))));
     main.appendChild(statsColumnKey(cols));
@@ -20883,7 +20897,7 @@
           h('tbody', null,
             ...sums.map(([l, f]) => h('tr', { class:'oo-sum' }, h('th', { scope:'row' }, l), ...gs.map(g => h('td', { colspan:'3', class:`right tnum${sm(g)}` }, f(g))))),
             ...rows.map(r => h('tr', { class:'clickable', dataset:{ pid:r.pid }, onclick:() => openPlayerDetail(nm(r.pid), r.pid) },
-              h('th', { scope:'row' }, h('span', { class:'hs-cell' }, headshot(r.pid, 20), `${nm(r.pid)} `, h('span', { class:'muted' }, ps(r.pid)))),
+              h('th', { scope:'row' }, h('span', { class:'hs-cell' }, headshot(r.pid, 20), tablePlayerName(nm(r.pid), ps(r.pid), r.pid, { class:null }), h('span', { class:'muted' }, ps(r.pid)))),
               ...r.cells.flatMap((c, i) => c ? [td(String(c.g), sm(gs[i]).trim()), td(statFmt(c.ppg, 'dec1'), sm(gs[i]).trim()), td(statFmt(c.share, 'pct'), sm(gs[i]).trim())]
                 : [td('', 'muted'), td('', 'muted'), td('', 'muted')])))));
         main.appendChild(h('div', { class:'card oo-card', dataset:{ kind:key } }, h('div', { class:'card-title' }, `${title}, ${tm} ${season}`), h('div', { class:'tbl-scroll' }, tbl)));
@@ -22302,7 +22316,7 @@
         onclick:isTeams ? null : () => openPlayerDetail(r._name, r._key),
       },
         h('td', { class:'right tnum muted' }, String(i + 1)),
-        h('td', { class:'stats-lab-name' }, isTeams ? teamChip(r._team) : h('span', { class:'hs-cell' }, headshot(r._key, 20), r._name)),
+        h('td', { class:'stats-lab-name' }, isTeams ? teamChip(r._team) : h('span', { class:'hs-cell' }, headshot(r._key, 20), tablePlayerName(r._name, window.PLAYERS?.[r._key]?.pos, r._key, { class:null }))),
         isTeams ? null : h('td', null, teamChip(r._team)),
         ...shown.map(c => {
           const v = r[c.key], pr = rank[c.key] ? rank[c.key](v) : null;
@@ -22638,7 +22652,7 @@
           h('thead', null, h('tr', null, h('th', null, 'Player'), ...pcols.map(([k]) => h('th', { class:'right', title:dsc(k) }, lab(k))),
             h('th', { class:'right', title:'Full PPR points per game played.' }, 'PPR/G'))),
           h('tbody', null, ...rows.map(r => h('tr', { class:'clickable', dataset:{ pid:r.sid }, onclick:() => openPlayerDetail(r.p.n, r.sid) },
-            h('th', { scope:'row' }, h('span', { class:'hs-cell' }, headshot(r.sid, 20), `${r.p.n} `, h('span', { class:'muted' }, r.p.p))),
+            h('th', { scope:'row' }, h('span', { class:'hs-cell' }, headshot(r.sid, 20), tablePlayerName(r.p.n, r.p.p, r.sid, { class:null }), h('span', { class:'muted' }, r.p.p))),
             ...pcols.map(([k, f]) => h('td', { class:'right tnum' }, show(k, r.p.p) ? statFmt(r.p[k], f) : '')),
             h('td', { class:'right tnum' }, statFmt(r.ppg, 'dec1'))))))));
     });
@@ -22686,7 +22700,7 @@
       tbl('gm-rec', [['Receiver'], ['Tgt', '', true], ['Rec', '', true], ['Yds', '', true], ['Air yds', 'Air yards on every target, caught or not.', true], ['EPA', 'EPA summed over his targets.', true]],
         G.rec.filter(r => Rv(r, 'side') === s).map(r => {
           const m = bySid[Rv(r, 'gsis')];
-          return h('tr', m ? { class:'clickable', onclick:() => openPlayerDetail(m[1], m[0]) } : null, h('th', { scope:'row' }, h('span', { class:'hs-cell' }, headshot(m && m[0], 20), m ? m[1] : Rv(r, 'name'))),
+          return h('tr', m ? { class:'clickable', onclick:() => openPlayerDetail(m[1], m[0]) } : null, h('th', { scope:'row' }, h('span', { class:'hs-cell' }, headshot(m && m[0], 20), m ? tablePlayerName(m[1], window.PLAYERS?.[m[0]]?.pos, m[0], { class:null }) : Rv(r, 'name'))),
             ...['tgt', 'rec', 'yds', 'air'].map(k => h('td', { class:'right tnum' }, String(Rv(r, k)))), h('td', { class:'right tnum' }, statFmt(Rv(r, 'epa'), 'dec2')));
         }))))));
 
@@ -24003,7 +24017,7 @@
             const sm = schedFor(r.team);
             return h('tr', { onclick: () => openPlayerDetail(r.name, r.pid) },
               h('td', { class:'right tnum muted' }, String(i + 1)),
-              h('td', null, h('span', { class:'hs-row' }, headshot(r.pid, 20), h('span', { class:'name' }, r.name))),
+              h('td', null, h('span', { class:'hs-row' }, headshot(r.pid, 20), tablePlayerName(r.name, r.pos, r.pid))),
               h('td', null, posChip(r.pos)),
               h('td', null, teamChip(r.team)),
               h('td', { class:'right tnum' }, r.vor != null ? `${r.vor > 0 ? '+' : ''}${r.vor.toFixed(1)}` : '·'),
@@ -24054,7 +24068,7 @@
               onclick: (e) => { if (!e.target.closest('.my-rank')) openPlayerDetail(r.name, r.pid); } },
               h('td', { class:'right tnum muted' }, String(i + 1)),
               myRankCell(r, reorderable),
-              h('td', null, h('div', { class:'name-cell' }, headshot(r.pid, 22), h('span', { class:'name' }, r.name))),
+              h('td', null, h('div', { class:'name-cell' }, headshot(r.pid, 22), tablePlayerName(r.name, r.pos, r.pid))),
               h('td', null, h('div', { style:{ display:'flex', alignItems:'center', gap:'6px' } },
                 posChip(r.pos), h('span', { class:'tip tnum' }, `${r.grp}${r.posRankAvail}`))),
               h('td', null, h('span', { class:'draft-team-cell' }, teamChip(r.team), envChip(r.team))),
