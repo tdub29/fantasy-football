@@ -7595,22 +7595,26 @@ table.data.history-table td > div { overflow: hidden; text-overflow: ellipsis; w
 .br-game.placement { margin-top: 26px; }
 /* Live brackets use equal game plates. Placement games occupy their own lower
    row so they cannot shift the semifinals or the championship out of alignment. */
+.playoff-bracket-panel .bracket-wrap { min-width: 0; max-width: 100%; padding-right: 4px; }
 .playoff-bracket-panel .bracket {
   --br-card-height: 118px;
   --br-card-gap: 12px;
-  grid-template-columns: none !important;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(210px, 1fr);
+  grid-template-columns: repeat(var(--br-round-count), minmax(250px, 1fr)) !important;
+  gap: 10px;
 }
+.playoff-bracket-panel .br-round { min-width: 0; }
 .playoff-bracket-panel .br-round-title { min-height: 36px; }
 .playoff-bracket-panel .br-games {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-auto-rows: calc((var(--br-card-height) + var(--br-card-gap)) / 2);
   gap: 0;
   align-content: start;
 }
 .playoff-bracket-panel .br-game {
   box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
   height: var(--br-card-height);
   flex: none;
   grid-row: span 2;
@@ -7618,6 +7622,11 @@ table.data.history-table td > div { overflow: hidden; text-overflow: ellipsis; w
   justify-content: center;
 }
 .playoff-bracket-panel .br-game .br-team { min-height: 32px; flex: 0 0 32px; }
+.playoff-bracket-panel .br-team.tbd .br-name { display: block; overflow: visible; overflow-wrap: normal; word-break: normal; }
+.playoff-bracket-panel .br-name { font-size: 0.8rem; }
+.playoff-bracket-panel .br-proj, .playoff-bracket-panel .br-match-odds { font-size: 0.78rem; flex-basis: 2.75rem; }
+.playoff-bracket-panel .br-match-odds { flex-basis: 2.5rem; }
+.playoff-bracket-panel .br-match-head .br-proj, .playoff-bracket-panel .br-match-head .br-match-odds { font-size: 0.65rem; }
 .playoff-bracket-panel .br-game.bye { gap: 8px; }
 .playoff-bracket-panel .br-game.placement { margin-top: 0; }
 /* Desktop: the league bar holds six tabs. They shrink to fit the row instead of
@@ -7653,7 +7662,7 @@ table.data.history-table td > div { overflow: hidden; text-overflow: ellipsis; w
 .br-team.won .br-seed { color: var(--ink); }
 table.data.history-table th.sortable[aria-sort="ascending"],
 table.data.history-table th.sortable[aria-sort="descending"] { color: var(--ink); }
-/* Phone: the bracket fits the card (no sideways scroll) and the team column stays put. */
+/* The historical bracket fits the card and the history team column stays put. */
 @media (max-width: 720px) {
   .bracket { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)) !important; gap: 6px; }
   .br-team .draft-head-avatar { display: none; }
@@ -7665,14 +7674,51 @@ table.data.history-table th.sortable[aria-sort="descending"] { color: var(--ink)
 }
 .platform-link { display: inline-flex; align-items: center; gap: 4px; padding-inline: 10px; }
 .platform-link img { width: 20px; height: 20px; border-radius: 4px; display: block; }
-/* League header on a phone: two rows instead of three. The league picker already names
-   the page, so the LEAGUE kicker goes and its format chip sits beside the league name. */
+/* The sidebar becomes a fixed menu at 960px, so the league header must clear
+   that menu at the same breakpoint, including zoomed mobile Safari layouts. */
+@media (max-width: 960px) {
+  .main:has(> .league-page-header) { padding-top: max(8px, env(safe-area-inset-top)); }
+  .league-page-header { flex-direction: column; align-items: stretch; gap: 8px; padding-bottom: 4px; margin-bottom: 6px; }
+  .league-page-header > div:first-child {
+    display: grid;
+    grid-template-columns: minmax(0, max-content) minmax(0, max-content);
+    align-items: center;
+    justify-content: start;
+    column-gap: 8px;
+    row-gap: 4px;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding-left: calc(var(--nav-toggle-w) + 18px);
+    box-sizing: border-box;
+  }
+  .league-page-header .league-title-wrap { grid-area: 1 / 1; min-width: 0; }
+  .league-page-header .page-title-clickable { max-width: 100%; min-width: 0; min-height: 44px; font-size: 1.25rem; padding: 2px 14px; border-width: 2px; white-space: nowrap; }
+  .league-page-header .league-title-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .league-page-header .title-dropdown-arrow { flex: 0 0 auto; }
+  .league-page-header .page-eyebrow {
+    grid-area: 1 / 2;
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-self: start;
+    font-size: 0 !important;
+    letter-spacing: 0 !important;
+    gap: 0;
+    padding: 0;
+    width: auto;
+    min-width: 0;
+    min-height: 0;
+    height: auto;
+  }
+  .league-page-header .page-eyebrow-tag { font-size: 0.68rem; margin: 0; }
+  .league-page-header .page-sub { grid-area: 2 / 1 / 3 / -1; min-width: 0; font-size: 0.82rem; }
+  .standings-tab-bar { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; mask-image: none; }
+  .standings-tab-bar::-webkit-scrollbar { display: none; }
+  .standings-tab-bar .tab { flex: 0 0 auto; min-width: 0; min-height: 44px; justify-content: center; padding-inline: 8px; gap: 4px; font-size: 0.72rem; letter-spacing: 0.02em; }
+  .standings-tab-bar .tab-label { flex-shrink: 0; overflow: visible; white-space: nowrap; }
+  .standings-tab-bar .tab-icon { display: none; }
+}
 @media (max-width: 720px) {
-  .page-header > div:first-child:has(.league-title-wrap) { align-items: center; row-gap: 4px; }
-  .page-header > div:first-child:has(.league-title-wrap) > .league-title-wrap { order: 1; min-width: 0; }
-  .page-header > div:first-child:has(.league-title-wrap) > .page-eyebrow { order: 2; font-size: 0 !important; letter-spacing: 0 !important; gap: 0; padding: 0; width: auto; min-width: 0; min-height: 0; height: auto; flex: 0 0 auto; }
-  .page-header > div:first-child:has(.league-title-wrap) > .page-eyebrow .page-eyebrow-tag { font-size: 0.68rem; margin: 0; }
-  .page-header > div:first-child:has(.league-title-wrap) > .page-sub { order: 3; flex-basis: 100%; }
   .page-actions { flex-wrap: nowrap; }
   .page-actions > * { flex: 0 1 auto; min-width: 0; }
 }
@@ -7821,8 +7867,7 @@ table.data.history-table tr.roster-row.picked td { box-shadow: inset 0 2px 0 var
   .lw-card-score { font-size: 0.95rem; }
 }
 
-/* Phone standings fit the screen (T-0150). These sit last so they beat the desktop rules above:
-   the live bracket's 210px auto-columns and the 138px trend picker are what made the view pan. */
+/* Phone standings fit the screen (T-0150). Keep wide brackets in their own scroll area. */
 @media (max-width: 600px) {
   .standings-chart-select { max-width: 80px; padding: 2px 3px; }
   .standings-table-wrap { padding-right: 0; }
@@ -7831,15 +7876,6 @@ table.data.history-table tr.roster-row.picked td { box-shadow: inset 0 2px 0 var
   .standings-table td.team { overflow-wrap: anywhere; }
   /* The browser-bar clearance is only for a card that ends the page. */
   .standings-list:not(:last-child) { padding-bottom: 4px; }
-  /* League tabs stay on one row, with horizontal scrolling on narrow screens. */
-  .standings-tab-bar { flex-wrap: nowrap; overflow-x: auto; mask-image: none; }
-  .standings-tab-bar .tab { flex: 0 0 auto; min-width: 0; justify-content: center; padding-inline: 8px; gap: 4px; font-size: 0.72rem; letter-spacing: 0.02em; }
-  .standings-tab-bar .tab-icon { display: none; }
-  .playoff-bracket-panel .bracket { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: minmax(0, 1fr) !important; }
-  /* Stacked rounds need no spacer rows; flex ignores the grid-row the desktop tree sets inline. */
-  .playoff-bracket-panel .br-round, .playoff-bracket-panel .br-game { width: 100%; max-width: none; }
-  .playoff-bracket-panel .br-games { display: flex; justify-content: flex-start; gap: 10px; }
-  .playoff-bracket-panel .br-game { height: auto; }
 }
 
 .league-page-header { position: relative; }

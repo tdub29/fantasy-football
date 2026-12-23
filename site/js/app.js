@@ -3634,8 +3634,9 @@
       const button = actions.getBoundingClientRect();
       const subtitleRange = document.createRange();
       subtitleRange.selectNodeContents(subtitle);
+      const navToggle = document.getElementById('nav-toggle');
       const occupied = [titleWrap.getBoundingClientRect(), format.getBoundingClientRect(),
-        ...subtitleRange.getClientRects()];
+        ...subtitleRange.getClientRects(), ...(navToggle ? [navToggle.getBoundingClientRect()] : [])];
       const gap = 8;
       const fits = button.width > 0 && !occupied.some(box => box.width > 0 && box.height > 0
         && box.top < button.bottom && box.bottom > button.top
@@ -3696,7 +3697,8 @@
       tabindex: '0',
       'aria-haspopup': 'true',
       'aria-expanded': 'false',
-    }, leagueLabel(lg,false), h('span', { class: 'title-dropdown-arrow', 'aria-hidden': 'true' }, '▾'));
+    }, h('span', { class:'league-title-label' }, leagueLabel(lg,false)),
+      h('span', { class: 'title-dropdown-arrow', 'aria-hidden': 'true' }, '▾'));
 
     let menuEl = null;
     const closeMenu = () => {
@@ -5592,7 +5594,7 @@
     };
     const wkOf = (r) => (ms.find(m => m.r === r) || {}).wk;
     const heading = title ? h('div', { class:'card-title', style:{ marginTop:'16px' } }, toilet ? title.replace('consolation bracket', 'toilet bowl') : title) : null;
-    const bracketWrap = h('div', { class:'bracket-wrap' }, h('div', { class:'bracket', style:{ gridTemplateColumns:`repeat(${rounds}, minmax(150px, 1fr))` } },
+    const bracketWrap = h('div', { class:'bracket-wrap' }, h('div', { class:'bracket', style:live ? {'--br-round-count':rounds} : {gridTemplateColumns:`repeat(${rounds}, minmax(150px, 1fr))`} },
       ...Array.from({ length: rounds }, (_, i) => i + 1).map(r => h('div', { class:'br-round' },
         h('div', { class:'br-round-title' }, label(r), wkOf(r) ? h('div', { class:'tip' }, `Week ${wkOf(r)}`) : null),
         h('div', { class:'br-games' }, ...roundCards(r))))));

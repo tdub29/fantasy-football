@@ -55,6 +55,14 @@
       : ';max-width:none;max-height:none';
     dst.setAttribute('style', PROPS.map(p => (free && (p === 'width' || p === 'height' || p === 'min-width')) || (tablePart && p === 'height') ? `${p}:auto` : `${p}:${cs.getPropertyValue(p)}`).join(';')
       + `;overflow:visible;position:${pos}` + size);
+    if (src.matches('.playoff-bracket-panel .br-games')) {
+      dst.style.gridTemplateRows = cs.gridTemplateRows;
+      dst.style.alignContent = cs.alignContent;
+    } else if (src.matches('.playoff-bracket-panel .br-game')) {
+      dst.style.gridRow = cs.gridRow;
+      dst.style.height = cs.height;
+      dst.style.alignSelf = cs.alignSelf;
+    }
     // An SVG's insides draw from their own attributes; restyling each shape garbles icons.
     if (src.tagName.toLowerCase() === 'svg') { for (const c of src.childNodes) dst.appendChild(c.cloneNode(true)); return dst; }
     for (const c of src.childNodes) {
