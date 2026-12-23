@@ -45,8 +45,9 @@ def load_xstats():
     # Full model output lives off the site (build_idp_xstats.RESEARCH_JSON).
     p = HERE / "idp-xstats-research.json"
     if not p.exists():
-        return {}
-    return json.loads(p.read_text(encoding="utf-8")).get("players", {})
+        return {}, None
+    payload = json.loads(p.read_text(encoding="utf-8"))
+    return payload.get("players", {}), payload.get("modelId")
 
 
 def xstats_season_entry(rec):
@@ -78,7 +79,7 @@ def main():
 
     clay = load("clay-2026-idp-projections.json")
     slp = load("sleeper-2026-idp-projections.json")
-    xstats = load_xstats()
+    xstats, xstats_model_id = load_xstats()
     DKEYS = ["solo", "ast", "sack", "tfl", "int", "ff", "pass_def", "qb_hit", "fum_rec"]
     def blend_line(a, b):
         a, b = a or {}, b or {}
@@ -112,7 +113,7 @@ def main():
                     "stats": stats_map})
     out.sort(key=lambda r: (-(r["xstats"] or r["blend"] or 0), str(r["id"])))
     (HERE / "defense-projections.json").write_text(
-        json.dumps({"scoring": "yuH IDP, per-source best-est completion + yuh-idp-xstats-v3", "count": len(out),
+        json.dumps({"scoring": "yuH IDP, per-source best-est completion" + (f" + {xstats_model_id}" if xstats_model_id else ""), "count": len(out),
                     "sources": ["xstats", "blend", "clay", "sleeper"], "default": "xstats", "stat_keys": DKEYS, "players": out},
                    ensure_ascii=False, indent=1), encoding="utf-8")
 
@@ -121,8 +122,8 @@ def main():
     off_slim = [{"id": p["id"], "name": p["name"], "pos": p["pos"], "team": p["team"],
                  "pp": p["pp"], "sleeper": p["sleeper"], "blend": p["blend"], "stats": p.get("stats", {}),
                  "pp_partial": bool(p.get("pp_borrowed"))} for p in off]
-    # yuh-idp-xstats-v1 is research only (FP ECR beats it on rank order; registry), so
-    # its season line stays in defense-projections.json and off the site file.
+    # The xStats season line stays in defense-projections.json; the separate
+    # weekly IDP comparison carries its current model, scoring and week.
     def_slim = [{"id": p["id"], "name": p["name"], "pos": p["pos"], "team": p["team"],
                  "clay": p["clay"], "sleeper": p["sleeper"], "blend": p["blend"],
                  "stats": {k: v for k, v in p["stats"].items() if k != "xstats"}}
