@@ -1,4 +1,4 @@
-"""Build yuH IDP component expected stats (yuh-idp-xstats-v3) -> site/data/idp-xstats.js.
+"""Build yuH IDP component expected stats (yuh-idp-dynamic-role-v6) -> site/data/idp-xstats.js.
 
 Computes strictly lagged empirical-Bayes component projections (xSnaps, xSolo,
 xAst, xTkl, xTFL, xSack, xSackYd, xQBH, xPBU, xINT, xFF, xFR, xTD) and
@@ -30,7 +30,7 @@ ROOT = HERE.parent
 SITE = ROOT / "site" / "data"
 OUT_JS = SITE / "idp-xstats.js"
 # Keep the full research payload outside the site. The weekly yuH comparison
-# exposes v3 points and neutral component estimates alongside FantasyPros and Sleeper.
+# exposes xStats points and neutral component estimates alongside FantasyPros and Sleeper.
 RESEARCH_JSON = HERE / "idp-xstats-research.json"
 SITE_PLAYER_FIELDS = ("n", "p", "t", "opp", "inj", "gp", "ytd", "fpWk", "fpDyn",
                       "xWk", "xNeut", "xSnp", "xSk")
@@ -57,8 +57,10 @@ BEST_PARAMS: dict[str, float] = {
 
 # yuh-idp-xstats-v3 role-change rule, tuned on the 2024 fold only. Only xSnaps moves;
 # per-snap rates stay on the half_life=16 accumulators (a global fast decay failed in v2).
-MODEL_ID = "yuh-idp-xstats-v3"
+MODEL_ID = "yuh-idp-dynamic-role-v6"
 ROLE_PARAMS: dict[str, float] = {"K": 3, "thr": 0.10, "M": 10, "k_shrink": 4.0}
+ESTABLISHED_ROLE_MIN_GAMES = 6
+ESTABLISHED_ROLE_SHARE_BAND = 0.10
 
 
 def regime_snap_pct(pcts: list[float], x_base: float, prm: dict[str, float] | None = None) -> tuple[float, int]:
@@ -97,6 +99,55 @@ def regime_snap_pct(pcts: list[float], x_base: float, prm: dict[str, float] | No
 def snap_pct_of(row: Any) -> float:
     sn = float(row.defense_snaps)
     return float(min(max(row.defense_pct if pd.notna(row.defense_pct) else sn / 63.0, 0.0), 1.0))
+
+
+def prior_team_games(games: pd.DataFrame, season: int, target_week: int) -> dict[str, dict[int, bool]]:
+    """Scheduled current-season REG game weeks strictly before the forecast.
+
+    The boolean records completion. An unclosed or ambiguous week cannot be
+    bridged by a stable role segment, and a bye contributes no scheduled game.
+    """
+    prior = games[(games["season"] == season) & (games["game_type"] == "REG") & (games["week"] < target_week)]
+    schedule: dict[str, dict[int, bool]] = {}
+    for g in prior.itertuples(index=False):
+        wk = int(g.week)
+        completed = pd.notna(g.home_score) and pd.notna(g.away_score)
+        for team in (norm_team(g.home_team), norm_team(g.away_team)):
+            team_games = schedule.setdefault(team, {})
+            team_games[wk] = bool(completed and wk not in team_games)
+    return schedule
+
+
+def established_role_share(past: list[Any], season: int, target_week: int, team: str,
+                           schedule: dict[str, dict[int, bool]]) -> tuple[float | None, int]:
+    """Reviewed v6 min6/10pp rule: use the entire maximal stable current-role suffix."""
+    team_games = schedule.get(team, {})
+    recent = [r for r in past if int(r.season) == season and int(r.week) < target_week]
+    last_other = max((int(r.week) for r in recent if r.team != team), default=0)
+    by_week: dict[int, list[Any]] = {}
+    for r in recent:
+        if r.team == team:
+            by_week.setdefault(int(r.week), []).append(r)
+    shares: list[float] = []
+    for wk in sorted(team_games, reverse=True):
+        if wk >= target_week:
+            continue
+        rows = by_week.get(wk, [])
+        if not team_games[wk] or wk <= last_other or len(rows) != 1:
+            break
+        row = rows[0]
+        if not (row.defense_snaps > 0) or pd.isna(row.defense_pct):
+            break
+        share = float(row.defense_pct)
+        if not np.isfinite(share) or not 0 <= share <= 1:
+            break
+        extended = [*shares, share]
+        if max(extended) - min(extended) > ESTABLISHED_ROLE_SHARE_BAND + 1e-12:
+            break
+        shares.append(share)
+    count = len(shares)
+    # Add in chronological order, matching the reviewed stable-segment rule.
+    return (sum(reversed(shares)) / count if count >= ESTABLISHED_ROLE_MIN_GAMES else None), count
 
 DEFAULT_YUH_SCORING: dict[str, float] = {
     "idp_tkl_solo": 1.0,
@@ -639,7 +690,7 @@ class PlayerAcc:
             self.int_pfr += float(row.def_interceptions)
 
 
-def predict_player(acc: PlayerAcc, sub_role: str, opp_factors: dict[str, float], priors: dict[str, Any], weights: dict[str, float], t_now: float, snap_hist: list[float] | None = None) -> dict[str, float]:
+def predict_player(acc: PlayerAcc, sub_role: str, opp_factors: dict[str, float], priors: dict[str, Any], weights: dict[str, float], t_now: float, snap_hist: list[float] | None = None, *, established_share: float | None = None) -> dict[str, float]:
     rp = priors["role_priors"][sub_role]
     lg_plays = priors["lg_plays"]
     p = BEST_PARAMS
@@ -649,6 +700,8 @@ def predict_player(acc: PlayerAcc, sub_role: str, opp_factors: dict[str, float],
     role_dir = 0
     if snap_hist:
         x_snap_pct, role_dir = regime_snap_pct(snap_hist, x_snap_pct)
+    if established_share is not None:
+        x_snap_pct = established_share
     opp_plays = opp_factors.get("opp_plays_mult", 1.0)
     sn_pred = float(np.clip(x_snap_pct * lg_plays * opp_plays, 1.0, 82.0))
 
@@ -868,6 +921,7 @@ def build(cache_dir: pathlib.Path, players_path: pathlib.Path, hist_dir: pathlib
 
     accs: dict[str, PlayerAcc] = {}
     pct_hist: dict[str, list[float]] = {}
+    current_role_history: dict[str, list[Any]] = {}
     for row in full_panel.itertuples(index=False):
         pid = str(row.player_id)
         if pid not in accs:
@@ -876,6 +930,8 @@ def build(cache_dir: pathlib.Path, players_path: pathlib.Path, hist_dir: pathlib
         # Role-change history starts cur_season-2, the window the 2026 fold was scored on (eval_v3.py).
         if float(row.defense_snaps) >= 1 and int(row.season) >= cur_season - 2:
             pct_hist.setdefault(pid, []).append(snap_pct_of(row))
+        if int(row.season) == cur_season:
+            current_role_history.setdefault(pid, []).append(row)
 
     # Compute YTD actuals from nflverse (plus Sleeper exact YTD when cached)
     ytd_nfl = cur_panel.groupby("player_id", as_index=False).agg(
@@ -890,6 +946,11 @@ def build(cache_dir: pathlib.Path, players_path: pathlib.Path, hist_dir: pathlib
 
     opp_factors = compute_opp_factors(train_seasons + (cur_season,), cur_season, closed_max_week, target_week, cache_dir)
     games_cur = load_cur_games(cache_dir, cur_season, offline=offline)
+    # The reviewed experiment uses nflverse games.parquet for current-role
+    # calendar order; the incumbent opponent and pace inputs remain unchanged.
+    role_games_path = cache_dir / "games.parquet"
+    role_games = pd.read_parquet(role_games_path) if role_games_path.exists() else games_cur
+    role_schedule = prior_team_games(role_games, cur_season, target_week)
     rem_games = games_cur[(games_cur["game_type"] == "REG") & (games_cur["week"] >= target_week)]
     team_rem_opps: dict[str, dict[int, str]] = {}
     for g in rem_games.itertuples(index=False):
@@ -929,13 +990,14 @@ def build(cache_dir: pathlib.Path, players_path: pathlib.Path, hist_dir: pathlib
         sub_role = r_cur_sr.get(gid) or r_prev_sr.get(gid) or info.get("sub_role") or "OBLB"
         pos_grp = info.get("pos") or "LB"
         team = info.get("team") or ""
-        p_neut = predict_player(acc, sub_role, {}, priors, weights, t_pred, pct_hist.get(gid))
+        established_share, role_segment_games = established_role_share(current_role_history.get(gid, []), cur_season, target_week, team, role_schedule)
+        p_neut = predict_player(acc, sub_role, {}, priors, weights, t_pred, pct_hist.get(gid), established_share=established_share)
         w_opp = team_rem_opps.get(team, {}).get(target_week, "")
-        p_wk = predict_player(acc, sub_role, opp_factors.get(w_opp, {}), priors, weights, t_pred, pct_hist.get(gid))
+        p_wk = predict_player(acc, sub_role, opp_factors.get(w_opp, {}), priors, weights, t_pred, pct_hist.get(gid), established_share=established_share)
 
         rem = team_rem_opps.get(team, {})
         if rem:
-            ros_ppg = float(np.mean([predict_player(acc, sub_role, opp_factors.get(op, {}), priors, weights, t_pred, pct_hist.get(gid))["pts"] for op in rem.values()]))
+            ros_ppg = float(np.mean([predict_player(acc, sub_role, opp_factors.get(op, {}), priors, weights, t_pred, pct_hist.get(gid), established_share=established_share)["pts"] for op in rem.values()]))
         else:
             ros_ppg = p_neut["pts"]
 
@@ -1000,6 +1062,8 @@ def build(cache_dir: pathlib.Path, players_path: pathlib.Path, hist_dir: pathlib
             "fpDyn": fp_dyn.get(sid),
             "ageMult": age_mult,
             "roleDir": p_neut["role_dir"],
+            "roleSegmentGames": role_segment_games,
+            "roleSegmentShare": established_share,
             "_elig": ros_elig,
         }
 
