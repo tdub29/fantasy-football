@@ -175,21 +175,21 @@ def censored_median(picks, depths):
 
 
 def scored_pick(picks, depths, dropped):
-    """The pick he is scored at. dropped: [(his last pick there, that mock's depth)], newest drop first.
+    """The pick he is scored at. dropped: [(his last pick there, that mock's depth)].
 
     The censored median when today's mocks reach one. Otherwise the worse of today's listed median and the
-    pick he would have if the newest drop had not happened, so no drop can improve him.
+    worst pick he would have with any one drop undone, so no drop can improve him.
     """
     pick = censored_median(picks, depths)
     if pick is not None:
         return pick
     listed = statistics.median(picks)
-    if not dropped:
-        return listed
-    (last, depth), rest = dropped[0], dropped[1:]
-    depths = list(depths)
-    depths.remove(depth)
-    return max(listed, scored_pick(picks + [last], depths, rest))
+    undone = []
+    for i, (last, depth) in enumerate(dropped):
+        left = list(depths)
+        left.remove(depth)
+        undone.append(scored_pick(picks + [last], left, dropped[:i] + dropped[i + 1:]))
+    return max([listed, *undone])
 
 
 def consensus(entries, omitted=(), seen=None):
@@ -321,6 +321,8 @@ def self_check():
         assert (after['pick'], after['miss'], after['thin']) == (79, ['b', 'c'], True) and after['held'], after
     assert 'held' not in build_players({'x': [('a', 23, d)]}, live, {'seen': seen}, '2027-03-01')[0]['x']   # expired
     # Random histories with outages, gaps and new mocks: dropping him is never better than keeping him.
+    lone = {'x': {'b': [30, d], 'c': [200, d]}}   # two mocks drop him together: the worse one still counts
+    assert build_players({'x': [('a', 23, d)]}, live, {'seen': lone}, d)[0]['x']['pick'] == 200
     for _ in range(3000):
         srcs = [{'id': str(i), 'picks': rng.choice([32, 101, 137, 256])} for i in range(rng.randint(2, 6))]
         seen = {}
@@ -334,7 +336,7 @@ def self_check():
                 # His old listing is unchanged there, versus that mock leaving him out.
                 k = build_players({'x': kept}, up, {'seen': seen}, now)[0]['x']['pick']
                 x = build_players({'x': [e for e in row if e[0] != gone[0]]}, up,
-                                  {'seen': {'x': {**seen['x'], gone[0]: [seen['x'][gone[0]][0], now]}}}, now)[0]['x']['pick']
+                                  {'seen': seen}, now)[0]['x']['pick']
                 assert x >= k, (up, row, gone, k, x)
             _, seen = build_players({'x': row} if row else {}, up, {'seen': seen}, now)
     print('self-check ok')
