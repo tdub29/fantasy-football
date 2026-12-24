@@ -16108,16 +16108,16 @@
   // Mock pick and how many mocks back it.
   const pmMockNote = (r) => { const n = (((window.CAPITAL_RATINGS || {}).projected || {}).players || {})[r.cid]?.n;
     return `mock pick ${pmDec(pmPick(r))} (${n === 1 ? 'one mock' : `${n} mocks`}${pmMockGap(r) ? '; see note' : n === 1 ? ' only' : ''})`; };
-  // Mocks that ran past his median pick without naming him. The builder counts each omission as "later than
+  // Mocks at least as deep as his listed median that leave him out. The builder counts each omission as "later than
   // that mock's last pick", so being dropped can never improve the pick he is scored at.
   function pmMockGap(r) {
     const m = window.MOCK_CONSENSUS, c = !r.y && m && m.class === r.cls && m.players[r.cid];
     if (!c || !((c.miss || []).length || c.held)) return null;
     const k = (c.miss || []).length;
     const names = (c.miss || []).map(id => (m.sources.find(s => s.id === id) || { name:id }).name).join(', ');
-    return `${k ? `Missing from ${k} deeper mock${k === 1 ? '' : 's'} (${names}). ` : ''}`
-      + (c.held ? `Too few mocks list him to set a pick, so he is scored no better than his last supported one (${c.held}).`
-        : 'Each counts as later than its last pick, so a drop never raises his score.');
+    return `${k ? `Left out by ${k} other mock${k === 1 ? '' : 's'} (${names}). ` : ''}`
+      + (c.held ? `Too few mocks list him to set a pick, so he keeps the one he had before a mock dropped him (${c.held}).`
+        : 'An omission counts as later than that mock\'s last pick, so being left out never raises his score.');
   }
   const pmNoPick = (r) => pmUfd(r) ? 'Not found in the mocks (most stop by pick 101; transfers can miss the name and school match), so no draft slot to score'
     : `No mock pick: the mocks cover only the ${((window.CAPITAL_RATINGS || {}).projected || {}).class} class`;
@@ -16562,7 +16562,7 @@
         'Top-6 QB/TE and top-12 RB/WR odds are not shown: that cutoff is not one the model was validated on, and at QB and WR its odds were miscalibrated on past classes.',
         PM_NO_PREDRAFT,
         'An edge over draft slot alone is unproven at every position. For players drafted since 2016 the average gain is close to zero (0.0003 log loss, 571 players, 90% interval -0.006 to +0.007); each card shows its position\'s check.',
-        '* on a mock pick: a deeper mock left him out, or too few mocks list him. His card says which.',
+        '* on a mock pick: at least one other mock left him out, or too few mocks list him. His card says which.',
         'Offense only (no QB breakout age).',
       ].map(s => h('li', null, s)))));
 

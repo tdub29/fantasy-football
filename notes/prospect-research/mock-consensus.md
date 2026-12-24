@@ -15,14 +15,19 @@ ever filled in.
   `cls == 2027`. Names drop accents, punctuation and Jr/Sr/II-V; schools apply a small alias map
   (Miami (Fla.) to Miami, Ohio St. to Ohio State, and so on).
 - **Per player:** median pick, min and max pick, source count, newest source date, the
-  source/pick list, and `miss`: live mocks that ran past his median without naming him.
+  source/pick list, and `miss`: live mocks at least as deep as his listed
+  median that leave him out.
 - **Omissions count (2026-12-24).** A 32-pick mock that leaves a player out says "later than 32". The
-  pick is the Kaplan-Meier median over listed picks and those cutoffs, so losing a mock can never
-  improve it. If the median is not reached, he keeps his last supported pick (`held` = its date), or
-  today's listed median if that is worse. A mock whose name match fails only on school is treated as
+  pick is the Kaplan-Meier median over listed picks and those cutoffs, so a live mock dropping
+  him can never improve it. If the median is not reached, he keeps the pick he had before the drop (`held` = its date), or
+  today's listed median if that is worse. The hold ends when the median is
+  reached or a mock that had not listed him now does. A mock whose name match fails only on school is treated as
   unknown, not as an omission. Replay of all committed files: of 61 lost-mock cases, 0 improved when
   only the loss is applied. This is a consistency rule. It is not evidence that the scores forecast
   better, because mock-to-draft error is still unmeasured.
+- **Not covered:** a mock that goes stale or fails to load is removed, not counted as an omission. In the
+  same replay 9 of 43 such removals improved a pick. A held pick can also improve if the mocks that
+  omit him expire.
 - **Card:** projected round is `ceil(median / 32)`, capped at 7. It ignores compensatory picks.
 - **Capital:** `projections/build_capital_ratings.py` scores the median pick through the same
   isotonic per-position model as drafted players (trained through 2024, the 3-year embargo) and
