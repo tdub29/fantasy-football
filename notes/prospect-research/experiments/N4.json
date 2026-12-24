@@ -1,0 +1,371 @@
+{
+ "id": "N4",
+ "ledger": "ledger-n.md",
+ "status": "exploratory: classes seen many times",
+ "git_head": "71b2b8221b3c3d87ea21c36a9bdd247708d67ff1",
+ "script_sha256": {
+  "n4_adp_benchmark.py": "29ed5b329e9bca52c03a17819cd301a20e5faf016d790e346302cfc30f01a6e9",
+  "n_common.py": "c5cb5e58962bc9090d79a7ad6356db2206f6b4c95e7353ca7da245cf7c650c3b"
+ },
+ "inputs_sha256": {
+  "stats_player_reg_2008.parquet": "12f6ce63e1f482a11c895793e3374fc4afbd667868806f8416b68b75c54858d8",
+  "stats_player_reg_2009.parquet": "af377bca7ad56c483a08dbadbc95425722c50fd5250b4d0db7947a15b5690e10",
+  "stats_player_reg_2010.parquet": "6a49f22701aa7192218b087497ae1a72161753e764bfb53845461557363c0bb5",
+  "stats_player_reg_2011.parquet": "352c652ccee96765394fff16450cb7a5d25e0303fc07ba83c8b77c93aafadad2",
+  "stats_player_reg_2012.parquet": "a64905a895fe26e039802aed460f30da91d8f0e6393e9b91ed788e26b88b85ba",
+  "stats_player_reg_2013.parquet": "400e9774f6a96da1fa2dc628ac1c74f7262f463e1b042d10c447a87d0dd52a30",
+  "stats_player_reg_2014.parquet": "d422baef5fcabba99877321df40e0d2d2f0680713ab3fba394f3c67d1381ed10",
+  "stats_player_reg_2015.parquet": "4fb5359f48281c4ff1c57d82e0d6b2e6ca7fcde69cd1fb93af26c560a7cf701f",
+  "stats_player_reg_2016.parquet": "9bf6b5f0810337aee34fe1c6cc23b01282276483bb0a8bad90e62c8fb9a8460c",
+  "stats_player_reg_2017.parquet": "abdda7c54b96635a7c101d0d4feb41b89e6a989677d1a86b5e27655968d50389",
+  "stats_player_reg_2018.parquet": "a20f8801020c1d923a1b20cb9b007ad28907642c1ea2ec0c6adf10f4d04c2171",
+  "stats_player_reg_2019.parquet": "fc975726d9715ebe9b0db0f17a29bbb2cd8232909527280dbc8e64a59898796b",
+  "stats_player_reg_2020.parquet": "6224b04e7f323965ec2d4deee1692bad3412d955b6e08acecbbce047fa8225dd",
+  "stats_player_reg_2021.parquet": "21924cb86675c32de4c9d3e4db0bc790fb2229acccc5f13a0fb554a8b0ef884a",
+  "stats_player_reg_2022.parquet": "3ab26c0c38a523e14483873c8debd621f0159554beb7aa599e89811b4ce77205",
+  "stats_player_reg_2023.parquet": "ebdbcd360acb76861a42489bf847c5d934c8aa77ed1617c2962d287da1a5b5a5",
+  "stats_player_reg_2024.parquet": "1f2e50ba9abc034f1c87195eea3241ef52d99406df99948e404493183bb2ac0d",
+  "stats_player_reg_2025.parquet": "06105f0b2e7368a2fadc743084abb1382016166eb844ad9da770937058ebd286",
+  "roster_2008.parquet": "43fc467ab23d11e3f32cac804b1ba64eac96087c022c309c33091cf929f78ebb",
+  "roster_2009.parquet": "958fa64c44e78fe91988c61a2607886f0fcfcbb0cdc1262d871d792c18000d68",
+  "roster_2010.parquet": "7cdf397d498df9fed8b86714f339b87cb3d8b9876f56fd782791ea81cbbf8009",
+  "roster_2011.parquet": "11eae922edd6f77ebba75560d604bd3ab21030a75c6eaf113cfb609b7b1283a0",
+  "roster_2012.parquet": "016ae9c3f447521e0c3e4e570e449fdc3a752905be152ab2ad757f3bc12911a3",
+  "roster_2013.parquet": "c5629b691d7182f3ef6044e3a4f687b439755efc2bf7855ecc2eb32adf074f06",
+  "roster_2014.parquet": "24ff5af09bf06e7da21bd86213cbff6546cc87bbf679b2516c2e85202621fc05",
+  "roster_2015.parquet": "4c745ba50ba3def3354d924ea871c474e76517a341a6fdc9a5e3d9f212e847eb",
+  "roster_2016.parquet": "a99e54a253f9cfa2ff59158264ddcbe72d05aee601258eaa2ec928bd2400b0f5",
+  "roster_2017.parquet": "e8e6b9b056e4e6e99f72498070dfe7ca217d8c7cb5af9f606c9a0324e8bc3cb5",
+  "roster_2018.parquet": "259532b0bd2f68e01db949023e9f001878c9da9d2c912fef5352324d08b9df07",
+  "roster_2019.parquet": "8aeee315dbf27fc07d5a41a65ac0be0cb00bd63c4a4a23298e0b15228cedd49f",
+  "roster_2020.parquet": "f511f31fe0472c0d0bca87583240c68ca7dc1294f9b7975f5793655bd4598948",
+  "roster_2021.parquet": "6201527093636f44ac74d94f88d57b65bc48c3818c65854ee092b742d6ae6e47",
+  "roster_2022.parquet": "1d8e7987d2b07f510fdce9977354a960041064fdc4a51816cb51540f7835e193",
+  "roster_2023.parquet": "66dcb7d0e203c41b49e997b93eb55ed77bcc960e5dd0774b7e2426a87cef3c90",
+  "roster_2024.parquet": "0a691a11125706b213762f774da2add0f00d9d6ea6e66ece1a2c621b0749cefd",
+  "roster_2025.parquet": "3c4aa174fcced2361005ea8aa52f61d89c326d858fc3586b58720a05fbd1c232",
+  "roster_2026.parquet": "bb000903f4a8133e029829299fcba5c4c39be71db5aa847383638a9151bbacc6"
+ },
+ "results": {
+  "QB 2020-2023 June": {
+   "n": 30,
+   "hits": 8.0,
+   "classes": 3,
+   "with_adp": 23.0,
+   "hits_without_adp": 1.0,
+   "auc": {
+    "ADP": 0.8039772727272727,
+    "K0": 0.8238636363636364,
+    "M7": 0.8238636363636364
+   },
+   "ADP_minus_K0": {
+    "gap": -0.019886363636363646,
+    "player": {
+     "lo": -0.07698076923076928,
+     "hi": 0.024691358024691357,
+     "share_adp_better": 0.20530132533133283
+    },
+    "class": {
+     "lo": -0.0496894409937888,
+     "hi": 0.0625,
+     "share_adp_better": 0.512
+    },
+    "read": "no reliable gap"
+   },
+   "ADP_minus_M7": {
+    "gap": -0.019886363636363646,
+    "player": {
+     "lo": -0.07698076923076928,
+     "hi": 0.024691358024691357,
+     "share_adp_better": 0.20530132533133283
+    },
+    "class": {
+     "lo": -0.0496894409937888,
+     "hi": 0.0625,
+     "share_adp_better": 0.512
+    },
+    "read": "no reliable gap"
+   }
+  },
+  "RB 2020-2023 June": {
+   "n": 77,
+   "hits": 20.0,
+   "classes": 4,
+   "with_adp": 75.0,
+   "hits_without_adp": 0.0,
+   "auc": {
+    "ADP": 0.8412280701754385,
+    "K0": 0.8008771929824562,
+    "M7": 0.8078947368421052
+   },
+   "ADP_minus_K0": {
+    "gap": 0.04035087719298236,
+    "player": {
+     "lo": -0.010784313725490269,
+     "hi": 0.0985617804814233,
+     "share_adp_better": 0.89325
+    },
+    "class": {
+     "lo": -0.006355932203389814,
+     "hi": 0.06919642857142849,
+     "share_adp_better": 0.92075
+    },
+    "read": "no reliable gap"
+   },
+   "ADP_minus_M7": {
+    "gap": 0.033333333333333326,
+    "player": {
+     "lo": -0.019471743615479063,
+     "hi": 0.09032399547255235,
+     "share_adp_better": 0.84
+    },
+    "class": {
+     "lo": -0.004464285714285698,
+     "hi": 0.06568877551020413,
+     "share_adp_better": 0.884
+    },
+    "read": "no reliable gap"
+   }
+  },
+  "WR 2020-2023 June": {
+   "n": 123,
+   "hits": 22.0,
+   "classes": 4,
+   "with_adp": 113.0,
+   "hits_without_adp": 0.0,
+   "auc": {
+    "ADP": 0.9113411341134113,
+    "K0": 0.8820882088208821,
+    "M7": 0.8775877587758776
+   },
+   "ADP_minus_K0": {
+    "gap": 0.029252925292529208,
+    "player": {
+     "lo": 0.0,
+     "hi": 0.06481784864812393,
+     "share_adp_better": 0.948
+    },
+    "class": {
+     "lo": 0.003236245954692518,
+     "hi": 0.05054302422723478,
+     "share_adp_better": 0.9505
+    },
+    "read": "no reliable gap"
+   },
+   "ADP_minus_M7": {
+    "gap": 0.03375337533753375,
+    "player": {
+     "lo": -0.0037967402013793753,
+     "hi": 0.07515751575157514,
+     "share_adp_better": 0.929
+    },
+    "class": {
+     "lo": 0.023118544023610466,
+     "hi": 0.048484848484848464,
+     "share_adp_better": 1.0
+    },
+    "read": "no reliable gap"
+   }
+  },
+  "TE 2020-2023 June": {
+   "n": 39,
+   "hits": 6.0,
+   "classes": 3,
+   "with_adp": 29.0,
+   "hits_without_adp": 0.0,
+   "auc": {
+    "ADP": 0.8888888888888888,
+    "K0": 0.9040404040404041,
+    "M7": 0.9191919191919192
+   },
+   "ADP_minus_K0": {
+    "gap": -0.015151515151515249,
+    "player": {
+     "lo": -0.08585858585858586,
+     "hi": 0.04464285714285712,
+     "share_adp_better": 0.27852852852852855
+    },
+    "class": {
+     "lo": -0.027649769585253448,
+     "hi": 0.0,
+     "share_adp_better": 0.0
+    },
+    "read": "no reliable gap"
+   },
+   "ADP_minus_M7": {
+    "gap": -0.030303030303030387,
+    "player": {
+     "lo": -0.08620689655172412,
+     "hi": 0.0,
+     "share_adp_better": 0.023773773773773772
+    },
+    "class": {
+     "lo": -0.04608294930875578,
+     "hi": 0.0,
+     "share_adp_better": 0.0
+    },
+    "read": "no reliable gap"
+   }
+  },
+  "QB 2013-2019 thin": {
+   "n": 63,
+   "hits": 10.0,
+   "classes": 6,
+   "with_adp": 45.0,
+   "hits_without_adp": 1.0,
+   "auc": {
+    "ADP": 0.769811320754717,
+    "K0": 0.8679245283018868,
+    "M7": 0.8622641509433963
+   },
+   "ADP_minus_K0": {
+    "gap": -0.09811320754716979,
+    "player": {
+     "lo": -0.24674110384894687,
+     "hi": 0.03431372549019607,
+     "share_adp_better": 0.11625
+    },
+    "class": {
+     "lo": -0.27429378531073445,
+     "hi": 0.08269230769230773,
+     "share_adp_better": 0.25875875875875876
+    },
+    "read": "no reliable gap"
+   },
+   "ADP_minus_M7": {
+    "gap": -0.09245283018867922,
+    "player": {
+     "lo": -0.2614779011837836,
+     "hi": 0.06377551020408156,
+     "share_adp_better": 0.17275
+    },
+    "class": {
+     "lo": -0.2759259259259259,
+     "hi": 0.10750000000000004,
+     "share_adp_better": 0.29854854854854856
+    },
+    "read": "no reliable gap"
+   }
+  },
+  "RB 2013-2019 thin": {
+   "n": 127,
+   "hits": 40.0,
+   "classes": 6,
+   "with_adp": 107.0,
+   "hits_without_adp": 2.0,
+   "auc": {
+    "ADP": 0.6794540229885058,
+    "K0": 0.7974137931034483,
+    "M7": 0.8169540229885057
+   },
+   "ADP_minus_K0": {
+    "gap": -0.11795977011494252,
+    "player": {
+     "lo": -0.21832824151222882,
+     "hi": -0.023388226258245232,
+     "share_adp_better": 0.02225
+    },
+    "class": {
+     "lo": -0.1941176470588235,
+     "hi": 0.04416232638888884,
+     "share_adp_better": 0.0855
+    },
+    "read": "no reliable gap"
+   },
+   "ADP_minus_M7": {
+    "gap": -0.13749999999999996,
+    "player": {
+     "lo": -0.23793453550123675,
+     "hi": -0.04280368718774525,
+     "share_adp_better": 0.00775
+    },
+    "class": {
+     "lo": -0.2285533396644508,
+     "hi": 0.03504380475594493,
+     "share_adp_better": 0.07725
+    },
+    "read": "no reliable gap"
+   }
+  },
+  "WR 2013-2019 thin": {
+   "n": 169,
+   "hits": 28.0,
+   "classes": 6,
+   "with_adp": 123.0,
+   "hits_without_adp": 1.0,
+   "auc": {
+    "ADP": 0.6312056737588653,
+    "K0": 0.792806484295846,
+    "M7": 0.8118034447821681
+   },
+   "ADP_minus_K0": {
+    "gap": -0.16160081053698072,
+    "player": {
+     "lo": -0.2734092935647088,
+     "hi": -0.06220275300719502,
+     "share_adp_better": 0.00375
+    },
+    "class": {
+     "lo": -0.29175050301810856,
+     "hi": 0.044594594594594694,
+     "share_adp_better": 0.266
+    },
+    "read": "no reliable gap"
+   },
+   "ADP_minus_M7": {
+    "gap": -0.18059777102330288,
+    "player": {
+     "lo": -0.2927841679707877,
+     "hi": -0.07715435628959715,
+     "share_adp_better": 0.00225
+    },
+    "class": {
+     "lo": -0.31466666666666676,
+     "hi": 0.030071709461022444,
+     "share_adp_better": 0.164
+    },
+    "read": "no reliable gap"
+   }
+  },
+  "TE 2013-2019 thin": {
+   "n": 77,
+   "hits": 15.0,
+   "classes": 6,
+   "with_adp": 43.0,
+   "hits_without_adp": 0.0,
+   "auc": {
+    "ADP": 0.9204301075268817,
+    "K0": 0.8494623655913979,
+    "M7": 0.8494623655913979
+   },
+   "ADP_minus_K0": {
+    "gap": 0.07096774193548383,
+    "player": {
+     "lo": 0.00214546976908155,
+     "hi": 0.14344262295081966,
+     "share_adp_better": 0.95375
+    },
+    "class": {
+     "lo": -0.025362318840579712,
+     "hi": 0.20093610093610084,
+     "share_adp_better": 0.8995742549461557
+    },
+    "read": "no reliable gap"
+   },
+   "ADP_minus_M7": {
+    "gap": 0.07096774193548383,
+    "player": {
+     "lo": 0.00214546976908155,
+     "hi": 0.14344262295081966,
+     "share_adp_better": 0.95375
+    },
+    "class": {
+     "lo": -0.025362318840579712,
+     "hi": 0.20093610093610084,
+     "share_adp_better": 0.8995742549461557
+    },
+    "read": "no reliable gap"
+   }
+  }
+ }
+}

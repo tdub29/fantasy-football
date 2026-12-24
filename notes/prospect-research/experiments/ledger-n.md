@@ -84,3 +84,76 @@ versions of all four were seen before these specs were written (numbers quoted p
 - Measure: AUC over the pooled classes. Gap reported with 90% intervals, resampling players within class and
   resampling classes (only 3 or 4 in the main block, so the class interval is coarse). A side is called better only
   when both intervals exclude zero. No log loss: ADP is a rank, and too few closed classes exist to fit a chance.
+
+# Results (2026-12-24, one run each, scored after lock commit 71b2b82)
+
+Log losses, squared errors and AUCs recompute from the row-level CSVs to within 1e-9. All results are exploratory.
+
+## N1: PASS, candidate for independent review
+
+n 105, 29 hits, classes 2013 to 2022. All five rules hold against both baselines.
+
+| | Top-24 K0 | Base rate | Top-12 K0 read as is |
+|---|---|---|---|
+| Forward log loss | 0.3712 | 0.5879 | 0.4232 |
+| Gain in class resamples | | 99.6% | 92.3% |
+| Development log loss (n 128) | 0.3610 | 0.5936 | 0.4030 |
+| 2020 on (n 30) | 0.5252 | 0.6490 | 0.5690 |
+
+- Calibration slope 0.80, near the 0.75 floor (the quick check said 0.89). Round 1: 77.7% forecast, 75.0% observed
+  (n 28). Later rounds: 8.8% forecast, 10.4% observed (n 77, 8 hits).
+- Against the top-12 number the 90% interval is -0.008 to 0.110, so that margin is thin. The two rank players
+  equally well (AUC 0.88); the gain is the level of the chance, not the order.
+
+## N2: FAIL
+
+n 223, 64 hits. H1 0.4589, K0 0.4640, M7 0.4547.
+
+- Against K0: better in 87.8% of class resamples (bar 90%) and slightly worse on 2020 on (0.4329 against 0.4316, n 77).
+- Against M7: worse, better in only 32.5% of resamples.
+- The quick check's 0.4548 and 98% were not reproduced by this spec. The quick version's spec is not on file here, so the
+  cause is unknown.
+- H2 (diagnostic, cannot pass): 0.4489, better than M7 in 95.4% of resamples, slope 1.00, 2020 on 0.4298 against 0.4305.
+  The 90% interval against M7 is 0.0001 to 0.0128. M7 was not rescored in the development check, H2 is the better of
+  two arms, and these classes are worn out. It would need its own locked spec, best judged on the 2024 class.
+
+## N3: FAIL in all 12 cells
+
+Root mean squared error in points; ratio is predicted total over actual total.
+
+| Cell | n / hits | EV | Stronger baseline | Resamples won | Ratio | Rules failed |
+|---|---|---|---|---|---|---|
+| QB 1QB_4FLEX | 105 / 20 | 42.4 | line 41.9 | 27% | 0.65 | 1 2 3 4 5 |
+| QB SF_4FLEX | 105 / 20 | 78.5 | line 76.9 | 18% | 0.75 | 1 2 3 4 5 |
+| QB 1QB_2FLEX | 105 / 20 | 40.5 | line 40.2 | 39% | 0.70 | 1 2 3 4 5 |
+| RB 1QB_4FLEX | 223 / 64 | 81.1 | line 81.5 | 75% | 0.71 | 2 3 5 |
+| RB SF_4FLEX | 223 / 64 | 81.1 | line 81.5 | 75% | 0.71 | 2 3 5 |
+| RB 1QB_2FLEX | 223 / 64 | 67.3 | line 68.1 | 95% | 0.73 | 2 5 |
+| WR 1QB_4FLEX | 323 / 54 | 70.1 | line 69.4 | 19% | 0.89 | 1 2 3 4 |
+| WR SF_4FLEX | 323 / 54 | 70.1 | line 69.4 | 19% | 0.89 | 1 2 3 4 |
+| WR 1QB_2FLEX | 323 / 54 | 54.1 | line 53.9 | 34% | 0.91 | 1 2 3 4 |
+| TE 1QB_4FLEX | 130 / 25 | 42.0 | average 41.6 | 43% | 1.41 | 1 3 5 |
+| TE SF_4FLEX | 130 / 25 | 42.0 | average 41.6 | 43% | 1.41 | 1 3 5 |
+| TE 1QB_2FLEX | 130 / 25 | 38.4 | line 38.2 | 26% | 1.16 | 1 2 3 |
+
+- A straight line in log pick fit directly to value is as good or better at QB and WR. The RB pick slope beats one hit
+  size (81.1 against 85.6), but RB totals run about 28% low and the development check is worse than the line.
+- QB totals run 25% to 35% low and TE runs high in two of three formats, as the quick version warned.
+- Expected value beats the plain training average clearly at RB and WR (at least 98% of resamples) and in superflex QB.
+
+## N4: benchmark only, no reliable gap anywhere
+
+AUC on identical rows. A gap counts only when the player and class intervals both exclude zero; none does.
+
+| Position, classes | n / hits | ADP | K0 | M7 | ADP minus K0, player 90% | ADP minus M7, player 90% |
+|---|---|---|---|---|---|---|
+| QB 2020-2022 | 30 / 8 | 0.804 | 0.824 | 0.824 | -0.077 to 0.025 | -0.077 to 0.025 |
+| RB 2020-2023 | 77 / 20 | 0.841 | 0.801 | 0.808 | -0.011 to 0.099 | -0.019 to 0.090 |
+| WR 2020-2023 | 123 / 22 | 0.911 | 0.882 | 0.878 | 0.0000 to 0.065 | -0.004 to 0.075 |
+| TE 2020-2022 | 39 / 6 | 0.889 | 0.904 | 0.919 | -0.086 to 0.045 | -0.086 to 0.000 |
+
+- WR is the closest to a gap, in ADP's favor. This run keeps the 10 WRs without an ADP (none hit) by ranking them last.
+- Thin block, 2013 to 2017 and 2019: ADP trails at RB (0.679 against M7 0.817, n 127, 40 hits), WR (0.631 against 0.812,
+  n 169, 28 hits) and QB (0.770 against 0.862, n 63, 10 hits), and leads at TE (0.920 against 0.849, n 77, 15 hits). The
+  class intervals include zero in every case. Average picks in this block rest on 11 to 32 drafts, and their scale
+  differs by year, which hurts ADP when classes are pooled. Do not read it as a real ADP weakness.

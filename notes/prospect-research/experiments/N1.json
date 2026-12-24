@@ -1,0 +1,524 @@
+{
+ "id": "N1",
+ "ledger": "ledger-n.md",
+ "status": "exploratory: classes seen many times",
+ "git_head": "71b2b8221b3c3d87ea21c36a9bdd247708d67ff1",
+ "script_sha256": {
+  "n1_qb_top24.py": "45bdd720b0d561b14f0a8478b83259440673a2193df007f3a05786975e34e235",
+  "n_common.py": "c5cb5e58962bc9090d79a7ad6356db2206f6b4c95e7353ca7da245cf7c650c3b"
+ },
+ "inputs_sha256": {
+  "stats_player_reg_2008.parquet": "12f6ce63e1f482a11c895793e3374fc4afbd667868806f8416b68b75c54858d8",
+  "stats_player_reg_2009.parquet": "af377bca7ad56c483a08dbadbc95425722c50fd5250b4d0db7947a15b5690e10",
+  "stats_player_reg_2010.parquet": "6a49f22701aa7192218b087497ae1a72161753e764bfb53845461557363c0bb5",
+  "stats_player_reg_2011.parquet": "352c652ccee96765394fff16450cb7a5d25e0303fc07ba83c8b77c93aafadad2",
+  "stats_player_reg_2012.parquet": "a64905a895fe26e039802aed460f30da91d8f0e6393e9b91ed788e26b88b85ba",
+  "stats_player_reg_2013.parquet": "400e9774f6a96da1fa2dc628ac1c74f7262f463e1b042d10c447a87d0dd52a30",
+  "stats_player_reg_2014.parquet": "d422baef5fcabba99877321df40e0d2d2f0680713ab3fba394f3c67d1381ed10",
+  "stats_player_reg_2015.parquet": "4fb5359f48281c4ff1c57d82e0d6b2e6ca7fcde69cd1fb93af26c560a7cf701f",
+  "stats_player_reg_2016.parquet": "9bf6b5f0810337aee34fe1c6cc23b01282276483bb0a8bad90e62c8fb9a8460c",
+  "stats_player_reg_2017.parquet": "abdda7c54b96635a7c101d0d4feb41b89e6a989677d1a86b5e27655968d50389",
+  "stats_player_reg_2018.parquet": "a20f8801020c1d923a1b20cb9b007ad28907642c1ea2ec0c6adf10f4d04c2171",
+  "stats_player_reg_2019.parquet": "fc975726d9715ebe9b0db0f17a29bbb2cd8232909527280dbc8e64a59898796b",
+  "stats_player_reg_2020.parquet": "6224b04e7f323965ec2d4deee1692bad3412d955b6e08acecbbce047fa8225dd",
+  "stats_player_reg_2021.parquet": "21924cb86675c32de4c9d3e4db0bc790fb2229acccc5f13a0fb554a8b0ef884a",
+  "stats_player_reg_2022.parquet": "3ab26c0c38a523e14483873c8debd621f0159554beb7aa599e89811b4ce77205",
+  "stats_player_reg_2023.parquet": "ebdbcd360acb76861a42489bf847c5d934c8aa77ed1617c2962d287da1a5b5a5",
+  "stats_player_reg_2024.parquet": "1f2e50ba9abc034f1c87195eea3241ef52d99406df99948e404493183bb2ac0d",
+  "stats_player_reg_2025.parquet": "06105f0b2e7368a2fadc743084abb1382016166eb844ad9da770937058ebd286",
+  "roster_2008.parquet": "43fc467ab23d11e3f32cac804b1ba64eac96087c022c309c33091cf929f78ebb",
+  "roster_2009.parquet": "958fa64c44e78fe91988c61a2607886f0fcfcbb0cdc1262d871d792c18000d68",
+  "roster_2010.parquet": "7cdf397d498df9fed8b86714f339b87cb3d8b9876f56fd782791ea81cbbf8009",
+  "roster_2011.parquet": "11eae922edd6f77ebba75560d604bd3ab21030a75c6eaf113cfb609b7b1283a0",
+  "roster_2012.parquet": "016ae9c3f447521e0c3e4e570e449fdc3a752905be152ab2ad757f3bc12911a3",
+  "roster_2013.parquet": "c5629b691d7182f3ef6044e3a4f687b439755efc2bf7855ecc2eb32adf074f06",
+  "roster_2014.parquet": "24ff5af09bf06e7da21bd86213cbff6546cc87bbf679b2516c2e85202621fc05",
+  "roster_2015.parquet": "4c745ba50ba3def3354d924ea871c474e76517a341a6fdc9a5e3d9f212e847eb",
+  "roster_2016.parquet": "a99e54a253f9cfa2ff59158264ddcbe72d05aee601258eaa2ec928bd2400b0f5",
+  "roster_2017.parquet": "e8e6b9b056e4e6e99f72498070dfe7ca217d8c7cb5af9f606c9a0324e8bc3cb5",
+  "roster_2018.parquet": "259532b0bd2f68e01db949023e9f001878c9da9d2c912fef5352324d08b9df07",
+  "roster_2019.parquet": "8aeee315dbf27fc07d5a41a65ac0be0cb00bd63c4a4a23298e0b15228cedd49f",
+  "roster_2020.parquet": "f511f31fe0472c0d0bca87583240c68ca7dc1294f9b7975f5793655bd4598948",
+  "roster_2021.parquet": "6201527093636f44ac74d94f88d57b65bc48c3818c65854ee092b742d6ae6e47",
+  "roster_2022.parquet": "1d8e7987d2b07f510fdce9977354a960041064fdc4a51816cb51540f7835e193",
+  "roster_2023.parquet": "66dcb7d0e203c41b49e997b93eb55ed77bcc960e5dd0774b7e2426a87cef3c90",
+  "roster_2024.parquet": "0a691a11125706b213762f774da2add0f00d9d6ea6e66ece1a2c621b0749cefd",
+  "roster_2025.parquet": "3c4aa174fcced2361005ea8aa52f61d89c326d858fc3586b58720a05fbd1c232",
+  "roster_2026.parquet": "bb000903f4a8133e029829299fcba5c4c39be71db5aa847383638a9151bbacc6"
+ },
+ "results": {
+  "vs_BASE": {
+   "rules": {
+    "1 fwd log loss lower": true,
+    "2 loco log loss lower": true,
+    "3 bootstrap >= 90%": true,
+    "4 2020+ not worse": true,
+    "5 calibration slope in range": true
+   },
+   "verdict": "pass, pending independent review",
+   "fwd": {
+    "n": 105,
+    "events": 29,
+    "base": {
+     "logloss": 0.587873168721766,
+     "brier": 0.19946486017889578,
+     "auc": 0.5235934664246824,
+     "slope": 1.0613750304254155,
+     "intercept": 0.14794371932425585,
+     "spearman_ppg": 0.03282286881043456
+    },
+    "cand": {
+     "logloss": 0.37117067951892024,
+     "brier": 0.11033361547879153,
+     "auc": 0.8824863883847549,
+     "slope": 0.7955294060131457,
+     "intercept": -0.1299921082029035,
+     "spearman_ppg": 0.6782151797768111
+    },
+    "gain": 0.21670248920284574,
+    "boot": {
+     "p": 0.99625,
+     "lo": 0.09236235789875878,
+     "hi": 0.3285122804875845
+    },
+    "per_class": [
+     {
+      "class": 2013,
+      "n": 10,
+      "hits": 1,
+      "base": 0.3685643620624623,
+      "cand": 0.07441192164000113
+     },
+     {
+      "class": 2014,
+      "n": 12,
+      "hits": 3,
+      "base": 0.5639692944603588,
+      "cand": 0.24463600030770713
+     },
+     {
+      "class": 2015,
+      "n": 7,
+      "hits": 2,
+      "base": 0.6058132595049207,
+      "cand": 0.07535549778046748
+     },
+     {
+      "class": 2016,
+      "n": 14,
+      "hits": 3,
+      "base": 0.5390159702802781,
+      "cand": 0.41180552004399734
+     },
+     {
+      "class": 2017,
+      "n": 10,
+      "hits": 4,
+      "base": 0.7126645508755892,
+      "cand": 0.2717235539445173
+     },
+     {
+      "class": 2018,
+      "n": 12,
+      "hits": 3,
+      "base": 0.5630551562234596,
+      "cand": 0.452321658965222
+     },
+     {
+      "class": 2019,
+      "n": 10,
+      "hits": 3,
+      "base": 0.6133653177012879,
+      "cand": 0.5099208930606711
+     },
+     {
+      "class": 2020,
+      "n": 12,
+      "hits": 5,
+      "base": 0.736586669498652,
+      "cand": 0.24155008815083756
+     },
+     {
+      "class": 2021,
+      "n": 9,
+      "hits": 3,
+      "base": 0.6451368695474533,
+      "cand": 0.5424574601354144
+     },
+     {
+      "class": 2022,
+      "n": 9,
+      "hits": 2,
+      "base": 0.5360287489796638,
+      "cand": 0.8861535319612853
+     }
+    ],
+    "class_wins": 9,
+    "regime_2020": {
+     "n": 30,
+     "base": 0.6489843533575959,
+     "cand": 0.525203332889345
+    }
+   },
+   "loco": {
+    "n": 128,
+    "events": 35,
+    "base": {
+     "logloss": 0.593589789811553,
+     "brier": 0.20138776617506426,
+     "auc": 0.34316436251920124,
+     "slope": -10.917575530034215,
+     "intercept": -11.68985781985528,
+     "spearman_ppg": -0.2768729543483411
+    },
+    "cand": {
+     "logloss": 0.36102103696745136,
+     "brier": 0.11379583238265281,
+     "auc": 0.8906298003072196,
+     "slope": 0.9440842656566006,
+     "intercept": -0.06341294876942657,
+     "spearman_ppg": 0.7147063494276559
+    },
+    "gain": 0.2325687528441016,
+    "boot": {
+     "p": 1.0,
+     "lo": 0.16880309935791157,
+     "hi": 0.3020684060283385
+    },
+    "per_class": [
+     {
+      "class": 2008,
+      "n": 10,
+      "hits": 1,
+      "base": 0.4303134530450664,
+      "cand": 0.12848865922392727
+     },
+     {
+      "class": 2009,
+      "n": 9,
+      "hits": 3,
+      "base": 0.6466061130752313,
+      "cand": 0.18500895760632
+     },
+     {
+      "class": 2010,
+      "n": 12,
+      "hits": 3,
+      "base": 0.5640436162739478,
+      "cand": 0.2893215379518106
+     },
+     {
+      "class": 2011,
+      "n": 12,
+      "hits": 3,
+      "base": 0.5640436162739478,
+      "cand": 0.5553143624754797
+     },
+     {
+      "class": 2012,
+      "n": 10,
+      "hits": 6,
+      "base": 0.9548525785809243,
+      "cand": 0.7450979055562786
+     },
+     {
+      "class": 2013,
+      "n": 10,
+      "hits": 1,
+      "base": 0.4303134530450664,
+      "cand": 0.19360130395213296
+     },
+     {
+      "class": 2014,
+      "n": 12,
+      "hits": 3,
+      "base": 0.5640436162739478,
+      "cand": 0.2851663008339227
+     },
+     {
+      "class": 2015,
+      "n": 7,
+      "hits": 2,
+      "base": 0.5986906605504564,
+      "cand": 0.11880261870580341
+     },
+     {
+      "class": 2016,
+      "n": 14,
+      "hits": 3,
+      "base": 0.5311184892297838,
+      "cand": 0.42403264423054027
+     },
+     {
+      "class": 2017,
+      "n": 10,
+      "hits": 4,
+      "base": 0.717544871478856,
+      "cand": 0.2993245964432244
+     },
+     {
+      "class": 2018,
+      "n": 12,
+      "hits": 3,
+      "base": 0.5640436162739478,
+      "cand": 0.4611887385267812
+     },
+     {
+      "class": 2019,
+      "n": 10,
+      "hits": 3,
+      "base": 0.6129207462482913,
+      "cand": 0.5020520833997141
+     }
+    ],
+    "class_wins": 12
+   }
+  },
+  "vs_K0_12": {
+   "rules": {
+    "1 fwd log loss lower": true,
+    "2 loco log loss lower": true,
+    "3 bootstrap >= 90%": true,
+    "4 2020+ not worse": true,
+    "5 calibration slope in range": true
+   },
+   "verdict": "pass, pending independent review",
+   "fwd": {
+    "n": 105,
+    "events": 29,
+    "base": {
+     "logloss": 0.42320230655471835,
+     "brier": 0.13464713556190477,
+     "auc": 0.8820326678765881,
+     "slope": 1.194526498062336,
+     "intercept": 1.1966805171369304,
+     "spearman_ppg": 0.6654022569024519
+    },
+    "cand": {
+     "logloss": 0.37117067951892024,
+     "brier": 0.11033361547879153,
+     "auc": 0.8824863883847549,
+     "slope": 0.7955294060131457,
+     "intercept": -0.1299921082029035,
+     "spearman_ppg": 0.6782151797768111
+    },
+    "gain": 0.05203162703579811,
+    "boot": {
+     "p": 0.9225,
+     "lo": -0.008394501189862296,
+     "hi": 0.10990275171188565
+    },
+    "per_class": [
+     {
+      "class": 2013,
+      "n": 10,
+      "hits": 1,
+      "base": 0.15811015682374996,
+      "cand": 0.07441192164000113
+     },
+     {
+      "class": 2014,
+      "n": 12,
+      "hits": 3,
+      "base": 0.41863463990428224,
+      "cand": 0.24463600030770713
+     },
+     {
+      "class": 2015,
+      "n": 7,
+      "hits": 2,
+      "base": 0.13667750452822927,
+      "cand": 0.07535549778046748
+     },
+     {
+      "class": 2016,
+      "n": 14,
+      "hits": 3,
+      "base": 0.42020229991826247,
+      "cand": 0.41180552004399734
+     },
+     {
+      "class": 2017,
+      "n": 10,
+      "hits": 4,
+      "base": 0.4391377057647342,
+      "cand": 0.2717235539445173
+     },
+     {
+      "class": 2018,
+      "n": 12,
+      "hits": 3,
+      "base": 0.36371208145080264,
+      "cand": 0.452321658965222
+     },
+     {
+      "class": 2019,
+      "n": 10,
+      "hits": 3,
+      "base": 0.5166864341582584,
+      "cand": 0.5099208930606711
+     },
+     {
+      "class": 2020,
+      "n": 12,
+      "hits": 5,
+      "base": 0.46496055839992373,
+      "cand": 0.24155008815083756
+     },
+     {
+      "class": 2021,
+      "n": 9,
+      "hits": 3,
+      "base": 0.4402077356935775,
+      "cand": 0.5424574601354144
+     },
+     {
+      "class": 2022,
+      "n": 9,
+      "hits": 2,
+      "base": 0.8364186124358244,
+      "cand": 0.8861535319612853
+     }
+    ],
+    "class_wins": 7,
+    "regime_2020": {
+     "n": 30,
+     "base": 0.5689721277987901,
+     "cand": 0.525203332889345
+    }
+   },
+   "loco": {
+    "n": 128,
+    "events": 35,
+    "base": {
+     "logloss": 0.402993856516735,
+     "brier": 0.128021935203125,
+     "auc": 0.8872503840245776,
+     "slope": 1.4133404217085812,
+     "intercept": 1.3236995317334184,
+     "spearman_ppg": 0.701562114885292
+    },
+    "cand": {
+     "logloss": 0.36102103696745136,
+     "brier": 0.11379583238265281,
+     "auc": 0.8906298003072196,
+     "slope": 0.9440842656566006,
+     "intercept": -0.06341294876942657,
+     "spearman_ppg": 0.7147063494276559
+    },
+    "gain": 0.04197281954928367,
+    "boot": {
+     "p": 0.93075,
+     "lo": -0.003686086679531402,
+     "hi": 0.09144133266781054
+    },
+    "per_class": [
+     {
+      "class": 2008,
+      "n": 10,
+      "hits": 1,
+      "base": 0.13700698786660767,
+      "cand": 0.12848865922392727
+     },
+     {
+      "class": 2009,
+      "n": 9,
+      "hits": 3,
+      "base": 0.30061639875213314,
+      "cand": 0.18500895760632
+     },
+     {
+      "class": 2010,
+      "n": 12,
+      "hits": 3,
+      "base": 0.3607946825628257,
+      "cand": 0.2893215379518106
+     },
+     {
+      "class": 2011,
+      "n": 12,
+      "hits": 3,
+      "base": 0.44764765704584936,
+      "cand": 0.5553143624754797
+     },
+     {
+      "class": 2012,
+      "n": 10,
+      "hits": 6,
+      "base": 0.9792972445218497,
+      "cand": 0.7450979055562786
+     },
+     {
+      "class": 2013,
+      "n": 10,
+      "hits": 1,
+      "base": 0.20345029142567023,
+      "cand": 0.19360130395213296
+     },
+     {
+      "class": 2014,
+      "n": 12,
+      "hits": 3,
+      "base": 0.3713515583718336,
+      "cand": 0.2851663008339227
+     },
+     {
+      "class": 2015,
+      "n": 7,
+      "hits": 2,
+      "base": 0.13857624353869746,
+      "cand": 0.11880261870580341
+     },
+     {
+      "class": 2016,
+      "n": 14,
+      "hits": 3,
+      "base": 0.4379927181210586,
+      "cand": 0.42403264423054027
+     },
+     {
+      "class": 2017,
+      "n": 10,
+      "hits": 4,
+      "base": 0.4881633269951397,
+      "cand": 0.2993245964432244
+     },
+     {
+      "class": 2018,
+      "n": 12,
+      "hits": 3,
+      "base": 0.3646183812241523,
+      "cand": 0.4611887385267812
+     },
+     {
+      "class": 2019,
+      "n": 10,
+      "hits": 3,
+      "base": 0.5163608428358579,
+      "cand": 0.5020520833997141
+     }
+    ],
+    "class_wins": 10
+   }
+  },
+  "worst_leave_one_class_out_vs_BASE": {
+   "without_class": 2020,
+   "gain": 0.18078841279704327
+  },
+  "round 1": {
+   "n": 28,
+   "hits": 21.0,
+   "mean_pred": 0.7769858281365218,
+   "obs": 0.75,
+   "logloss": 0.5713305383335986
+  },
+  "later": {
+   "n": 77,
+   "hits": 8.0,
+   "mean_pred": 0.08822368112563406,
+   "obs": 0.1038961038961039,
+   "logloss": 0.2983852763135827
+  },
+  "PASS": true
+ }
+}
