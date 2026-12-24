@@ -7,6 +7,9 @@ it reports calibration of the displayed chances and these separate draft-slot di
   calibration  per newly closed class (drafted after the fit, outcome window now closed): n, hits, mean
                forecast, observed rate; pooled: calibration slope of logit(forecast) and the 95% interval
                of the summed forecast
+  m7_vs_k0     on the players served an M7 chance, per position and pooled: log loss of the frozen K0 table
+               at his pick minus log loss of his M7 chance, per player (positive = M7 better). Report only:
+               it never changes the kill rule, the exit code or a served number
 Kill rule (model card, charter rule 5): on the pooled newly closed classes of a position, with at least
 10 hits, observed hits outside the 95% interval of the summed forecast, or a calibration slope whose
 95% class-bootstrap interval lies entirely outside 0.75-1.25, flags that position for ops to review.
@@ -101,6 +104,19 @@ def check(y, p, g=None):
     return out
 
 
+def paired(y, k0, m7, g):
+    """Gain in log loss per player (K0 minus M7) on the same rows, with the builder's 90% bootstrap over
+    players and over whole draft classes (needs three)."""
+    sys.path.insert(0, str(ROOT / "projections"))
+    from build_prospect_model import class_bootstrap, ll
+    y, k0, m7, g = (np.asarray(v, float) for v in (y, k0, m7, g))
+    a, b = ll(y, k0), ll(y, m7)
+    boot = lambda units: {k: round(v, 5) for k, v in class_bootstrap(y, k0, m7, units).items()}   # noqa: E731
+    return {"n": len(y), "hits": int(y.sum()), "logloss_k0": round(a, 5), "logloss_m7": round(b, 5),
+            "gain": round(a - b, 5), "by_player": boot(np.arange(len(y))),
+            "by_class": boot(g) if len(np.unique(g)) >= 3 else None}
+
+
 def population():
     """Get eligible draft picks and resolved labels, including picks without college data."""
     import warnings
@@ -113,7 +129,8 @@ def population():
 
 
 def served_report(cm, cards, t, gsis_map, espn_map, last_class):
-    """Join displayed cards to independent labels. Use the same odds as pmChance on main."""
+    """Join displayed cards to independent labels. Use the same odds as pmChance on main. Returns the
+    per-position report and the M7 against K0 comparison pooled over positions."""
     outcomes = defaultdict(list)
     fields = ["gsis_id", "espn_id", "pos", "draft_year", "pick", "hit", "best_rank"]
     for row in t[fields].itertuples(index=False):
@@ -122,11 +139,13 @@ def served_report(cm, cards, t, gsis_map, espn_map, last_class):
             outcomes[sid, row.pos, row.draft_year, row.pick].append((row.hit, row.best_rank))
 
     m6 = {**(cm.get("m6") or {}).get("players", {}), **(cm.get("m7") or {}).get("players", {})}   # M7 wins, as pmM6
-    result = {}
+    m7 = (cm.get("m7") or {}).get("players", {})
+    result, pairs = {}, {}
     for pos, cut in cm["cuts"].items():
         key = f"{pos}{cut}"
         hi = cm["fit"][key]["classes"][1]
         y, p, classes, missing = [], [], [], []
+        pairs[pos] = []   # (hit, K0 at his pick, his M7 chance, class), M7-served rows only
         counts = {"model": 0, "k0": 0}   # model = his frozen M7 (else M6) row
         for sid, card in cards.items():
             if card["p"] != pos or not card.get("pk") or not hi < card["y"] <= last_class[pos]:
@@ -144,14 +163,19 @@ def served_report(cm, cards, t, gsis_map, espn_map, last_class):
             y.append(bool(matches[0][1] <= cut))
             p.append(score)
             classes.append(card["y"])
+            if sid in m7:
+                pairs[pos].append((y[-1], chance(cm["p"][key], card["pk"]), score, card["y"]))
         result[pos] = {
             "status": "incomplete" if missing else "scored" if y else "no_closed_class",
             "due": len(y) + len(missing),
             "counts": counts,
             "unscored_ids": sorted(missing),
             "pooled": check(y, p, classes) if y and not missing else None,
+            "m7_vs_k0": paired(*zip(*pairs[pos])) if pairs[pos] and not missing else None,
         }
-    return result
+    rows = [r for v in pairs.values() for r in v]
+    whole = rows and not any(r["unscored_ids"] for r in result.values())   # no pooled gain on partial labels
+    return result, paired(*zip(*rows)) if whole else None
 
 
 def exit_status(report):
@@ -169,13 +193,13 @@ def run(t=None):
     cm = load_js(ROOT / "site" / "data" / "prospect-cut-model.js")
     cards = load_js(ROOT / "site" / "data" / "prospect-model.js")["nfl"]
     t = population() if t is None else t
-    served_checks = served_report(cm, cards, t, *bpm.sleeper_maps(), bpm.LAST_CLASS)
+    served_checks, m7_vs_k0 = served_report(cm, cards, t, *bpm.sleeper_maps(), bpm.LAST_CLASS)
     t = t[t.player_id.notna() & t.gsis_id.notna()]
     report = {"frozen_at_utc": cm["frozen_at_utc"], "frozen_sha256": cm["sha256"],
               "m6_frozen_at_utc": (cm.get("m6") or {}).get("frozen_at_utc"),
               "m7_frozen_at_utc": (cm.get("m7") or {}).get("frozen_at_utc"),
               "population": "served cards; separate K0 diagnostics for the linked research cohort",
-              "positions": {}}
+              "m7_vs_k0": m7_vs_k0, "positions": {}}
     q = lambda a: [float(v) for v in np.percentile(a, [25, 50, 75])] if len(a) else None   # noqa: E731
     r1 = lambda a: round(float(np.mean(np.asarray(a) <= 32)), 3) if len(a) else None   # noqa: E731
     for pos, cut in cm["cuts"].items():
@@ -219,6 +243,39 @@ def population_check():
     return t
 
 
+def paired_check():
+    """A calibrated M7 that forecasts worse than K0 passes the kill rule, so the paired block must show it."""
+    import pandas as pd
+    rng = np.random.default_rng(5)
+    table = np.linspace(0.9, 0.02, 262)
+    n, pk = 1500, rng.integers(1, 263, 1500)
+    p = table[pk - 1]
+    hit = rng.random(n) < p
+    late = p < np.median(p)
+    blunt = np.where(late, p[late].mean(), p[~late].mean())   # right on average, blind within each half
+    ids, year = [str(i) for i in range(n)], 2024 + np.arange(n) % 5
+    cards = {i: {"p": "RB", "pk": int(k), "y": int(c)} for i, k, c in zip(ids, pk, year)}
+    t = pd.DataFrame({"gsis_id": ids, "espn_id": ids, "pos": "RB", "draft_year": year, "pick": pk,
+                      "hit": hit.astype(float), "best_rank": np.where(hit, 1, 99)})
+    cm = {"cuts": {"RB": 24}, "fit": {"RB24": {"classes": [2008, 2023]}}, "p": {"RB24": table.tolist()}}
+    own = {i: i for i in ids}
+
+    def go(m7, labels=t):   # the last 100 players have no M7 row and must stay out of the comparison
+        rows = {i: ["RB", float(v)] for i, v in list(zip(ids, m7))[:-100]}
+        return served_report({**cm, "m7": {"players": rows}}, cards, labels, own, {}, {"RB": 2028})
+    res, pooled = go(blunt)
+    r = res["RB"]
+    assert not r["pooled"]["kill"] and exit_status({"positions": {"RB": {"served": r}}}) == 0, r
+    assert r["counts"] == {"model": 1400, "k0": 100} and pooled["n"] == 1400 and pooled == r["m7_vs_k0"], r
+    assert pooled["gain"] < 0 and pooled["by_class"]["hi"] < 0 and pooled["by_player"]["hi"] < 0, pooled
+    assert go(p)[1]["gain"] == 0, "K0 against itself must show no gain"
+    assert go(np.where(hit, (p + 1) / 2, p / 2))[1]["gain"] > 0, "a better M7 must show a positive gain"
+    assert paired(hit[:9], p[:9], blunt[:9], np.repeat([2024, 2025, 2025], 3))["by_class"] is None
+    part, none = go(blunt, t.iloc[1:])
+    assert none is None and part["RB"]["m7_vs_k0"] is None and part["RB"]["unscored_ids"] == ["0"]
+    print(f"calibrated but worse M7: no kill, gain {pooled['gain']:+.4f} {pooled['by_class']}")
+
+
 def self_check():
     rng = np.random.default_rng(3)
     p = rng.uniform(0.02, 0.9, 4000)
@@ -238,6 +295,7 @@ def self_check():
         assert kills / 200 <= 0.10, f"false-kill rate {kills / 200:.0%} at {n_cls} x {size}"
         print(f"null {n_cls} class(es) x {size}: false-kill rate {kills / 200:.1%}")
     assert chance([0.5, 0.3, 0.1], 1.5) == 0.4 and chance([0.5, 0.3], 300) == 0.3
+    paired_check()
     print("self-check ok")
 
 
