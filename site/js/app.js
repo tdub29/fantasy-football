@@ -16116,8 +16116,9 @@
     const k = (c.miss || []).length;
     const names = (c.miss || []).map(id => (m.sources.find(s => s.id === id) || { name:id }).name).join(', ');
     return `${k ? `Left out by ${k} other mock${k === 1 ? '' : 's'} (${names}). ` : ''}`
-      + (c.held ? `Too few mocks list him to set a pick, so he keeps the one he had before a mock dropped him (${c.held}).`
-        : 'An omission counts as later than that mock\'s last pick, so being left out never raises his score.');
+      + (c.held ? `Too few mocks list him to set a pick, so a mock that recently dropped him still counts at its last pick for him (${c.held}).`
+        : c.thin ? 'Too few mocks list him for that to change his pick, so his listed pick is used.'
+        : 'Each counts as later than that mock\'s last pick.');
   }
   const pmNoPick = (r) => pmUfd(r) ? 'Not found in the mocks (most stop by pick 101; transfers can miss the name and school match), so no draft slot to score'
     : `No mock pick: the mocks cover only the ${((window.CAPITAL_RATINGS || {}).projected || {}).class} class`;

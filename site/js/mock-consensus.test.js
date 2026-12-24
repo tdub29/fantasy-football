@@ -47,7 +47,7 @@ assert(!card(cid).includes('Mock note'), 'no note when every deeper mock lists h
 // A mock that left him out is named on the card, and a held pick says so.
 for (const [id, x] of all.filter(([, x]) => x.miss || x.held)) {
   if (x.miss) assert(card(id).includes(`Left out by ${x.miss.length} other mock`), card(id));
-  if (x.held) assert(card(id).includes(`before a mock dropped him (${x.held})`), card(id));
+  if (x.held) assert(card(id).includes(`its last pick for him (${x.held})`), card(id));
 }
 delete window.MOCK_CONSENSUS;
 assert(!card(cid).includes('Proj. round'), 'no data file: no projected round, no crash');

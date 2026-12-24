@@ -18,16 +18,15 @@ ever filled in.
   source/pick list, and `miss`: live mocks at least as deep as his listed
   median that leave him out.
 - **Omissions count (2026-12-24).** A 32-pick mock that leaves a player out says "later than 32". The
-  pick is the Kaplan-Meier median over listed picks and those cutoffs, so a live mock dropping
-  him can never improve it. If the median is not reached, he keeps the pick he had before the drop (`held` = its date), or
-  today's listed median if that is worse. The hold ends when the median is
-  reached or a mock that had not listed him now does. A mock whose name match fails only on school is treated as
-  unknown, not as an omission. Replay of all committed files: of 61 lost-mock cases, 0 improved when
-  only the loss is applied. This is a consistency rule. It is not evidence that the scores forecast
-  better, because mock-to-draft error is still unmeasured.
-- **Not covered:** a mock that goes stale or fails to load is removed, not counted as an omission. In the
-  same replay 9 of 43 such removals improved a pick. A held pick can also improve if the mocks that
-  omit him expire.
+  pick is the Kaplan-Meier median over listed picks and those cutoffs. If too few mocks list him to
+  reach a median (`thin`), his listed median is used, except that a live mock that dropped him within
+  60 days still counts at its last pick for him when that is worse (`held` = when it last listed him).
+  So a live mock dropping him never improves his pick compared with that mock keeping him. A name match
+  that fails only on school is unknown, neither a listing nor an omission. This is a consistency rule,
+  not evidence that the scores forecast better: mock-to-draft error is still unmeasured.
+- **Not covered:** a mock that is stale or fails to load is removed, not counted as an omission, and can
+  move a pick either way (9 of 43 such removals improved one in the replay). A dropped listing stops
+  counting after 60 days, which can also improve a pick.
 - **Card:** projected round is `ceil(median / 32)`, capped at 7. It ignores compensatory picks.
 - **Capital:** `projections/build_capital_ratings.py` scores the median pick through the same
   isotonic per-position model as drafted players (trained through 2024, the 3-year embargo) and
