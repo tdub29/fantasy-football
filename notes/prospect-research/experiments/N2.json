@@ -1,0 +1,722 @@
+{
+ "id": "N2",
+ "ledger": "ledger-n.md",
+ "status": "exploratory: classes seen many times",
+ "git_head": "71b2b8221b3c3d87ea21c36a9bdd247708d67ff1",
+ "script_sha256": {
+  "n2_rb_hazard.py": "36756c2ba2e1f5bfbf565997a4c3a3423e4a3c2c5f87a3e16cbb713692dad039",
+  "n_common.py": "c5cb5e58962bc9090d79a7ad6356db2206f6b4c95e7353ca7da245cf7c650c3b"
+ },
+ "inputs_sha256": {
+  "stats_player_reg_2008.parquet": "12f6ce63e1f482a11c895793e3374fc4afbd667868806f8416b68b75c54858d8",
+  "stats_player_reg_2009.parquet": "af377bca7ad56c483a08dbadbc95425722c50fd5250b4d0db7947a15b5690e10",
+  "stats_player_reg_2010.parquet": "6a49f22701aa7192218b087497ae1a72161753e764bfb53845461557363c0bb5",
+  "stats_player_reg_2011.parquet": "352c652ccee96765394fff16450cb7a5d25e0303fc07ba83c8b77c93aafadad2",
+  "stats_player_reg_2012.parquet": "a64905a895fe26e039802aed460f30da91d8f0e6393e9b91ed788e26b88b85ba",
+  "stats_player_reg_2013.parquet": "400e9774f6a96da1fa2dc628ac1c74f7262f463e1b042d10c447a87d0dd52a30",
+  "stats_player_reg_2014.parquet": "d422baef5fcabba99877321df40e0d2d2f0680713ab3fba394f3c67d1381ed10",
+  "stats_player_reg_2015.parquet": "4fb5359f48281c4ff1c57d82e0d6b2e6ca7fcde69cd1fb93af26c560a7cf701f",
+  "stats_player_reg_2016.parquet": "9bf6b5f0810337aee34fe1c6cc23b01282276483bb0a8bad90e62c8fb9a8460c",
+  "stats_player_reg_2017.parquet": "abdda7c54b96635a7c101d0d4feb41b89e6a989677d1a86b5e27655968d50389",
+  "stats_player_reg_2018.parquet": "a20f8801020c1d923a1b20cb9b007ad28907642c1ea2ec0c6adf10f4d04c2171",
+  "stats_player_reg_2019.parquet": "fc975726d9715ebe9b0db0f17a29bbb2cd8232909527280dbc8e64a59898796b",
+  "stats_player_reg_2020.parquet": "6224b04e7f323965ec2d4deee1692bad3412d955b6e08acecbbce047fa8225dd",
+  "stats_player_reg_2021.parquet": "21924cb86675c32de4c9d3e4db0bc790fb2229acccc5f13a0fb554a8b0ef884a",
+  "stats_player_reg_2022.parquet": "3ab26c0c38a523e14483873c8debd621f0159554beb7aa599e89811b4ce77205",
+  "stats_player_reg_2023.parquet": "ebdbcd360acb76861a42489bf847c5d934c8aa77ed1617c2962d287da1a5b5a5",
+  "stats_player_reg_2024.parquet": "1f2e50ba9abc034f1c87195eea3241ef52d99406df99948e404493183bb2ac0d",
+  "stats_player_reg_2025.parquet": "06105f0b2e7368a2fadc743084abb1382016166eb844ad9da770937058ebd286",
+  "roster_2008.parquet": "43fc467ab23d11e3f32cac804b1ba64eac96087c022c309c33091cf929f78ebb",
+  "roster_2009.parquet": "958fa64c44e78fe91988c61a2607886f0fcfcbb0cdc1262d871d792c18000d68",
+  "roster_2010.parquet": "7cdf397d498df9fed8b86714f339b87cb3d8b9876f56fd782791ea81cbbf8009",
+  "roster_2011.parquet": "11eae922edd6f77ebba75560d604bd3ab21030a75c6eaf113cfb609b7b1283a0",
+  "roster_2012.parquet": "016ae9c3f447521e0c3e4e570e449fdc3a752905be152ab2ad757f3bc12911a3",
+  "roster_2013.parquet": "c5629b691d7182f3ef6044e3a4f687b439755efc2bf7855ecc2eb32adf074f06",
+  "roster_2014.parquet": "24ff5af09bf06e7da21bd86213cbff6546cc87bbf679b2516c2e85202621fc05",
+  "roster_2015.parquet": "4c745ba50ba3def3354d924ea871c474e76517a341a6fdc9a5e3d9f212e847eb",
+  "roster_2016.parquet": "a99e54a253f9cfa2ff59158264ddcbe72d05aee601258eaa2ec928bd2400b0f5",
+  "roster_2017.parquet": "e8e6b9b056e4e6e99f72498070dfe7ca217d8c7cb5af9f606c9a0324e8bc3cb5",
+  "roster_2018.parquet": "259532b0bd2f68e01db949023e9f001878c9da9d2c912fef5352324d08b9df07",
+  "roster_2019.parquet": "8aeee315dbf27fc07d5a41a65ac0be0cb00bd63c4a4a23298e0b15228cedd49f",
+  "roster_2020.parquet": "f511f31fe0472c0d0bca87583240c68ca7dc1294f9b7975f5793655bd4598948",
+  "roster_2021.parquet": "6201527093636f44ac74d94f88d57b65bc48c3818c65854ee092b742d6ae6e47",
+  "roster_2022.parquet": "1d8e7987d2b07f510fdce9977354a960041064fdc4a51816cb51540f7835e193",
+  "roster_2023.parquet": "66dcb7d0e203c41b49e997b93eb55ed77bcc960e5dd0774b7e2426a87cef3c90",
+  "roster_2024.parquet": "0a691a11125706b213762f774da2add0f00d9d6ea6e66ece1a2c621b0749cefd",
+  "roster_2025.parquet": "3c4aa174fcced2361005ea8aa52f61d89c326d858fc3586b58720a05fbd1c232",
+  "roster_2026.parquet": "bb000903f4a8133e029829299fcba5c4c39be71db5aa847383638a9151bbacc6"
+ },
+ "results": {
+  "training_rows_by_fold": {
+   "2013": {
+    "rows": 204.0,
+    "rows_from_open_classes": 72.0,
+    "hits_from_open_classes": 6.0
+   },
+   "2014": {
+    "rows": 268.0,
+    "rows_from_open_classes": 59.0,
+    "hits_from_open_classes": 7.0
+   },
+   "2015": {
+    "rows": 320.0,
+    "rows_from_open_classes": 60.0,
+    "hits_from_open_classes": 7.0
+   },
+   "2016": {
+    "rows": 370.0,
+    "rows_from_open_classes": 47.0,
+    "hits_from_open_classes": 7.0
+   },
+   "2017": {
+    "rows": 416.0,
+    "rows_from_open_classes": 51.0,
+    "hits_from_open_classes": 8.0
+   },
+   "2018": {
+    "rows": 470.0,
+    "rows_from_open_classes": 63.0,
+    "hits_from_open_classes": 7.0
+   },
+   "2019": {
+    "rows": 527.0,
+    "rows_from_open_classes": 65.0,
+    "hits_from_open_classes": 13.0
+   },
+   "2020": {
+    "rows": 583.0,
+    "rows_from_open_classes": 60.0,
+    "hits_from_open_classes": 5.0
+   },
+   "2021": {
+    "rows": 640.0,
+    "rows_from_open_classes": 66.0,
+    "hits_from_open_classes": 8.0
+   },
+   "2022": {
+    "rows": 694.0,
+    "rows_from_open_classes": 51.0,
+    "hits_from_open_classes": 6.0
+   },
+   "2023": {
+    "rows": 747.0,
+    "rows_from_open_classes": 58.0,
+    "hits_from_open_classes": 6.0
+   }
+  },
+  "H1_vs_K0": {
+   "rules": {
+    "1 fwd log loss lower": true,
+    "2 loco log loss lower": true,
+    "3 bootstrap >= 90%": false,
+    "4 2020+ not worse": false,
+    "5 calibration slope in range": true
+   },
+   "all_rules": false,
+   "fwd": {
+    "n": 223,
+    "events": 64,
+    "base": {
+     "logloss": 0.4639802766715167,
+     "brier": 0.1457194203327354,
+     "auc": 0.7940251572327044,
+     "slope": 0.9076427445676929,
+     "intercept": 0.19410969305781534,
+     "spearman_ppg": 0.6116142214021331
+    },
+    "cand": {
+     "logloss": 0.4589458093575585,
+     "brier": 0.1455164100240384,
+     "auc": 0.8043435534591195,
+     "slope": 1.053478564876053,
+     "intercept": 0.27618044537463693,
+     "spearman_ppg": 0.6242543705018221
+    },
+    "gain": 0.00503446731395818,
+    "boot": {
+     "p": 0.8775,
+     "lo": -0.0013928517248507693,
+     "hi": 0.012430915884610401
+    },
+    "per_class": [
+     {
+      "class": 2013,
+      "n": 24,
+      "hits": 7,
+      "base": 0.6466547840397687,
+      "cand": 0.6105102624308679
+     },
+     {
+      "class": 2014,
+      "n": 16,
+      "hits": 5,
+      "base": 0.4292237497302389,
+      "cand": 0.4363302023174536
+     },
+     {
+      "class": 2015,
+      "n": 17,
+      "hits": 7,
+      "base": 0.551578137334566,
+      "cand": 0.5270078142503333
+     },
+     {
+      "class": 2016,
+      "n": 20,
+      "hits": 5,
+      "base": 0.3898706284466903,
+      "cand": 0.3855818808455876
+     },
+     {
+      "class": 2017,
+      "n": 25,
+      "hits": 10,
+      "base": 0.5647803362629262,
+      "cand": 0.5621307082323868
+     },
+     {
+      "class": 2018,
+      "n": 19,
+      "hits": 4,
+      "base": 0.360808851582706,
+      "cand": 0.3528801505903134
+     },
+     {
+      "class": 2019,
+      "n": 25,
+      "hits": 6,
+      "base": 0.3878154978996841,
+      "cand": 0.3978577645673789
+     },
+     {
+      "class": 2020,
+      "n": 18,
+      "hits": 4,
+      "base": 0.38093580713724723,
+      "cand": 0.3811752775033847
+     },
+     {
+      "class": 2021,
+      "n": 19,
+      "hits": 4,
+      "base": 0.3970781799014047,
+      "cand": 0.395962670207776
+     },
+     {
+      "class": 2022,
+      "n": 22,
+      "hits": 8,
+      "base": 0.5592534344302282,
+      "cand": 0.5674722857461165
+     },
+     {
+      "class": 2023,
+      "n": 18,
+      "hits": 4,
+      "base": 0.3628275801827602,
+      "cand": 0.3592969330841495
+     }
+    ],
+    "class_wins": 7,
+    "regime_2020": {
+     "n": 77,
+     "base": 0.43163379152404996,
+     "cand": 0.432937413129064
+    }
+   },
+   "worst_leave_one_class_out": {
+    "without_class": 2013,
+    "gain": 0.0012825009668294852
+   }
+  },
+  "H1_vs_M7": {
+   "rules": {
+    "1 fwd log loss lower": false,
+    "2 loco log loss lower": true,
+    "3 bootstrap >= 90%": false,
+    "4 2020+ not worse": false,
+    "5 calibration slope in range": true
+   },
+   "all_rules": false,
+   "fwd": {
+    "n": 223,
+    "events": 64,
+    "base": {
+     "logloss": 0.45471755917500456,
+     "brier": 0.14253353539889116,
+     "auc": 0.8067020440251572,
+     "slope": 0.8784812474502062,
+     "intercept": 0.17952401178369184,
+     "spearman_ppg": 0.6296514848639095
+    },
+    "cand": {
+     "logloss": 0.4589458093575585,
+     "brier": 0.1455164100240384,
+     "auc": 0.8043435534591195,
+     "slope": 1.053478564876053,
+     "intercept": 0.27618044537463693,
+     "spearman_ppg": 0.6242543705018221
+    },
+    "gain": -0.004228250182553961,
+    "boot": {
+     "p": 0.325,
+     "lo": -0.019236032952154015,
+     "hi": 0.008654169143963527
+    },
+    "per_class": [
+     {
+      "class": 2013,
+      "n": 24,
+      "hits": 7,
+      "base": 0.6490437866971889,
+      "cand": 0.6105102624308679
+     },
+     {
+      "class": 2014,
+      "n": 16,
+      "hits": 5,
+      "base": 0.43679785699664586,
+      "cand": 0.4363302023174536
+     },
+     {
+      "class": 2015,
+      "n": 17,
+      "hits": 7,
+      "base": 0.4343487606192415,
+      "cand": 0.5270078142503333
+     },
+     {
+      "class": 2016,
+      "n": 20,
+      "hits": 5,
+      "base": 0.3891447578834407,
+      "cand": 0.3855818808455876
+     },
+     {
+      "class": 2017,
+      "n": 25,
+      "hits": 10,
+      "base": 0.559244295965091,
+      "cand": 0.5621307082323868
+     },
+     {
+      "class": 2018,
+      "n": 19,
+      "hits": 4,
+      "base": 0.36837953604162327,
+      "cand": 0.3528801505903134
+     },
+     {
+      "class": 2019,
+      "n": 25,
+      "hits": 6,
+      "base": 0.38154577737727235,
+      "cand": 0.3978577645673789
+     },
+     {
+      "class": 2020,
+      "n": 18,
+      "hits": 4,
+      "base": 0.37981773543712694,
+      "cand": 0.3811752775033847
+     },
+     {
+      "class": 2021,
+      "n": 19,
+      "hits": 4,
+      "base": 0.39197715618316015,
+      "cand": 0.395962670207776
+     },
+     {
+      "class": 2022,
+      "n": 22,
+      "hits": 8,
+      "base": 0.5762013421088938,
+      "cand": 0.5674722857461165
+     },
+     {
+      "class": 2023,
+      "n": 18,
+      "hits": 4,
+      "base": 0.3438720702809619,
+      "cand": 0.3592969330841495
+     }
+    ],
+    "class_wins": 5,
+    "regime_2020": {
+     "n": 77,
+     "base": 0.4305248311272897,
+     "cand": 0.432937413129064
+    }
+   },
+   "worst_leave_one_class_out": {
+    "without_class": 2013,
+    "gain": -0.009385449111061352
+   }
+  },
+  "H2_vs_K0": {
+   "rules": {
+    "1 fwd log loss lower": true,
+    "2 loco log loss lower": true,
+    "3 bootstrap >= 90%": true,
+    "4 2020+ not worse": true,
+    "5 calibration slope in range": true
+   },
+   "all_rules": true,
+   "fwd": {
+    "n": 223,
+    "events": 64,
+    "base": {
+     "logloss": 0.4639802766715167,
+     "brier": 0.1457194203327354,
+     "auc": 0.7940251572327044,
+     "slope": 0.9076427445676929,
+     "intercept": 0.19410969305781534,
+     "spearman_ppg": 0.6116142214021331
+    },
+    "cand": {
+     "logloss": 0.4488794446538966,
+     "brier": 0.14181569161794602,
+     "auc": 0.8141705974842768,
+     "slope": 1.0008191288336754,
+     "intercept": 0.23641170677369353,
+     "spearman_ppg": 0.6353621813117277
+    },
+    "gain": 0.01510083201762008,
+    "boot": {
+     "p": 0.952,
+     "lo": 0.00019057704635701126,
+     "hi": 0.03425499755916518
+    },
+    "per_class": [
+     {
+      "class": 2013,
+      "n": 24,
+      "hits": 7,
+      "base": 0.6466547840397687,
+      "cand": 0.612574176927008
+     },
+     {
+      "class": 2014,
+      "n": 16,
+      "hits": 5,
+      "base": 0.4292237497302389,
+      "cand": 0.43848287780020734
+     },
+     {
+      "class": 2015,
+      "n": 17,
+      "hits": 7,
+      "base": 0.551578137334566,
+      "cand": 0.41882043032846383
+     },
+     {
+      "class": 2016,
+      "n": 20,
+      "hits": 5,
+      "base": 0.3898706284466903,
+      "cand": 0.38513172474587853
+     },
+     {
+      "class": 2017,
+      "n": 25,
+      "hits": 10,
+      "base": 0.5647803362629262,
+      "cand": 0.5568112445485413
+     },
+     {
+      "class": 2018,
+      "n": 19,
+      "hits": 4,
+      "base": 0.360808851582706,
+      "cand": 0.3589196833423191
+     },
+     {
+      "class": 2019,
+      "n": 25,
+      "hits": 6,
+      "base": 0.3878154978996841,
+      "cand": 0.38896867174271593
+     },
+     {
+      "class": 2020,
+      "n": 18,
+      "hits": 4,
+      "base": 0.38093580713724723,
+      "cand": 0.37523769549521807
+     },
+     {
+      "class": 2021,
+      "n": 19,
+      "hits": 4,
+      "base": 0.3970781799014047,
+      "cand": 0.38895533618593187
+     },
+     {
+      "class": 2022,
+      "n": 22,
+      "hits": 8,
+      "base": 0.5592534344302282,
+      "cand": 0.5834566324765958
+     },
+     {
+      "class": 2023,
+      "n": 18,
+      "hits": 4,
+      "base": 0.3628275801827602,
+      "cand": 0.3397544635860413
+     }
+    ],
+    "class_wins": 8,
+    "regime_2020": {
+     "n": 77,
+     "base": 0.43163379152404996,
+     "cand": 0.42981891124000626
+    }
+   },
+   "worst_leave_one_class_out": {
+    "without_class": 2015,
+    "gain": 0.005391284081677391
+   }
+  },
+  "H2_vs_M7": {
+   "rules": {
+    "1 fwd log loss lower": true,
+    "2 loco log loss lower": true,
+    "3 bootstrap >= 90%": true,
+    "4 2020+ not worse": true,
+    "5 calibration slope in range": true
+   },
+   "all_rules": true,
+   "fwd": {
+    "n": 223,
+    "events": 64,
+    "base": {
+     "logloss": 0.45471755917500456,
+     "brier": 0.14253353539889116,
+     "auc": 0.8067020440251572,
+     "slope": 0.8784812474502062,
+     "intercept": 0.17952401178369184,
+     "spearman_ppg": 0.6296514848639095
+    },
+    "cand": {
+     "logloss": 0.4488794446538966,
+     "brier": 0.14181569161794602,
+     "auc": 0.8141705974842768,
+     "slope": 1.0008191288336754,
+     "intercept": 0.23641170677369353,
+     "spearman_ppg": 0.6353621813117277
+    },
+    "gain": 0.00583811452110794,
+    "boot": {
+     "p": 0.95375,
+     "lo": 0.00011582833677716037,
+     "hi": 0.01275950242535656
+    },
+    "per_class": [
+     {
+      "class": 2013,
+      "n": 24,
+      "hits": 7,
+      "base": 0.6490437866971889,
+      "cand": 0.612574176927008
+     },
+     {
+      "class": 2014,
+      "n": 16,
+      "hits": 5,
+      "base": 0.43679785699664586,
+      "cand": 0.43848287780020734
+     },
+     {
+      "class": 2015,
+      "n": 17,
+      "hits": 7,
+      "base": 0.4343487606192415,
+      "cand": 0.41882043032846383
+     },
+     {
+      "class": 2016,
+      "n": 20,
+      "hits": 5,
+      "base": 0.3891447578834407,
+      "cand": 0.38513172474587853
+     },
+     {
+      "class": 2017,
+      "n": 25,
+      "hits": 10,
+      "base": 0.559244295965091,
+      "cand": 0.5568112445485413
+     },
+     {
+      "class": 2018,
+      "n": 19,
+      "hits": 4,
+      "base": 0.36837953604162327,
+      "cand": 0.3589196833423191
+     },
+     {
+      "class": 2019,
+      "n": 25,
+      "hits": 6,
+      "base": 0.38154577737727235,
+      "cand": 0.38896867174271593
+     },
+     {
+      "class": 2020,
+      "n": 18,
+      "hits": 4,
+      "base": 0.37981773543712694,
+      "cand": 0.37523769549521807
+     },
+     {
+      "class": 2021,
+      "n": 19,
+      "hits": 4,
+      "base": 0.39197715618316015,
+      "cand": 0.38895533618593187
+     },
+     {
+      "class": 2022,
+      "n": 22,
+      "hits": 8,
+      "base": 0.5762013421088938,
+      "cand": 0.5834566324765958
+     },
+     {
+      "class": 2023,
+      "n": 18,
+      "hits": 4,
+      "base": 0.3438720702809619,
+      "cand": 0.3397544635860413
+     }
+    ],
+    "class_wins": 8,
+    "regime_2020": {
+     "n": 77,
+     "base": 0.4305248311272897,
+     "cand": 0.42981891124000626
+    }
+   },
+   "worst_leave_one_class_out": {
+    "without_class": 2013,
+    "gain": 0.0021438638378027267
+   }
+  },
+  "loco_H1_vs_K0": {
+   "n": 242,
+   "events": 70,
+   "base": {
+    "logloss": 0.44001858999153326,
+    "brier": 0.13934343091487603,
+    "auc": 0.8232558139534885,
+    "slope": 0.9448009345951147,
+    "intercept": -0.04853057322396496,
+    "spearman_ppg": 0.6375102625771939
+   },
+   "cand": {
+    "logloss": 0.4399797025593624,
+    "brier": 0.13967322438471105,
+    "auc": 0.8245016611295681,
+    "slope": 1.030908873780432,
+    "intercept": 0.032165372337886924,
+    "spearman_ppg": 0.63932210434536
+   },
+   "gain": 3.888743217084212e-05,
+   "boot": {
+    "p": 0.50675,
+    "lo": -0.004343580447502771,
+    "hi": 0.004873653874412523
+   },
+   "per_class": [
+    {
+     "class": 2008,
+     "n": 19,
+     "hits": 10,
+     "base": 0.47524298191777115,
+     "cand": 0.48194543998475375
+    },
+    {
+     "class": 2009,
+     "n": 20,
+     "hits": 4,
+     "base": 0.2931364892907389,
+     "cand": 0.2973154501869847
+    },
+    {
+     "class": 2010,
+     "n": 11,
+     "hits": 3,
+     "base": 0.3288190625607715,
+     "cand": 0.32704904163700216
+    },
+    {
+     "class": 2011,
+     "n": 27,
+     "hits": 4,
+     "base": 0.37259730440269834,
+     "cand": 0.3688063440472893
+    },
+    {
+     "class": 2012,
+     "n": 19,
+     "hits": 5,
+     "base": 0.4943682958327926,
+     "cand": 0.4767044773844642
+    },
+    {
+     "class": 2013,
+     "n": 24,
+     "hits": 7,
+     "base": 0.6023140408126494,
+     "cand": 0.6002333937658139
+    },
+    {
+     "class": 2014,
+     "n": 16,
+     "hits": 5,
+     "base": 0.4177414685013043,
+     "cand": 0.4247321415563847
+    },
+    {
+     "class": 2015,
+     "n": 17,
+     "hits": 7,
+     "base": 0.5084849090176327,
+     "cand": 0.5092548185736647
+    },
+    {
+     "class": 2016,
+     "n": 20,
+     "hits": 5,
+     "base": 0.3804929646095322,
+     "cand": 0.38253759828660955
+    },
+    {
+     "class": 2017,
+     "n": 25,
+     "hits": 10,
+     "base": 0.5585713760462011,
+     "cand": 0.5639644363373708
+    },
+    {
+     "class": 2018,
+     "n": 19,
+     "hits": 4,
+     "base": 0.3954067860066419,
+     "cand": 0.37611419139892976
+    },
+    {
+     "class": 2019,
+     "n": 25,
+     "hits": 6,
+     "base": 0.38606005006152555,
+     "cand": 0.4001775878618771
+    }
+   ],
+   "class_wins": 5
+  },
+  "PASS": false
+ }
+}

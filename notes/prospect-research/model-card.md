@@ -13,11 +13,11 @@ its verified coverage: `data-sources.md`.
 
 **Every position now ships the draft-only hit probability.** Draft capital is the forecast; the
 college talent score is a pre-draft profile, not a forecast, at QB, RB, WR and TE alike.
-**Since 2026-11-28 the site's prospect score and hit-line chance (QB/TE top-12, RB/WR top-24) come from
-M6**, a five-family model served at every position by owner decision although it did not beat draft
-slot alone on past classes (section "M6: feature-family model"). Drafted players only; a player with no
-linked college record falls back to the draft-only spline, labelled. The sections below record how the
-draft-only spline (K0) and the pick + profile cut model (M4) were scored.
+**For drafted players the site's prospect score and hit-line chance (QB/TE top-12, RB/WR top-24) come
+from M7**, draft slot plus a college-profile adjustment (section "M7"). **Its edge over draft slot alone is
+unproven at every position.** M7 covers 905 of the 960 drafted players on file; the other 55 have no M7 row
+and read the draft-only spline (K0), labelled. College players with a mock pick read K0 at that pick, with
+pre-draft accuracy unvalidated. M6, served before M7, stays in the file as a fallback no card uses now.
 
 - **WR and RB** changed. On the 2008-2019 development classes, talent + capital beats the spline
   draft-only curve clearly (WR log loss 0.3459 to 0.3200, RB 0.4397 to 0.4206, 99% and 98% of
@@ -87,7 +87,8 @@ Everything after the draft is still draft capital alone.
 
 ## Displayed cut model (prospect score and QBx/RBx chances), scored 2026-11-24
 
-**What the site shows now: the charter's draft-only spline, at the hit line, for drafted players, from a frozen file.** From
+**What this section's scoring put on the site on 2026-11-24: the charter's draft-only spline, at the hit line, from a frozen file.**
+Drafted cards have since moved to M6 and then M7 (sections below). From
 2026-10-11 to 2026-11-24 the prospect card hero, the chance boxes and the board's default sort came
 from a different model: one logistic per position and cut on log(pick) and the talent percentile
 (ts), L2 lambda 1, refit in the browser on every labelled row each time the data file changed. It had
@@ -253,9 +254,14 @@ Where M6 loses to K0 (log loss, n): QB every band, most in round 1, 0.822 vs 0.7
 0.417 vs 0.406 (153); WR every band; TE rounds 1-2 0.807 / 0.861 vs 0.753 / 0.810 (9 / 16). By era, M6 trails K0
 in 2013-2019 and 2020+ at every position except TE 2013-2019 (0.446 vs 0.452, n 91). Median imputation is not
 the cause (fold medians move about 2-4 points). Fixes are tested as research (`experiments/ledger-m7.md` on
-branch `agent/m6d`); M6 stays served.
+branch `agent/m6d`); M7 has since replaced M6 on the cards (next section).
 
-## M7: K0 offset plus college-profile adjustment (branch `agent/m6d`, pending review; 2026-11-28)
+## M7: K0 offset plus college-profile adjustment (served for drafted players; scored 2026-11-28)
+
+**M7's edge over draft slot alone is unproven at every position.** The review of 2026-11-28
+(`experiments/review-m7-2026-11-28.md`) reproduced the numbers and failed one line of site copy, reworded in
+e3eadfa; no re-review is on file. It also noted that the locked promotion rule is weaker than the charter's
+gate, which QB, RB and WR would not pass.
 
 Diagnosis and fixes in `experiments/ledger-m7.md` (fixes locked in commit 046560d before scoring). Each
 candidate keeps draft slot as a fixed K0 log-odds offset and adds a ridge adjustment, lambda by inner
@@ -271,15 +277,53 @@ K0 and calibration slope 0.75-1.25; lowest log loss served. Forward folds, M6-oo
 | WR24 | F3 | 0.3510 / 0.3433 | 83% | 0.85 | ryptpa_career, early, stars (separately) |
 | TE12 | F1 | 0.4035 / 0.4008 | 99% | 0.80 | ryptpa_best, speed_score, power (one talent score) |
 
-QB's edge is fragile (57% of resamples, most of it from 7 second-round passers, worse on 2020+ classes); TE
+The shares above are the 4,000 draws saved in `M7.json`; the tables below use 200,000, so a share can differ by a
+point. They are written by `experiments/m7_edge_table.py`, which also checks the table above against `M7.json`
+(`--check` fails if this block and `M7-oof.csv` disagree). Gain is K0 log loss minus M7 log loss per player.
+
+<!-- M7-EDGE:START (m7_edge_table.py) -->
+
+| Draft classes | Players / hits | Gain per player | 90% interval | Share of resamples M7 wins |
+|---|---|---|---|---|
+| 2013 on | 781 / 163 | +0.0066 | -0.0006 to +0.0140 | 93% |
+| 2014 on | 708 / 150 | +0.0062 | -0.0017 to +0.0144 | 90% |
+| 2015 on | 641 / 133 | +0.0035 | -0.0039 to +0.0111 | 77% |
+| 2016 on | 571 / 124 | +0.0003 | -0.0061 to +0.0067 | 53% |
+| 2017 on | 500 / 110 | +0.0008 | -0.0065 to +0.0079 | 57% |
+| 2018 on | 424 / 89 | -0.0017 | -0.0089 to +0.0053 | 35% |
+| 2019 on | 348 / 75 | -0.0019 | -0.0110 to +0.0079 | 33% |
+| 2020 on | 269 / 56 | +0.0018 | -0.0084 to +0.0116 | 69% |
+
+| Position (served) | Players / hits | Gain, all classes | 90% interval | Share M7 wins | Gain, 2013 to 2015 | Gain, 2016 on | Selection-adjusted p |
+|---|---|---|---|---|---|---|---|
+| QB12 (F2) | 105 / 20 | +0.0023 | -0.0111 to +0.0172 | 58% | +0.0264 (n 29) | -0.0069 (n 76) | 0.76 |
+| RB24 (F2) | 223 / 64 | +0.0093 | -0.0026 to +0.0271 | 84% | +0.0318 (n 57) | +0.0015 (n 166) | 0.33 |
+| WR24 (F3) | 323 / 54 | +0.0077 | -0.0058 to +0.0212 | 82% | +0.0291 (n 82) | +0.0004 (n 241) | 0.28 |
+| TE12 (F1) | 130 / 25 | +0.0027 | +0.0002 to +0.0064 | 99% | -0.0001 (n 42) | +0.0040 (n 88) | 0.12 |
+
+TE forecast 24% against 19% observed; beats the fold base rate in 89.2% of 4,000 resamples.
+
+<!-- M7-EDGE:END -->
+
+How to read them:
+- Pooled over positions, the gain nearly vanishes from the 2016 class on. That cut was picked after seeing
+  the data, and its interval still contains the full 2013-on gain, so this neither proves nor rules out an edge.
+- At QB, RB and WR the gain comes mostly from the 2013 to 2015 classes. TE's small gain is from 2016 on.
+- The selection-adjusted p asks how often the best of F1, F2 and F3 would gain this much with no true edge.
+  None is below 0.10. TE's 99% share and interval above zero do not count that choice. M4, M6, M6b and M6c were
+  also tried on these classes, and the p does not adjust for them.
+- Every row is exploratory: these classes have been scored many times.
+
+Most of the QB gain comes from 7 second-round passers, and the 2020+ classes went the other way; TE
 forecasts run high (24% vs 19% observed) and beat the fold base rate in 89.2% of resamples, under the 90% bar.
 At RB and TE the served model does not beat M4 (47% and 34% of resamples). Landing spot is not used by any
 served M7 model. Cards state each position's check; the breakdown is additive (exact Shapley over draft slot
 and the profile terms, grouped by family for WR), asserted per player in `experiments/m7_freeze.py`, which also
 asserts its chances equal the scoring code path. Frozen as `m7` in `site/data/prospect-cut-model.js` (905
 drafted players 2014+; final fit on every mature class 2008+, so historical cards are in-sample); `m6` stays
-as the fallback row. The monitor scores the chance each card shows (M7, else M6, else K0). No untouched
-confirmation window has been scored.
+as the fallback row. The monitor scores the chance each card shows (M7, else M6, else K0). It also reports M7
+against K0 on the same players, per position and pooled, once a class drafted after the fit closes; that
+comparison is report only and is not part of the kill rule. No untouched confirmation window has been scored.
 
 Draftees with no linked college record (2026-11-25, `experiments/d2_nocfb_k0.py` and `.json`): K0 is
 fit only on linked draftees, so the frozen chance was scored on the unlinked ones, all closed classes
@@ -301,7 +345,7 @@ What is not shown, and why:
   for population A after the actual pick, and the mock-to-actual pick error was never measured, so the
   pre-draft accuracy of these numbers is unknown; every such number carries "from mock pick, pre-draft
   accuracy unvalidated" and the number of mocks behind the pick. Rows not found in the mocks and unmocked rows get no number and say why; pick 257
-  is not used. Population B on this target is still unscored. The default table sorts by this score, then
+  is not used. No population B model on this target has passed the charter. The default table sorts by this score, then
   mock pick, so rows without a mock pick sit last (ledger-m4.md, 2026-12-01).
 - **Profile percentile (ts) is era-relative since 2026-12-01.** It ranks the college-only talent logit
   against drafted players in the 8 draft classes ending at his own (college players: the latest 8), not
@@ -347,8 +391,8 @@ could not be scored. Ops resolves those IDs or labels before judging the positio
 withholds a score. A refit needs a new version in the script, ledger, card and registry.
 
 Limits this cannot fix:
-- **No pre-draft number.** Until a population B model on this target passes the charter, college
-  players get none.
+- **No validated pre-draft number.** College players with a mock pick show the K0 chance at that pick,
+  labelled unvalidated; those without one show none. No population B model on this target has passed the charter.
 - **Pick-1 extrapolation.** The hit-line spline reaches 0.9994 (RB24) and 0.9976 (TE12) at pick 1,
   where training support is thin.
 - **Historical cards show the final fit,** which saw those players' outcomes; for a one-feature spline

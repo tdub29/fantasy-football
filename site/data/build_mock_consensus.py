@@ -6,7 +6,14 @@ older than MAX_AGE_DAYS, is recorded as failed and contributes nothing; no pick 
 Big boards are not used: a board rank is not a pick slot.
 
 Players are matched to the PROSPECT_MODEL college rows of the 2027 class by normalized name AND
-school. Per player: median pick, min and max pick, source count, newest source date, source list.
+school. Per player: median pick, min and max pick, source count, newest source date, source list,
+and the live mocks that ran past his median without naming him (miss).
+
+The median counts an omission: a mock that lists 32 picks and leaves him out says "later than 32", not
+nothing. When too few mocks list him to reach a median (thin), a mock that dropped him in the last
+MAX_AGE_DAYS still counts at the pick it last gave him, if that is worse (held = when it last listed him).
+So a live mock dropping him never improves his pick. A mock that is stale or fails to load is lost
+evidence, not an omission, and can move a pick either way.
 
 Run: python site/data/build_mock_consensus.py [--self-check]
 """
@@ -154,11 +161,77 @@ def norm_school(s):
     return SCHOOL_ALIAS.get(s, s)
 
 
-def consensus(entries):
-    """entries: [(source_id, pick, date)] -> the per-player record."""
+def censored_median(picks, depths):
+    """Kaplan-Meier median pick. depths: how many picks each mock that omits him runs to. None if not reached."""
+    left, low = 1.0, None
+    for t in sorted(set(picks)):
+        at_risk = sum(p >= t for p in picks) + sum(d >= t for d in depths)
+        left *= 1 - picks.count(t) / at_risk
+        if left < 0.5 - 1e-9:
+            return t if low is None else (low + t) / 2
+        if low is None and left < 0.5 + 1e-9:
+            low = t   # exactly half: average with the next pick, as an ordinary median does
+    return None
+
+
+def scored_pick(picks, depths, dropped):
+    """The pick he is scored at. dropped: [(his last pick there, that mock's depth)].
+
+    The censored median when today's mocks reach one. Otherwise the worse of today's listed median and the
+    worst pick he would have with any one drop undone, so no drop can improve him.
+    """
+    pick = censored_median(picks, depths)
+    if pick is not None:
+        return pick
+    listed = statistics.median(picks)
+    undone = []
+    for i, (last, depth) in enumerate(dropped):
+        left = list(depths)
+        left.remove(depth)
+        undone.append(scored_pick(picks + [last], left, dropped[:i] + dropped[i + 1:]))
+    return max([listed, *undone])
+
+
+def consensus(entries, omitted=(), seen=None):
+    """entries: [(source_id, pick, date)]; omitted: [(source_id, last pick of a mock that leaves him out)];
+    seen: {source_id: [his last pick there, day we last saw it]}."""
     picks = sorted(p for _, p, _ in entries)
-    return {'pick': statistics.median(picks), 'lo': picks[0], 'hi': picks[-1], 'n': len(entries),
-            'date': max(d for _, _, d in entries), 'src': [[s, p] for s, p, _ in entries]}
+    listed, depths = statistics.median(picks), [d for _, d in omitted]
+    dropped = sorted(((seen[s][1], s, seen[s][0], d) for s, d in omitted if s in (seen or {})), reverse=True)
+    out = {'pick': scored_pick(picks, depths, [(p, d) for _, _, p, d in dropped]), 'lo': picks[0], 'hi': picks[-1],
+           'n': len(entries), 'date': max(d for _, _, d in entries), 'src': [[s, p] for s, p, _ in entries]}
+    miss = [s for s, d in omitted if d >= listed]
+    if miss:
+        out['miss'] = miss
+    if censored_median(picks, depths) is None:
+        out['thin'] = True          # too few mocks list him for the omissions to settle a median
+        if out['pick'] > listed:
+            out['held'] = dropped[0][0]
+    return out
+
+
+def build_players(found, sources, prev, today, unsure=frozenset()):
+    """found: {cid: entries}; prev: the last published file. Returns (players, seen). seen keeps each mock's last
+    pick for a player for MAX_AGE_DAYS, so a drop is recognised even after an outage or a gap."""
+    oldest = (dt.date.fromisoformat(today) - dt.timedelta(days=MAX_AGE_DAYS)).isoformat()
+    seen = {cid: {s: v for s, v in m.items() if v[1] >= oldest} for cid, m in prev.get('seen', {}).items()}
+    players = {}
+    for cid, e in found.items():
+        mine = seen.setdefault(cid, {})
+        mine.update({s: [p, today] for s, p, _ in e})
+        have = {x[0] for x in e}
+        omitted = [(s['id'], s.get('depth', s['picks'])) for s in sources
+                   if s['id'] not in have and (s['id'], cid) not in unsure]
+        players[cid] = consensus(e, omitted, mine)
+    return players, {cid: m for cid, m in seen.items() if m}
+
+
+def load_previous():
+    if not OUT.exists():
+        return {}
+    raw = OUT.read_text(encoding='utf-8')
+    prev = json.loads(raw[raw.index('=') + 1:].strip().rstrip(';'))
+    return prev if prev['class'] == CLASS else {}
 
 
 def load_college():
@@ -174,12 +247,15 @@ def build():
     by_name = {}
     for r in college:
         by_name.setdefault(norm_name(r['n']), []).append(r)
-    found, sources, failed, missed = {}, [], [], {}
+    found, sources, failed, missed, unsure = {}, [], [], {}, set()
     for sid, name, parse, urls in SOURCES:
         try:
             date, rows = parse(urls)
             if not rows:
                 raise ValueError('page loaded but no picks parsed')
+            depth = max(p for p, _, _ in rows)
+            if len({p for p, _, _ in rows}) < 0.9 * depth:   # gaps would read as players left out
+                raise ValueError(f'partial parse: {len(rows)} picks of {depth}')
         except Exception as e:  # a source that fails is reported, never filled in
             failed.append({'id': sid, 'name': name, 'url': urls[0], 'why': f'{type(e).__name__}: {e}'[:160]})
             continue
@@ -196,10 +272,12 @@ def build():
             elif norm_name(pname) in by_name:
                 have = ', '.join('%s %s' % (x['sch'], x['cls']) for x in by_name[norm_name(pname)])
                 missed[pname] = f'{school} in mock; model has {have}'
-        sources.append({'id': sid, 'name': name, 'url': urls[0], 'date': date, 'picks': len(rows), 'matched': matched})
-    players = {cid: consensus(e) for cid, e in found.items()}
+                # Possibly him under another school, so not evidence that this mock left him out.
+                unsure.update((sid, str(x['cid'])) for x in by_name[norm_name(pname)])
+        sources.append({'id': sid, 'name': name, 'url': urls[0], 'date': date, 'picks': len(rows), 'depth': depth, 'matched': matched})
+    players, seen = build_players(found, sources, load_previous(), today.isoformat(), unsure)
     out = {'generated': today.isoformat(), 'class': CLASS, 'maxAgeDays': MAX_AGE_DAYS,
-           'sources': sources, 'failed': failed, 'players': players}
+           'sources': sources, 'failed': failed, 'players': players, 'seen': seen}
     OUT.write_text('window.MOCK_CONSENSUS = ' + json.dumps(out, separators=(',', ':')) + ';\n', encoding='utf-8')
     for s in sources:
         print(f"ok    {s['id']:16} {s['date']}  {s['picks']:3} picks, {s['matched']:2} matched")
@@ -218,6 +296,49 @@ def self_check():
     c = consensus([('a', 10, '2026-10-01'), ('b', 3, '2026-10-06'), ('c', 40, '2026-09-01')])
     assert (c['pick'], c['lo'], c['hi'], c['n'], c['date']) == (10, 3, 40, 3, '2026-10-06'), c
     assert consensus([('a', 10, '2026-10-01'), ('b', 13, '2026-10-01')])['pick'] == 11.5
+    # An omission counts as later than that mock's last pick, and losing a mock never improves the pick.
+    assert censored_median([24, 32, 65], [32, 32, 32, 32]) == 65
+    assert censored_median([68, 36], [32] * 5) == 52
+    assert censored_median([23], [137, 256, 32]) is None
+    import random
+    rng = random.Random(1)
+    for _ in range(2000):
+        mocks = [(rng.randint(1, d), d) for d in rng.choices([32, 101, 137, 256], k=rng.randint(2, 8))]
+        before = censored_median([p for p, _ in mocks], [])
+        for k in range(1, len(mocks)):
+            after = censored_median([p for p, _ in mocks[k:]], [d for _, d in mocks[:k]])
+            assert after is None or after >= before, (mocks, k, before, after)
+            if after is None:
+                break
+            before = after
+    d, live = '2026-12-01', [{'id': 'a', 'picks': 32}, {'id': 'b', 'picks': 137}, {'id': 'c', 'picks': 256}]
+    first, seen = build_players({'x': [('a', 23, d), ('b', 58, d), ('c', 79, d)]}, live, {}, d)
+    assert first['x']['pick'] == 58
+    # An outage, or a refresh in which nobody lists him, does not hide the drop that follows.
+    for gap_found, gap_live in (({'x': [('a', 23, d)]}, live[:1]), ({}, live)):
+        _, s2 = build_players(gap_found, gap_live, {'seen': seen}, '2026-12-02')
+        after = build_players({'x': [('a', 23, d)]}, live, {'seen': s2}, '2026-12-03')[0]['x']
+        assert (after['pick'], after['miss'], after['thin']) == (79, ['b', 'c'], True) and after['held'], after
+    assert 'held' not in build_players({'x': [('a', 23, d)]}, live, {'seen': seen}, '2027-03-01')[0]['x']   # expired
+    # Random histories with outages, gaps and new mocks: dropping him is never better than keeping him.
+    lone = {'x': {'b': [30, d], 'c': [200, d]}}   # two mocks drop him together: the worse one still counts
+    assert build_players({'x': [('a', 23, d)]}, live, {'seen': lone}, d)[0]['x']['pick'] == 200
+    for _ in range(3000):
+        srcs = [{'id': str(i), 'picks': rng.choice([32, 101, 137, 256])} for i in range(rng.randint(2, 6))]
+        seen = {}
+        for day in range(1, 6):
+            now, up = f'2026-12-{day:02}', [s for s in srcs if rng.random() > 0.2]
+            row = [(s['id'], rng.randint(1, s['picks']), now) for s in up if rng.random() > 0.4]
+            known = [x for x in row if x[0] in seen.get('x', {})]
+            if known and len(row) > 1:
+                gone = rng.choice(known)
+                kept = [(s, seen['x'][s][0] if s == gone[0] else p, w) for s, p, w in row]
+                # His old listing is unchanged there, versus that mock leaving him out.
+                k = build_players({'x': kept}, up, {'seen': seen}, now)[0]['x']['pick']
+                x = build_players({'x': [e for e in row if e[0] != gone[0]]}, up,
+                                  {'seen': seen}, now)[0]['x']['pick']
+                assert x >= k, (up, row, gone, k, x)
+            _, seen = build_players({'x': row} if row else {}, up, {'seen': seen}, now)
     print('self-check ok')
 
 
