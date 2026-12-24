@@ -1,10 +1,11 @@
 """Refresh and publish weekly Vegas data without running product QA.
 
-Run every two hours through Windows Task Scheduler. Existing scoring stays unchanged.
+Run daily through Windows Task Scheduler. Existing scoring stays unchanged.
 """
 import datetime as dt
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 
@@ -13,10 +14,11 @@ STATE = ROOT / ".agents/artifacts/vegas-refresh"
 TARGET = "site/data/weekly-rankings.js"
 
 
-def run(*args, capture=False):
+def run(*args, capture=False, capture_stderr=False):
     return subprocess.run(args, cwd=ROOT, check=True, timeout=1800,
                           text=True, encoding="utf-8", errors="replace",
-                          stdout=subprocess.PIPE if capture else None).stdout
+                          stdout=subprocess.PIPE if capture else None,
+                          stderr=subprocess.PIPE if capture_stderr else None).stdout
 
 
 def publish(sha):
@@ -39,25 +41,32 @@ def publish(sha):
         run("git", "worktree", "remove", "--force", str(wt))
 
 
+def git_bytes(*args, input_bytes=None):
+    return subprocess.run(("git", *args), cwd=ROOT, check=True, timeout=1800,
+                          input=input_bytes, stdout=subprocess.PIPE).stdout
+
+
 def deployment_mode(revision):
     """Patch only a weekly-file delta whose base matches the published mirror."""
     mirror = ROOT.parent / "deploy" / "trevor-apps-source"
     full = ["-FantasyFootballOnly", "-FantasyFootballRef", revision]
-    published_path = "site/ff/data/weekly-rankings.js"
+    published_path = "refs/remotes/origin/main:site/ff/data/weekly-rankings.js"
     try:
-        run("git", "-C", str(mirror), "fetch", "-q", "origin", "main")
-        published = run("git", "-C", str(mirror), "rev-parse", "--verify",
-                        f"refs/remotes/origin/main:{published_path}", capture=True).strip()
+        run("git", "-C", str(mirror), "fetch", "-q", "origin", "main", capture_stderr=True)
+        published = git_bytes("-C", str(mirror), "show", published_path)
+        normalized = published.replace(b"\r\n", b"\n")
         parent = run("git", "rev-parse", revision + "^", capture=True).strip()
-        # A failed previous deploy may leave the published file several data commits
-        # behind. Locate the ancestor that introduced that exact blob.
         candidates = [parent]
-        if run("git", "rev-parse", f"{parent}:{TARGET}", capture=True).strip() != published:
-            candidates.extend(run("git", "log", "--format=%H", f"--find-object={published}",
-                                  parent, "--", TARGET, capture=True).splitlines())
+        if git_bytes("show", f"{parent}:{TARGET}").replace(b"\r\n", b"\n") != normalized:
+            # Full deployments may add CRLF to an otherwise identical weekly file.
+            # Search only real ancestors for the original or line-ending-equivalent blob.
+            for content in dict.fromkeys((published, normalized, normalized.replace(b"\n", b"\r\n"))):
+                oid = git_bytes("hash-object", "--stdin", input_bytes=content).decode("ascii").strip()
+                candidates.extend(run("git", "log", "--format=%H", f"--find-object={oid}",
+                                      parent, "--", TARGET, capture=True).splitlines())
         known_base = False
         for base in dict.fromkeys(candidates):
-            if run("git", "rev-parse", f"{base}:{TARGET}", capture=True).strip() != published:
+            if git_bytes("show", f"{base}:{TARGET}").replace(b"\r\n", b"\n") != normalized:
                 continue
             known_base = True
             status = run("git", "diff", "--no-renames", "--name-status", base, revision,
@@ -65,12 +74,14 @@ def deployment_mode(revision):
             if status == [f"M\t{TARGET}"]:
                 return ["-PatchOnly", "-PatchApp", "ff", "-PatchBase", base, "-PatchRef", revision]
     except subprocess.CalledProcessError as exc:
-        raise RuntimeError(f"Cannot establish published FF data lineage for {revision}: {exc}") from exc
+        detail = re.sub(r"(?:https?|ssh)://[^\s'\"<>]+", "[remote URL]", exc.stderr or "").strip()
+        message = f"Cannot establish published FF data lineage for {revision}: {exc}"
+        raise RuntimeError(f"{message}\n{detail}" if detail else message) from exc
     if known_base:
         # A known merged ancestor matches the published file, but other merged
         # source changes intervened. The existing full-FF route applies its gates.
         return full
-    raise RuntimeError(f"Published weekly data blob {published} has no matching ancestor of {revision}; deployment stopped.")
+    raise RuntimeError(f"Published weekly data has no matching ancestor of {revision}; deployment stopped.")
 
 
 def main():
