@@ -16107,7 +16107,18 @@
   // Why a college row has no score: the curve needs a draft slot.
   // Mock pick and how many mocks back it.
   const pmMockNote = (r) => { const n = (((window.CAPITAL_RATINGS || {}).projected || {}).players || {})[r.cid]?.n;
-    return `mock pick ${pmDec(pmPick(r))} (${n === 1 ? 'one mock only' : `median of ${n} mocks`})`; };
+    return `mock pick ${pmDec(pmPick(r))} (${n === 1 ? 'one mock' : `${n} mocks`}${pmMockGap(r) ? '; see note' : n === 1 ? ' only' : ''})`; };
+  // Mocks that ran past his median pick without naming him. The builder counts each omission as "later than
+  // that mock's last pick", so being dropped can never improve the pick he is scored at.
+  function pmMockGap(r) {
+    const m = window.MOCK_CONSENSUS, c = !r.y && m && m.class === r.cls && m.players[r.cid];
+    if (!c || !((c.miss || []).length || c.held)) return null;
+    const k = (c.miss || []).length;
+    const names = (c.miss || []).map(id => (m.sources.find(s => s.id === id) || { name:id }).name).join(', ');
+    return `${k ? `Missing from ${k} deeper mock${k === 1 ? '' : 's'} (${names}). ` : ''}`
+      + (c.held ? `Too few mocks list him to set a pick, so he is scored no better than his last supported one (${c.held}).`
+        : 'Each counts as later than its last pick, so a drop never raises his score.');
+  }
   const pmNoPick = (r) => pmUfd(r) ? 'Not found in the mocks (most stop by pick 101; transfers can miss the name and school match), so no draft slot to score'
     : `No mock pick: the mocks cover only the ${((window.CAPITAL_RATINGS || {}).projected || {}).class} class`;
   // Drafted players are scored by M7 where it passed the locked promotion rule (ledger-m7.md; prospect-cut-model.js
@@ -16116,13 +16127,14 @@
   // score). M6 (m6.players) remains the fallback row; PM_EVIDENCE states how M7 did on past classes (M7.json,
   // forward folds). A drafted player with no linked college record falls back to the draft-slot curve, labelled.
   const PM_EVIDENCE = {
-    QB: 'QB model check: on past draft classes these odds forecast slightly better than draft slot alone (error 0.361 vs 0.363), but in only 57% of draft-class resamples, so the edge is unproven: most of it came from 7 second-round passers, and the 2020+ classes went the other way. Calibration slope 0.90.',
-    RB: 'RB model check: on past draft classes these odds beat draft slot alone (error 0.455 vs 0.464) in 84% of draft-class resamples; calibration slope 0.88. Most of the gain came from round 3 on, where the college profile counts more.',
-    WR: 'WR model check: on past draft classes these odds beat draft slot alone (error 0.343 vs 0.351) in 83% of draft-class resamples; calibration slope 0.85.',
-    TE: 'TE model check: on past draft classes these odds beat draft slot alone narrowly (error 0.401 vs 0.404) in 99% of draft-class resamples; calibration slope 0.80. Both ran high for tight ends (24% forecast vs 19% hit), and they beat the historical TE hit rate in only 89% of resamples, under the 90% bar.',
+    QB: 'QB model check: an edge over draft slot alone is unproven. On past draft classes the error was 0.361 vs 0.363, better in only 57% of draft-class resamples; most of that came from 7 second-round passers, and the 2020+ classes went the other way. Calibration slope 0.90.',
+    RB: 'RB model check: an edge over draft slot alone is unproven. On past draft classes the error was 0.455 vs 0.464, better in 84% of draft-class resamples, under the 90% bar and before allowing for picking the best of three versions. Calibration slope 0.88.',
+    WR: 'WR model check: an edge over draft slot alone is unproven. On past draft classes the error was 0.343 vs 0.351, better in 83% of draft-class resamples, under the 90% bar and before allowing for picking the best of three versions. Calibration slope 0.85.',
+    TE: 'TE model check: an edge over draft slot alone is unproven. On past draft classes the error was 0.401 vs 0.404, a small gain that does not hold up after allowing for picking the best of three versions (p = 0.12). Calibration slope 0.80. Both ran high for tight ends (24% forecast vs 19% hit).',
   };
   const PM_FAM = { capital:'draft slot', profile:'college profile', production:'production', athleticism:'athleticism/size',
-    age:'age', recruiting:'recruiting', conference:'conference', landing:'landing spot' };
+    // Only the WR model breaks this out, and its one input is the early flag, not his age.
+    age:'3 or fewer FBS seasons', recruiting:'recruiting', conference:'conference', landing:'landing spot' };
   const PM_FEAT = { aya_final:'final-year passing efficiency', comp_final:'completion %', rush_ypg_best:'rushing yards',
     starts:'starts', scrim_ypg:'scrimmage yards', ryptpa_final:'yards per team pass', ryptpa_best:'yards per team pass',
     ryptpa_career:'yards per team pass', dom_best:'dominator', breakout_age:'breakout age', weight:'weight',
@@ -16231,7 +16243,7 @@
     if (!cp || !cp.length) return null;
     return h('div', { class:'tip prm-comps' }, 'Profile comps: ',
       ...cp.map(([n, y, pk, ppg, hit], i) => h('span', { class:'prm-comp' },
-        `${n} (${y}, pick ${pk}, best ${Number(ppg).toFixed(1)} PPG, ${hit ? 'hit' : 'miss'})${i < cp.length - 1 ? '; ' : ''}`)));
+        `${n} (${y}, pick ${pk}, best ${Number(ppg).toFixed(1)} PPG, ${hit ? 'hit' : 'no hit'})${i < cp.length - 1 ? '; ' : ''}`)));
   }
 
 
@@ -16408,7 +16420,7 @@
     const names = c.src.map(([id, pk]) => `${(m.sources.find(s => s.id === id) || { name:id }).name} ${pk}`).join(', ');
     return { pick: c.pick, round: `R${[32, 64, 101, 136, 180, 218].filter(b => c.pick > b).length + 1}`,
       sub: `${c.lo === c.hi ? `pick ${c.lo}` : `picks ${c.lo}-${c.hi}`}, ${mocks}`,
-      title: `Mock median ${c.pick} (${mocks}, ${c.date}): ${names}` };
+      title: `Mock pick ${c.pick} (${mocks}, ${c.date}): ${names}` };
   }
 
   // Did he hit, and how far: his best finish placed on the same rungs as the tier ladder.
@@ -16421,7 +16433,7 @@
     return h('section', { class:'prm-sec' },
       h('div', { class:'prm-sec-title' }, h('span', null, 'NFL outcome'), h('span', null, `NFL yrs ${years}`)),
       h('div', { class:'prm-outcome' },
-        h('span', { class:`prm-verdict ${tone}` }, hit ? 'Hit' : 'Miss'),
+        h('span', { class:`prm-verdict ${tone}` }, hit ? 'Hit' : 'No hit'),
         pmHeroBox(`Best finish, yrs ${years}`, rank ? `${me.p}${rank}` : '·', `${Number(ppg).toFixed(1)} PPR/G`,
           `Best season in NFL yrs ${years}`),
         // Late bloomers: his career peak, shown only when it beats the scored window. Display only, not a label.
@@ -16458,6 +16470,7 @@
       pmGrades(r.p, pmGradeRows(r.p, r, pmYpc('college', r.cid),
         'Breakout age (Sept 1 of first dominator season; profile only)')),
       h('div', { class:'tip prm-line' }, `${pmTargetLine(r.p)} (${r.cls} eligible)`),
+      pmMockGap(r) ? h('div', { class:'tip prm-line' }, h('b', null, 'Mock note: '), pmMockGap(r)) : null,
       h('div', { class:'tip prm-line' }, PM_NO_PREDRAFT),
       r.ln ? h('div', { class:'tip prm-line' }, r.ln) : null,
       pmComps(r.cp));
@@ -16548,7 +16561,8 @@
         'Hit odds start from draft slot and adjust for the college profile (production, size/speed, age, recruiting, conference); each card shows how much each part added. Players with no college record use draft slot only.',
         'Top-6 QB/TE and top-12 RB/WR odds are not shown: that cutoff is not one the model was validated on, and at QB and WR its odds were miscalibrated on past classes.',
         PM_NO_PREDRAFT,
-        'On past draft classes these odds beat draft slot alone at RB, WR and TE, and only marginally at QB (57% of resamples); each card shows its position\'s check.',
+        'An edge over draft slot alone is unproven at every position. For players drafted since 2016 the average gain is close to zero (0.0003 log loss, 571 players, 90% interval -0.006 to +0.007); each card shows its position\'s check.',
+        '* on a mock pick: a deeper mock left him out, or too few mocks list him. His card says which.',
         'Offense only (no QB breakout age).',
       ].map(s => h('li', null, s)))));
 
@@ -16618,7 +16632,7 @@
         : h('em', { title:`From ${pmMockNote(r)}; pre-draft accuracy unvalidated`
             + (k === 'sc' ? `. Percentile vs drafted ${r.p}s' draft-slot odds (no college-profile adjustment)` : '') },
           k === 't1' ? pmPct(v) : String(v));
-      if (k === 'pk' && !r.y) return v == null ? '·' : v === 999 ? h('em', { class:'muted', title:pmNoPick(r) }, 'UFD') : h('em', { title:pmMockNote(r) }, pmDec(v));
+      if (k === 'pk' && !r.y) return v == null ? '·' : v === 999 ? h('em', { class:'muted', title:pmNoPick(r) }, 'UFD') : h('em', { title:pmMockGap(r) || pmMockNote(r) }, pmDec(v) + (pmMockGap(r) ? '*' : ''));
       return v == null ? '·' : String(v);
     };
     const card = h('div', { class:'card' });

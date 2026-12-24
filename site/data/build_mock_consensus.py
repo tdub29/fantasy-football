@@ -6,7 +6,12 @@ older than MAX_AGE_DAYS, is recorded as failed and contributes nothing; no pick 
 Big boards are not used: a board rank is not a pick slot.
 
 Players are matched to the PROSPECT_MODEL college rows of the 2027 class by normalized name AND
-school. Per player: median pick, min and max pick, source count, newest source date, source list.
+school. Per player: median pick, min and max pick, source count, newest source date, source list,
+and the live mocks that ran past his median without naming him (miss).
+
+The median counts an omission: a mock that lists 32 picks and leaves him out says "later than 32", not
+nothing. Dropping him can therefore never improve his pick. When too few mocks list him to reach a
+median, he keeps his last supported pick (held = its date) unless today's listed picks are worse.
 
 Run: python site/data/build_mock_consensus.py [--self-check]
 """
@@ -154,11 +159,40 @@ def norm_school(s):
     return SCHOOL_ALIAS.get(s, s)
 
 
-def consensus(entries):
-    """entries: [(source_id, pick, date)] -> the per-player record."""
+def censored_median(picks, depths):
+    """Kaplan-Meier median pick. depths: how many picks each mock that omits him runs to. None if not reached."""
+    left, low = 1.0, None
+    for t in sorted(set(picks)):
+        at_risk = sum(p >= t for p in picks) + sum(d >= t for d in depths)
+        left *= 1 - picks.count(t) / at_risk
+        if left < 0.5 - 1e-9:
+            return t if low is None else (low + t) / 2
+        if low is None and left < 0.5 + 1e-9:
+            low = t   # exactly half: average with the next pick, as an ordinary median does
+    return None
+
+
+def consensus(entries, omitted=(), prev=None):
+    """entries: [(source_id, pick, date)]; omitted: [(source_id, picks listed)]; prev: his last record."""
     picks = sorted(p for _, p, _ in entries)
-    return {'pick': statistics.median(picks), 'lo': picks[0], 'hi': picks[-1], 'n': len(entries),
-            'date': max(d for _, _, d in entries), 'src': [[s, p] for s, p, _ in entries]}
+    listed, pick = statistics.median(picks), censored_median(picks, [d for _, d in omitted])
+    out = {'pick': pick, 'lo': picks[0], 'hi': picks[-1], 'n': len(entries),
+           'date': max(d for _, _, d in entries), 'src': [[s, p] for s, p, _ in entries]}
+    miss = [s for s, d in omitted if d >= listed]
+    if miss:
+        out['miss'] = miss
+    if pick is None:
+        out['pick'] = max(listed, prev['pick'] if prev else picks[-1])
+        out['held'] = (prev.get('held') or prev['date']) if prev else out['date']
+    return out
+
+
+def load_previous():
+    if not OUT.exists():
+        return {}
+    raw = OUT.read_text(encoding='utf-8')
+    prev = json.loads(raw[raw.index('=') + 1:].strip().rstrip(';'))
+    return prev['players'] if prev['class'] == CLASS else {}
 
 
 def load_college():
@@ -174,7 +208,7 @@ def build():
     by_name = {}
     for r in college:
         by_name.setdefault(norm_name(r['n']), []).append(r)
-    found, sources, failed, missed = {}, [], [], {}
+    found, sources, failed, missed, unsure = {}, [], [], {}, set()
     for sid, name, parse, urls in SOURCES:
         try:
             date, rows = parse(urls)
@@ -196,8 +230,13 @@ def build():
             elif norm_name(pname) in by_name:
                 have = ', '.join('%s %s' % (x['sch'], x['cls']) for x in by_name[norm_name(pname)])
                 missed[pname] = f'{school} in mock; model has {have}'
+                # Possibly him under another school, so not evidence that this mock left him out.
+                unsure.update((sid, str(x['cid'])) for x in by_name[norm_name(pname)])
         sources.append({'id': sid, 'name': name, 'url': urls[0], 'date': date, 'picks': len(rows), 'matched': matched})
-    players = {cid: consensus(e) for cid, e in found.items()}
+    prev = load_previous()
+    players = {cid: consensus(e, [(s['id'], s['picks']) for s in sources
+                                  if s['id'] not in {x[0] for x in e} and (s['id'], cid) not in unsure], prev.get(cid))
+               for cid, e in found.items()}
     out = {'generated': today.isoformat(), 'class': CLASS, 'maxAgeDays': MAX_AGE_DAYS,
            'sources': sources, 'failed': failed, 'players': players}
     OUT.write_text('window.MOCK_CONSENSUS = ' + json.dumps(out, separators=(',', ':')) + ';\n', encoding='utf-8')
@@ -218,6 +257,24 @@ def self_check():
     c = consensus([('a', 10, '2026-10-01'), ('b', 3, '2026-10-06'), ('c', 40, '2026-09-01')])
     assert (c['pick'], c['lo'], c['hi'], c['n'], c['date']) == (10, 3, 40, 3, '2026-10-06'), c
     assert consensus([('a', 10, '2026-10-01'), ('b', 13, '2026-10-01')])['pick'] == 11.5
+    # An omission counts as later than that mock's last pick, and losing a mock never improves the pick.
+    assert censored_median([24, 32, 65], [32, 32, 32, 32]) == 65
+    assert censored_median([68, 36], [32] * 5) == 52
+    assert censored_median([23], [137, 256, 32]) is None
+    import random
+    rng = random.Random(1)
+    for _ in range(2000):
+        mocks = [(rng.randint(1, d), d) for d in rng.choices([32, 101, 137, 256], k=rng.randint(2, 8))]
+        before = censored_median([p for p, _ in mocks], [])
+        for k in range(1, len(mocks)):
+            after = censored_median([p for p, _ in mocks[k:]], [d for _, d in mocks[:k]])
+            assert after is None or after >= before, (mocks, k, before, after)
+            if after is None:
+                break
+            before = after
+    d = '2026-12-01'
+    held = consensus([('a', 23, d)], [('b', 137), ('c', 256)], {'pick': 58, 'date': '2026-11-24'})
+    assert (held['pick'], held['held'], held['miss']) == (58, '2026-11-24', ['b', 'c']), held
     print('self-check ok')
 
 

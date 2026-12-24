@@ -14,8 +14,15 @@ ever filled in.
 - **Match:** normalized name AND normalized school against `PROSPECT_MODEL.college` rows with
   `cls == 2027`. Names drop accents, punctuation and Jr/Sr/II-V; schools apply a small alias map
   (Miami (Fla.) to Miami, Ohio St. to Ohio State, and so on).
-- **Per player:** median pick, min and max pick, source count, newest source date, and the
-  source/pick list.
+- **Per player:** median pick, min and max pick, source count, newest source date, the
+  source/pick list, and `miss`: live mocks that ran past his median without naming him.
+- **Omissions count (2026-12-24).** A 32-pick mock that leaves a player out says "later than 32". The
+  pick is the Kaplan-Meier median over listed picks and those cutoffs, so losing a mock can never
+  improve it. If the median is not reached, he keeps his last supported pick (`held` = its date), or
+  today's listed median if that is worse. A mock whose name match fails only on school is treated as
+  unknown, not as an omission. Replay of all committed files: of 61 lost-mock cases, 0 improved when
+  only the loss is applied. This is a consistency rule. It is not evidence that the scores forecast
+  better, because mock-to-draft error is still unmeasured.
 - **Card:** projected round is `ceil(median / 32)`, capped at 7. It ignores compensatory picks.
 - **Capital:** `projections/build_capital_ratings.py` scores the median pick through the same
   isotonic per-position model as drafted players (trained through 2024, the 3-year embargo) and
@@ -63,8 +70,9 @@ Reachable but not used:
 ## Known ceilings
 
 - WalterFootball and CBS publish round 1 only. A borderline first-rounder therefore gets votes
-  only from mocks that put him in round 1, which pulls his median early. Drafttek, Tankathon and
-  PFN go deeper and partly offset it.
+  only from mocks that put him in round 1. Counting omissions (above) removes that pull.
+- A held pick can be weeks old, and a player who is dropped because he may return to school looks the
+  same as one whose stock fell. The card names the mocks that left him out.
 - 39 of 73 players are single-source, so their range is one pick. The card shows the mock count
   next to the range for that reason.
 - Strict school matching misses transfers when a mock and the model disagree on the school. Two

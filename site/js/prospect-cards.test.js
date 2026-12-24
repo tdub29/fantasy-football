@@ -146,7 +146,7 @@ for (const p of ['QB', 'RB', 'WR']) {
 
 // Drafted players: hit or miss, best finish, and the rung reached, lit once.
 const sid = (want) => Object.keys(M.nfl).find(id => M.nfl[id].out && want(M.nfl[id].out));
-for (const [id, verdict] of [[sid(o => o[0] && o[2] <= 12), 'Hit'], [sid(o => !o[0] && o[2] > 40), 'Miss']]) {
+for (const [id, verdict] of [[sid(o => o[0] && o[2] <= 12), 'Hit'], [sid(o => !o[0] && o[2] > 40), 'No hit']]) {
   const me = M.nfl[id], card = prospectModelBlock({ id });
   assert.equal(text(find(card, n => /prm-verdict/.test(n.attrs.class || ''))[0]), verdict, me.n);
   assert.match(text(card), new RegExp(`Best finish ${me.p}${me.out[2]} `), me.n);
