@@ -198,6 +198,8 @@ POS_GROUP_MAP = {
 }
 SUB_ROLES = ("EDGE", "IDL", "OBLB", "S", "CB")
 OFFSEASON_GAP_WEEKS = 4.0
+# nflverse rosters list two-way players only at their offensive spot. gsis_id -> defensive spot.
+TWO_WAY_DEFENDERS = {"00-0040718": "CB"}  # Travis Hunter
 
 # Exact 2015-2025 non-survivor empirical NPV age-retention multipliers (yuH scoring)
 EMPIRICAL_AGE_MULT_2015_2025: dict[str, dict[int, float]] = {
@@ -212,7 +214,16 @@ def norm_name(s: Any) -> str:
         return ""
     s = unicodedata.normalize("NFKD", str(s)).encode("ascii", "ignore").decode()
     s = re.sub(r"\b(jr|sr|ii|iii|iv|v)\b", "", s.lower())
-    return re.sub(r"[^a-z0-9]+", " ", s).strip()
+    s = re.sub(r"[^a-z0-9]+", " ", s).strip()
+    return re.sub(r"\b([a-z]) (?=[a-z]\b)", r"\1", s)  # "A.J." and "AJ" are the same name
+
+
+def load_roster(yr: int, cache_dir: pathlib.Path) -> pd.DataFrame:
+    roster = pd.read_parquet(cache_dir / f"roster_{yr}.parquet")
+    spot = roster["gsis_id"].map(TWO_WAY_DEFENDERS)
+    roster.loc[spot.notna(), "position"] = "DB"
+    roster["depth_chart_position"] = spot.fillna(roster["depth_chart_position"])
+    return roster
 
 
 def norm_team(t: Any) -> str:
@@ -317,7 +328,7 @@ def score_components(
 
 def build_sleeper_crosswalk(players_path: pathlib.Path, cache_dir: pathlib.Path, season: int) -> dict[str, Any]:
     players_nfl = json.loads(players_path.read_text(encoding="utf-8"))
-    r_cur = pd.read_parquet(cache_dir / f"roster_{season}.parquet")
+    r_cur = load_roster(season, cache_dir)
     r_cur = r_cur[r_cur["position"].isin(["DL", "LB", "DB"]) | r_cur["depth_chart_position"].isin(IDP_POS)].copy()
     r_cur["norm_name"] = r_cur["full_name"].map(norm_name)
     r_cur["norm_team"] = r_cur["team"].map(norm_team)
@@ -453,7 +464,7 @@ def load_cur_games(cache_dir: pathlib.Path, cur_season: int, offline: bool = Fal
 
 
 def load_season_weekly(yr: int, cur_season: int, closed_max_week: int, cache_dir: pathlib.Path, hist_dir: pathlib.Path | None, raw_dir: pathlib.Path | None, weights: dict[str, float], offline: bool = False) -> pd.DataFrame:
-    roster = pd.read_parquet(cache_dir / f"roster_{yr}.parquet")
+    roster = load_roster(yr, cache_dir)
     roster = roster[roster["position"].isin(["DL", "LB", "DB"])].copy()
     roster = roster.sort_values("week" if "week" in roster.columns else "gsis_id").drop_duplicates("gsis_id", keep="first")
     roster["sub_role"] = [assign_sub_role(p, dp, None) for p, dp in zip(roster["position"], roster["depth_chart_position"])]
@@ -936,7 +947,8 @@ def build(cache_dir: pathlib.Path, players_path: pathlib.Path, hist_dir: pathlib
     cw = build_sleeper_crosswalk(players_path, cache_dir, cur_season)
     hist_panels = [load_season_weekly(yr, cur_season, closed_max_week, cache_dir, hist_dir, raw_dir, weights, offline=offline) for yr in train_seasons]
     hist_df = pd.concat([fix_off_ball_roles(p) for p in hist_panels], ignore_index=True)
-    priors = compute_role_priors(hist_df)
+    # Two-way players stay out of the league averages, so adding one moves nobody else.
+    priors = compute_role_priors(hist_df[~hist_df["player_id"].isin(TWO_WAY_DEFENDERS)])
 
     cur_panel = load_season_weekly(cur_season, cur_season, closed_max_week, cache_dir, hist_dir, raw_dir, weights, offline=offline)
     full_panel = pd.concat([hist_df, cur_panel], ignore_index=True).sort_values(["season", "week", "player_id"]).reset_index(drop=True)
