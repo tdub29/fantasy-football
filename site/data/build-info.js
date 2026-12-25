@@ -17,7 +17,7 @@ window.BUILD_INFO = {
     "fantasypros-experts.js": "2026-12-22T05:20:52",
     "alexandria.js": "2026-12-22T05:21:04",
     "idp-dvp.js": "2026-12-22T05:29:56",
-    "idp-xstats.js": "2026-12-22T05:23:00",
+    "idp-xstats.js": "2026-12-25T00:30:00",
     "kickers.js": "2026-12-22T05:30:24",
     "gibbs-week.js": "2026-12-20T05:01:55",
     "gibbs-ros.js": "2026-12-22T05:21:06",

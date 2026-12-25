@@ -1,4 +1,4 @@
-"""Build yuH IDP component expected stats (yuh-idp-dynamic-role-v6) -> site/data/idp-xstats.js.
+"""Build yuH IDP component expected stats (yuh-idp-calibrated-v7) -> site/data/idp-xstats.js.
 
 Computes strictly lagged empirical-Bayes component projections (xSnaps, xSolo,
 xAst, xTkl, xTFL, xSack, xSackYd, xQBH, xPBU, xINT, xFF, xFR, xTD) and
@@ -57,10 +57,32 @@ BEST_PARAMS: dict[str, float] = {
 
 # yuh-idp-xstats-v3 role-change rule, tuned on the 2024 fold only. Only xSnaps moves;
 # per-snap rates stay on the half_life=16 accumulators (a global fast decay failed in v2).
-MODEL_ID = "yuh-idp-dynamic-role-v6"
+MODEL_ID = "yuh-idp-calibrated-v7"
 ROLE_PARAMS: dict[str, float] = {"K": 3, "thr": 0.10, "M": 10, "k_shrink": 4.0}
 ESTABLISHED_ROLE_MIN_GAMES = 6
 ESTABLISHED_ROLE_SHARE_BAND = 0.10
+# v7: nflverse lists many off-ball linebackers as OLB, which mapped them to EDGE.
+# Coverage targets per snap separate them from real pass rushers.
+OFF_BALL_MIN_TGT_RATE = 0.03
+OFF_BALL_MIN_SNAPS = 100.0
+# v7: actual = slope * projection + intercept, least squares on the 2024 and 2025
+# walk-forward replays. Refit only through a new gated version.
+POINT_CALIBRATION: dict[str, tuple[float, float]] = {"DL": (1.0165, -0.5757), "LB": (1.0285, -0.3702), "DB": (0.9096, 0.2234)}
+
+
+def fix_off_ball_roles(panel: pd.DataFrame) -> pd.DataFrame:
+    """Relabel EDGE-tagged linebackers who covered like off-ball LBs that season."""
+    pfr = panel[panel["pfr_present"]]
+    agg = pfr.assign(tgt=pfr["def_targets"].fillna(0.0)).groupby("player_id")[["defense_snaps", "tgt"]].sum()
+    off = set(agg.index[(agg["defense_snaps"] >= OFF_BALL_MIN_SNAPS) & (agg["tgt"] >= OFF_BALL_MIN_TGT_RATE * agg["defense_snaps"])])
+    panel = panel.copy()
+    panel.loc[(panel["sub_role"] == "EDGE") & (panel["position"] == "LB") & panel["player_id"].isin(off), "sub_role"] = "OBLB"
+    return panel
+
+
+def calibrate_points(pts: float, pos_group: str) -> float:
+    slope, intercept = POINT_CALIBRATION[pos_group]
+    return max(0.0, slope * pts + intercept)
 
 
 def regime_snap_pct(pcts: list[float], x_base: float, prm: dict[str, float] | None = None) -> tuple[float, int]:
@@ -913,7 +935,7 @@ def build(cache_dir: pathlib.Path, players_path: pathlib.Path, hist_dir: pathlib
 
     cw = build_sleeper_crosswalk(players_path, cache_dir, cur_season)
     hist_panels = [load_season_weekly(yr, cur_season, closed_max_week, cache_dir, hist_dir, raw_dir, weights, offline=offline) for yr in train_seasons]
-    hist_df = pd.concat(hist_panels, ignore_index=True)
+    hist_df = pd.concat([fix_off_ball_roles(p) for p in hist_panels], ignore_index=True)
     priors = compute_role_priors(hist_df)
 
     cur_panel = load_season_weekly(cur_season, cur_season, closed_max_week, cache_dir, hist_dir, raw_dir, weights, offline=offline)
@@ -964,6 +986,7 @@ def build(cache_dir: pathlib.Path, players_path: pathlib.Path, hist_dir: pathlib
     r_cur_sr = cur_panel.sort_values("week").drop_duplicates("player_id", keep="last").set_index("player_id")["sub_role"].to_dict()
     p_prev = hist_panels[-1]
     r_prev_sr = p_prev.sort_values("week").drop_duplicates("player_id", keep="last").set_index("player_id")["sub_role"].to_dict()
+    roster_pos = full_panel.drop_duplicates("player_id", keep="last").set_index("player_id")["position"].to_dict()
 
     # Load yuH rostered players so every rostered player stays represented
     yuh_roster_ids: set[str] = set()
@@ -989,15 +1012,21 @@ def build(cache_dir: pathlib.Path, players_path: pathlib.Path, hist_dir: pathlib
 
         sub_role = r_cur_sr.get(gid) or r_prev_sr.get(gid) or info.get("sub_role") or "OBLB"
         pos_grp = info.get("pos") or "LB"
+        acc.decay_to(t_pred, BEST_PARAMS["half_life"])
+        if (sub_role == "EDGE" and roster_pos.get(gid) == "LB" and acc.snaps_pfr >= OFF_BALL_MIN_SNAPS
+                and acc.tgt >= OFF_BALL_MIN_TGT_RATE * acc.snaps_pfr):
+            sub_role = "OBLB"
         team = info.get("team") or ""
         established_share, role_segment_games = established_role_share(current_role_history.get(gid, []), cur_season, target_week, team, role_schedule)
         p_neut = predict_player(acc, sub_role, {}, priors, weights, t_pred, pct_hist.get(gid), established_share=established_share)
         w_opp = team_rem_opps.get(team, {}).get(target_week, "")
         p_wk = predict_player(acc, sub_role, opp_factors.get(w_opp, {}), priors, weights, t_pred, pct_hist.get(gid), established_share=established_share)
+        for proj in (p_neut, p_wk):
+            proj["pts"] = calibrate_points(proj["pts"], pos_grp)
 
         rem = team_rem_opps.get(team, {})
         if rem:
-            ros_ppg = float(np.mean([predict_player(acc, sub_role, opp_factors.get(op, {}), priors, weights, t_pred, pct_hist.get(gid), established_share=established_share)["pts"] for op in rem.values()]))
+            ros_ppg = float(np.mean([calibrate_points(predict_player(acc, sub_role, opp_factors.get(op, {}), priors, weights, t_pred, pct_hist.get(gid), established_share=established_share)["pts"], pos_grp) for op in rem.values()]))
         else:
             ros_ppg = p_neut["pts"]
 
