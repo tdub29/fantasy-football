@@ -4335,6 +4335,78 @@
    }
   },
   {
+   "id": "12530",
+   "name": "Travis Hunter",
+   "pos": "CB",
+   "team": "JAX",
+   "xstats": 132.9,
+   "xstats_cal": -9.01,
+   "clay": 96.9,
+   "sleeper": 53.2,
+   "blend": 75.1,
+   "stats": {
+    "xstats": {
+     "solo": 58.14,
+     "ast": 24.31,
+     "sack": 0.32,
+     "tfl": 0.85,
+     "int": 4.06,
+     "ff": 0.49,
+     "pass_def": 13.43,
+     "qb_hit": 0.68,
+     "fum_rec": 0.31,
+     "sack_yd": 2.38,
+     "int_ret_yd": 49.3,
+     "fum_ret_yd": 1.53,
+     "def_td": 0.14,
+     "safe": 0.0,
+     "blk_kick": 0.01
+    },
+    "clay": {
+     "solo": 45,
+     "ast": 17,
+     "sack": 0,
+     "tfl": 2,
+     "int": 0.9,
+     "ff": 0.4,
+     "pass_def": 10.7,
+     "qb_hit": 0.0,
+     "fum_rec": 0.7,
+     "sack_yd": 0.0,
+     "int_ret_yd": 10.8,
+     "fum_ret_yd": 4.2
+    },
+    "sleeper": {
+     "solo": 22.0,
+     "ast": 9.0,
+     "sack": 0,
+     "tfl": 1.0,
+     "int": 1.0,
+     "ff": 0,
+     "pass_def": 5.3,
+     "qb_hit": 0.0,
+     "fum_rec": 1.0,
+     "sack_yd": 0.0,
+     "int_ret_yd": 12.0,
+     "fum_ret_yd": 6.0
+    },
+    "blend": {
+     "ast": 13.0,
+     "ff": 0.2,
+     "fum_rec": 0.8,
+     "fum_ret_yd": 5.1,
+     "int": 0.9,
+     "int_ret_yd": 11.4,
+     "pass_def": 8.0,
+     "qb_hit": 0.0,
+     "sack": 0.0,
+     "sack_yd": 0.0,
+     "solo": 33.5,
+     "tfl": 1.5
+    }
+   }
+  },
+  {
    "id": "11687",
    "name": "Edgerrin Cooper",
    "pos": "LB",
@@ -9240,6 +9312,64 @@
      "sack_yd": 54.0,
      "solo": 31.0,
      "tfl": 12.0
+    }
+   }
+  },
+  {
+   "id": "13384",
+   "name": "AJ Haulcy",
+   "pos": "DB",
+   "team": "IND",
+   "xstats": 113.6,
+   "xstats_cal": -7.14,
+   "clay": null,
+   "sleeper": 60.6,
+   "blend": 60.6,
+   "stats": {
+    "xstats": {
+     "solo": 55.93,
+     "ast": 36.55,
+     "sack": 0.53,
+     "tfl": 1.02,
+     "int": 2.91,
+     "ff": 0.53,
+     "pass_def": 6.94,
+     "qb_hit": 1.19,
+     "fum_rec": 0.41,
+     "sack_yd": 3.74,
+     "int_ret_yd": 33.49,
+     "fum_ret_yd": 2.55,
+     "def_td": 0.09,
+     "safe": 0.01,
+     "blk_kick": 0.02
+    },
+    "sleeper": {
+     "solo": 33.0,
+     "ast": 14.0,
+     "sack": 0,
+     "tfl": 1.0,
+     "int": 0,
+     "ff": 0,
+     "pass_def": 5.8,
+     "qb_hit": 0.0,
+     "fum_rec": 0.6,
+     "sack_yd": 0.0,
+     "int_ret_yd": 0,
+     "fum_ret_yd": 3.6
+    },
+    "blend": {
+     "ast": 14.0,
+     "ff": 0.0,
+     "fum_rec": 0.6,
+     "fum_ret_yd": 3.6,
+     "int": 0.0,
+     "int_ret_yd": 0.0,
+     "pass_def": 5.8,
+     "qb_hit": 0.0,
+     "sack": 0.0,
+     "sack_yd": 0.0,
+     "solo": 33.0,
+     "tfl": 1.0
     }
    }
   },
@@ -22887,61 +23017,6 @@
    }
   },
   {
-   "id": "12530",
-   "name": "Travis Hunter",
-   "pos": "CB",
-   "team": "JAX",
-   "xstats": null,
-   "xstats_cal": 0.0,
-   "clay": 96.9,
-   "sleeper": 53.2,
-   "blend": 75.1,
-   "stats": {
-    "clay": {
-     "solo": 45,
-     "ast": 17,
-     "sack": 0,
-     "tfl": 2,
-     "int": 0.9,
-     "ff": 0.4,
-     "pass_def": 10.7,
-     "qb_hit": 0.0,
-     "fum_rec": 0.7,
-     "sack_yd": 0.0,
-     "int_ret_yd": 10.8,
-     "fum_ret_yd": 4.2
-    },
-    "sleeper": {
-     "solo": 22.0,
-     "ast": 9.0,
-     "sack": 0,
-     "tfl": 1.0,
-     "int": 1.0,
-     "ff": 0,
-     "pass_def": 5.3,
-     "qb_hit": 0.0,
-     "fum_rec": 1.0,
-     "sack_yd": 0.0,
-     "int_ret_yd": 12.0,
-     "fum_ret_yd": 6.0
-    },
-    "blend": {
-     "ast": 13.0,
-     "ff": 0.2,
-     "fum_rec": 0.8,
-     "fum_ret_yd": 5.1,
-     "int": 0.9,
-     "int_ret_yd": 11.4,
-     "pass_def": 8.0,
-     "qb_hit": 0.0,
-     "sack": 0.0,
-     "sack_yd": 0.0,
-     "solo": 33.5,
-     "tfl": 1.5
-    }
-   }
-  },
-  {
    "id": "3415",
    "name": "Jonathan Jones",
    "pos": "DB",
@@ -29804,47 +29879,6 @@
      "sack_yd": 33.8,
      "solo": 22.0,
      "tfl": 9.4
-    }
-   }
-  },
-  {
-   "id": "13384",
-   "name": "AJ Haulcy",
-   "pos": "DB",
-   "team": "IND",
-   "xstats": null,
-   "xstats_cal": 0.0,
-   "clay": null,
-   "sleeper": 60.6,
-   "blend": 60.6,
-   "stats": {
-    "sleeper": {
-     "solo": 33.0,
-     "ast": 14.0,
-     "sack": 0,
-     "tfl": 1.0,
-     "int": 0,
-     "ff": 0,
-     "pass_def": 5.8,
-     "qb_hit": 0.0,
-     "fum_rec": 0.6,
-     "sack_yd": 0.0,
-     "int_ret_yd": 0,
-     "fum_ret_yd": 3.6
-    },
-    "blend": {
-     "ast": 14.0,
-     "ff": 0.0,
-     "fum_rec": 0.6,
-     "fum_ret_yd": 3.6,
-     "int": 0.0,
-     "int_ret_yd": 0.0,
-     "pass_def": 5.8,
-     "qb_hit": 0.0,
-     "sack": 0.0,
-     "sack_yd": 0.0,
-     "solo": 33.0,
-     "tfl": 1.0
     }
    }
   },
