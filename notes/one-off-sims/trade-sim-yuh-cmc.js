@@ -1,7 +1,7 @@
 // yuH: the McCaffrey package Nathanmetz was sent, priced in title odds, both sides.
 //
-//   LEAGUE=yuH SEED=20260912 SIMS=6000 node site/js/trade-sim-yuh-cmc.js
-//   LEAGUE=yuH SEED=777001  SIMS=6000 node site/js/trade-sim-yuh-cmc.js
+//   LEAGUE=yuH SEED=20260912 SIMS=6000 node notes/one-off-sims/trade-sim-yuh-cmc.js
+//   LEAGUE=yuH SEED=777001  SIMS=6000 node notes/one-off-sims/trade-sim-yuh-cmc.js
 //   LEAGUE=yuH SCALE=1.3 ... node ...   # the sensitivity that decides picks-for-players
 //
 // The real proposal is NOT Breece straight up. You send Hall, MarShawn Lloyd AND your
@@ -12,7 +12,7 @@
 // picks-for-players verdict is not done until SCALE=1.3 has been run.
 'use strict';
 process.env.LEAGUE = process.env.LEAGUE || 'yuH';
-const T = require('./trade-sim.js');
+const T = require('../../site/js/trade-sim.js');
 const { ME, lg, PICKS, pick, label, pv, ktcOf } = T;
 
 const CMC = '4034', BREECE = '8155', LLOYD = '11581';

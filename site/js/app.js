@@ -2732,95 +2732,6 @@
     } // end cornerstones tab
   }
   // Auto-generates 3-4 narrative insight cards from the roster set.
-  function insightsStrip(myRosters) {
-    if (!myRosters || !myRosters.length) return h('div');
-    const insights = [];
-
-    // 1. Strongest position across leagues
-    let best = null, worst = null;
-    for (const { league, roster } of myRosters) {
-      const rp = getRosterPlayers(roster);
-      for (const pos of ['QB','RB','WR','TE']) {
-        const g = gradePosition(rp, pos, league);
-        if (!best || g > best.g) best = { g, pos, league: leagueLabel(league) };
-        if (!worst || g < worst.g) worst = { g, pos, league: leagueLabel(league) };
-      }
-    }
-    if (best) insights.push({
-      icon:'★', tone:'good',
-      label:'Strongest position',
-      body:`${best.pos} in ${best.league}, ${best.g.toFixed(1)} of 10`,
-    });
-    if (worst) insights.push({
-      icon:'⚠', tone:'bad',
-      label:'Needs attention',
-      body:`${worst.pos} in ${worst.league}, ${worst.g.toFixed(1)} of 10`,
-    });
-
-    // 2. Trending player I own (or nearly own)
-    if (window.SLEEPER_MARKET && window.SLEEPER_MARKET.risers) {
-      const myPids = new Set();
-      for (const { roster } of myRosters) for (const pid of (roster.players || [])) myPids.add(pid);
-      const myRiser = window.SLEEPER_MARKET.risers.find(m => myPids.has(m.player_id));
-      if (myRiser) {
-        const sp = window.PLAYERS[myRiser.player_id];
-        insights.push({
-          icon:'↑', tone:'good',
-          label:'Owned riser',
-          body: sp ? `${sp.name}, +${fmt.num(myRiser.count)} adds this week` : `Trending player on your roster`,
-        });
-      }
-      const topFaller = window.SLEEPER_MARKET.fallers.find(m => myPids.has(m.player_id));
-      if (topFaller) {
-        const sp = window.PLAYERS[topFaller.player_id];
-        insights.push({
-          icon:'↓', tone:'bad',
-          label:'Owned faller',
-          body: sp ? `${sp.name}, ${fmt.num(topFaller.count)} drops this week` : `Falling player on your roster`,
-        });
-      }
-    }
-
-    // 3. Stance summary
-    const stances = myRosters.map(({ league, roster }) => {
-      const rp = getRosterPlayers(roster);
-      const s = computeRosterStrength(roster, league);
-      const rk = rankInLeague(league, roster.roster_id);
-      const cs = s.rankedPlayers.filter(p => p.ranked.category === 'cornerstone').length;
-      const tier = classifyValueTier(s, rk, league.total_rosters, cs);
-      const arch = classifyValueArchetype(rp);
-      return { league: leagueLabel(league), tier: tier.tier, arch: arch.tag, stance: stanceOf(tier.tier, arch.tag) };
-    });
-    const contendCount = stances.filter(s => s.stance === 'contend').length;
-    const rebuildCount = stances.filter(s => s.stance === 'rebuild').length;
-    if (contendCount && contendCount === stances.length) {
-      insights.push({ icon:'⚡', tone:'good', label:'All systems contending', body:'Every roster is win-now; trade futures for starters.' });
-    } else if (rebuildCount && rebuildCount === stances.length) {
-      insights.push({ icon:'⏳', tone:'neutral', label:'Full rebuild', body:'Every roster is rebuilding; stack picks and sell vets.' });
-    } else {
-      const detail = stances.map(s => `${s.league}: ${s.tier}`).join(', ');
-      insights.push({ icon:'◇', tone:'neutral', label:'Mixed stance', body: detail });
-    }
-
-    return h('div', { class:'insights' },
-      ...insights.slice(0, 4).map(it => h('div', { class:`insight insight-${it.tone}` },
-        h('div', { class:'insight-icon' }, it.icon),
-        h('div', { class:'insight-meta' },
-          h('div', { class:'insight-label' }, it.label),
-          h('div', { class:'insight-body' }, it.body),
-        )
-      ))
-    );
-  }
-
-  function kpiCard(label, value, sub) {
-    return h('div', { class:'card' },
-      h('div', { class:'stat-num' }, value),
-      h('div', { class:'stat-label' }, label),
-      sub ? h('div', { class:'stat-delta', style:{ color:'var(--fg-3)' } }, sub) : null,
-    );
-  }
-
   // ============================================================
   // ROUTE: Rankings
   // ============================================================
@@ -3056,119 +2967,6 @@
   // ============================================================
   // ROUTE: All Players (Sleeper-side)
   // ============================================================
-  const ALL_FILTER = { pos:'ALL', q:'', team:'ALL' };
-  function viewAllPlayers() {
-    const main = $('#main');
-    main.innerHTML = '';
-    main.appendChild(h('div', { class:'page-header' },
-      h('div', null,
-        h('h1', { class:'page-title' }, 'All Players'),
-        h('p', { class:'page-sub' }, 'Searchable Sleeper player database, overlaid with your enabled rankings.')
-      )
-    ));
-
-    const filterBar = h('div', { class:'filters' });
-    const q = h('input', { type:'search', placeholder:'Search 9000+ players…', value: ALL_FILTER.q,
-      oninput:(e)=>{ ALL_FILTER.q = e.target.value.trim(); render(); } });
-    filterBar.appendChild(h('div', { class:'group' }, h('label', null, 'Search'), q));
-
-    const posBtns = h('div', { class:'toggle-group' });
-    for (const p of ['ALL','QB','RB','WR','TE','FLEX','K','DEF','LB','DB','DL']) {
-      posBtns.appendChild(h('button', {
-        class:`toggle ${ALL_FILTER.pos===p?'active':''}`,
-        onclick:(e)=>{ ALL_FILTER.pos=p; $$('.toggle-group .toggle').forEach(b=>b.classList.remove('active')); e.target.classList.add('active'); render(); }
-      }, p));
-    }
-    filterBar.appendChild(h('div', { class:'group' }, h('label', null, 'Pos'), posBtns));
-
-    main.appendChild(filterBar);
-    const tableWrap = h('div', { class:'card', style:{ padding:0, overflow:'hidden' } });
-    main.appendChild(tableWrap);
-
-    function render() {
-      tableWrap.innerHTML = '';
-      const idx = rankIndex();
-      const PLAYERS = window.PLAYERS;
-      // Build owner map: pid -> [{league, team_name, roster_id, is_me}, ...]
-      const ownerMap = new Map();
-      for (const lg of window.LEAGUES || []) {
-        for (const r of lg.rosters || []) {
-          for (const pid of (r.players || [])) {
-            (ownerMap.get(pid) || ownerMap.set(pid, []).get(pid))
-              .push({ league: leagueLabel(lg), leagueId: lg.id, team: r.team_name, owner: r.owner_name, isMe: r.is_me });
-          }
-        }
-      }
-
-      // Filter
-      const arr = [];
-      for (const pid in PLAYERS) {
-        const p = PLAYERS[pid];
-        if (ALL_FILTER.pos === 'FLEX') { if (!['RB','WR','TE'].includes(p.pos)) continue; }
-        else if (ALL_FILTER.pos !== 'ALL' && p.pos !== ALL_FILTER.pos) continue;
-        if (ALL_FILTER.q && !norm(p.name).includes(norm(ALL_FILTER.q))) continue;
-        // Skip unrostered + unranked + retired feel: include if ranked OR rostered OR active w/ team
-        const ranked = idx.bySleeperId.get(pid) || idx.byName.get(norm(p.name));
-        const owners = ownerMap.get(pid) || [];
-        if (!ALL_FILTER.q) {
-          // limit default view to ranked OR rostered
-          if (!ranked && !owners.length && p.team === 'FA') continue;
-        }
-        arr.push({ pid, p, ranked, owners });
-      }
-      arr.sort((a,b) => {
-        // ranked first, by tier_value desc; otherwise by name
-        const av = a.ranked ? tierValue(a.ranked, {}) : -1;
-        const bv = b.ranked ? tierValue(b.ranked, {}) : -1;
-        if (av !== bv) return bv - av;
-        return a.p.name.localeCompare(b.p.name);
-      });
-
-      const limited = arr.slice(0, 250);
-
-      const tbl = h('table', { class:'data' },
-        h('thead', null, h('tr', null,
-          h('th', null, 'Player'),
-          ...expertHeaders(),
-          h('th', null, 'Pos'),
-          h('th', null, 'Team'),
-          h('th', null, 'Category'),
-          h('th', null, 'Tier'),
-          h('th', null, 'Owners'),
-        )),
-        h('tbody', null, ...limited.map(({pid,p,ranked,owners}) => {
-          return h('tr', { onclick: ()=>openPlayerDetail(p.name, pid) },
-            h('td', null, h('div', { class:'name-cell' },
-              headshot(pid, 22),
-              tablePlayerName(p.name, p.pos, p._sleeperId || p.id),
-              p.age ? h('span', { class:'muted' }, ` · ${p.age}`) : null,
-            )),
-            ...expertCells(p.name, pid),
-            h('td', null, posChip(p.pos)),
-            h('td', null, teamChip(p.team)),
-            h('td', null, ranked ? (ourCatChip(ranked._sleeperId) || pillCategory(ranked.category)) : h('span', { class:'muted' }, ',')),
-            h('td', null, ranked ? (ourTierChip(ranked._sleeperId) || tierChip(ranked.tier, ranked.category)) : h('span', { class:'muted' }, ',')),
-            h('td', null,
-              ...(owners.length ? owners.slice(0,3).map(o => h('span', {
-                class:'badge' + (o.isMe ? ' you' : ''),
-                title: `${o.team} (${o.owner}), ${o.league}`,
-                style:{ marginRight:'4px' }
-              }, o.league)) : [h('span', { class:'muted' }, ',')]),
-              owners.length > 3 ? h('span', { class:'muted' }, `+${owners.length-3}`) : null
-            )
-          );
-        }))
-      );
-      // Wrap in a horizontal scroller so the 7-col table scrolls inside the card
-      // on narrow widths instead of being clipped by the card's overflow.
-      tableWrap.appendChild(h('div', { style:{ overflowX:'auto' } }, tbl));
-      if (arr.length > limited.length) {
-        tableWrap.appendChild(h('div', { class:'tip', style:{ padding:'10px 14px' } }, `Showing 250 of ${arr.length}. Refine search to see more.`));
-      }
-    }
-    render();
-  }
-
   // ============================================================
   // ROUTE: Leagues list
   // ============================================================
@@ -7742,13 +7540,6 @@
   }
 
   // ---- Blueprint sub-components ----
-  function archetypeChip(label, tag, desc) {
-    return h('div', { class:'arch-chip', title: desc },
-      h('div', { class:'arch-label' }, label),
-      h('div', { class:'arch-tag' }, tag),
-      h('div', { class:'arch-desc' }, desc),
-    );
-  }
   // Approximate PPR fantasy points per game contributed by the n-th best
   // player at a slot, used to size each grade circle proportionally to
   // lineup impact. Numbers reflect dynasty-startable averages.
@@ -7775,45 +7566,6 @@
     return t[label] != null ? t[label] : 8;
   }
 
-  function gradeCircle(label, grade, weight = 1) {
-    const ns = 'http://www.w3.org/2000/svg';
-    const color = gradeColor(grade);
-    // Scale the SVG by weight so high-impact slots (QB1, RB1) draw the eye.
-    // Min 0.55 keeps depth circles legible.
-    const scale = Math.max(0.55, Math.min(1.0, weight));
-    const size = Math.round(90 * scale);
-    const cxy = size / 2;
-    const r = Math.round(36 * scale);
-    const sw = Math.max(4, Math.round(7 * scale));
-    const pct = Math.max(2, grade*10);
-    const circumference = 2 * Math.PI * r;
-    const dash = (pct/100) * circumference;
-    const svg = document.createElementNS(ns, 'svg');
-    svg.setAttribute('width', String(size));
-    svg.setAttribute('height', String(size));
-    svg.setAttribute('viewBox', `0 0 ${size} ${size}`);
-    const bg = document.createElementNS(ns, 'circle');
-    bg.setAttribute('cx', String(cxy)); bg.setAttribute('cy', String(cxy)); bg.setAttribute('r', String(r));
-    bg.setAttribute('fill','none'); bg.setAttribute('stroke','var(--bg-3)'); bg.setAttribute('stroke-width', String(sw));
-    svg.appendChild(bg);
-    const fg = document.createElementNS(ns, 'circle');
-    fg.setAttribute('cx', String(cxy)); fg.setAttribute('cy', String(cxy)); fg.setAttribute('r', String(r));
-    fg.setAttribute('fill','none'); fg.setAttribute('stroke', color); fg.setAttribute('stroke-width', String(sw));
-    fg.setAttribute('stroke-linecap','round');
-    fg.setAttribute('stroke-dasharray', `${dash} ${circumference}`);
-    fg.setAttribute('transform', `rotate(-90 ${cxy} ${cxy})`);
-    svg.appendChild(fg);
-    // Number font also scales with size (capped). This keeps the visual
-    // weight of QB1 visibly larger than Depth.
-    const numSize = Math.round(1.4 * scale * 16); // px, base 22.4px, scaled
-    return h('div', { class:'grade-cell' },
-      h('div', { class:'grade-svg-wrap', style:{ width: size + 'px', height: size + 'px' } },
-        svg,
-        h('div', { class:'grade-num', style:{ color, fontSize: numSize + 'px' } }, grade.toFixed(1))
-      ),
-      h('div', { class:'grade-label' }, label)
-    );
-  }
   function buyRow(b, isSell) {
     const col = isSell ? 'var(--red)' : 'var(--green)';
     return h('div', { class:'buy-row', onclick: ()=>openPlayerDetail(b.player.name, b.player._sleeperId) },
@@ -8703,99 +8455,6 @@
   }
 
   // ---- one player, every board -------------------------------------------
-  function fpPlayerLookup() {
-    const d = fpData();
-    const host = h('div');
-    let pos = 'WR', idx = 0, omitIdx = -1, minDepth = 0;
-
-    const nameSelect = h('select', { 'aria-label': 'Player' });
-    const omitSelect = h('select', { 'aria-label': 'Only boards that omit' });
-    const posSelect = h('select', { 'aria-label': 'Position' },
-      ...FP_POS.map(p => h('option', { value: p, selected: p === pos }, p)));
-    const depthSelect = h('select', { 'aria-label': 'Minimum board depth' },
-      h('option', { value: '0' }, 'any board depth'),
-      h('option', { value: '70' }, 'boards 70+ deep'),
-      h('option', { value: '100' }, 'boards 100+ deep'));
-
-    function fillNames() {
-      const b = d.boards[pos];
-      nameSelect.innerHTML = '';
-      omitSelect.innerHTML = '';
-      omitSelect.appendChild(h('option', { value: '-1' }, 'no omission filter'));
-      b.players.forEach((n, i) => {
-        nameSelect.appendChild(h('option', { value: String(i) }, `${pos}${b.ecr[i]}  ${n}`));
-        omitSelect.appendChild(h('option', { value: String(i) }, `boards with no ${n}`));
-      });
-      idx = 0; omitIdx = -1;
-      nameSelect.value = '0';
-      omitSelect.value = '-1';
-    }
-    posSelect.onchange = (ev) => { pos = ev.target.value; fillNames(); draw(); };
-    nameSelect.onchange = (ev) => { idx = Number(ev.target.value); draw(); };
-    omitSelect.onchange = (ev) => { omitIdx = Number(ev.target.value); draw(); };
-    depthSelect.onchange = (ev) => { minDepth = Number(ev.target.value); draw(); };
-
-    function draw() {
-      host.innerHTML = '';
-      const b = d.boards[pos];
-      const all = fpPlayerSpread(pos, idx, { minDepth });
-      const kept = fpPlayerSpread(pos, idx, { omitting: omitIdx, minDepth });
-      if (!all.length) {
-        host.appendChild(h('p', { class: 'tip' }, 'Unranked at this board depth.'));
-        return;
-      }
-      const ranks = kept.map(r => r.rank);
-      const med = fpMedian(ranks), medAll = fpMedian(all.map(r => r.rank));
-      host.appendChild(h('div', { class: 'faab-kpis' },
-        h('div', { class: 'faab-kpi' },
-          h('div', { class: 'faab-kpi-num tnum' },
-            med != null ? `${pos}${fmt.decimal(med, 0)}` : '·'),
-          h('div', { class: 'faab-kpi-lab' },
-            omitIdx >= 0 ? 'filtered median' : 'median rank'),
-          h('div', { class: 'faab-kpi-sub' }, ranks.length
-            ? `${ranks.length} boards (${pos}${Math.min(...ranks)}-${pos}${Math.max(...ranks)})`
-            : 'no matching boards')),
-        h('div', { class: 'faab-kpi' },
-          h('div', { class: 'faab-kpi-num tnum' }, `${pos}${b.ecr[idx]}`),
-          h('div', { class: 'faab-kpi-lab' }, 'ECR'),
-          h('div', { class: 'faab-kpi-sub' }, `${all.length} boards`)),
-        (omitIdx >= 0 && med != null && medAll != null) ? h('div', { class: 'faab-kpi' },
-          h('div', { class: 'faab-kpi-num tnum' },
-            `${medAll - med > 0 ? '+' : ''}${fmt.decimal(medAll - med, 1)}`),
-          h('div', { class: 'faab-kpi-lab' }, 'filter delta'),
-          h('div', { class: 'faab-kpi-sub' },
-            `vs ${pos}${fmt.decimal(medAll, 0)} all`)) : null));
-
-      if (omitIdx >= 0) {
-        host.appendChild(h('p', { class: 'tip faab-note' },
-          `Excluding boards ranking ${b.players[omitIdx]} (raise depth floor to filter cutoffs).`));
-      }
-      appendTable(host, h('table', { class: 'data slot-table' },
-        h('thead', null, h('tr', null,
-          h('th', null, 'Expert'), h('th', null, 'Outlet'),
-          h('th', { class: 'right' }, 'Rank'),
-          h('th', { class: 'right', title: '+ = higher than consensus' }, 'vs ECR'),
-          h('th', { class: 'right', title: 'Position depth ranked' }, 'Depth'))),
-        h('tbody', null, ...kept.map(r => h('tr', {
-          class: 'clickable', onclick: () => navigate(`#experts/${r.eid}`),
-        },
-          h('td', { class: 'sr-name' }, (r.expert && r.expert.name) || `Expert ${r.eid}`),
-          h('td', null, h('span', { class: 'tip' }, (r.expert && r.expert.site) || '·')),
-          h('td', { class: 'sr-num tnum' }, `${pos}${r.rank}`),
-          h('td', { class: 'sr-num sr-vor tnum' + (b.ecr[idx] - r.rank < 0 ? ' neg' : '') },
-            `${b.ecr[idx] - r.rank > 0 ? '+' : ''}${b.ecr[idx] - r.rank}`),
-          h('td', { class: 'sr-num tnum' }, String(r.depth)))))));
-    }
-
-    const card = h('div', { class: 'card' },
-      h('div', { class: 'card-title' }, 'One player, every board'),
-      h('div', { class: 'fp-controls' }, posSelect, nameSelect, omitSelect, depthSelect),
-      host);
-    fillNames();
-    draw();
-    return card;
-  }
-
   // ============================================================
   // Weekly kicker projections and separate range estimates.
   // All consumers share KickerForecast's season/week/team/scoring gate.
@@ -14255,26 +13914,6 @@
     if (Math.abs(n) >= 100) return Math.round(n).toString();
     if (Math.abs(n) >= 10)  return n.toFixed(1);
     return n.toFixed(2);
-  }
-  function sparkline(spark, color = 'var(--accent)') {
-    if (!spark || spark.length < 2) return null;
-    const W = 168, H = 36, P = 3;
-    const xs = spark.map(d => d.y);
-    const ys = spark.map(d => d.v || 0);
-    const xMin = Math.min(...xs), xMax = Math.max(...xs);
-    const yMax = Math.max(...ys, 1);
-    const xScale = (x) => P + ((x - xMin) / Math.max(xMax - xMin, 1)) * (W - 2*P);
-    const yScale = (y) => H - P - (y / yMax) * (H - 2*P);
-    const points = spark.map(d => `${xScale(d.y).toFixed(1)},${yScale(d.v||0).toFixed(1)}`).join(' ');
-    const last = spark[spark.length - 1];
-    const lx = xScale(last.y), ly = yScale(last.v||0);
-    const svg = `
-      <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-        <polyline points="${points}" fill="none" stroke="${color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
-        <circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="2.5" fill="${color}"/>
-      </svg>`;
-    return h('span', { class:'spark', html: svg,
-      title:`FP/G trend, ${spark[0].y}${spark.length > 1 ? ` to ${last.y}` : ''}` });
   }
   // Career shape in KTC's Dynasty Value grammar: a filled area under the line, the
   // high and low labelled on the right, the current number called out large, and a

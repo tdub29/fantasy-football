@@ -1,13 +1,13 @@
 // Every way to buy Tee Higgins off djcomstock, priced in title odds, both sides.
 //
-//   SEED=20260912 SIMS=6000 node site/js/trade-sim-higgins-counters.js
+//   SEED=20260912 SIMS=6000 node notes/one-off-sims/trade-sim-higgins-counters.js
 //
 // The lineup answer is already known and is the same for every row: Higgins enters the
 // 4th FLEX and pushes Quentin Johnston out, +57.5 season points, no matter what leaves.
 // So the only thing separating these is PRICE, and price is what this prices.
 'use strict';
 const assert = require('node:assert/strict');
-const T = require('./trade-sim.js');
+const T = require('../../site/js/trade-sim.js');
 const { lg, H, ME, PICKS, pv, pick, label, ktcOf, slotsUnder, startingKtc } = T;
 
 const DJ = Number(process.env.DJ || 8);

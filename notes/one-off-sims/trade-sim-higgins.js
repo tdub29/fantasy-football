@@ -1,8 +1,8 @@
 // Price the djcomstock Tee Higgins offer in TITLE ODDS, both sides, both variants.
 //
-//   node site/js/trade-sim-higgins.js
-//   SEED=777001 node site/js/trade-sim-higgins.js
-//   SCALE=1.3 node site/js/trade-sim-higgins.js
+//   node notes/one-off-sims/trade-sim-higgins.js
+//   SEED=777001 node notes/one-off-sims/trade-sim-higgins.js
+//   SCALE=1.3 node notes/one-off-sims/trade-sim-higgins.js
 //
 // Variant A is the proposal on the Sleeper screen: Bryce Lance + the 2027 3rd and the
 // 2028 2nd that came FROM djcomstock, back to djcomstock, for Tee Higgins.
@@ -14,7 +14,7 @@
 // step also unwinds the Jeremiah Smith premium sitting on 2027, so 0.88 is the honest
 // middle. Run DECAY=0.80 and DECAY=1.00 before trusting a sign.
 'use strict';
-const T = require('./trade-sim.js');
+const T = require('../../site/js/trade-sim.js');
 const { lg, H, ME, PICKS, pv, pick, label, slotsUnder, startingKtc, ktcOf, repriceUnder } = T;
 
 const DJ = lg.rosters.find(r => (r.display_name || r.owner || '').toLowerCase().includes('djcomstock'))?.roster_id

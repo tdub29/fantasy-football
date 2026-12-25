@@ -5,12 +5,12 @@
 // What Tee Higgins actually does to the starting lineup, in projected points.
 const assert = require('node:assert/strict');
 const fs = require('node:fs'), vm = require('node:vm');
-const root = `${__dirname}/..`;
+const root=`${__dirname}/../../site`;
 const ctx = { window: {}, console };
 for (const f of ['leagues.js', 'projections.js', 'players.js', 'ktc.js']) {
   vm.runInNewContext(fs.readFileSync(`${root}/data/${f}`, 'utf8'), ctx);
 }
-const app = fs.readFileSync(`${__dirname}/app.js`, 'utf8');
+const app = fs.readFileSync(`${__dirname}/../../site/js/app.js`, 'utf8');
 const cut = (a, b) => { const i = app.indexOf(a), j = app.indexOf(b, i); assert(i >= 0 && j > i, `slice failed: ${a}`); return app.slice(i, j); };
 const H = new Function('window',
   `${cut('  const CURRENT_SEASON', '  // Position aging curves')}

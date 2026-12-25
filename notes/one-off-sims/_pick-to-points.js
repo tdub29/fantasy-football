@@ -4,16 +4,16 @@
 // off the ORIGIN team's projected finish, so a contender's own first converts LOWER than its
 // face value and a rebuilder's picks convert HIGHER.
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
-const root=`${__dirname}/..`; const ctx={window:{},console};
+const root=`${__dirname}/../../site`; const ctx={window:{},console};
 for(const f of ['leagues.js','projections.js','players.js','ktc.js']) vm.runInNewContext(fs.readFileSync(`${root}/data/${f}`,'utf8'),ctx);
-const app=fs.readFileSync(`${__dirname}/app.js`,'utf8');
+const app=fs.readFileSync(`${__dirname}/../../site/js/app.js`,'utf8');
 const cut=(a,b)=>{const i=app.indexOf(a),j=app.indexOf(b,i);assert(i>=0&&j>i,a);return app.slice(i,j);};
 const H=new Function('window',`${cut('  const CURRENT_SEASON','  // Position aging curves')}
  function rosterOwnedPicks(){return [];}
  ${cut('function offenseStarterCount','  // Starting-lineup strength')}
  ${cut('function projUnitData()','function buildWhatIfTray')}
  return { pickRookiePoints, pickValueBySlot, productionRetention };`)(ctx.window);
-const T = require('./trade-sim.js');
+const T = require('../../site/js/trade-sim.js');
 const N = T.lg.rosters.length, ME = T.ME, DJ = 8;
 // strengthRank 1 = strongest. slotOf is 1 = weakest, so rank = N + 1 - slot.
 const rankOf = rid => N + 1 - T.slotOf.get(rid);
