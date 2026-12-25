@@ -26,6 +26,7 @@ const idpMatchupFor = new Function('window', 'teamSos',
 );
 assert.deepEqual(idpMatchupFor('PHI', 'LB', 2), { week:2, opp:'TEN', home:false });
 
+assert.match(app, /weeklyOpponentCell\(p\), weeklyWeatherCell\(p\), h\('td', null, o\.cell\)/);
 assert.match(app, /class:'center weekly-opp'.*weekly-opp-team/s);
 assert.match(app, /if \(!team \|\| team === 'FA'\).*'·'/);
 assert.match(app, /const onBye = !game && !!teamSos\(sleeper\.team\)/);
