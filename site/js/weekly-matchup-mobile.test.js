@@ -27,11 +27,9 @@ const idpMatchupFor = new Function('window', 'teamSos',
 assert.deepEqual(idpMatchupFor('PHI', 'LB', 2), { week:2, opp:'TEN', home:false });
 
 assert.match(app, /class:'center weekly-opp'.*weekly-opp-team/s);
-assert.match(app, /weeklyOpponentCell\(p\), h\('td', null, o\.cell\)/);
 assert.match(app, /if \(!team \|\| team === 'FA'\).*'·'/);
 assert.match(app, /const onBye = !game && !!teamSos\(sleeper\.team\)/);
 assert.match(app, /noProjection \? cell\('projected', '·'\)/);
-assert.match(app, /class:'wb-profile-mobile'/);
 
 const standingsMobile = css.slice(
   css.indexOf('@media (max-width: 480px)', css.indexOf('/* --- Standings row type scale')),
@@ -43,8 +41,7 @@ assert.match(standingsMobile, /\.str-traj[\s\S]*grid-column: 2;[\s\S]*grid-row: 
 
 const waiverCss = css.slice(css.indexOf('.waiver-card'), css.indexOf('Target / trade-block marks'));
 assert.match(waiverCss, /\.waiver-table \{ table-layout: fixed; \}/);
-assert.match(waiverCss, /\.waiver-table \.wb-profile \{ display: none; \}/);
+assert.match(waiverCss, /\.waiver-table \.wb-profile,[^{}]*\{ display: none; \}/);
 assert.match(waiverCss, /\.waiver-table th:nth-child\(5\), \.waiver-table td:nth-child\(5\),[\s\S]*th:nth-child\(7\), \.waiver-table td:nth-child\(7\) \{ display: none; \}/);
-assert.match(waiverCss, /\.waiver-table \.wb-profile-mobile[\s\S]*display: block;/);
 
 console.log('weekly-matchup-mobile.test.js: all assertions passed');

@@ -21,7 +21,8 @@ const feed = {
   'https://api.sleeper.app/v1/league/L1/matchups/17': [
     { roster_id: 1, matchup_id: 3 }, { roster_id: 2, matchup_id: 3 }],
 };
-const url = w => `https://api.sleeper.com/projections/nfl/2026/${w}?season_type=regular&position%5B%5D=QB&position%5B%5D=RB&position%5B%5D=WR&position%5B%5D=TE&position%5B%5D=K&position%5B%5D=DEF`;
+const url = w => `https://api.sleeper.com/projections/nfl/2026/${w}?season_type=regular&position%5B%5D=QB&position%5B%5D=RB&position%5B%5D=WR&position%5B%5D=TE&position%5B%5D=K&position%5B%5D=DEF`
+  + ['LB', 'DB', 'DL', 'CB', 'S', 'DT', 'DE', 'NT', 'EDGE', 'IDL'].map(p => `&position%5B%5D=${p}`).join('');
 feed[url(17)] = [proj('A', null, 'IR'), proj('B', 14.2), proj('N', 9.1, null, 'WR'), proj('Q', 11, 'Questionable')];
 feed[url(18)] = [proj('A', null, 'IR'), proj('B', 15.04), proj('N', 8.8, null, 'WR'), proj('Q', 12)];
 const get = async u => { if (!(u in feed)) throw new Error(`unexpected ${u}`); return feed[u]; };

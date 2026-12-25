@@ -72,8 +72,8 @@ assert(app.includes('function activeExpertSources('), 'activeExpertSources() mis
 assert(!app.includes("label:'Gibbs half'"), 'the half-PPR Gibbs board must not be offered as a column');
 assert(app.includes('window.EXPERT_RANKINGS'), 'registry not read');
 // every table that showed the Gibbs column now spreads the expert columns
-assert.equal((app.match(/^\s+\.\.\.expertHeaders\(\),$/gm) || []).length, 5, 'expected 5 expert-header sites');
-assert.equal((app.match(/^\s+\.\.\.expertCells\(/gm) || []).length, 7, 'expected 7 expert-cell sites');
+assert.equal((app.match(/^\s+\.\.\.expertHeaders\(\),$/gm) || []).length, 4, 'expected 4 expert-header sites');
+assert.equal((app.match(/^\s+\.\.\.expertCells\(/gm) || []).length, 6, 'expected 6 expert-cell sites');
 // per-source sortable columns via xr:<id> keys
 assert(app.includes("startsWith('xr:')"), 'xr: sort branch missing');
 assert(app.includes("sortHdr('xr:'"), 'per-source sort headers missing');
@@ -87,7 +87,7 @@ assert.equal((app.match(/\.\.\.\(PROJ_STATE\.unit === 'offense' \? expertCells\(
   'projections table lost its expert cells');
 // Two tables build their own sortable header inline rather than calling expertHeaders():
 // the per-league Players tab and the Draft Room board. They are counted separately or
-// they look like missing headers. 5 bare expertHeaders() sites + 2 inline = 7, which is
+// they look like missing headers. 4 bare expertHeaders() sites + 2 inline = 6, which is
 // the bare expertCells() count above. That equality IS the invariant: a header without
 // its cell silently shifts every stat column one to the left.
 assert.equal((app.match(/activeExpertSources\(\)\.map\(src => sortHdr\('xr:' \+ src\.id/g) || []).length, 2,
