@@ -109,8 +109,50 @@ async function scoredWeeks() {
   assert.deepEqual([healed.same, healed.weeks], [true, [2, ...open.slice(1)]]);
 }
 
+// app.js: a card opened before its data arrives waits, then opens once with every file read.
+async function lateData() {
+  const app = read('js/app.js').replace(/\r\n/g, '\n'), index = read('index.html');
+  const cut = (from, to) => { const a = app.indexOf(from), b = app.indexOf(to, a); assert(a >= 0 && b > a, from); return app.slice(a, b); };
+  const src = cut('  const _seasonLoads = {};', '  const loadAdvancedSeason') + cut('  let _cardOpens = 0;', '  window.openPlayerDetail');
+  const start = () => {
+    const window = { PLAYERS: { 1: { id: '1' }, 2: { id: '2' } } }, opened = [], tags = [];
+    const document = { createElement: () => ({ remove() {} }), head: { appendChild: t => tags.push(t) }, body: { appendChild: m => opened.push(m) } };
+    const location = { hash: '#a' };
+    const api = new Function('window', 'document', 'location', 'rankIndex', 'norm', 'sleeperIdForFuzzy', 'playerModal',
+      `${src}; return { LATE_DATA, CARD_DATA, openPlayerDetail };`)(window, document, location,
+      () => ({ bySleeperId: new Map(), byName: new Map() }), x => x, () => null,
+      (name) => [name, ...['HISTORY', 'CONTEXT', 'CONTRACTS', 'KTC_HISTORY'].filter(k => window[k])]);
+    const arrive = t => { vm.runInNewContext(read(t.src), { window }); t.onload(); };
+    return { ...api, window, opened, tags, location, arrive };
+  };
+  const all = ['HISTORY', 'CONTEXT', 'CONTRACTS', 'KTC_HISTORY'];
+  let s = start();
+  for (const f in s.LATE_DATA) assert(!index.includes(`src="data/${f}`), `${f} must not block first paint`);
+  s.openPlayerDetail('A', '1');
+  s.openPlayerDetail('B', '2');
+  assert.deepEqual([s.opened.length, s.tags.length], [0, 4], 'waits, and asks for each file once');
+  s.tags.forEach(s.arrive);
+  await settle();
+  assert.deepEqual(s.opened, [['B', ...all]], 'only the last click opens, with every section');
+  s.openPlayerDetail('A', '1');
+  assert.deepEqual(s.opened[1], ['A', ...all], 'opens at once when the data is in');
+  s = start();
+  s.openPlayerDetail('A', '1');
+  s.tags.slice(1).forEach(s.arrive);
+  s.tags[0].onerror();
+  await settle();
+  assert.deepEqual(s.opened, [['A', ...all.slice(1)]], 'a failed file only drops its own section');
+  s = start();
+  s.openPlayerDetail('A', '1');
+  s.location.hash = '#b';
+  s.tags.forEach(s.arrive);
+  await settle();
+  assert.equal(s.opened.length, 0, 'no card over a page the reader moved on to');
+}
+
 (async () => {
   await serviceWorker();
+  await lateData();
   await scoredWeeks();
   console.log('load-cost: ok');
 })().catch(e => { console.error(e); process.exit(1); });
