@@ -3610,6 +3610,14 @@ table.data tbody tr.prm-future td:first-child {
 /* --- Law 4: discrete, countable ratings -------------------------------- */
 /* Five-slot icon track, the attribute rows from Meet the Players. Any 0-100
    score can be rendered countable with five pips and no per-call markup. */
+.rating-track { display: inline-flex; gap: 3px; vertical-align: middle; }
+.rating-track .pip {
+  width: 11px; height: 8px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px / 60%;
+  background: oklch(96% 0.01 285);
+}
+.rating-track .pip.on { background: var(--wood); }
 
 /* Segmented meter, the green roster bars. Same geometry as a continuous bar so
    nothing reflows, but the fill is cut into discrete cells. */

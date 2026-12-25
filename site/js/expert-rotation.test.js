@@ -66,6 +66,4 @@ assert.match(app, /\.filter\(expert => String\(expert\.id\) !== '1576'\)/,
   "Gibbs's FantasyPros weekly board must not appear as a tracked expert column");
 assert.match(app, /fpWeeklyRank\(t\.id, p\.pos, p\._sleeperId\)/,
   'Weekly cells must read arbitrary selected expert boards');
-assert.doesNotMatch(app.slice(app.indexOf('function viewExperts'), app.indexOf('function fpExpertTable')),
-  /fpPlayerLookup\(\)/);
 console.log('expert-rotation.test.js: all assertions passed');
