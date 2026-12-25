@@ -32,7 +32,7 @@ const SRC = [
   slice('function playerValue(', '  // Value of a single asset'),
   slice('function isPickKey', '\n  // Team-agnostic player search'),
   slice('function tradeTitleWhatIf', '  // Middle summary builds DOM once'),
-  slice("  // Project a roster's on-field team strength at horizon N.", '  // ROUTE: Action Center'),
+  slice('function tradedRoster(', '  // ROUTE: Action Center'),
   slice('function projUnitData()', 'function buildWhatIfTray'),
   slice('  // Trade Finder. Iterates reasonable packages', '  // Last run per league'),
 ].join('\n');

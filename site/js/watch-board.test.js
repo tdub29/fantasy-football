@@ -18,7 +18,10 @@ const cut = (a, b) => {
   return app.slice(i, j);
 };
 const H = new Function('window',
-  `${cut('  const LEAGUE_SWATCHES', '  function viewWatch()')}
+  `const state = { settings: {} }, primaryLeague = () => null;
+   ${cut('  function defaultLeagueLabel(', '  function saveLeagueSettings(')}
+   ${cut('  const tankOf = ', '  function setTank(')}
+   ${cut('  const LEAGUE_SWATCHES', '  function viewWatch()')}
    return { watchBoard, weeklyProjFor, leagueSwatch };`
 )(ctx.window);
 
@@ -101,7 +104,10 @@ const fake = {
   ] },
 };
 const H2 = new Function('window',
-  `${cut('  const LEAGUE_SWATCHES', '  function viewWatch()')}
+  `const state = { settings: {} }, primaryLeague = () => null;
+   ${cut('  function defaultLeagueLabel(', '  function saveLeagueSettings(')}
+   ${cut('  const tankOf = ', '  function setTank(')}
+   ${cut('  const LEAGUE_SWATCHES', '  function viewWatch()')}
    return { watchBoard };`
 )(fake);
 const b2 = H2.watchBoard();
@@ -121,7 +127,10 @@ assert.equal(b2.atStake, 180);
 fake.LEAGUES[1].rosters[0].starters = ['villain'];
 fake.LEAGUES[1].rosters[1].starters = ['bigProj'];
 const b3 = new Function('window',
-  `${cut('  const LEAGUE_SWATCHES', '  function viewWatch()')}
+  `const state = { settings: {} }, primaryLeague = () => null;
+   ${cut('  function defaultLeagueLabel(', '  function saveLeagueSettings(')}
+   ${cut('  const tankOf = ', '  function setTank(')}
+   ${cut('  const LEAGUE_SWATCHES', '  function viewWatch()')}
    return watchBoard;`
 )(fake)();
 const villain = b3.split.find(r => r.pid === 'villain');
@@ -131,7 +140,10 @@ assert.equal(villain.gross, (150 * 20 / 100) + (30 * 20 / 100));  // 30 + 6
 
 // --- Projection fallback: Vegas wins, Sleeper model covers the rest, 0 is the floor ---
 const probe = new Function('window',
-  `${cut('  const LEAGUE_SWATCHES', '  function viewWatch()')}
+  `const state = { settings: {} }, primaryLeague = () => null;
+   ${cut('  function defaultLeagueLabel(', '  function saveLeagueSettings(')}
+   ${cut('  const tankOf = ', '  function setTank(')}
+   ${cut('  const LEAGUE_SWATCHES', '  function viewWatch()')}
    return weeklyProjFor;`
 )({ WEEKLY_RANKINGS: { currentWeek: 3, players: [
   { id: 'a', vegas: 11, sleeper: [1, 2, 3] },
@@ -147,7 +159,10 @@ assert.deepEqual(probe('nobody', 3), { pts: 0, source: null });
 fake.LEAGUES[1].rosters[0].starters = ['kicker'];
 fake.LEAGUES[1].rosters[1].starters = ['bigProj'];
 const b4 = new Function('window',
-  `${cut('  const LEAGUE_SWATCHES', '  function viewWatch()')}
+  `const state = { settings: {} }, primaryLeague = () => null;
+   ${cut('  function defaultLeagueLabel(', '  function saveLeagueSettings(')}
+   ${cut('  const tankOf = ', '  function setTank(')}
+   ${cut('  const LEAGUE_SWATCHES', '  function viewWatch()')}
    return watchBoard;`
 )(fake)();
 assert.deepEqual(b4.unpriced.map(r => r.pid), ['kicker']);

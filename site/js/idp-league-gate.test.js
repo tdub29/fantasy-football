@@ -25,6 +25,8 @@ const h = (tag, attrs, ...kids) => ({ tag, attrs: attrs || {}, kids: kids.flat()
 const fmt = { decimal: (v, d) => Number(v).toFixed(d) };
 const T = new Function('window', 'h', 'fmt', [
   'const SIM = { gamesPlayed: 17 };',
+  // No league hidden in Settings, and no league page open.
+  'const isLeagueHidden = () => false, routeLeague = () => null, leagueLabel = (lg) => lg.name;',
   'const weeklyMatchupFor = () => null, teamSos = () => null;',
   'const norm = (s) => String(s || "").toLowerCase();',
   'let RANKED = []; const rankIndex = () => ({ all: RANKED });',
@@ -111,7 +113,8 @@ const cellValue = (tree, label) => {
 };
 const week = W.WEEKLY_RANKINGS.currentWeek;
 const cRow = W.WEEKLY_RANKINGS.players.find(p => p.id === CAMPBELL);
-assert(cRow && cRow.sleeper[week - 1] != null, 'fixture: Campbell needs a feed value this week');
+assert(cRow, 'fixture: Campbell missing from the weekly feed');
+cRow.sleeper[week - 1] = 0.5;   // frozen: the offense feed's score for him, so his own IR or bye cannot blank the case
 const cWeek = Number(cellValue(T.thisWeekBlock(W.PLAYERS[CAMPBELL]), 'projected'));
 assert(cWeek > 5, `Campbell week ${week} projection ${cWeek}, expected yuH-scored LB1 points, not the offense feed`);
 const gRow = W.WEEKLY_RANKINGS.players.find(p => p.id === GIBBS);

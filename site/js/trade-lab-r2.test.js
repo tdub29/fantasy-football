@@ -215,12 +215,13 @@ const weeks = (w, nulls = 0) => Array.from({ length: 9 }, (_, i) => (i >= 3 && i
   const T = require('./trade-sim.js');
   const html = fs.readFileSync(`${__dirname}/../index.html`, 'utf8');
   const labCtx = { window: {}, console };
-  for (const [, f] of html.matchAll(/<script src="(data\/[^"]+\.js)"/g)) vm.runInNewContext(fs.readFileSync(`${__dirname}/../${f}`, 'utf8'), labCtx);
+  for (const [, f] of html.matchAll(/<script src="(data\/[^"?]+\.js)[?"]/g)) vm.runInNewContext(fs.readFileSync(`${__dirname}/../${f}`, 'utf8'), labCtx);
   const cut = (x, y) => slice(x, y);
   const LabH = new Function('window', `${cut('  const CURRENT_SEASON', '  // Position aging curves')}
      function rosterOwnedPicks() { return []; }
      ${cut('function isDynastyLeague(lg)', '  // The league whose format defines VOR replacement')}
-     ${cut('  let _rosPts = null;', '  // Replacement level on the SAME rest-of-season basis')}
+     function rosSettings() { return {}; }
+     ${cut('  function rosCacheKey(lg) {', '  // Replacement level on the SAME rest-of-season basis')}
      ${cut('function offenseStarterCount', '  // Starting-lineup strength')}
      ${cut('function projUnitData()', 'function buildWhatIfTray')}
      return { championshipOdds };`)(labCtx.window);

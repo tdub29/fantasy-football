@@ -34,12 +34,12 @@ assert.match(dirBlock, /key === 'weekly-gibbs-x'/, 'Gibbs ROS rank must default 
 assert.match(dirBlock, /key === 'weekly-gibbs-wk'/, 'Gibbs week rank must default ascending');
 // Every rank is PPR. The only header mark is the asterisk on a column this
 // site converted from half-PPR data, and it has to say so where a user hovers.
-assert.match(app, /sortHdr\('weekly-gibbs-x', 'Gibbs\*'[\s\S]{0,120}converted by this site from Jacob Gibbs's half-PPR/);
+assert.match(app, /sortHdr\('weekly-gibbs-x', 'Gibbs\*'[\s\S]{0,60}PPR-converted from Gibbs half-PPR ROS/);
 assert.match(app, /if \(filter\.sort === 'weekly-gibbs-x'\) return gibbsRosPprRank/,
   'ROS* must sort on the converted ranks it shows');
-// The view names the period, so the header does not. His week board is
+// The rest-of-season header does not repeat the period; the week header names its week. His week board is
 // half-PPR too (re-audited 2026-10-08), so it is starred and converted.
-assert.match(app, /sortHdr\('weekly-gibbs-wk', 'Gibbs\*'[\s\S]{0,120}converted by this site from Jacob Gibbs's half-PPR week board/);
+assert.match(app, /sortHdr\('weekly-gibbs-wk', `Gibbs W\$\{currentWeek\}\*`[\s\S]{0,60}PPR-converted from Gibbs half-PPR W\$\{currentWeek\}/);
 assert.match(app, /if \(filter\.sort === 'weekly-gibbs-wk'\) return gibbsWeekRank/,
   'Gibbs* week must sort on the converted ranks it shows');
 assert.doesNotMatch(app, /'Gibbs Wk'|'Gibbs ROS\*'|'FP ROS'/, 'no header repeats the view name');

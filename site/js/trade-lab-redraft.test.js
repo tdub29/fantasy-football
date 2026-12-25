@@ -71,7 +71,7 @@ const H = new Function('window', 'RANKED', [
   slice('function consolidationPremium', 'KT.refreshMiddle = function'),
   slice('function isPickKey', '  function knownDraftSlot'),
   slice('function rosterOwnedPicks', '\n  // Team-agnostic player search'),
-  slice("  // Project a roster's on-field team strength at horizon N.", '  // ROUTE: Action Center'),
+  slice('function tradedRoster(', '  // ROUTE: Action Center'),
   slice('function projUnitData()', 'function buildWhatIfTray'),
 ].join('\n') + `
   return { KT, tierValue, tradeLineupImpact, simulateRosterStrength, titleOddsByYear, championshipOdds,

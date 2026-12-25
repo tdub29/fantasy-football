@@ -7,7 +7,7 @@ const path = require('node:path');
 
 const app = fs.readFileSync(path.join(__dirname, 'app.js'), 'utf8');
 global.window = {};
-require(path.join(__dirname, '..', 'data', 'prospect-model.js'));
+for (const f of ['prospect-model.js', 'prospect-cut-model.js', 'capital-ratings.js', 'mock-consensus.js']) require(path.join(__dirname, '..', 'data', f));
 const M = window.PROSPECT_MODEL;
 assert(M && M.college.length, 'prospect-model.js missing');
 
@@ -24,40 +24,52 @@ const find = (n, pred, out = []) => {
 };
 const main = { kids: [], set innerHTML(_) { this.kids = []; }, appendChild(n) { this.kids.push(n); } };
 const calls = [];
+const svgNode = (tag) => ({ tag, attrs: {}, kids: [], setAttribute(k, v) { this.attrs[k] = v; }, append(...k) { this.kids.push(...k); } });
 const env = {
   h, window, $: () => main, gradeColor: (v) => `g${Math.floor(v)}`, navigate: () => {}, appendTable: (host, tbl) => host.kids.push(tbl),
   breadcrumbs: () => null, pageHeader: () => null, tabBar: () => null,
   openPlayerDetail: (...a) => calls.push(['nfl', ...a]),
   playerModal: (...a) => { calls.push(['modal', ...a]); return null; },
-  document: { body: { appendChild: () => {} } },
+  document: { body: { appendChild: () => {} }, createElementNS: (_, tag) => svgNode(tag) },
+  playerShot: () => null, tablePlayerName: (name, pos, id, { tag, ...attrs }) => h(tag, attrs, name),
   history: { replaceState: (...a) => calls.push(['replace', ...a]) },
 };
 const { collegeProspectBlock, prospectModelBlock, viewProspects, pmPct } = new Function(...Object.keys(env),
   `${app.slice(start, end)}; return { collegeProspectBlock, prospectModelBlock, viewProspects, pmPct };`)(...Object.values(env));
 
-// Every college player at every position and class gets a card, from his own record.
+// Every college player at every position and class gets a card, from his own record. A chance needs a
+// mock pick to read the draft-slot curve at; without one the card says so and shows no number.
+const HIT = { QB: 12, TE: 12, RB: 24, WR: 24 };
+const mocked = window.CAPITAL_RATINGS.projected;
+let priced = 0;
 for (const r of M.college) {
   const t = text(collegeProspectBlock(r));
-  assert.match(t, new RegExp(`first eligible for the ${r.cls} draft`, 'i'), `${r.n}: eligibility`);
-  assert.match(t, new RegExp(`${r.p}\\d+ chance`), `${r.n}: his own top-finish chances`);
+  assert(t.includes(`(${r.cls} eligible)`), `${r.n}: eligibility`);
+  const chance = new RegExp(`${r.p}${HIT[r.p]} chance +<?[\\d.]+%`);
+  if (mocked.players[r.cid]) { assert.match(t, chance, `${r.n}: his own top-finish chance`); priced++; }
+  else {
+    assert.doesNotMatch(t, chance, `${r.n}: no chance without a draft slot`);
+    assert.match(t, r.cls === mocked.class ? /Prospect score +· +not in mocks/ : /Prospect score +· +no mock/, r.n);
+  }
   assert(!/Sleeper/.test(t), `${r.n}: no Sleeper identity on a college card`);
 }
+assert(priced > 0, 'no college player carries a mock pick');
 assert(new Set(M.college.map(r => r.cls)).size >= 2, 'both the next class and later classes are covered');
 
 // One target everywhere (Trevor, 2026-10-11): the two top-finish chances, QB and TE at 6 and 12,
-// RB and WR at 12 and 24, plus the same chances at fixed picks. No capital, profile or tier score.
+// RB and WR at 12 and 24. No odds at fixed picks, and no capital, profile or tier score.
 const titles = (n) => find(n, x => x.attrs && x.attrs.title).map(x => x.attrs.title).join(' ');
 for (const [p, c0, c1] of [['QB', 6, 12], ['TE', 6, 12], ['RB', 12, 24], ['WR', 12, 24]]) {
   const card = collegeProspectBlock(M.college.find(r => r.p === p));
-  const all = text(card) + titles(card);
-  assert.match(all, new RegExp(`${p}${c0} chance .*${p}${c1} chance`), p);
-  assert.match(all, new RegExp(`If drafted, ${p}${c0} / ${p}${c1} chance: pick 16 \\d+% / \\d+%`), p);
-  assert.doesNotMatch(all, /Capital|Profile %|College %|Pre-draft|hit rate|early-declare/, p);
+  // The note that pre-draft accuracy is unvalidated belongs on the card; a pre-draft number does not.
+  const all = (text(card) + titles(card)).replace('Pre-draft accuracy unvalidated', '');
+  assert(all.includes(`${p}${c0} / ${p}${c1} = top-${c0} / top-${c1} ${p} PPR/G season`), p);
+  assert.doesNotMatch(all, /If drafted|Capital|Profile %|College %|Pre-draft|hit rate|early-declare/, p);
 }
 
 // Table rows open the right card, by keyboard button or row click, for every position and class
-// filter. The Class select is exactly All classes, Future classes and each upcoming year (Trevor,
-// 2026-10-05). Future classes is the default; All classes adds every drafted class, whose rows open
+// filter. The Class select is exactly All classes, the last 5 and last 10 drafted classes plus future,
+// Future classes and each upcoming year (Trevor, 2026-10-05; the presets 2026-10-12). Future classes is the default; All classes adds every drafted class, whose rows open
 // the NFL card. Legacy routes: 'next' and 'later' land on the matching year, 'rookies' and a drafted
 // year on All classes.
 const years = [...new Set(M.college.map(r => r.cls))].sort((a, b) => a - b);
@@ -74,7 +86,7 @@ for (const pos of ['ALL', 'QB', 'RB', 'WR', 'TE']) {
     const sel = find({ attrs: {}, kids: main.kids }, n => n.tag === 'select' && n.attrs['aria-label'] === 'Filter by draft class');
     assert.equal(sel.length, 1);
     const opts = find(sel[0], n => n.tag === 'option');
-    assert.deepEqual(opts.map(o => text(o)), ['All classes', 'Future classes', ...years.map(String)], `${pos} ${mode}: class options`);
+    assert.deepEqual(opts.map(o => text(o)), ['All classes', 'Last 5 + future', 'Last 10 + future', 'Future classes', ...years.map(String)], `${pos} ${mode}: class options`);
     assert.equal(opts.filter(o => o.attrs.selected === '').map(o => o.attrs.value).join(),
       hist ? 'all' : mode === 'next' ? String(M.season + 1) : mode === 'later' ? String(M.season + 2) : years.includes(Number(mode)) ? mode : 'future');
     const buttons = find({ attrs: {}, kids: main.kids }, n => n.tag === 'button' && /player-name-button/.test(n.attrs.class || ''));
@@ -104,8 +116,10 @@ for (const pos of ['ALL', 'QB', 'RB', 'WR', 'TE']) {
     }
     if (hist) {
       const heads = find({ attrs: {}, kids: main.kids }, n => n.tag === 'th').map(text);
-      assert(['Class', 'Proj. pick', 'NFL pick', 'Best finish'].every(x => heads.some(t => t.startsWith(x))), `${pos} ${mode}: drafted rows are marked`);
-      assert(find({ attrs: {}, kids: main.kids }, n => /prm-school/.test(n.attrs.class || '') && /^(.* · )?NFL, \d{4} pick \d+$/.test(text(n))).length >= nfl.filter(at).length);
+      assert(['Class', 'Pick', 'Best', 'Career best'].every(x => heads.some(t => t.startsWith(x))), `${pos} ${mode}: drafted rows are marked`);
+      // One Pick column holds both: the name's title carries the real pick, and college rows wear a Future tag.
+      assert.equal(find({ attrs: {}, kids: main.kids }, n => n.attrs.class === 'name-cell' && /\d{4} pick \d+$/.test(n.attrs.title)).length, nfl.filter(at).length, `${pos} ${mode}: drafted rows carry their pick`);
+      assert.equal(find({ attrs: {}, kids: main.kids }, n => n.attrs.class === 'prm-future-tag').length, up, `${pos} ${mode}: college rows are tagged Future`);
     }
     assert.equal(find({ attrs: {}, kids: main.kids }, n => n.tag === 'table').length, rows.length ? 1 : 0, `${pos} ${mode}: one table`);
     // No explanation block above the table (Trevor, 2026-10-04): header, filters, then the board.
@@ -133,7 +147,7 @@ for (const p of ['QB', 'RB', 'WR']) {
   const head = find(card, n => n.attrs.class === 'prm-head')[0];
   assert(head, `${p} card has no header`);
   const t = text(head);
-  assert.match(t, new RegExp(`${p}[0-9]+ of [0-9]+ in the 2027 class`), t);
+  assert.match(t, new RegExp(`Class rank ${p}[0-9]+ of [0-9]+ \\(2027\\)`), t);
   assert(find(head, n => n.tag === 'img').length, `${p} header lost the school logo`);
   const all = text(card);
   assert.match(all, /Height \d'\d+" +Weight \d+ lb/, all);
@@ -149,7 +163,7 @@ const sid = (want) => Object.keys(M.nfl).find(id => M.nfl[id].out && want(M.nfl[
 for (const [id, verdict] of [[sid(o => o[0] && o[2] <= 12), 'Hit'], [sid(o => !o[0] && o[2] > 40), 'No hit']]) {
   const me = M.nfl[id], card = prospectModelBlock({ id });
   assert.equal(text(find(card, n => /prm-verdict/.test(n.attrs.class || ''))[0]), verdict, me.n);
-  assert.match(text(card), new RegExp(`Best finish ${me.p}${me.out[2]} `), me.n);
+  assert.match(text(card), new RegExp(`Best finish, yrs [\\d-]+ ${me.p}${me.out[2]} `), me.n);
   const lit = find(card, n => /prm-bucket on/.test(n.attrs.class || '')).map(text);
   const cuts = { QB:[6, 12], TE:[6, 12], RB:[12, 24], WR:[12, 24] }[me.p];
   assert.deepEqual(lit, [verdict === 'Hit' ? `Top ${cuts.find(c => me.out[2] <= c)}` : `Below top ${cuts[1]}`], me.n);

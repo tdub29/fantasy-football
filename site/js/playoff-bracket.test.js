@@ -22,6 +22,7 @@ const H = new Function('window',
    ${cut('function isDynastyLeague(lg)', '  // The league whose format defines VOR replacement')}
    function rosSettings() { return {}; }
    function rosExpertRank() { return null; }
+   ${cut('  const KTC_TEAM = {', '  // The one NFL team renderer.')}
    ${cut('  function rosCacheKey(lg) {', '  // Replacement level on the SAME rest-of-season basis')}
    ${cut('function offenseStarterCount', '  // Starting-lineup strength')}
    ${cut('function projUnitData()', 'function buildWhatIfTray')}
@@ -55,6 +56,7 @@ const yuhLb = [
     live_week: undefined,
     winners_bracket: JSON.parse(JSON.stringify(yuhWb)),
     losers_bracket: JSON.parse(JSON.stringify(yuhLb)),
+    playoff_final_weeks: [15],   // week 15 totals were read after it ended
     playoff_matchups: {
       15: { 1: 124.48, 2: 95.64, 3: 147.6, 4: 76.6, 5: 160.2, 6: 140.14, 7: 140.0, 8: 106.04, 9: 139.4, 10: 107.58 },
     },
@@ -138,6 +140,7 @@ const yuhLb = [
       ? { ...r, wins: 14, losses: 0, fpts: 3000 }
       : r.roster_id === 1 ? { ...r, wins: 7, losses: 7, fpts: 1600 } : r),
     winners_bracket: JSON.parse(JSON.stringify(yuhWb)),
+    playoff_final_weeks: [15],
     playoff_matchups: { 15: { 4: 80, 2: 110, 9: 139.4, 5: 160.2 } },
   };
   const res = H.championshipOdds(flipped, { sims: 200 });
@@ -160,8 +163,8 @@ const yuhLb = [
   const pts5 = Object.fromEntries(s5.map((p, i) => [p, i === 0 ? 160.2 : 0]));
   const pts9 = Object.fromEntries(s9.map((p, i) => [p, i === 0 ? 139.4 : 0]));
   const rostersLive = {
-    5: { starters: s5, pts: pts5 },
-    9: { starters: s9, pts: pts9 },
+    5: { starters: s5, pts: pts5, points: 160.2 },
+    9: { starters: s9, pts: pts9, points: 139.4 },
   };
   const lgLive = {
     ...baseYuh,
@@ -169,7 +172,7 @@ const yuhLb = [
     week: 15,
     last_scored_leg: 14,
     winners_bracket: JSON.parse(JSON.stringify(yuhWb)),
-    live_week: { week: 15, games, rosters: rostersLive },
+    live_week: { week: 15, games, settlementGames: games, rosters: rostersLive },
   };
   const res = H.championshipOdds(lgLive, { sims: 200 });
   const byId = new Map(res.map(o => [o.rosterId, o]));
@@ -185,6 +188,7 @@ const yuhLb = [
     const make = (tag) => ({
       tag, nodeType: 1, children: [], dataset: {}, style: { setProperty() {} }, attrs: {},
       className: '',
+      get classList() { return { contains: c => this.className.split(/\s+/).includes(c) }; },
       setAttribute(k, v) { this.attrs[k] = v; },
       hasAttribute(k) { return k in this.attrs; },
       addEventListener() {},
@@ -207,6 +211,10 @@ const yuhLb = [
   const ui = new Function('window', 'document',
     `${cut('  const h = (tag, props={}, ...children) => {', '  // A data file that failed to load')}
      ${cut('  const ord = (n) =>', '  function renderLeagueHistory(')}
+     ${cut('  // ---- live sleeper', '  // ---- end live sleeper')}
+     ${cut('  const KTC_TEAM = {', '  // The one NFL team renderer.')}
+     ${cut('function offenseStarterCount', '  // Starting-lineup strength')}
+     ${cut('function projPosGroup(pos)', '  // A projection scored under THIS league')}
      ${cut('  const _liveBracketState = new Map();', '  function faabLeagueRecord')}
      function leagueUserId(lg) { return '726629031964975104'; }
      function fantasySos(lg) {
@@ -230,15 +238,15 @@ const yuhLb = [
     status: 'post_season',
     week: 16,
     last_scored_leg: 15,
+    live_week: undefined,
     winners_bracket: JSON.parse(JSON.stringify(yuhWb)),
+    playoff_final_weeks: [15],
     playoff_matchups: { 15: { 1: 124.48, 2: 95.64, 3: 147.6, 4: 76.6, 5: 160.2, 9: 139.4 } },
   };
   const forecast = {
     ok: true,
-    rows: new Map([
-      [1, { title: 0.36 }], [2, { title: 0.08 }], [3, { title: 0.22 }],
-      [4, { title: 0 }], [5, { title: 0.34 }], [9, { title: 0 }],
-    ]),
+    // Round 2: 1 vs 2 and 3 vs 5, as the sims number them.
+    matchups: { 3: { t1: 1, t2: 2, win1: 0.64, p1: 120, p2: 110 }, 4: { t1: 3, t2: 5, win1: 0.41, p1: 112, p2: 118 } },
   };
   const panel = ui.fantasySosPanel(lgLivePanel, forecast);
   assert(panel.className.includes('playoff-bracket-panel'), 'during playoffs renders playoff bracket panel');
@@ -246,9 +254,10 @@ const yuhLb = [
   assert(panel.findAll('br-game').length >= 7, 'renders sleeper bracket games + byes');
   assert(panel.findAll('won').length >= 2, 'highlights winners with .won');
   assert(panel.findAll('lost').length >= 2, 'dims losers with .lost');
-  const oddsChips = panel.findAll('br-odds').map(n => n.textContent);
-  assert(oddsChips.includes('36%') && oddsChips.includes('34%'), 'shows alive team title odds inside .br-odds');
-  assert(!oddsChips.includes('0%'), 'hides .br-odds for eliminated teams');
+  // Each game shows that matchup's win odds, not title odds: settled games 100% / 0%, open ones the sims'.
+  const oddsChips = panel.findAll('br-match-odds').map(n => n.textContent);
+  for (const want of ['64%', '36%', '41%', '59%']) assert(oddsChips.includes(want), `open Round 2 games show ${want}: ${oddsChips}`);
+  assert.deepEqual([oddsChips.filter(t => t === '100%').length, oddsChips.filter(t => t === '0%').length], [2, 2], 'both Round 1 games read as settled');
 
   const regularSeason = { ...baseYuh, status: 'in_season', week: 10, winners_bracket: null };
   const sos = ui.fantasySosPanel(regularSeason, null);
@@ -279,6 +288,7 @@ const yuhLb = [
     winners_bracket: pkWb,
     // Seed order in PhiKap: 9 (#1), 8 (#2), 12 (#3), 3 (#4), 7 (#5), 11 (#6).
     // Suppose 7 (#5) and 12 (#3) win R1: 9 (#1) must face 7 (#5), and 8 (#2) must face 12 (#3).
+    playoff_final_weeks: [15],
     playoff_matchups: { 15: { 3: 110, 7: 140, 11: 100, 12: 130 } },
   };
   const plan = H.resolvePlayoffBracket(pkWb, lgPk, H.playoffSettings(lgPk), H.regularSeedOrder(lgPk));
@@ -298,16 +308,18 @@ const yuhLb = [
     `${cut('  function kickoffGamesFallback', '  // A pull newer than the build paints first')}
      return { kickoffGamesFallback, mergeKickoffGames };`
   )(ctx.window);
+  // Week 15 kickoffs (site/data/weekly-rankings.js at ab1f23c); the live file only holds the current week.
+  const week15 = JSON.parse(fs.readFileSync(`${__dirname}/_fixtures/week-15-kickoffs.json`, 'utf8'));
   // Monday morning 2026-12-21T17:50Z (9:50am PST): Thu/Sat/Sun games >4h past kickoff; MNF NE@KC hasn't kicked off yet.
   const monMorning = Date.parse('2026-12-21T17:50:00Z');
-  const fb = fbMod.kickoffGamesFallback(ctx.window.WEEKLY_RANKINGS, 15, monMorning);
+  const fb = fbMod.kickoffGamesFallback(week15, 15, monMorning);
   assert(fb && Object.keys(fb).length >= 30, 'builds fallback clocks for Week 15 teams');
   assert.deepEqual(fb.BUF, ['post', 4, 0, true], 'Sunday/Saturday games >4h after kickoff lock as post/done');
   assert.deepEqual(fb.DET, ['post', 4, 0, true], 'Sunday Night Football >4h after kickoff locks as post/done');
   assert.deepEqual(fb.NE, ['pre', 0, 0, false], 'upcoming Monday Night Football stays pre');
   assert.deepEqual(fb.KC, ['pre', 0, 0, false], 'upcoming Monday Night Football stays pre');
   // Mid-game calculation (2h after DET@MIN kickoff): period 3, clock 900 -> 50% remaining.
-  const midSnf = fbMod.kickoffGamesFallback(ctx.window.WEEKLY_RANKINGS, 15, Date.parse('2026-12-21T03:20:00Z'));
+  const midSnf = fbMod.kickoffGamesFallback(week15, 15, Date.parse('2026-12-21T03:20:00Z'));
   assert.deepEqual(midSnf.DET, ['in', 3, 900, false]);
   // Merge upgrades stale pre clocks without overwriting an already-final entry.
   const merged = fbMod.mergeKickoffGames({
@@ -318,7 +330,7 @@ const yuhLb = [
   assert.deepEqual(merged.BUF, ['post', 4, 0, true]);
   assert.deepEqual(merged.DAL, ['post', 4, 0, true]);
   assert.deepEqual(merged.NE, ['pre', 0, 0, false]);
-  assert.equal(fbMod.kickoffGamesFallback(ctx.window.WEEKLY_RANKINGS, 16, monMorning), null, 'ignores mismatched week');
+  assert.equal(fbMod.kickoffGamesFallback(week15, 16, monMorning), null, 'ignores mismatched week');
 }
 
 console.log('playoff-bracket.test.js: all checks passed');
