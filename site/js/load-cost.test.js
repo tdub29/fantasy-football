@@ -33,7 +33,84 @@ async function serviceWorker() {
   assert.equal(await hit('three'), 4, 'no ETag always writes');
 }
 
+// account.js: a refresh that reuses scored weeks must equal one that fetches them all.
+async function scoredWeeks() {
+  const src = read('js/account.js'), boot = /\n  boot\(root\);/;
+  assert.match(src, boot);
+  const win = {};
+  vm.runInNewContext(src.replace(boot, '\n  root.create = createAccounts;'),
+    { window: win, setTimeout, clearTimeout, AbortController, DOMException });
+  const n = 12, ids = Array.from({ length: n }, (_, i) => i + 1);
+  const live = { week: 16, scored: 14, bump: 0, swap: 0, down: 0 };
+  let clock = 1e12, calls = [];
+  const answer = path => {
+    if (path === '/state/nfl') return { season: '2026', league_season: '2026', week: live.week };
+    if (path === '/user/u') return { user_id: 'u', username: 'u' };
+    if (path.includes('/leagues/nfl/')) return [1, 2, 3, 4].map(i => ({ league_id: `L${i}`, name: `L${i}`, season: '2026', status: 'in_season',
+      total_rosters: n, roster_positions: ['QB'], scoring_settings: {}, settings: { type: 2, playoff_week_start: 15, last_scored_leg: live.scored } }));
+    if (path.endsWith('/users')) return ids.map(i => ({ user_id: `o${i}`, display_name: `T${i}` }));
+    if (path.endsWith('/rosters')) return ids.map(i => ({ roster_id: i, owner_id: i === 1 ? 'u' : `o${i}`, players: [`p${i}`],
+      settings: { wins: i, losses: live.scored - i, fpts: 1000 + i + live.bump } }));
+    if (/\/(drafts|traded_picks)$/.test(path)) return [];
+    const w = Number(path.split('/matchups/')[1]);
+    if (w === live.down) return null;
+    // `swap` is a pairing edit to that week.
+    const order = w === live.swap ? [1, 3, 2, ...ids.slice(3)] : ids;
+    return order.map((id, k) => ({ roster_id: id, matchup_id: (k >> 1) + 1, points: 100 + id + live.bump }));
+  };
+  const fetchFn = async url => {
+    const path = url.split('/v1')[1], body = answer(path);
+    calls.push(path);
+    return { ok: body !== null, status: body === null ? 404 : 200, json: async () => structuredClone(body) };
+  };
+  const make = store => win.create({ now: () => clock, fetchFn,
+    storage: { getItem: k => store.get(k) ?? null, setItem: (k, v) => store.set(k, v), removeItem: k => store.delete(k) } });
+  const store = new Map();
+  await make(store).connect('u');
+  // One page load: a new instance from the saved snapshot, against a full pull of the same data.
+  const load = async () => {
+    const A = make(store), B = make(new Map(store));
+    calls = [];
+    await A.refresh({ force: true });
+    const reused = calls;
+    calls = [];
+    await B.refresh({ force: true, full: true });
+    const strip = ({ settled, ...rest }) => JSON.stringify(rest);
+    return { same: strip(A.S.snap) === strip(B.S.snap), requests: reused.length, full: calls.length,
+      weeks: reused.filter(p => p.startsWith('/league/L1/matchups/')).map(p => Number(p.split('/').pop())).sort((a, b) => a - b) };
+  };
+  clock += 6e5;
+  assert.deepEqual(await load(), { same: true, requests: 23, full: 79, weeks: [16] });
+  live.bump = 3.5;                       // stat correction to scored weeks: totals still move
+  assert.deepEqual(await load(), { same: true, requests: 23, full: 79, weeks: [16] });
+  live.swap = 3;                         // pairing edit to a scored week: lands once the day is up
+  assert.equal((await load()).same, false);
+  clock += 24 * 36e5;
+  assert.deepEqual(await load(), { same: true, requests: 79, full: 79, weeks: [...ids, 13, 14, 16] });
+
+  // Mid-season: in-progress, future and finished-but-unscored weeks are always fetched.
+  store.clear();
+  Object.assign(live, { week: 8, scored: 6, bump: 0, swap: 0 });
+  await make(store).connect('u');
+  const open = [7, 8, 9, 10, 11, 12, 13, 14];
+  assert.deepEqual((await load()).weeks, open);
+  live.swap = 9;                         // pairing edit to a future week
+  const next = await load();
+  assert.deepEqual([next.same, next.weeks], [true, open]);
+  live.scored = 7;                       // week 7 was last pulled before it was scored: pull it once more
+  assert.deepEqual((await load()).weeks, open);
+  assert.deepEqual((await load()).weeks, open.slice(1));
+  // A week that failed to load is never treated as settled.
+  store.clear();
+  live.down = 2;
+  await make(store).connect('u');
+  live.down = 0;
+  const healed = await load();
+  assert.deepEqual([healed.same, healed.weeks], [true, [2, ...open.slice(1)]]);
+}
+
 (async () => {
   await serviceWorker();
+  await scoredWeeks();
   console.log('load-cost: ok');
 })().catch(e => { console.error(e); process.exit(1); });
