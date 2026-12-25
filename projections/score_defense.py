@@ -109,7 +109,7 @@ def main():
         if b_line:
             stats_map["blend"] = b_line
         out.append({"id": pid, "name": name, "pos": pos, "team": team,
-                    "xstats": xstats_pts, "clay": clay_pts, "sleeper": slp_pts, "blend": blend,
+                    "xstats": xstats_pts, "xstats_cal": round(float((x or {}).get("xCal") or 0.0) * 17.0, 2), "clay": clay_pts, "sleeper": slp_pts, "blend": blend,
                     "stats": stats_map})
     out.sort(key=lambda r: (-(r["xstats"] or r["blend"] or 0), str(r["id"])))
     (HERE / "defense-projections.json").write_text(
@@ -148,7 +148,7 @@ def main():
         for req_nm in ("Blake Cashman", "Kamari Lassiter"):
             assert req_nm in names, f"Missing expected IDP {req_nm}"
         x_signed = [
-            p["xstats"] - sum(p["stats"]["xstats"].get(k, 0.0) * w for k, w in YUH.items())
+            p["xstats"] - p["xstats_cal"] - sum(p["stats"]["xstats"].get(k, 0.0) * w for k, w in YUH.items())
             for p in out if p.get("xstats") is not None and (p.get("stats") or {}).get("xstats")
         ]
         x_diffs = [abs(d) for d in x_signed]

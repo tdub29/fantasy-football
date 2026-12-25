@@ -1021,12 +1021,15 @@ def build(cache_dir: pathlib.Path, players_path: pathlib.Path, hist_dir: pathlib
         p_neut = predict_player(acc, sub_role, {}, priors, weights, t_pred, pct_hist.get(gid), established_share=established_share)
         w_opp = team_rem_opps.get(team, {}).get(target_week, "")
         p_wk = predict_player(acc, sub_role, opp_factors.get(w_opp, {}), priors, weights, t_pred, pct_hist.get(gid), established_share=established_share)
+        # The constants were fit on nflverse positions; Sleeper lists some edge rushers as DL.
+        cal_grp = roster_pos.get(gid) or pos_grp
+        raw_neut = p_neut["pts"]
         for proj in (p_neut, p_wk):
-            proj["pts"] = calibrate_points(proj["pts"], pos_grp)
+            proj["pts"] = calibrate_points(proj["pts"], cal_grp)
 
         rem = team_rem_opps.get(team, {})
         if rem:
-            ros_ppg = float(np.mean([calibrate_points(predict_player(acc, sub_role, opp_factors.get(op, {}), priors, weights, t_pred, pct_hist.get(gid), established_share=established_share)["pts"], pos_grp) for op in rem.values()]))
+            ros_ppg = float(np.mean([calibrate_points(predict_player(acc, sub_role, opp_factors.get(op, {}), priors, weights, t_pred, pct_hist.get(gid), established_share=established_share)["pts"], cal_grp) for op in rem.values()]))
         else:
             ros_ppg = p_neut["pts"]
 
@@ -1083,6 +1086,7 @@ def build(cache_dir: pathlib.Path, players_path: pathlib.Path, hist_dir: pathlib
             "xWk": round(p_wk["pts"], 2) if ros_elig else 0.0,
             "xRos": round(ros_ppg, 2) if ros_elig else None,
             "xNeut": round(p_neut["pts"], 2),
+            "xCal": round(p_neut["pts"] - raw_neut, 3),
             "ytd": round(ytd_ppg, 2) if act_gp > 0 else None,
             "luck": luck if act_gp >= 4 else None,
             "skLuck": sk_luck if act_gp >= 4 else None,
