@@ -4635,7 +4635,7 @@
       // scoring and week. Neither FantasyPros ranks nor Sleeper points are replaced.
       const showYuhXstats = idpWeeklyOnly && filter.view === 'weekly' && String(lg.id) === '1312276370583220224';
       const xstats = window.IDP_XSTATS;
-      const xstatsCurrent = showYuhXstats && xstats?.modelId === 'yuh-idp-dynamic-role-v6'
+      const xstatsCurrent = showYuhXstats && xstats?.modelId === 'yuh-idp-calibrated-v7'
         && xstats.league === 'yuH' && Number(xstats.season) === Number(lg.season)
         && Number(xstats.season) === Number(weeklyData.season)
         && Number(xstats.week) === Number(currentWeek)
@@ -5040,7 +5040,7 @@
                     fpVal == null ? emptyValue() : `#${Math.round(fpVal)}`),
                   pointCell(weekly.sleeper?.[currentWeek - 1], `Sleeper W${currentWeek} in yuH scoring`),
                   ...(showYuhXstats ? [
-                    xCell('idp-xstats', 2, xstatsCurrent ? `xStats v6 W${currentWeek}, yuH scoring${x.inj ? ` (${x.inj})` : ''}` : `xStats v6 data unavailable for W${currentWeek}`),
+                    xCell('idp-xstats', 2, xstatsCurrent ? `xStats v7 W${currentWeek}, yuH scoring${x.inj ? ` (${x.inj})` : ''}` : `xStats v7 data unavailable for W${currentWeek}`),
                     xCell('idp-xsnaps', 1, 'Expected defensive snaps in a neutral matchup'),
                     xCell('idp-xsacks', 3, 'Expected sacks in a neutral matchup'),
                     xCell('idp-matchup', 2, 'Opponent-adjusted points minus neutral-matchup points', true),
@@ -5146,9 +5146,9 @@
               sortHdr('idp-fp', isRosView ? 'FP Dyn' : 'FP ECR', { right:true, title: isRosView ? 'FantasyPros Dynasty IDP ECR' : `FantasyPros W${currentWeek} IDP ECR` }),
               sortHdr('idp-slp', 'Sleeper', { right:true, title:`Sleeper W${currentWeek} projection scored under yuH rules` }),
               ...(showYuhXstats ? [
-                sortHdr('idp-xstats', 'xStats', { right:true, title:`xStats v6, yuH scoring, Week ${currentWeek}; model estimate with matchup adjustment` }),
-                sortHdr('idp-xsnaps', 'xSnaps', { right:true, title:'Expected defensive snaps in a neutral matchup (xStats v6)' }),
-                sortHdr('idp-xsacks', 'xSacks', { right:true, title:'Expected sacks in a neutral matchup (xStats v6)' }),
+                sortHdr('idp-xstats', 'xStats', { right:true, title:`xStats v7, yuH scoring, Week ${currentWeek}; model estimate with matchup adjustment` }),
+                sortHdr('idp-xsnaps', 'xSnaps', { right:true, title:'Expected defensive snaps in a neutral matchup (xStats v7)' }),
+                sortHdr('idp-xsacks', 'xSacks', { right:true, title:'Expected sacks in a neutral matchup (xStats v7)' }),
                 sortHdr('idp-matchup', 'Matchup Δ', { right:true, title:'Opponent-adjusted xStats points minus neutral-matchup points; unavailable for inactive players or byes' }),
               ] : []),
               sortHdr('idp-ytd', 'YTD', { right:true, title:'2026 season YTD PPG in yuH scoring' }),
