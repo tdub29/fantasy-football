@@ -45,8 +45,13 @@ self.addEventListener("fetch", (event) => {
     fetch(request, { cache: "no-cache" })
       .then((resp) => {
         if (resp.ok) {
-          const copy = resp.clone();
-          caches.open(CACHE).then((c) => c.put(request, copy));
+          const copy = resp.clone(), etag = resp.headers.get("ETag");
+          // Same ETag means the stored copy is already this file: skip rewriting it.
+          caches.open(CACHE).then(async (c) => {
+            const old = etag && (await c.match(request));
+            if (old && old.headers.get("ETag") === etag) return copy.body?.cancel();
+            return c.put(request, copy);
+          });
         }
         return resp;
       })
