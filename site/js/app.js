@@ -11079,7 +11079,7 @@
               slot.innerHTML = '';
               if (!open) return;
               // Injury markers are optional: the chart draws without them if the file fails.
-              await loadSeasonScript('major-injuries.js', () => window.MAJOR_INJURIES).catch(() => {});
+              await Promise.allSettled([loadSeasonScript('major-injuries.js', () => window.MAJOR_INJURIES), loadLateData('ktc-history.js')]);
               if (toggle.getAttribute('aria-expanded') === 'true') slot.appendChild(tradeValueChart(t, sf, !!lg.is_superflex));
             } }, 'Value chart');
           history.appendChild(h('div', { class:'partner-trade' },
@@ -13882,7 +13882,18 @@
   // ============================================================
   // Player detail modal
   // ============================================================
-  function openPlayerDetail(name, sleeperId = null) {
+  let _cardOpens = 0;
+  function openPlayerDetail(name, sleeperId = null, tried = false) {
+    // The card reads these once, as it is built. A click before they arrive waits for them,
+    // and only the last such click opens, if the page has not changed meanwhile.
+    const nth = ++_cardOpens, hash = location.hash;
+    if (!tried && !CARD_DATA.every(f => LATE_DATA[f]())) {
+      Promise.allSettled(CARD_DATA.map(loadLateData)).then(() => {
+        // A file that fails leaves its section out, as before.
+        if (nth === _cardOpens && location.hash === hash) openPlayerDetail(name, sleeperId, true);
+      });
+      return;
+    }
     const idx = rankIndex();
     const ranked = sleeperId ? idx.bySleeperId.get(sleeperId) : idx.byName.get(norm(name));
     const resolvedId = sleeperId || ranked?._sleeperId || sleeperIdForFuzzy(name, ranked?.pos);
@@ -19735,6 +19746,14 @@
     });
     return _seasonLoads[file];
   }
+  // Files only the player card, the trade value chart and the IDP tab read. They load once
+  // the page is up, or sooner if one of those opens first.
+  const LATE_DATA = {
+    'history.js': () => window.HISTORY, 'context.js': () => window.CONTEXT, 'contracts.js': () => window.CONTRACTS,
+    'ktc-history.js': () => window.KTC_HISTORY, 'idp-advanced.js': () => window.IDP_ADVANCED,
+  };
+  const CARD_DATA = ['history.js', 'context.js', 'contracts.js', 'ktc-history.js'];
+  const loadLateData = (file) => loadSeasonScript(file, LATE_DATA[file]);
   const loadAdvancedSeason = (year) => loadSeasonScript(`advanced-${year}.js`, () => (window.ADVANCED_BY_SEASON || {})[year]);
   const loadSplitsSeason = (year) => loadSeasonScript(`splits-${year}.js`, () => (window.SPLITS_BY_SEASON || {})[year]);
 
@@ -21788,7 +21807,14 @@
     main.appendChild(tabBar(POS.map(k => ({ key:k, label:k === 'OnOff' ? 'On/Off' : k })), pos, k => `#stats/${k}`));
     if (pos === 'Defense') { statsDefense(main, prefs); saveStatsLabPrefs(prefs); return; }
     if (pos === 'Trends') { statsTrends(main, prefs); saveStatsLabPrefs(prefs); return; }
-    if (pos === 'IDP') { statsIdp(main, prefs); saveStatsLabPrefs(prefs); return; }
+    if (pos === 'IDP') {
+      const draw = () => { statsIdp(main, prefs); saveStatsLabPrefs(prefs); };
+      if (window.IDP_ADVANCED) { draw(); return; }
+      const wait = h('div', { class:'empty' }, 'Loading IDP stats...');
+      main.appendChild(wait);
+      loadLateData('idp-advanced.js').catch(() => {}).then(() => { if (wait.isConnected) { wait.remove(); draw(); } });
+      return;
+    }
     if (pos === 'Coverage') { statsCoverage(main, prefs, CUR.season); saveStatsLabPrefs(prefs); return; }
     if (pos === 'Routes') { statsRoutes(main, prefs, CUR.season); saveStatsLabPrefs(prefs); return; }
     if (pos === 'OnOff') { statsOnOff(main, prefs, CUR.season, sub); saveStatsLabPrefs(prefs); return; }
@@ -24282,6 +24308,9 @@
     document.addEventListener('visibilitychange', () => { if (!document.hidden) liveRefresh(); });
     setInterval(() => { if (!document.hidden) liveRefresh(); }, LIVE_ACTIVE_TTL_MS);
     route();
+    window.addEventListener('load', () => (window.requestIdleCallback || setTimeout)(() => {
+      for (const file in LATE_DATA) loadLateData(file).catch(() => {});
+    }));
   }
 
   // Expose a couple things for console debugging

@@ -7,6 +7,7 @@
   const STALE_MS = 15 * 60 * 1000;   // focus or revisit older than this refetches
   const POLL_MS = 30 * 60 * 1000;    // while the tab is open and visible
   const LEAGUE_CONCURRENCY = 2;      // ~20 calls per league; docs ask < 1000/min
+  const SETTLED_MS = 24 * 60 * 60 * 1000; // reuse scored weeks' pairings this long, so a commissioner edit still lands
   const WEEKLY_WEIGHTS = { pass_yd:0.04,pass_td:4,pass_int:-1,rush_yd:0.1,rush_td:6,rec:1,rec_yd:0.1,rec_td:6,fum_lost:-2,pass_2pt:2,rush_2pt:2,rec_2pt:2 };
   // Turnover and 2-pt weights move a week by about a point (Password is taco and
   // Phi Kap pay INT -2), so they never void the shared lines; volume and TD weights must match.
@@ -77,7 +78,7 @@
 
   // Same league shape build_site_data.py writes, so app.js reads it unchanged.
   // buy_in is null: Sleeper does not publish it, and unknown is not $0.
-  async function loadLeague(get, lg, userId, week) {
+  async function loadLeague(get, lg, userId, week, prior, now) {
     const id = String(lg.league_id), st = lg.settings || {};
     const playoffStart = Number(st.playoff_week_start) || 15;
     const missing = [];
@@ -88,9 +89,16 @@
     // ponytail: regular-season weeks only; playoff pairings are seeded later and
     // the simulator builds its own bracket from playoff_week_start.
     const weeks = Array.from({ length: Math.max(0, Math.min(18, playoffStart - 1)) }, (_, i) => i + 1);
-    const wkRows = await pool(weeks, 2, w => optional(`${API}/league/${id}/matchups/${w}`, `Week ${w} matchups`));
+    // Only pairings are read from a week Sleeper has scored; its points, stat corrections
+    // included, arrive in the rosters above. So a scored week pulled after it was scored is
+    // reused. The current week and any week not yet scored are always fetched.
+    const official = Number(st.last_scored_leg) || 0;
+    const old = prior?.settled && now - prior.settled.at < SETTLED_MS ? prior : null;
+    const kept = w => old && w < week && w <= Math.min(old.settled.through, official) ? old.schedule?.weeks[w] : null;
+    const wkRows = await pool(weeks, 2, w => kept(w) ? null : optional(`${API}/league/${id}/matchups/${w}`, `Week ${w} matchups`));
     const sched = { name: lg.name, playoffStart, medianScoring: !!st.league_average_match, weeks: {} };
     weeks.forEach((w, i) => {
+      if (kept(w)) { sched.weeks[w] = kept(w); return; }
       const { sides, opp } = pairs(wkRows[i]);
       const wk = {};
       for (const ids of Object.values(sides)) for (const rid of ids) wk[rid] = opp[rid] ?? null;
@@ -176,12 +184,13 @@
         traded_picks: traded || [],
       },
       schedule: sched,
+      settled: { through: official, at: old ? old.settled.at : now },
     };
   }
 
   // Everything one account needs. A league that fails is listed in `failed`
   // (partial) rather than failing the account; zero leagues is a valid result.
-  async function loadAccount(get, userId, now) {
+  async function loadAccount(get, userId, now, prior) {
     userId = String(userId);
     const st = await get(`${API}/state/nfl`) || {};
     const season = String(st.league_season || st.season || '');
@@ -191,12 +200,14 @@
     if (!u || !u.user_id) throw new SleeperError('not_found', 'That Sleeper account no longer exists');
     const user = { user_id: String(u.user_id), username: u.username, display_name: u.display_name || u.username, avatar: u.avatar || null };
     const list = (await get(`${API}/user/${userId}/leagues/nfl/${season}`)) || [];
-    const failed = [], leagues = [], schedule = { leagues: {} };
+    const failed = [], leagues = [], schedule = { leagues: {} }, settled = {};
     await pool(list, LEAGUE_CONCURRENCY, async lg => {
       try {
-        const r = await loadLeague(get, lg, userId, week);
+        const id = String(lg.league_id);
+        const r = await loadLeague(get, lg, userId, week, prior && { settled: prior.settled?.[id], schedule: prior.schedule?.leagues?.[id] }, now);
         leagues.push(r.league);
         schedule.leagues[r.league.id] = r.schedule;
+        settled[r.league.id] = r.settled;
       } catch (e) {
         if (e && e.name === 'AbortError') throw e;
         failed.push({ id: String(lg.league_id), name: lg.name, kind: e.kind || 'network' });
@@ -205,20 +216,21 @@
     const order = list.map(l => String(l.league_id));
     leagues.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
     if (list.length && !leagues.length) throw new SleeperError(failed[0]?.kind === 'rate_limit' ? 'rate_limit' : 'network', 'No league could be read');
-    return { version: 2, user, season, week, leagues, schedule, failed, syncedAt: now };
+    return { version: 2, user, season, week, leagues, schedule, settled, failed, syncedAt: now };
   }
 
   // Linked Sleeper users fold into one view: their leagues join the login's
   // (the login's copy wins a shared league), with is_me set for whichever
   // linked user owns the team. A linked user that fails is listed, not fatal.
-  async function loadMerged(get, userId, extras, now) {
-    const data = await loadAccount(get, userId, now);
+  async function loadMerged(get, userId, extras, now, prior) {
+    const data = await loadAccount(get, userId, now, prior);
     for (const x of extras) {
       try {
-        const more = await loadAccount(get, x.user_id, now);
+        const more = await loadAccount(get, x.user_id, now, prior);
         for (const l of more.leagues) if (!data.leagues.some(y => y.id === l.id)) {
           data.leagues.push({ ...l, linked_user: more.user.username });
           data.schedule.leagues[l.id] = more.schedule.leagues[l.id];
+          data.settled[l.id] = more.settled[l.id];
         }
         data.failed.push(...more.failed);
       } catch (e) {
@@ -290,7 +302,8 @@
       onData(null);
       set('idle');
     }
-    function refresh({ force = false } = {}) {
+    // full: fetch every week again, scored ones included (the Refresh now button).
+    function refresh({ force = false, full = false } = {}) {
       if (!S.active) return Promise.resolve(null);
       if (S.pending) return S.pending;
       if (!force && now() < S.nextTryAt) return Promise.resolve(S.snap);
@@ -299,7 +312,7 @@
       const { gen, get } = begin();
       S.input = '';
       set('loading');
-      const task = loadMerged(get, uid, extras, now()).then(data => gen === S.gen ? accept(data, extras) : null)
+      const task = loadMerged(get, uid, extras, now(), full ? null : S.snap).then(data => gen === S.gen ? accept(data, extras) : null)
         .catch(e => failed(e, gen)).finally(() => { if (S.pending === task) S.pending = null; });
       S.pending = task;
       return task;
@@ -552,7 +565,7 @@
       const sync = el('details', { class: 'acct-sync', open: syncOpen },
         el('summary', {}, 'Sync details'), meta,
         a ? el('div', { class: 'acct-actions' },
-          el('button', { type: 'button', disabled: S.status === 'loading', onclick: () => { A.refresh({ force: true }); E.refresh(true); } }, 'Refresh now')) : null,
+          el('button', { type: 'button', disabled: S.status === 'loading', onclick: () => { A.refresh({ force: true, full: true }); E.refresh(true); } }, 'Refresh now')) : null,
         el('p', { class: 'acct-note' }, 'Refreshes on each visit, after 15 minutes on focus, and every 30 minutes while visible. A closed app refreshes next time you open it.'));
       const espnInput = el('input', { id:'acct-espn-link', type:'text', value:espnValue, required:true, placeholder:'ESPN league URL or ID', autocomplete:'off', 'aria-describedby':'acct-espn-note' });
       const section = el('details', { class:'acct-espn', open:espnOpen || E?.preview || E?.error },

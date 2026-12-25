@@ -35,8 +35,6 @@
   <script src="data/ktc.js"></script>
   <script src="data/sleeper-idp.js"></script>
   <script src="data/sleeper-market.js"></script>
-  <script src="data/history.js"></script>
-  <script src="data/context.js"></script>
   <script src="data/player-info.js"></script>
   <script src="data/projections.js"></script>
   <script src="data/weekly-rankings.js?v=20261107-vegas"></script>
@@ -52,12 +50,10 @@
   <script src="data/production-grades.js"></script>
   <script src="data/capital-ratings.js"></script>
   <script src="data/mock-consensus.js"></script>
-  <script src="data/contracts.js"></script>
   <script src="data/weather.js"></script>
   <script src="data/defense.js"></script>
   <script src="data/defense-weekly.js"></script>
   <script src="data/usage-weekly.js"></script>
-  <script src="data/idp-advanced.js"></script>
   <script src="data/idp-xstats.js"></script>
   <script src="data/fumbles.js"></script>
   <script src="data/jacob-gibbs.js"></script>
@@ -73,16 +69,15 @@
   <script src="data/schedule.js"></script>
   <script src="data/faab.js"></script>
   <script src="data/trade-history.js"></script>
-  <!-- KTC daily value history (build_ktc_history.py). Optional: the career chart
-       falls back to its PPG series alone when this is absent. -->
-  <script src="data/ktc-history.js"></script>
+  <!-- history, context, contracts, ktc-history and idp-advanced load after the page does
+       (LATE_DATA in app.js): only the player card, trade value chart and IDP tab read them. -->
   <script src="data/build-info.js"></script>
   <script src="js/demo.js?v=20261020-demo"></script>
   <script src="js/espn-account.js?v=20261222-espn-bracket"></script>
-  <script src="js/account.js?v=20261222-profile-league-settings"></script>
+  <script src="js/account.js?v=20261225-settled-weeks"></script>
   <script src="js/kicker-model.js?v=20261115"></script>
   <script src="js/live-watch.js?v=20261220-live"></script>
-<script src="js/app.js?v=20261225-dead-code"></script>
+<script src="js/app.js?v=20261225-late-data"></script>
 <script src="js/export-image.js?v=20261223-league-header-bracket"></script>
   <script>
     // PWA: register the app-shell service worker (additive; safe to fail; no-op on file://).

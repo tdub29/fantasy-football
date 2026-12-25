@@ -549,8 +549,11 @@ for config in ESPN_LEAGUES:
     + f'window.MY_USERNAME = "{USERNAME}";\n',
     encoding="utf-8"
 )
+# Null fields are left out: the site reads a missing field and a null the same way,
+# and spelling the nulls out was 43% of the file.
 (SITE_DATA / "players.js").write_text(
-    "window.PLAYERS = " + json.dumps(slim_players, separators=(",",":")) + ";\n",
+    "window.PLAYERS = " + json.dumps({pid: {k: v for k, v in p.items() if v is not None}
+                                      for pid, p in slim_players.items()}, separators=(",",":")) + ";\n",
     encoding="utf-8"
 )
 print(f"wrote leagues.js ({(SITE_DATA / 'leagues.js').stat().st_size:,} bytes)")
