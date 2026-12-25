@@ -275,3 +275,20 @@ All seven are owner `ops`, project `fantasy-football`. Tasks A to E all edit `vi
 Status 2026-09-27: all seven are merged to main. A 71100e9, B 4a253e2, C c923d64 (route tree
 follow-up t-1790417636140 in 9f556c0), D 2793379, E 2dc09b7, F 2a806d1, G fb9919a. What each left
 Open is in the rows above; none of it is a small fix.
+
+## Weather effects to test (X bookmark, 2026-12-25)
+
+**Weather effect sizes to test against our own data.** Percent change vs own average, regular season 2001 to 2026 (Scott Barrett, Fantasy Points; nflverse plus NOAA Stage IV and IEM ASOS).
+
+| Condition | Games | Team | QB | RB | WR | TE | K |
+|---|---|---|---|---|---|---|---|
+| Any rain | 598 | -8.3 | -10.2 | -4.2 | -8.4 | -8.3 | -5.6 |
+| Any snow | 130 | +0.2 | -5.9 | +8.1 | -5.2 | -8.6 | -16.2 |
+| Wind 10+ mph | 1,697 | -4.8 | -4.8 | -0.9 | -4.5 | -2.2 | -5.7 |
+| 39F or colder, dry | 456 | -4.7 | -4.2 | +2.9 | -4.2 | -2.8 | -8.3 |
+| Above 85F, dry | 206 | +1.1 | +2.0 | -8.0 | -0.4 | -6.3 | +0.3 |
+| Dome or closed roof | 1,738 | +4.1 | +3.1 | +2.2 | +4.1 | -0.3 | +4.6 |
+
+Our flag starts at 15 mph and 32F, so it stays silent on conditions where this study already finds a drop. Rain is the largest QB effect and snow the largest kicker effect. Treat these as hypotheses: the study uses measured weather, while we have only a forecast at decision time. Any use in a projection goes through the predictive-modeling gates, with the betting total as the baseline, since the total may already include the weather.
+
+Article (paywalled, not read): https://www.fantasypoints.com/articles/fantasy-football-weather-how-it-affects-nfl-scoring-study
