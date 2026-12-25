@@ -41,7 +41,7 @@ const ctx = {
 vm.createContext(ctx);
 vm.runInContext(`
   ${cut('  const h = (', '  const fmt = {')}
-  ${cut('  function fmtStat(', '  function sparkline(')}
+  ${cut('  function fmtStat(', '  function ktcValueSeries')}
   ${cut('  function careerChart(', '  function historyBlock(')}
   globalThis.careerChart = careerChart;
 `, ctx);

@@ -304,7 +304,7 @@ one. They separate only when a starter misses: average the best legal lineup acr
 each of the ten starters in turn and Jordan Love plus a below-replacement body costs 0.0, Caleb
 Williams costs 2.5 (Love at 257.5 rather than Caleb at 281.8 covering the starter's absence), and
 Quentin Johnston costs 12.7 (Boutte at 125.2 rather than Johnston at 160.7 as the first man up).
-`site/js/_depth-cost.js` is the tool; a season total will never show this.
+`notes/one-off-sims/_depth-cost.js` is the tool; a season total will never show this.
 
 **KTC stops at three rookie classes, and a question about the fourth is still a real question.**
 `pv()` in `site/js/trade-sim.js` now synthesizes any class past the last published one as those
