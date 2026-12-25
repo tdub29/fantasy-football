@@ -36,6 +36,7 @@ const loadModel = () => new Function('window',
    }
    ${cut('function isDynastyLeague(lg)', '  // The league whose format defines VOR replacement')}
    function rosSettings() { return {}; }
+   const document = { querySelector: () => null };   // the odds cache key reads the app.js version
    ${cut('  function rosCacheKey(lg) {', '  // Replacement level on the SAME rest-of-season basis')}
    ${cut('function offenseStarterCount', '  // Starting-lineup strength')}
    ${cut('  const ODDS_CACHE', '  const PROJ_SRC_LABEL')}

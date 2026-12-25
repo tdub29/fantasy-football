@@ -5,11 +5,10 @@
 'use strict';
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const vm = require('node:vm');
 
-const root = `${__dirname}/..`;
-const ctx = { window: {} };
-for (const f of ['leagues.js', 'schedule.js']) vm.runInNewContext(fs.readFileSync(`${root}/data/${f}`, 'utf8'), ctx);
+// Records and schedule entering week 13 (site/data at 6b1c50e, 2026-12-01), trimmed to the fields the math
+// reads: the named clinches below are true of that week only.
+const FROZEN = JSON.parse(fs.readFileSync(`${__dirname}/_fixtures/playoff-scenarios-week-13.json`, 'utf8'));
 const app = fs.readFileSync(`${__dirname}/app.js`, 'utf8');
 const cut = (a, b) => {
   const i = app.indexOf(a), j = app.indexOf(b, i);
@@ -132,9 +131,8 @@ const text = b => [
 ].join('\n');
 
 const league = name => {
-  // JSON copy: arrays from the vm realm would carry its Array prototype into deepEqual.
-  const lg = JSON.parse(JSON.stringify(ctx.window.LEAGUES.find(l => l.short_name === name)));
-  return { lg, sched: JSON.parse(JSON.stringify(ctx.window.FANTASY_SCHEDULE.leagues[lg.id])), remaining: [13, 14] };
+  const lg = FROZEN.leagues.find(l => l.short_name === name);
+  return { lg, sched: FROZEN.schedules[lg.id], remaining: [13, 14] };
 };
 
 // ---- Password is taco: median league, 6 of 10, no divisions ----

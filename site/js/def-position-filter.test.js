@@ -22,6 +22,7 @@ const h = (tag, attrs, ...kids) => ({ tag, attrs: attrs || {}, kids: kids.flat()
 const T = new Function('h', [
   slice('const IDP_POSITIONS', '  function leagueFitsPos'),
   slice('function posChip(pos)', '  // KeepTradeCut'),
+  slice('function projPosGroup(pos)', '  // A projection scored under THIS league'),
   slice('function offenseStartingSlots(league)', '  // Sleeper\'s `players` array'),
   slice('function leaguePlayerPosOptions(', '  function renderLeaguePlayers'),
 ].join('\n') + '\nreturn { posChip, leaguePlayerPosOptions, leaguePlayerRowFits };')(h);
