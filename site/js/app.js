@@ -788,14 +788,22 @@
     return 1;
   }
 
+  let _weeklyRows = null, _weeklyRowsFor = null, _weeklyRowsN = -1;
   function rosExpertRank(pid, pos, lg) {
     const s = rosSettings();
+    // One id map per weekly list; scanning it per player cost up to 300 ms a page.
+    const list = window.WEEKLY_RANKINGS?.players || [];
+    if (_weeklyRowsFor !== list || _weeklyRowsN !== list.length) {
+      _weeklyRows = new Map();
+      for (const p of list) if (!_weeklyRows.has(String(p.id))) _weeklyRows.set(String(p.id), p);
+      _weeklyRowsFor = list; _weeklyRowsN = list.length;
+    }
+    const wp = _weeklyRows.get(String(pid));
     const ranks = [];
     const details = [];
 
     // 1. FantasyPros ROS
     if (isFpRosEnabled(s)) {
-      const wp = (window.WEEKLY_RANKINGS?.players || []).find(p => String(p.id) === String(pid));
       if (wp && wp.ros != null) {
         const w = rosSourceWeight('fp', s);
         ranks.push({ rank: wp.ros, weight: w });
@@ -805,7 +813,6 @@
 
     // 2. Jacob Gibbs ROS
     if (isGibbsRosEnabled(s)) {
-      const wp = (window.WEEKLY_RANKINGS?.players || []).find(p => String(p.id) === String(pid));
       let gr = wp?.gibbsRos;
       if (gr == null && typeof gibbsBoardRank === 'function') {
         gr = gibbsBoardRank('GIBBS_PPR_ROS', pid)?.rank;
@@ -11991,8 +11998,16 @@
     if (byId === undefined) {
       _bracketBusy = true;
       try {
-        const res = championshipOdds(league, { sims: 2000 });
-        byId = res.meta?.rookie === 'toiletbowl' ? new Map(res.map(o => [o.rosterId, o.slotDist])) : null;
+        // Same inputs, same seed, same answer: reuse it across page loads, as oddsFor does.
+        const key = `ff-bracket-slots-v1:${league.id}`;
+        let hit = null, print = null; // both stay null outside a browser (trade-sim.js)
+        try { print = currentOddsPrint(league); hit = JSON.parse(localStorage.getItem(key) || 'null'); } catch {}
+        if (print && hit?.print === print) byId = new Map(hit.slots);
+        else {
+          const res = championshipOdds(league, { sims: 2000 });
+          byId = res.meta?.rookie === 'toiletbowl' ? new Map(res.map(o => [o.rosterId, o.slotDist])) : null;
+          if (byId && print) try { localStorage.setItem(key, JSON.stringify({ print, slots: [...byId] })); } catch {}
+        }
       } catch (e) { byId = null; } finally { _bracketBusy = false; }
       _bracketSlots.set(league, byId);
     }
@@ -13851,13 +13866,17 @@
   // A player can only be a target if he is NOT yours, and only blockable if he IS.
   // Deciding that here keeps every call site from re-deriving it.
   function markKindFor(leagueId, pid) {
-    // Sleeper's Inactive: retired or long unsigned. Nothing to trade for.
-    if (window.PLAYERS?.[pid]?.status === 'Inactive') return null;
+    if (isOutOfLeague(window.PLAYERS?.[pid])) return null; // nothing to trade for
     const lg = (window.LEAGUES || []).find(l => String(l.id) === String(leagueId));
     if (!lg || !leagueFitsPos(lg, window.PLAYERS?.[pid]?.pos)) return null;
     const mine = lg.rosters.find(r => r.is_me);
     if (!mine) return null;
     return (mine.players || []).some(id => String(id) === String(pid)) ? 'block' : 'target';
+  }
+
+  // Retired or long unsigned. Sleeper also files players on a team's IR or PUP list as Inactive.
+  function isOutOfLeague(p) {
+    return p?.status === 'Inactive' && !(p.team && p.team !== 'FA' && ['IR', 'PUP'].includes(p.injury_status));
   }
 
   // The toggle itself: a star for a man you want, a tag for one you will move.
@@ -15575,7 +15594,7 @@
             h('div', { class:'row gap-4 wrap', style:{ marginBottom:'4px' } },
               ranked ? posChip(ranked.pos) : sleeper ? posChip(sleeper.pos) : college ? posChip(college.p) : null,
               ranked ? teamChip(ranked.team) : sleeper ? teamChip(sleeper.team) : college ? h('span', { class:'badge' }, college.sch) : null,
-              sleeper?.status === 'Inactive' ? h('span', { class:'badge', title:'Sleeper lists him Inactive: retired or long unsigned' }, 'INACTIVE') : null,
+              isOutOfLeague(sleeper) ? h('span', { class:'badge', title:'Sleeper lists him Inactive: retired or long unsigned' }, 'INACTIVE') : null,
               rookieBadge(ranked || {}),
               uncertainBadge(ranked || {}),
               depBadge(ranked || {}),
