@@ -7,7 +7,7 @@ const path = require('node:path');
 
 const app = fs.readFileSync(path.join(__dirname, 'app.js'), 'utf8');
 global.window = {};
-for (const f of ['prospect-model.js', 'prospect-cut-model.js', 'capital-ratings.js', 'mock-consensus.js']) require(path.join(__dirname, '..', 'data', f));
+for (const f of ['prospect-model.js', 'prospect-cut-model.js', 'prospect-sf-qb.js', 'capital-ratings.js', 'mock-consensus.js']) require(path.join(__dirname, '..', 'data', f));
 const M = window.PROSPECT_MODEL;
 assert(M && M.college.length, 'prospect-model.js missing');
 
@@ -24,9 +24,10 @@ const find = (n, pred, out = []) => {
 };
 const main = { kids: [], set innerHTML(_) { this.kids = []; }, appendChild(n) { this.kids.push(n); } };
 const calls = [];
+let league = null;
 const svgNode = (tag) => ({ tag, attrs: {}, kids: [], setAttribute(k, v) { this.attrs[k] = v; }, append(...k) { this.kids.push(...k); } });
 const env = {
-  h, window, $: () => main, gradeColor: (v) => `g${Math.floor(v)}`, navigate: () => {}, appendTable: (host, tbl) => host.kids.push(tbl),
+  h, window, routeLeague: () => league, isLeagueHidden: () => false, $: () => main, gradeColor: (v) => `g${Math.floor(v)}`, navigate: () => {}, appendTable: (host, tbl) => host.kids.push(tbl),
   breadcrumbs: () => null, pageHeader: () => null, tabBar: () => null,
   openPlayerDetail: (...a) => calls.push(['nfl', ...a]),
   playerModal: (...a) => { calls.push(['modal', ...a]); return null; },
@@ -168,4 +169,25 @@ for (const [id, verdict] of [[sid(o => o[0] && o[2] <= 12), 'Hit'], [sid(o => !o
   const cuts = { QB:[6, 12], TE:[6, 12], RB:[12, 24], WR:[12, 24] }[me.p];
   assert.deepEqual(lit, [verdict === 'Hit' ? `Top ${cuts.find(c => me.out[2] <= c)}` : `Below top ${cuts[1]}`], me.n);
 }
+
+// Superflex QB line: superflex leagues only, linked drafted QBs only, rounded to 5, never over 90%, and never
+// below the card's own top-12 chance beyond rounding.
+const sfLine = (id) => (text(prospectModelBlock({ id })).match(/Superflex: (under|about) (\d+)% chance/) || []).slice(1);
+const qbs = Object.keys(M.nfl).filter(id => M.nfl[id].p === 'QB');
+league = { is_superflex: false };
+assert(qbs.every(id => !sfLine(id).length), 'no superflex line in a 1QB league');
+league = { is_superflex: true };
+let shown = 0;
+for (const id of qbs) {
+  const [word, v] = sfLine(id), me = M.nfl[id];
+  if (me.nocfb) assert(!v, `${me.n}: untested population`);
+  if (!v) continue;
+  shown++;
+  const top12 = Number(text(prospectModelBlock({ id })).match(/QB12 chance +(\d+)%/)[1]);
+  assert(v % 5 === 0 && v <= 90 && (word === 'about' || v === '5'), `${me.n}: ${word} ${v}`);
+  assert(Number(v) + 3 >= Math.min(90, top12), `${me.n}: top-24 ${v} under top-12 ${top12}`);
+}
+assert(shown > 60, `superflex line on ${shown} QBs`);
+for (const p of ['RB', 'WR', 'TE']) assert(!sfLine(Object.keys(M.nfl).find(id => M.nfl[id].p === p)).length, `${p}: QB only`);
+league = null;
 console.log('prospect-cards.test.js: card face assertions passed');

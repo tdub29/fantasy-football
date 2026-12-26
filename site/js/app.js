@@ -15814,6 +15814,20 @@
   };
   // The chance a card or table shows: his frozen M7 (else M6) row, else the draft-slot curve.
   const pmChance = (r) => { const m = pmM6(r); return m ? m[1] : pmTopChance(r.p, pmHit(r.p), pmFitPick(r)); };
+  // Superflex only: a drafted QB's chance of a top-24 season, from draft slot alone (data/prospect-sf-qb.js, N1 in
+  // ledger-n.md). Tested on QBs with a linked college record, so the rest show nothing. Past classes read their own
+  // out-of-fold chance. The review allows nearest-5% wording, capped at 90% because top-3 picks ran hot.
+  function pmSfQb(r) {
+    const T = window.PROSPECT_SF_QB, lg = routeLeague();
+    const sf = lg ? lg.is_superflex : (window.LEAGUES || []).some(l => l.is_superflex && !isLeagueHidden(l));
+    if (!T || !sf || r.p !== 'QB' || !r.y || !r.pk || r.nocfb) return null;
+    const raw = r.y <= T.fit.classes[1] ? T.past[r.id] : T.curve[r.pk - 1], top12 = pmChance(r);
+    // The card's top-12 chance also uses his college profile. Where that puts it above this one, the pair would
+    // contradict itself (a top-12 season is a top-24 season), so show nothing.
+    if (raw == null || top12 == null || top12 > raw) return null;
+    if (raw < 0.05) return 'under 5%';
+    return `about ${Math.min(90, 5 * Math.round(20 * raw))}%`;
+  }
   function pmWhy(r) {
     const m = pmM6(r);
     if (!m) return r.y && pmChance(r) != null ? 'Pick-only, no profile data.' : null;
@@ -16154,6 +16168,8 @@
     return h('div', { class:'card adv-card prm-card' },
       h('div', { class:'card-title' }, 'Prospect profile'),
       pmCardHead(me, me.y, peers, `${me.p} · drafted ${me.y}, pick ${me.pk}`, []),
+      pmSfQb(me) ? h('div', { class:'tip prm-line' }, h('b', null, `Superflex: ${pmSfQb(me)} chance of a top-24 QB season `),
+        `(PPR/G, 8+ G, yrs ${years}). Draft slot only. Tested on 105 past QBs, 29 of whom did it.`) : null,
       pmBio([
         pmBioCell('Archetype', pmArchetype(me, null), `Percentile label vs drafted ${me.p}s`),
         me.st && me.st.stars != null ? pmBioCell('Recruit', `${me.st.stars}-star`, 'HS recruiting stars') : null,
