@@ -13,7 +13,7 @@
       "id": "sleeper-idp-2026",
       "title": "Sleeper IDP Usage Rankings (2026)",
       "url": "https://sleeper.com/research",
-      "publishedAt": "2026-12-25",
+      "publishedAt": "2026-12-26",
       "format": "idp",
       "defaultEnabled": true,
       "players": [

@@ -13,22 +13,10 @@
       "id": "ktc-superflex",
       "title": "KeepTradeCut Dynasty Superflex",
       "url": "https://keeptradecut.com/dynasty-rankings",
-      "publishedAt": "2026-12-25",
+      "publishedAt": "2026-12-26",
       "format": "dynasty_sf",
       "defaultEnabled": false,
       "players": [
-        {
-          "name": "Jahmyr Gibbs",
-          "pos": "RB",
-          "team": "DET",
-          "age": 24,
-          "category": "cornerstone",
-          "tier": "S",
-          "ktcValue": 9999,
-          "ktcAdp": 9.0,
-          "ktcPosRank": 1,
-          "note": "KTC Superflex rank #1, value 9999, ADP 9.0. Started% 99.2."
-        },
         {
           "name": "Jaxon Smith-Njigba",
           "pos": "WR",
@@ -39,7 +27,19 @@
           "ktcValue": 9999,
           "ktcAdp": 23.0,
           "ktcPosRank": 1,
-          "note": "KTC Superflex rank #2, value 9999, ADP 23.0. Started% 97.8."
+          "note": "KTC Superflex rank #1, value 9999, ADP 23.0. Started% 97.8."
+        },
+        {
+          "name": "Jahmyr Gibbs",
+          "pos": "RB",
+          "team": "DET",
+          "age": 24,
+          "category": "cornerstone",
+          "tier": "S",
+          "ktcValue": 9996,
+          "ktcAdp": 9.0,
+          "ktcPosRank": 1,
+          "note": "KTC Superflex rank #2, value 9996, ADP 9.0. Started% 99.2."
         },
         {
           "name": "Josh Allen",
@@ -60,10 +60,10 @@
           "age": 26,
           "category": "cornerstone",
           "tier": "S",
-          "ktcValue": 8964,
+          "ktcValue": 8960,
           "ktcAdp": 5.0,
           "ktcPosRank": 2,
-          "note": "KTC Superflex rank #4, value 8964, ADP 5.0. Started% 99.1."
+          "note": "KTC Superflex rank #4, value 8960, ADP 5.0. Started% 99.1."
         },
         {
           "name": "Bijan Robinson",
@@ -72,10 +72,10 @@
           "age": 24,
           "category": "cornerstone",
           "tier": "S",
-          "ktcValue": 8956,
+          "ktcValue": 8957,
           "ktcAdp": 7.0,
           "ktcPosRank": 2,
-          "note": "KTC Superflex rank #5, value 8956, ADP 7.0. Started% 99.2."
+          "note": "KTC Superflex rank #5, value 8957, ADP 7.0. Started% 99.2."
         },
         {
           "name": "Jayden Daniels",
@@ -84,10 +84,10 @@
           "age": 26,
           "category": "cornerstone",
           "tier": "S",
-          "ktcValue": 6123,
+          "ktcValue": 6114,
           "ktcAdp": 5.0,
           "ktcPosRank": 10,
-          "note": "KTC Superflex rank #29, value 6123, ADP 5.0. Started% 72.4. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #29, value 6114, ADP 5.0. Started% 72.4. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Caleb Williams",
@@ -96,10 +96,10 @@
           "age": 25,
           "category": "cornerstone",
           "tier": "S",
-          "ktcValue": 8508,
+          "ktcValue": 8512,
           "ktcAdp": 20.0,
           "ktcPosRank": 2,
-          "note": "KTC Superflex rank #6, value 8508, ADP 20.0. Started% 86.5."
+          "note": "KTC Superflex rank #6, value 8512, ADP 20.0. Started% 86.5."
         },
         {
           "name": "Lamar Jackson",
@@ -108,10 +108,10 @@
           "age": 29,
           "category": "cornerstone",
           "tier": "S",
-          "ktcValue": 6159,
+          "ktcValue": 6140,
           "ktcAdp": 6.0,
           "ktcPosRank": 9,
-          "note": "KTC Superflex rank #27, value 6159, ADP 6.0. Started% 97.1. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #28, value 6140, ADP 6.0. Started% 97.1. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Brock Bowers",
@@ -120,10 +120,10 @@
           "age": 24,
           "category": "cornerstone",
           "tier": "S",
-          "ktcValue": 7921,
+          "ktcValue": 7919,
           "ktcAdp": 10.0,
           "ktcPosRank": 1,
-          "note": "KTC Superflex rank #7, value 7921, ADP 10.0. Started% 12.3."
+          "note": "KTC Superflex rank #7, value 7919, ADP 10.0. Started% 12.3."
         },
         {
           "name": "Joe Burrow",
@@ -132,10 +132,10 @@
           "age": 30,
           "category": "cornerstone",
           "tier": "A",
-          "ktcValue": 7801,
+          "ktcValue": 7784,
           "ktcAdp": 9.0,
           "ktcPosRank": 3,
-          "note": "KTC Superflex rank #8, value 7801, ADP 9.0. Started% 95.5."
+          "note": "KTC Superflex rank #8, value 7784, ADP 9.0. Started% 95.5."
         },
         {
           "name": "Brock Purdy",
@@ -144,10 +144,10 @@
           "age": 27,
           "category": "cornerstone",
           "tier": "A",
-          "ktcValue": 7718,
+          "ktcValue": 7721,
           "ktcAdp": 38.0,
           "ktcPosRank": 4,
-          "note": "KTC Superflex rank #9, value 7718, ADP 38.0. Started% 32.5."
+          "note": "KTC Superflex rank #9, value 7721, ADP 38.0. Started% 32.5."
         },
         {
           "name": "Amon-Ra St. Brown",
@@ -156,10 +156,10 @@
           "age": 27,
           "category": "cornerstone",
           "tier": "A",
-          "ktcValue": 7632,
+          "ktcValue": 7622,
           "ktcAdp": 16.0,
           "ktcPosRank": 3,
-          "note": "KTC Superflex rank #10, value 7632, ADP 16.0. Started% 99.2."
+          "note": "KTC Superflex rank #10, value 7622, ADP 16.0. Started% 99.2."
         },
         {
           "name": "CeeDee Lamb",
@@ -168,10 +168,10 @@
           "age": 27,
           "category": "cornerstone",
           "tier": "A",
-          "ktcValue": 7300,
+          "ktcValue": 7304,
           "ktcAdp": 16.0,
           "ktcPosRank": 4,
-          "note": "KTC Superflex rank #11, value 7300, ADP 16.0. Started% 99.2."
+          "note": "KTC Superflex rank #11, value 7304, ADP 16.0. Started% 99.2."
         },
         {
           "name": "Drake Maye",
@@ -180,10 +180,10 @@
           "age": 24,
           "category": "cornerstone",
           "tier": "A",
-          "ktcValue": 7273,
+          "ktcValue": 7287,
           "ktcAdp": 18.0,
           "ktcPosRank": 5,
-          "note": "KTC Superflex rank #12, value 7273, ADP 18.0. Started% 88.8."
+          "note": "KTC Superflex rank #12, value 7287, ADP 18.0. Started% 88.8."
         },
         {
           "name": "Jalen Hurts",
@@ -198,16 +198,16 @@
           "note": "KTC Superflex rank #70, value 4575, ADP 12.0. Started% 91.8. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
-          "name": "Trey McBride",
-          "pos": "TE",
-          "team": "ARI",
-          "age": 27,
+          "name": "Malik Nabers",
+          "pos": "WR",
+          "team": "NYG",
+          "age": 23,
           "category": "cornerstone",
           "tier": "A",
-          "ktcValue": 7100,
-          "ktcAdp": 17.0,
-          "ktcPosRank": 2,
-          "note": "KTC Superflex rank #13, value 7100, ADP 17.0. Started% 99.0."
+          "ktcValue": 7108,
+          "ktcAdp": 15.0,
+          "ktcPosRank": 5,
+          "note": "KTC Superflex rank #13, value 7108, ADP 15.0. Started% 78.4."
         },
         {
           "name": "Justin Jefferson",
@@ -216,22 +216,22 @@
           "age": 27,
           "category": "cornerstone",
           "tier": "A",
-          "ktcValue": 6804,
+          "ktcValue": 6820,
           "ktcAdp": 13.0,
           "ktcPosRank": 7,
-          "note": "KTC Superflex rank #17, value 6804, ADP 13.0. Started% 99.1. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #17, value 6820, ADP 13.0. Started% 99.1. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
-          "name": "Malik Nabers",
-          "pos": "WR",
-          "team": "NYG",
-          "age": 23,
+          "name": "Trey McBride",
+          "pos": "TE",
+          "team": "ARI",
+          "age": 27,
           "category": "cornerstone",
           "tier": "A",
-          "ktcValue": 7098,
-          "ktcAdp": 15.0,
-          "ktcPosRank": 5,
-          "note": "KTC Superflex rank #14, value 7098, ADP 15.0. Started% 78.4."
+          "ktcValue": 7093,
+          "ktcAdp": 17.0,
+          "ktcPosRank": 2,
+          "note": "KTC Superflex rank #14, value 7093, ADP 17.0. Started% 99.0."
         },
         {
           "name": "Puka Nacua",
@@ -240,10 +240,10 @@
           "age": 25,
           "category": "cornerstone",
           "tier": "B",
-          "ktcValue": 7063,
+          "ktcValue": 7071,
           "ktcAdp": 15.0,
           "ktcPosRank": 6,
-          "note": "KTC Superflex rank #15, value 7063, ADP 15.0. Started% 98.3."
+          "note": "KTC Superflex rank #15, value 7071, ADP 15.0. Started% 98.3."
         },
         {
           "name": "Kenneth Walker III",
@@ -252,10 +252,10 @@
           "age": 26,
           "category": "cornerstone",
           "tier": "B",
-          "ktcValue": 6824,
+          "ktcValue": 6825,
           "ktcAdp": 58.0,
           "ktcPosRank": 3,
-          "note": "KTC Superflex rank #16, value 6824, ADP 58.0. Started% 97.0."
+          "note": "KTC Superflex rank #16, value 6825, ADP 58.0. Started% 97.0."
         },
         {
           "name": "Trevor Lawrence",
@@ -264,10 +264,10 @@
           "age": 27,
           "category": "cornerstone",
           "tier": "B",
-          "ktcValue": 6735,
+          "ktcValue": 6721,
           "ktcAdp": 41.0,
           "ktcPosRank": 6,
-          "note": "KTC Superflex rank #18, value 6735, ADP 41.0. Started% 56.2."
+          "note": "KTC Superflex rank #18, value 6721, ADP 41.0. Started% 56.2."
         },
         {
           "name": "Carnell Tate",
@@ -276,10 +276,10 @@
           "age": 21,
           "category": "cornerstone",
           "tier": "B",
-          "ktcValue": 6583,
+          "ktcValue": 6580,
           "ktcAdp": 41.0,
           "ktcPosRank": 8,
-          "note": "KTC Superflex rank #19, value 6583, ADP 41.0. Started% 49.6.",
+          "note": "KTC Superflex rank #19, value 6580, ADP 41.0. Started% 49.6.",
           "rookie": true
         },
         {
@@ -289,10 +289,10 @@
           "age": 21,
           "category": "cornerstone",
           "tier": "B",
-          "ktcValue": 6211,
+          "ktcValue": 6205,
           "ktcAdp": 19.0,
           "ktcPosRank": 4,
-          "note": "KTC Superflex rank #23, value 6211, ADP 19.0. Started% 79.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
+          "note": "KTC Superflex rank #24, value 6205, ADP 19.0. Started% 79.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
           "rookie": true
         },
         {
@@ -302,10 +302,10 @@
           "age": 23,
           "category": "cornerstone",
           "tier": "B",
-          "ktcValue": 6150,
+          "ktcValue": 6162,
           "ktcAdp": 19.0,
           "ktcPosRank": 6,
-          "note": "KTC Superflex rank #28, value 6150, ADP 19.0. Started% 96.8. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #27, value 6162, ADP 19.0. Started% 96.8. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Matthew Golden",
@@ -314,10 +314,10 @@
           "age": 23,
           "category": "cornerstone",
           "tier": "B",
-          "ktcValue": 6525,
+          "ktcValue": 6511,
           "ktcAdp": 97.0,
           "ktcPosRank": 9,
-          "note": "KTC Superflex rank #20, value 6525, ADP 97.0. Started% 9.5."
+          "note": "KTC Superflex rank #20, value 6511, ADP 97.0. Started% 9.5."
         },
         {
           "name": "Tetairoa McMillan",
@@ -326,10 +326,10 @@
           "age": 23,
           "category": "cornerstone",
           "tier": "B",
-          "ktcValue": 6428,
+          "ktcValue": 6448,
           "ktcAdp": 44.0,
           "ktcPosRank": 10,
-          "note": "KTC Superflex rank #21, value 6428, ADP 44.0. Started% 92.7."
+          "note": "KTC Superflex rank #21, value 6448, ADP 44.0. Started% 92.7."
         },
         {
           "name": "Jordan Love",
@@ -338,10 +338,10 @@
           "age": 28,
           "category": "cornerstone",
           "tier": "B",
-          "ktcValue": 6260,
+          "ktcValue": 6257,
           "ktcAdp": 42.0,
           "ktcPosRank": 7,
-          "note": "KTC Superflex rank #22, value 6260, ADP 42.0. Started% 17.2."
+          "note": "KTC Superflex rank #22, value 6257, ADP 42.0. Started% 17.2."
         },
         {
           "name": "Drake London",
@@ -350,10 +350,10 @@
           "age": 25,
           "category": "cornerstone",
           "tier": "C",
-          "ktcValue": 6206,
+          "ktcValue": 6211,
           "ktcAdp": 25.0,
           "ktcPosRank": 11,
-          "note": "KTC Superflex rank #24, value 6206, ADP 25.0. Started% 96.6."
+          "note": "KTC Superflex rank #23, value 6211, ADP 25.0. Started% 96.6."
         },
         {
           "name": "James Cook",
@@ -362,10 +362,10 @@
           "age": 27,
           "category": "cornerstone",
           "tier": "C",
-          "ktcValue": 6201,
+          "ktcValue": 6200,
           "ktcAdp": 51.0,
           "ktcPosRank": 5,
-          "note": "KTC Superflex rank #25, value 6201, ADP 51.0."
+          "note": "KTC Superflex rank #25, value 6200, ADP 51.0."
         },
         {
           "name": "Fernando Mendoza",
@@ -374,10 +374,10 @@
           "age": 23,
           "category": "cornerstone",
           "tier": "C",
-          "ktcValue": 6161,
+          "ktcValue": 6185,
           "ktcAdp": 51.0,
           "ktcPosRank": 8,
-          "note": "KTC Superflex rank #26, value 6161, ADP 51.0. Started% 1.3.",
+          "note": "KTC Superflex rank #26, value 6185, ADP 51.0. Started% 1.3.",
           "rookie": true
         },
         {
@@ -387,10 +387,10 @@
           "age": 28,
           "category": "cornerstone",
           "tier": "C",
-          "ktcValue": 5022,
+          "ktcValue": 5037,
           "ktcAdp": 26.0,
           "ktcPosRank": 17,
-          "note": "KTC Superflex rank #57, value 5022, ADP 26.0. Started% 76.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #57, value 5037, ADP 26.0. Started% 76.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "De'Von Achane",
@@ -399,10 +399,10 @@
           "age": 25,
           "category": "cornerstone",
           "tier": "C",
-          "ktcValue": 5647,
+          "ktcValue": 5655,
           "ktcAdp": 27.0,
           "ktcPosRank": 7,
-          "note": "KTC Superflex rank #38, value 5647, ADP 27.0. Started% 99.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #37, value 5655, ADP 27.0. Started% 99.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Bo Nix",
@@ -411,10 +411,10 @@
           "age": 26,
           "category": "cornerstone",
           "tier": "C",
-          "ktcValue": 4682,
+          "ktcValue": 4693,
           "ktcAdp": 27.0,
           "ktcPosRank": 19,
-          "note": "KTC Superflex rank #68, value 4682, ADP 27.0. Started% 38.7. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #68, value 4693, ADP 27.0. Started% 38.7. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Nico Collins",
@@ -423,10 +423,10 @@
           "age": 27,
           "category": "cornerstone",
           "tier": "C",
-          "ktcValue": 5447,
+          "ktcValue": 5425,
           "ktcAdp": 29.0,
           "ktcPosRank": 20,
-          "note": "KTC Superflex rank #46, value 5447, ADP 29.0. Started% 98.1. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #47, value 5425, ADP 29.0. Started% 98.1. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Patrick Mahomes",
@@ -435,22 +435,10 @@
           "age": 31,
           "category": "cornerstone",
           "tier": "C",
-          "ktcValue": 6102,
+          "ktcValue": 6084,
           "ktcAdp": 18.0,
           "ktcPosRank": 11,
-          "note": "KTC Superflex rank #30, value 6102, ADP 18.0. Started% 29.1."
-        },
-        {
-          "name": "C.J. Stroud",
-          "pos": "QB",
-          "team": "HOU",
-          "age": 25,
-          "category": "cornerstone",
-          "tier": "C",
-          "ktcValue": 6046,
-          "ktcAdp": 45.0,
-          "ktcPosRank": 12,
-          "note": "KTC Superflex rank #31, value 6046, ADP 45.0. Started% 6.4."
+          "note": "KTC Superflex rank #30, value 6084, ADP 18.0. Started% 29.1."
         },
         {
           "name": "Parker Washington",
@@ -459,10 +447,22 @@
           "age": 24,
           "category": "cornerstone",
           "tier": "C",
-          "ktcValue": 6024,
+          "ktcValue": 6035,
           "ktcAdp": 193.0,
           "ktcPosRank": 12,
-          "note": "KTC Superflex rank #32, value 6024, ADP 193.0. Started% 59.2."
+          "note": "KTC Superflex rank #31, value 6035, ADP 193.0. Started% 59.2."
+        },
+        {
+          "name": "C.J. Stroud",
+          "pos": "QB",
+          "team": "HOU",
+          "age": 25,
+          "category": "cornerstone",
+          "tier": "C",
+          "ktcValue": 6033,
+          "ktcAdp": 45.0,
+          "ktcPosRank": 12,
+          "note": "KTC Superflex rank #32, value 6033, ADP 45.0. Started% 6.4."
         },
         {
           "name": "Zay Flowers",
@@ -471,10 +471,10 @@
           "age": 26,
           "category": "foundational",
           "tier": "S",
-          "ktcValue": 6006,
+          "ktcValue": 5993,
           "ktcAdp": 67.0,
           "ktcPosRank": 13,
-          "note": "KTC Superflex rank #33, value 6006, ADP 67.0. Started% 92.7."
+          "note": "KTC Superflex rank #33, value 5993, ADP 67.0. Started% 92.7."
         },
         {
           "name": "Chris Olave",
@@ -483,10 +483,10 @@
           "age": 26,
           "category": "foundational",
           "tier": "S",
-          "ktcValue": 5892,
+          "ktcValue": 5904,
           "ktcAdp": 70.0,
           "ktcPosRank": 14,
-          "note": "KTC Superflex rank #34, value 5892, ADP 70.0. Started% 96.9."
+          "note": "KTC Superflex rank #34, value 5904, ADP 70.0. Started% 96.9."
         },
         {
           "name": "Omarion Hampton",
@@ -495,10 +495,10 @@
           "age": 23,
           "category": "foundational",
           "tier": "S",
-          "ktcValue": 4976,
+          "ktcValue": 4977,
           "ktcAdp": 34.0,
           "ktcPosRank": 14,
-          "note": "KTC Superflex rank #59, value 4976, ADP 34.0. Started% 98.4. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #58, value 4977, ADP 34.0. Started% 98.4. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Christian Watson",
@@ -507,10 +507,10 @@
           "age": 27,
           "category": "foundational",
           "tier": "S",
-          "ktcValue": 5878,
+          "ktcValue": 5893,
           "ktcAdp": 180.0,
           "ktcPosRank": 15,
-          "note": "KTC Superflex rank #35, value 5878, ADP 180.0. Started% 69.0."
+          "note": "KTC Superflex rank #35, value 5893, ADP 180.0. Started% 69.0."
         },
         {
           "name": "Luther Burden",
@@ -519,10 +519,10 @@
           "age": 23,
           "category": "foundational",
           "tier": "S",
-          "ktcValue": 5840,
+          "ktcValue": 5839,
           "ktcAdp": 87.0,
           "ktcPosRank": 16,
-          "note": "KTC Superflex rank #36, value 5840, ADP 87.0."
+          "note": "KTC Superflex rank #36, value 5839, ADP 87.0."
         },
         {
           "name": "Saquon Barkley",
@@ -531,10 +531,10 @@
           "age": 29,
           "category": "foundational",
           "tier": "S",
-          "ktcValue": 3667,
+          "ktcValue": 3659,
           "ktcAdp": 36.0,
           "ktcPosRank": 28,
-          "note": "KTC Superflex rank #95, value 3667, ADP 36.0. Started% 98.8. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #95, value 3659, ADP 36.0. Started% 98.8. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Tee Higgins",
@@ -543,10 +543,10 @@
           "age": 27,
           "category": "foundational",
           "tier": "S",
-          "ktcValue": 5668,
+          "ktcValue": 5652,
           "ktcAdp": 57.0,
           "ktcPosRank": 17,
-          "note": "KTC Superflex rank #37, value 5668, ADP 57.0. Started% 94.9."
+          "note": "KTC Superflex rank #38, value 5652, ADP 57.0. Started% 94.9."
         },
         {
           "name": "Ladd McConkey",
@@ -555,22 +555,10 @@
           "age": 25,
           "category": "foundational",
           "tier": "S",
-          "ktcValue": 4651,
+          "ktcValue": 4636,
           "ktcAdp": 38.0,
           "ktcPosRank": 28,
-          "note": "KTC Superflex rank #69, value 4651, ADP 38.0. Started% 92.4. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
-        },
-        {
-          "name": "Cam Ward",
-          "pos": "QB",
-          "team": "TEN",
-          "age": 24,
-          "category": "foundational",
-          "tier": "S",
-          "ktcValue": 5624,
-          "ktcAdp": 55.0,
-          "ktcPosRank": 13,
-          "note": "KTC Superflex rank #39, value 5624, ADP 55.0. Started% 4.2."
+          "note": "KTC Superflex rank #69, value 4636, ADP 38.0. Started% 92.4. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "George Pickens",
@@ -579,10 +567,22 @@
           "age": 25,
           "category": "foundational",
           "tier": "S",
-          "ktcValue": 5622,
+          "ktcValue": 5633,
           "ktcAdp": 68.0,
           "ktcPosRank": 18,
-          "note": "KTC Superflex rank #40, value 5622, ADP 68.0. Started% 98.3."
+          "note": "KTC Superflex rank #39, value 5633, ADP 68.0. Started% 98.3."
+        },
+        {
+          "name": "Cam Ward",
+          "pos": "QB",
+          "team": "TEN",
+          "age": 24,
+          "category": "foundational",
+          "tier": "S",
+          "ktcValue": 5633,
+          "ktcAdp": 55.0,
+          "ktcPosRank": 13,
+          "note": "KTC Superflex rank #40, value 5633, ADP 55.0. Started% 4.2."
         },
         {
           "name": "Jonathan Taylor",
@@ -591,10 +591,10 @@
           "age": 27,
           "category": "foundational",
           "tier": "S",
-          "ktcValue": 5457,
+          "ktcValue": 5439,
           "ktcAdp": 40.0,
           "ktcPosRank": 9,
-          "note": "KTC Superflex rank #44, value 5457, ADP 40.0. Started% 99.1. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #45, value 5439, ADP 40.0. Started% 99.1. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Bryce Young",
@@ -603,10 +603,10 @@
           "age": 25,
           "category": "foundational",
           "tier": "S",
-          "ktcValue": 5594,
+          "ktcValue": 5609,
           "ktcAdp": 75.0,
           "ktcPosRank": 14,
-          "note": "KTC Superflex rank #41, value 5594, ADP 75.0. Started% 3.7."
+          "note": "KTC Superflex rank #41, value 5609, ADP 75.0. Started% 3.7."
         },
         {
           "name": "Garrett Wilson",
@@ -615,10 +615,10 @@
           "age": 26,
           "category": "foundational",
           "tier": "S",
-          "ktcValue": 5454,
+          "ktcValue": 5446,
           "ktcAdp": 41.0,
           "ktcPosRank": 19,
-          "note": "KTC Superflex rank #45, value 5454, ADP 41.0. Started% 89.8. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #44, value 5446, ADP 41.0. Started% 89.8. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Jaxson Dart",
@@ -627,10 +627,10 @@
           "age": 23,
           "category": "foundational",
           "tier": "S",
-          "ktcValue": 5525,
+          "ktcValue": 5549,
           "ktcAdp": 65.0,
           "ktcPosRank": 15,
-          "note": "KTC Superflex rank #42, value 5525, ADP 65.0. Started% 59.1."
+          "note": "KTC Superflex rank #42, value 5549, ADP 65.0. Started% 59.1."
         },
         {
           "name": "Jonah Coleman",
@@ -639,10 +639,10 @@
           "age": 23,
           "category": "foundational",
           "tier": "S",
-          "ktcValue": 5477,
+          "ktcValue": 5452,
           "ktcAdp": 125.0,
           "ktcPosRank": 8,
-          "note": "KTC Superflex rank #43, value 5477, ADP 125.0. Started% 1.2.",
+          "note": "KTC Superflex rank #43, value 5452, ADP 125.0. Started% 1.2.",
           "rookie": true
         },
         {
@@ -652,22 +652,10 @@
           "age": 27,
           "category": "foundational",
           "tier": "S",
-          "ktcValue": 5428,
+          "ktcValue": 5434,
           "ktcAdp": 98.0,
           "ktcPosRank": 10,
-          "note": "KTC Superflex rank #47, value 5428, ADP 98.0. Started% 41.8."
-        },
-        {
-          "name": "Bhayshul Tuten",
-          "pos": "RB",
-          "team": "JAX",
-          "age": 23,
-          "category": "foundational",
-          "tier": "S",
-          "ktcValue": 5378,
-          "ktcAdp": 110.0,
-          "ktcPosRank": 11,
-          "note": "KTC Superflex rank #48, value 5378, ADP 110.0. Started% 65.4."
+          "note": "KTC Superflex rank #46, value 5434, ADP 98.0. Started% 41.8."
         },
         {
           "name": "Christian McCaffrey",
@@ -676,10 +664,10 @@
           "age": 30,
           "category": "foundational",
           "tier": "S",
-          "ktcValue": 5363,
+          "ktcValue": 5375,
           "ktcAdp": 48.0,
-          "ktcPosRank": 12,
-          "note": "KTC Superflex rank #50, value 5363, ADP 48.0. Started% 98.3. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "ktcPosRank": 11,
+          "note": "KTC Superflex rank #48, value 5375, ADP 48.0. Started% 98.3."
         },
         {
           "name": "Dak Prescott",
@@ -688,10 +676,22 @@
           "age": 33,
           "category": "foundational",
           "tier": "S",
-          "ktcValue": 5117,
+          "ktcValue": 5127,
           "ktcAdp": 48.0,
           "ktcPosRank": 16,
-          "note": "KTC Superflex rank #54, value 5117, ADP 48.0. Started% 75.3. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #54, value 5127, ADP 48.0. Started% 75.3. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Bhayshul Tuten",
+          "pos": "RB",
+          "team": "JAX",
+          "age": 23,
+          "category": "foundational",
+          "tier": "S",
+          "ktcValue": 5362,
+          "ktcAdp": 110.0,
+          "ktcPosRank": 12,
+          "note": "KTC Superflex rank #49, value 5362, ADP 110.0. Started% 65.4."
         },
         {
           "name": "Colston Loveland",
@@ -700,10 +700,10 @@
           "age": 22,
           "category": "foundational",
           "tier": "S",
-          "ktcValue": 5369,
+          "ktcValue": 5359,
           "ktcAdp": 54.0,
           "ktcPosRank": 3,
-          "note": "KTC Superflex rank #49, value 5369, ADP 54.0. Started% 98.4."
+          "note": "KTC Superflex rank #50, value 5359, ADP 54.0. Started% 98.4."
         },
         {
           "name": "Breece Hall",
@@ -712,10 +712,10 @@
           "age": 25,
           "category": "foundational",
           "tier": "S",
-          "ktcValue": 4705,
+          "ktcValue": 4711,
           "ktcAdp": 50.0,
           "ktcPosRank": 16,
-          "note": "KTC Superflex rank #67, value 4705, ADP 50.0. Started% 93.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #67, value 4711, ADP 50.0. Started% 93.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Sam LaPorta",
@@ -724,10 +724,10 @@
           "age": 25,
           "category": "foundational",
           "tier": "S",
-          "ktcValue": 4553,
+          "ktcValue": 4549,
           "ktcAdp": 50.0,
           "ktcPosRank": 7,
-          "note": "KTC Superflex rank #73, value 4553, ADP 50.0. Started% 93.8. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #73, value 4549, ADP 50.0. Started% 93.8. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Rome Odunze",
@@ -736,10 +736,10 @@
           "age": 24,
           "category": "foundational",
           "tier": "A",
-          "ktcValue": 5295,
+          "ktcValue": 5290,
           "ktcAdp": 64.0,
           "ktcPosRank": 21,
-          "note": "KTC Superflex rank #51, value 5295, ADP 64.0. Started% 52.4."
+          "note": "KTC Superflex rank #51, value 5290, ADP 64.0. Started% 52.4."
         },
         {
           "name": "Jared Goff",
@@ -748,10 +748,10 @@
           "age": 32,
           "category": "foundational",
           "tier": "A",
-          "ktcValue": 4859,
+          "ktcValue": 4868,
           "ktcAdp": 51.0,
           "ktcPosRank": 18,
-          "note": "KTC Superflex rank #64, value 4859, ADP 51.0. Started% 35.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #63, value 4868, ADP 51.0. Started% 35.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Rashee Rice",
@@ -760,10 +760,10 @@
           "age": 26,
           "category": "foundational",
           "tier": "A",
-          "ktcValue": 3866,
+          "ktcValue": 3842,
           "ktcAdp": 51.0,
           "ktcPosRank": 35,
-          "note": "KTC Superflex rank #92, value 3866, ADP 51.0. Started% 93.2. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #92, value 3842, ADP 51.0. Started% 93.2. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Bucky Irving",
@@ -772,10 +772,10 @@
           "age": 24,
           "category": "foundational",
           "tier": "A",
-          "ktcValue": 3432,
+          "ktcValue": 3453,
           "ktcAdp": 51.0,
-          "ktcPosRank": 31,
-          "note": "KTC Superflex rank #105, value 3432, ADP 51.0. Started% 89.7. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "ktcPosRank": 29,
+          "note": "KTC Superflex rank #103, value 3453, ADP 51.0. Started% 89.7. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "KC Concepcion",
@@ -784,10 +784,10 @@
           "age": 22,
           "category": "foundational",
           "tier": "A",
-          "ktcValue": 5246,
+          "ktcValue": 5233,
           "ktcAdp": 87.0,
           "ktcPosRank": 22,
-          "note": "KTC Superflex rank #52, value 5246, ADP 87.0.",
+          "note": "KTC Superflex rank #52, value 5233, ADP 87.0.",
           "rookie": true
         },
         {
@@ -797,10 +797,10 @@
           "age": 24,
           "category": "foundational",
           "tier": "A",
-          "ktcValue": 4860,
+          "ktcValue": 4871,
           "ktcAdp": 52.0,
           "ktcPosRank": 6,
-          "note": "KTC Superflex rank #63, value 4860, ADP 52.0. Started% 96.4. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #62, value 4871, ADP 52.0. Started% 96.4. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Harold Fannin",
@@ -809,10 +809,10 @@
           "age": 22,
           "category": "foundational",
           "tier": "A",
-          "ktcValue": 5209,
+          "ktcValue": 5232,
           "ktcAdp": 115.0,
           "ktcPosRank": 4,
-          "note": "KTC Superflex rank #53, value 5209, ADP 115.0."
+          "note": "KTC Superflex rank #53, value 5232, ADP 115.0."
         },
         {
           "name": "Chase Brown",
@@ -821,10 +821,10 @@
           "age": 26,
           "category": "foundational",
           "tier": "A",
-          "ktcValue": 4074,
+          "ktcValue": 4083,
           "ktcAdp": 53.0,
           "ktcPosRank": 23,
-          "note": "KTC Superflex rank #84, value 4074, ADP 53.0. Started% 98.2. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #84, value 4083, ADP 53.0. Started% 98.2. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Kyren Williams",
@@ -833,10 +833,10 @@
           "age": 26,
           "category": "foundational",
           "tier": "A",
-          "ktcValue": 4134,
+          "ktcValue": 4110,
           "ktcAdp": 54.0,
           "ktcPosRank": 21,
-          "note": "KTC Superflex rank #81, value 4134, ADP 54.0. Started% 95.8. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #81, value 4110, ADP 54.0. Started% 95.8. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Jordyn Tyson",
@@ -845,23 +845,11 @@
           "age": 22,
           "category": "foundational",
           "tier": "A",
-          "ktcValue": 5101,
+          "ktcValue": 5092,
           "ktcAdp": 61.0,
           "ktcPosRank": 23,
-          "note": "KTC Superflex rank #55, value 5101, ADP 61.0. Started% 4.4.",
+          "note": "KTC Superflex rank #55, value 5092, ADP 61.0. Started% 4.4.",
           "rookie": true
-        },
-        {
-          "name": "Blake Corum",
-          "pos": "RB",
-          "team": "LAR",
-          "age": 26,
-          "category": "foundational",
-          "tier": "A",
-          "ktcValue": 5068,
-          "ktcAdp": 179.0,
-          "ktcPosRank": 13,
-          "note": "KTC Superflex rank #56, value 5068, ADP 179.0. Started% 16.0."
         },
         {
           "name": "Marvin Harrison Jr.",
@@ -870,10 +858,22 @@
           "age": 24,
           "category": "foundational",
           "tier": "A",
-          "ktcValue": 3218,
+          "ktcValue": 3228,
           "ktcAdp": 48.0,
           "ktcPosRank": 43,
-          "note": "KTC Superflex rank #116, value 3218, ADP 48.0. Started% 35.6. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #115, value 3228, ADP 48.0. Started% 35.6. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Blake Corum",
+          "pos": "RB",
+          "team": "LAR",
+          "age": 26,
+          "category": "foundational",
+          "tier": "A",
+          "ktcValue": 5083,
+          "ktcAdp": 179.0,
+          "ktcPosRank": 13,
+          "note": "KTC Superflex rank #56, value 5083, ADP 179.0. Started% 16.0."
         },
         {
           "name": "DeVonta Smith",
@@ -882,10 +882,10 @@
           "age": 28,
           "category": "foundational",
           "tier": "A",
-          "ktcValue": 4992,
+          "ktcValue": 4973,
           "ktcAdp": 65.0,
           "ktcPosRank": 24,
-          "note": "KTC Superflex rank #58, value 4992, ADP 65.0. Started% 95.9."
+          "note": "KTC Superflex rank #59, value 4973, ADP 65.0. Started% 95.9."
         },
         {
           "name": "Emeka Egbuka",
@@ -894,10 +894,10 @@
           "age": 24,
           "category": "foundational",
           "tier": "A",
-          "ktcValue": 4751,
+          "ktcValue": 4754,
           "ktcAdp": 59.0,
           "ktcPosRank": 27,
-          "note": "KTC Superflex rank #66, value 4751, ADP 59.0. Started% 85.3. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #66, value 4754, ADP 59.0. Started% 85.3. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Isaiah Likely",
@@ -906,22 +906,10 @@
           "age": 26,
           "category": "foundational",
           "tier": "A",
-          "ktcValue": 4970,
+          "ktcValue": 4950,
           "ktcAdp": 118.0,
           "ktcPosRank": 5,
-          "note": "KTC Superflex rank #60, value 4970, ADP 118.0. Started% 45.7."
-        },
-        {
-          "name": "Javonte Williams",
-          "pos": "RB",
-          "team": "DAL",
-          "age": 26,
-          "category": "foundational",
-          "tier": "A",
-          "ktcValue": 4882,
-          "ktcAdp": 123.0,
-          "ktcPosRank": 15,
-          "note": "KTC Superflex rank #61, value 4882, ADP 123.0. Started% 96.1."
+          "note": "KTC Superflex rank #60, value 4950, ADP 118.0. Started% 45.7."
         },
         {
           "name": "Jameson Williams",
@@ -930,10 +918,22 @@
           "age": 25,
           "category": "foundational",
           "tier": "A",
-          "ktcValue": 4864,
+          "ktcValue": 4872,
           "ktcAdp": 79.0,
           "ktcPosRank": 25,
-          "note": "KTC Superflex rank #62, value 4864, ADP 79.0. Started% 82.2."
+          "note": "KTC Superflex rank #61, value 4872, ADP 79.0. Started% 82.2."
+        },
+        {
+          "name": "Javonte Williams",
+          "pos": "RB",
+          "team": "DAL",
+          "age": 26,
+          "category": "foundational",
+          "tier": "A",
+          "ktcValue": 4865,
+          "ktcAdp": 123.0,
+          "ktcPosRank": 15,
+          "note": "KTC Superflex rank #64, value 4865, ADP 123.0. Started% 96.1."
         },
         {
           "name": "Quinshon Judkins",
@@ -942,10 +942,10 @@
           "age": 23,
           "category": "foundational",
           "tier": "A",
-          "ktcValue": 4551,
+          "ktcValue": 4548,
           "ktcAdp": 64.0,
           "ktcPosRank": 18,
-          "note": "KTC Superflex rank #74, value 4551, ADP 64.0. Started% 74.9. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #74, value 4548, ADP 64.0. Started% 74.9. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Jadarian Price",
@@ -967,10 +967,10 @@
           "age": 23,
           "category": "foundational",
           "tier": "A",
-          "ktcValue": 4769,
+          "ktcValue": 4760,
           "ktcAdp": 116.0,
           "ktcPosRank": 26,
-          "note": "KTC Superflex rank #65, value 4769, ADP 116.0. Started% 1.6.",
+          "note": "KTC Superflex rank #65, value 4760, ADP 116.0. Started% 1.6.",
           "rookie": true
         },
         {
@@ -992,10 +992,10 @@
           "age": 22,
           "category": "foundational",
           "tier": "B",
-          "ktcValue": 4566,
+          "ktcValue": 4570,
           "ktcAdp": 72.0,
           "ktcPosRank": 29,
-          "note": "KTC Superflex rank #71, value 4566, ADP 72.0. Started% 7.7.",
+          "note": "KTC Superflex rank #71, value 4570, ADP 72.0. Started% 7.7.",
           "rookie": true
         },
         {
@@ -1005,10 +1005,10 @@
           "age": 27,
           "category": "foundational",
           "tier": "B",
-          "ktcValue": 4563,
+          "ktcValue": 4562,
           "ktcAdp": 103.0,
           "ktcPosRank": 17,
-          "note": "KTC Superflex rank #72, value 4563, ADP 103.0. Started% 86.1."
+          "note": "KTC Superflex rank #72, value 4562, ADP 103.0. Started% 86.1."
         },
         {
           "name": "George Kittle",
@@ -1017,35 +1017,10 @@
           "age": 33,
           "category": "foundational",
           "tier": "B",
-          "ktcValue": 4101,
+          "ktcValue": 4099,
           "ktcAdp": 72.0,
           "ktcPosRank": 8,
-          "note": "KTC Superflex rank #82, value 4101, ADP 72.0. Started% 52.2. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
-        },
-        {
-          "name": "Omar Cooper Jr.",
-          "pos": "WR",
-          "team": "NYJ",
-          "age": 23,
-          "category": "foundational",
-          "tier": "B",
-          "ktcValue": 4532,
-          "ktcAdp": 113.0,
-          "ktcPosRank": 30,
-          "note": "KTC Superflex rank #75, value 4532, ADP 113.0. Started% 0.5.",
-          "rookie": true
-        },
-        {
-          "name": "Brian Thomas Jr.",
-          "pos": "WR",
-          "team": "JAX",
-          "age": 24,
-          "category": "foundational",
-          "tier": "B",
-          "ktcValue": 2991,
-          "ktcAdp": 38.0,
-          "ktcPosRank": 52,
-          "note": "KTC Superflex rank #135, value 2991, ADP 38.0. Started% 36.4. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #82, value 4099, ADP 72.0. Started% 52.2. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Emmett Johnson",
@@ -1054,10 +1029,23 @@
           "age": 23,
           "category": "foundational",
           "tier": "B",
-          "ktcValue": 4490,
+          "ktcValue": 4515,
           "ktcAdp": 161.0,
           "ktcPosRank": 19,
-          "note": "KTC Superflex rank #76, value 4490, ADP 161.0. Started% 1.1.",
+          "note": "KTC Superflex rank #75, value 4515, ADP 161.0. Started% 1.1.",
+          "rookie": true
+        },
+        {
+          "name": "Omar Cooper Jr.",
+          "pos": "WR",
+          "team": "NYJ",
+          "age": 23,
+          "category": "foundational",
+          "tier": "B",
+          "ktcValue": 4494,
+          "ktcAdp": 113.0,
+          "ktcPosRank": 30,
+          "note": "KTC Superflex rank #76, value 4494, ADP 113.0. Started% 0.5.",
           "rookie": true
         },
         {
@@ -1067,10 +1055,10 @@
           "age": 29,
           "category": "foundational",
           "tier": "B",
-          "ktcValue": 2990,
+          "ktcValue": 2987,
           "ktcAdp": 45.0,
           "ktcPosRank": 53,
-          "note": "KTC Superflex rank #136, value 2990, ADP 45.0. Started% 96.9. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #136, value 2987, ADP 45.0. Started% 96.9. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Zach Charbonnet",
@@ -1079,10 +1067,10 @@
           "age": 25,
           "category": "foundational",
           "tier": "B",
-          "ktcValue": 4432,
+          "ktcValue": 4429,
           "ktcAdp": 130.0,
           "ktcPosRank": 20,
-          "note": "KTC Superflex rank #77, value 4432, ADP 130.0. Started% 1.1."
+          "note": "KTC Superflex rank #77, value 4429, ADP 130.0. Started% 1.1."
         },
         {
           "name": "Antonio Williams",
@@ -1091,35 +1079,23 @@
           "age": 22,
           "category": "foundational",
           "tier": "B",
-          "ktcValue": 4212,
+          "ktcValue": 4215,
           "ktcAdp": 144.0,
           "ktcPosRank": 31,
-          "note": "KTC Superflex rank #78, value 4212, ADP 144.0. Started% 0.2.",
+          "note": "KTC Superflex rank #78, value 4215, ADP 144.0. Started% 0.2.",
           "rookie": true
         },
         {
-          "name": "Tyler Shough",
-          "pos": "QB",
-          "team": "NO",
-          "age": 27,
+          "name": "Brian Thomas Jr.",
+          "pos": "WR",
+          "team": "JAX",
+          "age": 24,
           "category": "foundational",
           "tier": "B",
-          "ktcValue": 4165,
-          "ktcAdp": 107.0,
-          "ktcPosRank": 21,
-          "note": "KTC Superflex rank #79, value 4165, ADP 107.0. Started% 12.6."
-        },
-        {
-          "name": "Tucker Kraft",
-          "pos": "TE",
-          "team": "GB",
-          "age": 26,
-          "category": "foundational",
-          "tier": "B",
-          "ktcValue": 3937,
-          "ktcAdp": 79.0,
-          "ktcPosRank": 9,
-          "note": "KTC Superflex rank #90, value 3937, ADP 79.0. Started% 85.1. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "ktcValue": 2982,
+          "ktcAdp": 38.0,
+          "ktcPosRank": 54,
+          "note": "KTC Superflex rank #138, value 2982, ADP 38.0. Started% 36.4. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Jalen Coker",
@@ -1128,10 +1104,34 @@
           "age": 25,
           "category": "foundational",
           "tier": "B",
-          "ktcValue": 4164,
+          "ktcValue": 4170,
           "ktcAdp": 191.0,
           "ktcPosRank": 32,
-          "note": "KTC Superflex rank #80, value 4164, ADP 191.0. Started% 22.1."
+          "note": "KTC Superflex rank #79, value 4170, ADP 191.0. Started% 22.1."
+        },
+        {
+          "name": "Tucker Kraft",
+          "pos": "TE",
+          "team": "GB",
+          "age": 26,
+          "category": "foundational",
+          "tier": "B",
+          "ktcValue": 3939,
+          "ktcAdp": 79.0,
+          "ktcPosRank": 9,
+          "note": "KTC Superflex rank #90, value 3939, ADP 79.0. Started% 85.1. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Tyler Shough",
+          "pos": "QB",
+          "team": "NO",
+          "age": 27,
+          "category": "foundational",
+          "tier": "B",
+          "ktcValue": 4157,
+          "ktcAdp": 107.0,
+          "ktcPosRank": 21,
+          "note": "KTC Superflex rank #80, value 4157, ADP 107.0. Started% 12.6."
         },
         {
           "name": "Jaylen Waddle",
@@ -1140,10 +1140,10 @@
           "age": 28,
           "category": "foundational",
           "tier": "B",
-          "ktcValue": 3192,
+          "ktcValue": 3180,
           "ktcAdp": 82.0,
           "ktcPosRank": 44,
-          "note": "KTC Superflex rank #119, value 3192, ADP 82.0. Started% 91.6. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #119, value 3180, ADP 82.0. Started% 91.6. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "RJ Harvey",
@@ -1152,10 +1152,10 @@
           "age": 25,
           "category": "foundational",
           "tier": "B",
-          "ktcValue": 3229,
+          "ktcValue": 3236,
           "ktcAdp": 83.0,
           "ktcPosRank": 36,
-          "note": "KTC Superflex rank #114, value 3229, ADP 83.0. Started% 38.6. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #114, value 3236, ADP 83.0. Started% 38.6. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Braelon Allen",
@@ -1164,22 +1164,10 @@
           "age": 22,
           "category": "foundational",
           "tier": "B",
-          "ktcValue": 4014,
+          "ktcValue": 4021,
           "ktcAdp": 179.0,
           "ktcPosRank": 24,
-          "note": "KTC Superflex rank #85, value 4014, ADP 179.0. Started% 0.7."
-        },
-        {
-          "name": "Josh Downs",
-          "pos": "WR",
-          "team": "KC",
-          "age": 25,
-          "category": "foundational",
-          "tier": "B",
-          "ktcValue": 4006,
-          "ktcAdp": 117.0,
-          "ktcPosRank": 33,
-          "note": "KTC Superflex rank #86, value 4006, ADP 117.0. Started% 28.6."
+          "note": "KTC Superflex rank #85, value 4021, ADP 179.0. Started% 0.7."
         },
         {
           "name": "Michael Wilson",
@@ -1187,11 +1175,11 @@
           "team": "ARI",
           "age": 26,
           "category": "foundational",
-          "tier": "C",
-          "ktcValue": 3992,
+          "tier": "B",
+          "ktcValue": 4014,
           "ktcAdp": 189.0,
-          "ktcPosRank": 34,
-          "note": "KTC Superflex rank #87, value 3992, ADP 189.0. Started% 34.6."
+          "ktcPosRank": 33,
+          "note": "KTC Superflex rank #86, value 4014, ADP 189.0. Started% 34.6."
         },
         {
           "name": "Cam Skattebo",
@@ -1200,10 +1188,22 @@
           "age": 24,
           "category": "foundational",
           "tier": "C",
-          "ktcValue": 3979,
+          "ktcValue": 3978,
           "ktcAdp": 93.0,
           "ktcPosRank": 25,
-          "note": "KTC Superflex rank #88, value 3979, ADP 93.0. Started% 92.9."
+          "note": "KTC Superflex rank #87, value 3978, ADP 93.0. Started% 92.9."
+        },
+        {
+          "name": "Josh Downs",
+          "pos": "WR",
+          "team": "KC",
+          "age": 25,
+          "category": "foundational",
+          "tier": "C",
+          "ktcValue": 3973,
+          "ktcAdp": 117.0,
+          "ktcPosRank": 34,
+          "note": "KTC Superflex rank #88, value 3973, ADP 117.0. Started% 28.6."
         },
         {
           "name": "D.J. Moore",
@@ -1212,10 +1212,10 @@
           "age": 29,
           "category": "foundational",
           "tier": "C",
-          "ktcValue": 3542,
+          "ktcValue": 3555,
           "ktcAdp": 88.0,
           "ktcPosRank": 39,
-          "note": "KTC Superflex rank #100, value 3542, ADP 88.0. Started% 74.3. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #100, value 3555, ADP 88.0. Started% 74.3. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Kyle Monangai",
@@ -1224,10 +1224,10 @@
           "age": 24,
           "category": "foundational",
           "tier": "C",
-          "ktcValue": 3964,
+          "ktcValue": 3968,
           "ktcAdp": 182.0,
           "ktcPosRank": 26,
-          "note": "KTC Superflex rank #89, value 3964, ADP 182.0. Started% 15.5."
+          "note": "KTC Superflex rank #89, value 3968, ADP 182.0. Started% 15.5."
         },
         {
           "name": "Kenyon Sadiq",
@@ -1249,10 +1249,10 @@
           "age": 26,
           "category": "foundational",
           "tier": "C",
-          "ktcValue": 3107,
+          "ktcValue": 3112,
           "ktcAdp": 91.0,
           "ktcPosRank": 13,
-          "note": "KTC Superflex rank #126, value 3107, ADP 91.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #126, value 3112, ADP 91.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Caleb Douglas",
@@ -1261,10 +1261,10 @@
           "age": 23,
           "category": "foundational",
           "tier": "C",
-          "ktcValue": 3798,
+          "ktcValue": 3790,
           "ktcAdp": 220.0,
           "ktcPosRank": 36,
-          "note": "KTC Superflex rank #93, value 3798, ADP 220.0. Started% 0.8.",
+          "note": "KTC Superflex rank #93, value 3790, ADP 220.0. Started% 0.8.",
           "rookie": true
         },
         {
@@ -1274,10 +1274,23 @@
           "age": 28,
           "category": "foundational",
           "tier": "C",
-          "ktcValue": 3763,
+          "ktcValue": 3743,
           "ktcAdp": 134.0,
           "ktcPosRank": 27,
-          "note": "KTC Superflex rank #94, value 3763, ADP 134.0. Started% 76.5."
+          "note": "KTC Superflex rank #94, value 3743, ADP 134.0. Started% 76.5."
+        },
+        {
+          "name": "Harrison Wallace",
+          "pos": "WR",
+          "team": "ARI",
+          "age": 23,
+          "category": "foundational",
+          "tier": "C",
+          "ktcValue": 2731,
+          "ktcAdp": 66.0,
+          "ktcPosRank": 60,
+          "note": "KTC Superflex rank #154, value 2731, ADP 66.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
+          "rookie": true
         },
         {
           "name": "Sam Darnold",
@@ -1286,34 +1299,22 @@
           "age": 29,
           "category": "foundational",
           "tier": "C",
-          "ktcValue": 3637,
+          "ktcValue": 3628,
           "ktcAdp": 94.0,
           "ktcPosRank": 22,
-          "note": "KTC Superflex rank #96, value 3637, ADP 94.0. Started% 10.9."
+          "note": "KTC Superflex rank #96, value 3628, ADP 94.0. Started% 10.9."
         },
         {
-          "name": "DK Metcalf",
+          "name": "Pat Bryant",
           "pos": "WR",
-          "team": "PIT",
-          "age": 29,
-          "category": "foundational",
-          "tier": "C",
-          "ktcValue": 2713,
-          "ktcAdp": 91.0,
-          "ktcPosRank": 61,
-          "note": "KTC Superflex rank #156, value 2713, ADP 91.0. Started% 53.6. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
-        },
-        {
-          "name": "Jordan Addison",
-          "pos": "WR",
-          "team": "MIN",
+          "team": "DEN",
           "age": 24,
           "category": "foundational",
           "tier": "C",
-          "ktcValue": 3581,
-          "ktcAdp": 94.0,
+          "ktcValue": 3613,
+          "ktcAdp": 190.0,
           "ktcPosRank": 37,
-          "note": "KTC Superflex rank #97, value 3581, ADP 94.0. Started% 28.6."
+          "note": "KTC Superflex rank #97, value 3613, ADP 190.0. Started% 0.9."
         },
         {
           "name": "Matthew Stafford",
@@ -1328,42 +1329,41 @@
           "note": "KTC Superflex rank #134, value 2997, ADP 97.0. Started% 44.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
+          "name": "Jordan Addison",
+          "pos": "WR",
+          "team": "MIN",
+          "age": 24,
+          "category": "foundational",
+          "tier": "C",
+          "ktcValue": 3575,
+          "ktcAdp": 94.0,
+          "ktcPosRank": 38,
+          "note": "KTC Superflex rank #98, value 3575, ADP 94.0. Started% 28.6."
+        },
+        {
           "name": "Ty Simpson",
           "pos": "QB",
           "team": "LAR",
           "age": 24,
           "category": "foundational",
           "tier": "C",
-          "ktcValue": 3568,
+          "ktcValue": 3560,
           "ktcAdp": 102.0,
           "ktcPosRank": 23,
-          "note": "KTC Superflex rank #98, value 3568, ADP 102.0. Started% 0.1.",
+          "note": "KTC Superflex rank #99, value 3560, ADP 102.0. Started% 0.1.",
           "rookie": true
         },
         {
-          "name": "Pat Bryant",
+          "name": "DK Metcalf",
           "pos": "WR",
-          "team": "DEN",
-          "age": 24,
-          "category": "foundational",
-          "tier": "C",
-          "ktcValue": 3567,
-          "ktcAdp": 190.0,
-          "ktcPosRank": 38,
-          "note": "KTC Superflex rank #99, value 3567, ADP 190.0. Started% 0.9."
-        },
-        {
-          "name": "Harrison Wallace",
-          "pos": "WR",
-          "team": "ARI",
-          "age": 23,
+          "team": "PIT",
+          "age": 29,
           "category": "foundational",
           "tier": "C",
           "ktcValue": 2707,
-          "ktcAdp": 66.0,
-          "ktcPosRank": 63,
-          "note": "KTC Superflex rank #160, value 2707, ADP 66.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
-          "rookie": true
+          "ktcAdp": 91.0,
+          "ktcPosRank": 62,
+          "note": "KTC Superflex rank #159, value 2707, ADP 91.0. Started% 53.6. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "J.J. McCarthy",
@@ -1372,10 +1372,10 @@
           "age": 23,
           "category": "foundational",
           "tier": "C",
-          "ktcValue": 3535,
+          "ktcValue": 3541,
           "ktcAdp": 95.0,
           "ktcPosRank": 24,
-          "note": "KTC Superflex rank #101, value 3535, ADP 95.0. Started% 0.1."
+          "note": "KTC Superflex rank #101, value 3541, ADP 95.0. Started% 0.1."
         },
         {
           "name": "Shedeur Sanders",
@@ -1384,10 +1384,10 @@
           "age": 24,
           "category": "foundational",
           "tier": "C",
-          "ktcValue": 3464,
+          "ktcValue": 3468,
           "ktcAdp": 159.0,
           "ktcPosRank": 25,
-          "note": "KTC Superflex rank #102, value 3464, ADP 159.0. Started% 0.2."
+          "note": "KTC Superflex rank #102, value 3468, ADP 159.0. Started% 0.2."
         },
         {
           "name": "Dalton Kincaid",
@@ -1396,10 +1396,10 @@
           "age": 27,
           "category": "foundational",
           "tier": "C",
-          "ktcValue": 3168,
+          "ktcValue": 3164,
           "ktcAdp": 102.0,
           "ktcPosRank": 11,
-          "note": "KTC Superflex rank #121, value 3168, ADP 102.0. Started% 53.2. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #121, value 3164, ADP 102.0. Started% 53.2. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Davante Adams",
@@ -1408,22 +1408,10 @@
           "age": 34,
           "category": "foundational",
           "tier": "C",
-          "ktcValue": 3040,
+          "ktcValue": 3021,
           "ktcAdp": 102.0,
-          "ktcPosRank": 49,
-          "note": "KTC Superflex rank #130, value 3040, ADP 102.0. Started% 83.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
-        },
-        {
-          "name": "Tony Pollard",
-          "pos": "RB",
-          "team": "TEN",
-          "age": 29,
-          "category": "foundational",
-          "tier": "C",
-          "ktcValue": 3454,
-          "ktcAdp": 131.0,
-          "ktcPosRank": 29,
-          "note": "KTC Superflex rank #103, value 3454, ADP 131.0. Started% 42.5."
+          "ktcPosRank": 51,
+          "note": "KTC Superflex rank #133, value 3021, ADP 102.0. Started% 83.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Mike Evans",
@@ -1432,10 +1420,22 @@
           "age": 33,
           "category": "foundational",
           "tier": "C",
-          "ktcValue": 3173,
+          "ktcValue": 3167,
           "ktcAdp": 103.0,
           "ktcPosRank": 45,
-          "note": "KTC Superflex rank #120, value 3173, ADP 103.0. Started% 68.8. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #120, value 3167, ADP 103.0. Started% 68.8. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Tony Pollard",
+          "pos": "RB",
+          "team": "TEN",
+          "age": 29,
+          "category": "foundational",
+          "tier": "C",
+          "ktcValue": 3452,
+          "ktcAdp": 131.0,
+          "ktcPosRank": 30,
+          "note": "KTC Superflex rank #104, value 3452, ADP 131.0. Started% 42.5."
         },
         {
           "name": "Ollie Gordon II",
@@ -1443,11 +1443,11 @@
           "team": "MIA",
           "age": 22,
           "category": "foundational",
-          "tier": "C",
-          "ktcValue": 3451,
+          "tier": "D",
+          "ktcValue": 3448,
           "ktcAdp": 222.0,
-          "ktcPosRank": 30,
-          "note": "KTC Superflex rank #104, value 3451, ADP 222.0. Started% 0.1."
+          "ktcPosRank": 31,
+          "note": "KTC Superflex rank #105, value 3448, ADP 222.0. Started% 0.1."
         },
         {
           "name": "Baker Mayfield",
@@ -1456,10 +1456,10 @@
           "age": 31,
           "category": "foundational",
           "tier": "D",
-          "ktcValue": 3422,
+          "ktcValue": 3421,
           "ktcAdp": 46.0,
           "ktcPosRank": 26,
-          "note": "KTC Superflex rank #106, value 3422, ADP 46.0. Started% 25.9."
+          "note": "KTC Superflex rank #106, value 3421, ADP 46.0. Started% 25.9."
         },
         {
           "name": "De'Zhaun Stribling",
@@ -1468,10 +1468,10 @@
           "age": 24,
           "category": "foundational",
           "tier": "D",
-          "ktcValue": 3390,
+          "ktcValue": 3404,
           "ktcAdp": 136.0,
           "ktcPosRank": 40,
-          "note": "KTC Superflex rank #107, value 3390, ADP 136.0. Started% 3.9.",
+          "note": "KTC Superflex rank #107, value 3404, ADP 136.0. Started% 3.9.",
           "rookie": true
         },
         {
@@ -1481,10 +1481,10 @@
           "age": 24,
           "category": "foundational",
           "tier": "D",
-          "ktcValue": 3366,
+          "ktcValue": 3358,
           "ktcAdp": 51.0,
           "ktcPosRank": 32,
-          "note": "KTC Superflex rank #108, value 3366, ADP 51.0. Started% 15.3."
+          "note": "KTC Superflex rank #108, value 3358, ADP 51.0. Started% 15.3."
         },
         {
           "name": "Germie Bernard",
@@ -1493,10 +1493,10 @@
           "age": 23,
           "category": "foundational",
           "tier": "D",
-          "ktcValue": 3361,
+          "ktcValue": 3356,
           "ktcAdp": 155.0,
           "ktcPosRank": 41,
-          "note": "KTC Superflex rank #109, value 3361, ADP 155.0. Started% 0.3.",
+          "note": "KTC Superflex rank #109, value 3356, ADP 155.0. Started% 0.3.",
           "rookie": true
         },
         {
@@ -1506,10 +1506,10 @@
           "age": 23,
           "category": "foundational",
           "tier": "D",
-          "ktcValue": 3361,
+          "ktcValue": 3344,
           "ktcAdp": 176.0,
           "ktcPosRank": 42,
-          "note": "KTC Superflex rank #110, value 3361, ADP 176.0. Started% 1.5.",
+          "note": "KTC Superflex rank #110, value 3344, ADP 176.0. Started% 1.5.",
           "rookie": true
         },
         {
@@ -1519,10 +1519,10 @@
           "age": 27,
           "category": "foundational",
           "tier": "D",
-          "ktcValue": 3199,
+          "ktcValue": 3189,
           "ktcAdp": 110.0,
           "ktcPosRank": 38,
-          "note": "KTC Superflex rank #118, value 3199, ADP 110.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #118, value 3189, ADP 110.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Travis Hunter",
@@ -1531,10 +1531,10 @@
           "age": 23,
           "category": "foundational",
           "tier": "D",
-          "ktcValue": 2653,
+          "ktcValue": 2650,
           "ktcAdp": 82.0,
           "ktcPosRank": 69,
-          "note": "KTC Superflex rank #170, value 2653, ADP 82.0. Started% 90.2. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #170, value 2650, ADP 82.0. Started% 90.2. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Rhamondre Stevenson",
@@ -1543,10 +1543,10 @@
           "age": 28,
           "category": "foundational",
           "tier": "D",
-          "ktcValue": 3333,
+          "ktcValue": 3342,
           "ktcAdp": 155.0,
           "ktcPosRank": 33,
-          "note": "KTC Superflex rank #111, value 3333, ADP 155.0. Started% 73.6."
+          "note": "KTC Superflex rank #111, value 3342, ADP 155.0. Started% 73.6."
         },
         {
           "name": "Kaelon Black",
@@ -1555,11 +1555,23 @@
           "age": 25,
           "category": "foundational",
           "tier": "D",
-          "ktcValue": 3272,
+          "ktcValue": 3285,
           "ktcAdp": 180.0,
           "ktcPosRank": 35,
-          "note": "KTC Superflex rank #113, value 3272, ADP 180.0. Started% 0.3.",
+          "note": "KTC Superflex rank #113, value 3285, ADP 180.0. Started% 0.3.",
           "rookie": true
+        },
+        {
+          "name": "Anthony Richardson",
+          "pos": "QB",
+          "team": "IND",
+          "age": 24,
+          "category": "foundational",
+          "tier": "D",
+          "ktcValue": 3222,
+          "ktcAdp": 151.0,
+          "ktcPosRank": 27,
+          "note": "KTC Superflex rank #116, value 3222, ADP 151.0."
         },
         {
           "name": "Josh Jacobs",
@@ -1571,19 +1583,7 @@
           "ktcValue": 3220,
           "ktcAdp": 71.0,
           "ktcPosRank": 37,
-          "note": "KTC Superflex rank #115, value 3220, ADP 71.0. Started% 13.0."
-        },
-        {
-          "name": "Anthony Richardson",
-          "pos": "QB",
-          "team": "IND",
-          "age": 24,
-          "category": "foundational",
-          "tier": "D",
-          "ktcValue": 3206,
-          "ktcAdp": 151.0,
-          "ktcPosRank": 27,
-          "note": "KTC Superflex rank #117, value 3206, ADP 151.0."
+          "note": "KTC Superflex rank #117, value 3220, ADP 71.0. Started% 13.0."
         },
         {
           "name": "Terry McLaurin",
@@ -1604,10 +1604,10 @@
           "age": 37,
           "category": "foundational",
           "tier": "D",
-          "ktcValue": 2711,
+          "ktcValue": 2705,
           "ktcAdp": 120.0,
-          "ktcPosRank": 19,
-          "note": "KTC Superflex rank #158, value 2711, ADP 120.0. Started% 60.2. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "ktcPosRank": 20,
+          "note": "KTC Superflex rank #161, value 2705, ADP 120.0. Started% 60.2. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Eli Raridon",
@@ -1616,23 +1616,11 @@
           "age": 22,
           "category": "foundational",
           "tier": "D",
-          "ktcValue": 3158,
+          "ktcValue": 3155,
           "ktcAdp": 163.0,
           "ktcPosRank": 12,
-          "note": "KTC Superflex rank #122, value 3158, ADP 163.0. Started% 0.1.",
+          "note": "KTC Superflex rank #122, value 3155, ADP 163.0. Started% 0.1.",
           "rookie": true
-        },
-        {
-          "name": "Jacory Croskey-Merritt",
-          "pos": "RB",
-          "team": "WAS",
-          "age": 25,
-          "category": "foundational",
-          "tier": "D",
-          "ktcValue": 3142,
-          "ktcAdp": 176.0,
-          "ktcPosRank": 39,
-          "note": "KTC Superflex rank #123, value 3142, ADP 176.0. Started% 13.0."
         },
         {
           "name": "Alec Pierce",
@@ -1641,10 +1629,22 @@
           "age": 26,
           "category": "foundational",
           "tier": "D",
-          "ktcValue": 3135,
+          "ktcValue": 3141,
           "ktcAdp": 177.0,
           "ktcPosRank": 46,
-          "note": "KTC Superflex rank #124, value 3135, ADP 177.0. Started% 13.2."
+          "note": "KTC Superflex rank #123, value 3141, ADP 177.0. Started% 13.2."
+        },
+        {
+          "name": "Jacory Croskey-Merritt",
+          "pos": "RB",
+          "team": "WAS",
+          "age": 25,
+          "category": "foundational",
+          "tier": "D",
+          "ktcValue": 3139,
+          "ktcAdp": 176.0,
+          "ktcPosRank": 39,
+          "note": "KTC Superflex rank #124, value 3139, ADP 176.0. Started% 13.0."
         },
         {
           "name": "Ted Hurst",
@@ -1653,10 +1653,10 @@
           "age": 22,
           "category": "foundational",
           "tier": "D",
-          "ktcValue": 3126,
+          "ktcValue": 3137,
           "ktcAdp": 169.0,
           "ktcPosRank": 47,
-          "note": "KTC Superflex rank #125, value 3126, ADP 169.0.",
+          "note": "KTC Superflex rank #125, value 3137, ADP 169.0.",
           "rookie": true
         },
         {
@@ -1678,10 +1678,10 @@
           "age": 29,
           "category": "upside_premier",
           "tier": "S",
-          "ktcValue": 3075,
+          "ktcValue": 3078,
           "ktcAdp": 98.0,
           "ktcPosRank": 14,
-          "note": "KTC Superflex rank #127, value 3075, ADP 98.0. Started% 8.0."
+          "note": "KTC Superflex rank #127, value 3078, ADP 98.0. Started% 8.0."
         },
         {
           "name": "Khalil Shakir",
@@ -1690,22 +1690,10 @@
           "age": 26,
           "category": "upside_premier",
           "tier": "S",
-          "ktcValue": 3056,
+          "ktcValue": 3065,
           "ktcAdp": 135.0,
           "ktcPosRank": 48,
-          "note": "KTC Superflex rank #128, value 3056, ADP 135.0. Started% 12.8."
-        },
-        {
-          "name": "Dylan Sampson",
-          "pos": "RB",
-          "team": "CLE",
-          "age": 22,
-          "category": "upside_premier",
-          "tier": "S",
-          "ktcValue": 3041,
-          "ktcAdp": 158.0,
-          "ktcPosRank": 40,
-          "note": "KTC Superflex rank #129, value 3041, ADP 158.0. Started% 1.6."
+          "note": "KTC Superflex rank #128, value 3065, ADP 135.0. Started% 12.8."
         },
         {
           "name": "Adonai Mitchell",
@@ -1714,35 +1702,22 @@
           "age": 24,
           "category": "upside_premier",
           "tier": "S",
-          "ktcValue": 3040,
+          "ktcValue": 3047,
           "ktcAdp": 209.0,
-          "ktcPosRank": 50,
-          "note": "KTC Superflex rank #131, value 3040, ADP 209.0. Started% 0.8."
+          "ktcPosRank": 49,
+          "note": "KTC Superflex rank #129, value 3047, ADP 209.0. Started% 0.8."
         },
         {
-          "name": "Jake Ferguson",
-          "pos": "TE",
-          "team": "DAL",
-          "age": 27,
-          "category": "upside_premier",
-          "tier": "S",
-          "ktcValue": 2459,
-          "ktcAdp": 121.0,
-          "ktcPosRank": 25,
-          "note": "KTC Superflex rank #191, value 2459, ADP 121.0. Started% 37.3. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
-        },
-        {
-          "name": "Ja'Kobi Lane",
-          "pos": "WR",
-          "team": "BAL",
+          "name": "Dylan Sampson",
+          "pos": "RB",
+          "team": "CLE",
           "age": 22,
           "category": "upside_premier",
           "tier": "S",
-          "ktcValue": 3038,
-          "ktcAdp": 196.0,
-          "ktcPosRank": 51,
-          "note": "KTC Superflex rank #132, value 3038, ADP 196.0. Started% 1.4.",
-          "rookie": true
+          "ktcValue": 3036,
+          "ktcAdp": 158.0,
+          "ktcPosRank": 40,
+          "note": "KTC Superflex rank #130, value 3036, ADP 158.0. Started% 1.6."
         },
         {
           "name": "Terrance Ferguson",
@@ -1751,10 +1726,35 @@
           "age": 23,
           "category": "upside_premier",
           "tier": "S",
-          "ktcValue": 3029,
+          "ktcValue": 3035,
           "ktcAdp": 139.0,
           "ktcPosRank": 15,
-          "note": "KTC Superflex rank #133, value 3029, ADP 139.0. Started% 1.7."
+          "note": "KTC Superflex rank #131, value 3035, ADP 139.0. Started% 1.7."
+        },
+        {
+          "name": "Ja'Kobi Lane",
+          "pos": "WR",
+          "team": "BAL",
+          "age": 22,
+          "category": "upside_premier",
+          "tier": "S",
+          "ktcValue": 3029,
+          "ktcAdp": 196.0,
+          "ktcPosRank": 50,
+          "note": "KTC Superflex rank #132, value 3029, ADP 196.0. Started% 1.4.",
+          "rookie": true
+        },
+        {
+          "name": "Jake Ferguson",
+          "pos": "TE",
+          "team": "DAL",
+          "age": 27,
+          "category": "upside_premier",
+          "tier": "S",
+          "ktcValue": 2447,
+          "ktcAdp": 121.0,
+          "ktcPosRank": 25,
+          "note": "KTC Superflex rank #192, value 2447, ADP 121.0. Started% 37.3. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "David Montgomery",
@@ -1763,22 +1763,10 @@
           "age": 29,
           "category": "upside_premier",
           "tier": "S",
-          "ktcValue": 2449,
+          "ktcValue": 2446,
           "ktcAdp": 108.0,
           "ktcPosRank": 49,
-          "note": "KTC Superflex rank #193, value 2449, ADP 108.0. Started% 89.8. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
-        },
-        {
-          "name": "Jayden Higgins",
-          "pos": "WR",
-          "team": "HOU",
-          "age": 24,
-          "category": "upside_premier",
-          "tier": "S",
-          "ktcValue": 2985,
-          "ktcAdp": 112.0,
-          "ktcPosRank": 54,
-          "note": "KTC Superflex rank #137, value 2985, ADP 112.0. Started% 0.3."
+          "note": "KTC Superflex rank #193, value 2446, ADP 108.0. Started% 89.8. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Chris Bell",
@@ -1787,10 +1775,10 @@
           "age": 22,
           "category": "upside_premier",
           "tier": "S",
-          "ktcValue": 2984,
+          "ktcValue": 2990,
           "ktcAdp": 146.0,
-          "ktcPosRank": 55,
-          "note": "KTC Superflex rank #138, value 2984, ADP 146.0. Started% 0.4.",
+          "ktcPosRank": 52,
+          "note": "KTC Superflex rank #135, value 2990, ADP 146.0. Started% 0.4.",
           "rookie": true
         },
         {
@@ -1800,10 +1788,34 @@
           "age": 25,
           "category": "upside_premier",
           "tier": "S",
-          "ktcValue": 2980,
+          "ktcValue": 2986,
           "ktcAdp": 250.0,
           "ktcPosRank": 41,
-          "note": "KTC Superflex rank #139, value 2980, ADP 250.0. Started% 0.1."
+          "note": "KTC Superflex rank #137, value 2986, ADP 250.0. Started% 0.1."
+        },
+        {
+          "name": "Malik Willis",
+          "pos": "QB",
+          "team": "MIA",
+          "age": 27,
+          "category": "upside_premier",
+          "tier": "S",
+          "ktcValue": 2974,
+          "ktcAdp": 194.0,
+          "ktcPosRank": 29,
+          "note": "KTC Superflex rank #139, value 2974, ADP 194.0. Started% 6.0."
+        },
+        {
+          "name": "Jayden Higgins",
+          "pos": "WR",
+          "team": "HOU",
+          "age": 24,
+          "category": "upside_premier",
+          "tier": "S",
+          "ktcValue": 2973,
+          "ktcAdp": 112.0,
+          "ktcPosRank": 55,
+          "note": "KTC Superflex rank #140, value 2973, ADP 112.0. Started% 0.3."
         },
         {
           "name": "Mike Washington Jr.",
@@ -1812,10 +1824,10 @@
           "age": 23,
           "category": "upside_premier",
           "tier": "S",
-          "ktcValue": 2975,
+          "ktcValue": 2973,
           "ktcAdp": 164.0,
           "ktcPosRank": 42,
-          "note": "KTC Superflex rank #140, value 2975, ADP 164.0. Started% 2.6.",
+          "note": "KTC Superflex rank #141, value 2973, ADP 164.0. Started% 2.6.",
           "rookie": true
         },
         {
@@ -1825,22 +1837,10 @@
           "age": 26,
           "category": "upside_premier",
           "tier": "S",
-          "ktcValue": 2973,
+          "ktcValue": 2955,
           "ktcAdp": 143.0,
           "ktcPosRank": 16,
-          "note": "KTC Superflex rank #141, value 2973, ADP 143.0. Started% 11.5."
-        },
-        {
-          "name": "Malik Willis",
-          "pos": "QB",
-          "team": "MIA",
-          "age": 27,
-          "category": "upside_premier",
-          "tier": "S",
-          "ktcValue": 2957,
-          "ktcAdp": 194.0,
-          "ktcPosRank": 29,
-          "note": "KTC Superflex rank #142, value 2957, ADP 194.0. Started% 6.0."
+          "note": "KTC Superflex rank #142, value 2955, ADP 143.0. Started% 11.5."
         },
         {
           "name": "Kirk Cousins",
@@ -1849,10 +1849,10 @@
           "age": 38,
           "category": "upside_premier",
           "tier": "S",
-          "ktcValue": 2893,
+          "ktcValue": 2884,
           "ktcAdp": 224.0,
           "ktcPosRank": 30,
-          "note": "KTC Superflex rank #143, value 2893, ADP 224.0. Started% 1.7."
+          "note": "KTC Superflex rank #143, value 2884, ADP 224.0. Started% 1.7."
         },
         {
           "name": "Eli Stowers",
@@ -1861,10 +1861,10 @@
           "age": 23,
           "category": "upside_premier",
           "tier": "S",
-          "ktcValue": 2854,
+          "ktcValue": 2866,
           "ktcAdp": 89.0,
           "ktcPosRank": 17,
-          "note": "KTC Superflex rank #144, value 2854, ADP 89.0. Started% 0.3.",
+          "note": "KTC Superflex rank #144, value 2866, ADP 89.0. Started% 0.3.",
           "rookie": true
         },
         {
@@ -1874,10 +1874,10 @@
           "age": 25,
           "category": "upside_premier",
           "tier": "S",
-          "ktcValue": 2852,
+          "ktcValue": 2844,
           "ktcAdp": 221.0,
           "ktcPosRank": 18,
-          "note": "KTC Superflex rank #145, value 2852, ADP 221.0. Started% 20.3."
+          "note": "KTC Superflex rank #145, value 2844, ADP 221.0. Started% 20.3."
         },
         {
           "name": "Jonathon Brooks",
@@ -1886,34 +1886,10 @@
           "age": 23,
           "category": "upside_premier",
           "tier": "S",
-          "ktcValue": 2829,
+          "ktcValue": 2833,
           "ktcAdp": 179.0,
           "ktcPosRank": 43,
-          "note": "KTC Superflex rank #146, value 2829, ADP 179.0. Started% 12.4."
-        },
-        {
-          "name": "Joe Milton",
-          "pos": "QB",
-          "team": "PHI",
-          "age": 26,
-          "category": "upside_premier",
-          "tier": "S",
-          "ktcValue": 2782,
-          "ktcAdp": 258.0,
-          "ktcPosRank": 31,
-          "note": "KTC Superflex rank #147, value 2782, ADP 258.0."
-        },
-        {
-          "name": "Tyler Allgeier",
-          "pos": "RB",
-          "team": "ARI",
-          "age": 26,
-          "category": "upside_premier",
-          "tier": "S",
-          "ktcValue": 2778,
-          "ktcAdp": 188.0,
-          "ktcPosRank": 44,
-          "note": "KTC Superflex rank #148, value 2778, ADP 188.0. Started% 9.6."
+          "note": "KTC Superflex rank #146, value 2833, ADP 179.0. Started% 12.4."
         },
         {
           "name": "Jakobi Meyers",
@@ -1922,10 +1898,34 @@
           "age": 30,
           "category": "upside_premier",
           "tier": "S",
-          "ktcValue": 2771,
+          "ktcValue": 2772,
           "ktcAdp": 140.0,
           "ktcPosRank": 56,
-          "note": "KTC Superflex rank #149, value 2771, ADP 140.0. Started% 15.6."
+          "note": "KTC Superflex rank #147, value 2772, ADP 140.0. Started% 15.6."
+        },
+        {
+          "name": "Joe Milton",
+          "pos": "QB",
+          "team": "PHI",
+          "age": 26,
+          "category": "upside_premier",
+          "tier": "S",
+          "ktcValue": 2768,
+          "ktcAdp": 258.0,
+          "ktcPosRank": 31,
+          "note": "KTC Superflex rank #148, value 2768, ADP 258.0."
+        },
+        {
+          "name": "Tyler Allgeier",
+          "pos": "RB",
+          "team": "ARI",
+          "age": 26,
+          "category": "upside_premier",
+          "tier": "S",
+          "ktcValue": 2766,
+          "ktcAdp": 188.0,
+          "ktcPosRank": 44,
+          "note": "KTC Superflex rank #149, value 2766, ADP 188.0. Started% 9.6."
         },
         {
           "name": "Tre Tucker",
@@ -1934,10 +1934,10 @@
           "age": 25,
           "category": "upside_premier",
           "tier": "S",
-          "ktcValue": 2744,
+          "ktcValue": 2757,
           "ktcAdp": 235.0,
           "ktcPosRank": 57,
-          "note": "KTC Superflex rank #150, value 2744, ADP 235.0. Started% 7.8."
+          "note": "KTC Superflex rank #150, value 2757, ADP 235.0. Started% 7.8."
         },
         {
           "name": "Seth McGowan",
@@ -1946,10 +1946,10 @@
           "age": 25,
           "category": "upside_premier",
           "tier": "A",
-          "ktcValue": 2736,
+          "ktcValue": 2739,
           "ktcAdp": 271.0,
           "ktcPosRank": 45,
-          "note": "KTC Superflex rank #151, value 2736, ADP 271.0. Started% 0.1.",
+          "note": "KTC Superflex rank #151, value 2739, ADP 271.0. Started% 0.1.",
           "rookie": true
         },
         {
@@ -1971,10 +1971,10 @@
           "age": 32,
           "category": "upside_premier",
           "tier": "A",
-          "ktcValue": 2384,
+          "ktcValue": 2372,
           "ktcAdp": 152.0,
           "ktcPosRank": 53,
-          "note": "KTC Superflex rank #201, value 2384, ADP 152.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #201, value 2372, ADP 152.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Elic Ayomanor",
@@ -1983,10 +1983,10 @@
           "age": 23,
           "category": "upside_premier",
           "tier": "A",
-          "ktcValue": 2729,
+          "ktcValue": 2732,
           "ktcAdp": 204.0,
           "ktcPosRank": 59,
-          "note": "KTC Superflex rank #153, value 2729, ADP 204.0. Started% 0.1."
+          "note": "KTC Superflex rank #153, value 2732, ADP 204.0. Started% 0.1."
         },
         {
           "name": "Josh Cameron",
@@ -1995,10 +1995,10 @@
           "age": 23,
           "category": "upside_premier",
           "tier": "A",
-          "ktcValue": 2720,
+          "ktcValue": 2730,
           "ktcAdp": 391.0,
-          "ktcPosRank": 60,
-          "note": "KTC Superflex rank #154, value 2720, ADP 391.0.",
+          "ktcPosRank": 61,
+          "note": "KTC Superflex rank #155, value 2730, ADP 391.0.",
           "rookie": true
         },
         {
@@ -2008,82 +2008,10 @@
           "age": 26,
           "category": "upside_premier",
           "tier": "A",
-          "ktcValue": 2718,
+          "ktcValue": 2727,
           "ktcAdp": 183.0,
           "ktcPosRank": 46,
-          "note": "KTC Superflex rank #155, value 2718, ADP 183.0. Started% 5.4."
-        },
-        {
-          "name": "Xavier Worthy",
-          "pos": "WR",
-          "team": "KC",
-          "age": 23,
-          "category": "upside_premier",
-          "tier": "A",
-          "ktcValue": 2712,
-          "ktcAdp": 90.0,
-          "ktcPosRank": 62,
-          "note": "KTC Superflex rank #157, value 2712, ADP 90.0. Started% 8.0."
-        },
-        {
-          "name": "AJ Barner",
-          "pos": "TE",
-          "team": "SEA",
-          "age": 24,
-          "category": "upside_premier",
-          "tier": "A",
-          "ktcValue": 2711,
-          "ktcAdp": 213.0,
-          "ktcPosRank": 20,
-          "note": "KTC Superflex rank #159, value 2711, ADP 213.0. Started% 9.8."
-        },
-        {
-          "name": "Dallas Goedert",
-          "pos": "TE",
-          "team": "PHI",
-          "age": 32,
-          "category": "upside_premier",
-          "tier": "A",
-          "ktcValue": 2176,
-          "ktcAdp": 145.0,
-          "ktcPosRank": 32,
-          "note": "KTC Superflex rank #220, value 2176, ADP 145.0. Started% 41.1. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
-        },
-        {
-          "name": "Tank Dell",
-          "pos": "WR",
-          "team": "HOU",
-          "age": 27,
-          "category": "upside_premier",
-          "tier": "A",
-          "ktcValue": 2706,
-          "ktcAdp": 222.0,
-          "ktcPosRank": 64,
-          "note": "KTC Superflex rank #161, value 2706, ADP 222.0. Started% 0.1."
-        },
-        {
-          "name": "Jalen Milroe",
-          "pos": "QB",
-          "team": "SEA",
-          "age": 24,
-          "category": "upside_premier",
-          "tier": "A",
-          "ktcValue": 2174,
-          "ktcAdp": 161.0,
-          "ktcPosRank": 40,
-          "note": "KTC Superflex rank #221, value 2174, ADP 161.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
-        },
-        {
-          "name": "Jordan Mason",
-          "pos": "RB",
-          "team": "MIN",
-          "age": 27,
-          "category": "upside_premier",
-          "tier": "A",
-          "ktcValue": 2703,
-          "ktcAdp": 154.0,
-          "ktcPosRank": 47,
-          "note": "KTC Superflex rank #162, value 2703, ADP 154.0. Started% 14.2."
+          "note": "KTC Superflex rank #156, value 2727, ADP 183.0. Started% 5.4."
         },
         {
           "name": "Michael Penix Jr.",
@@ -2092,22 +2020,58 @@
           "age": 26,
           "category": "upside_premier",
           "tier": "A",
-          "ktcValue": 2703,
+          "ktcValue": 2711,
           "ktcAdp": 92.0,
           "ktcPosRank": 32,
-          "note": "KTC Superflex rank #163, value 2703, ADP 92.0. Started% 0.2."
+          "note": "KTC Superflex rank #157, value 2711, ADP 92.0. Started% 0.2."
         },
         {
-          "name": "Brian Robinson",
-          "pos": "RB",
-          "team": "ATL",
+          "name": "AJ Barner",
+          "pos": "TE",
+          "team": "SEA",
+          "age": 24,
+          "category": "upside_premier",
+          "tier": "A",
+          "ktcValue": 2708,
+          "ktcAdp": 213.0,
+          "ktcPosRank": 19,
+          "note": "KTC Superflex rank #158, value 2708, ADP 213.0. Started% 9.8."
+        },
+        {
+          "name": "Xavier Worthy",
+          "pos": "WR",
+          "team": "KC",
+          "age": 23,
+          "category": "upside_premier",
+          "tier": "A",
+          "ktcValue": 2706,
+          "ktcAdp": 90.0,
+          "ktcPosRank": 63,
+          "note": "KTC Superflex rank #160, value 2706, ADP 90.0. Started% 8.0."
+        },
+        {
+          "name": "Jalen Milroe",
+          "pos": "QB",
+          "team": "SEA",
+          "age": 24,
+          "category": "upside_premier",
+          "tier": "A",
+          "ktcValue": 2181,
+          "ktcAdp": 161.0,
+          "ktcPosRank": 40,
+          "note": "KTC Superflex rank #218, value 2181, ADP 161.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Tank Dell",
+          "pos": "WR",
+          "team": "HOU",
           "age": 27,
           "category": "upside_premier",
           "tier": "A",
-          "ktcValue": 2276,
-          "ktcAdp": 164.0,
-          "ktcPosRank": 55,
-          "note": "KTC Superflex rank #209, value 2276, ADP 164.0. Started% 99.2. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "ktcValue": 2694,
+          "ktcAdp": 222.0,
+          "ktcPosRank": 64,
+          "note": "KTC Superflex rank #162, value 2694, ADP 222.0. Started% 0.1."
         },
         {
           "name": "Carson Beck",
@@ -2116,11 +2080,47 @@
           "age": 25,
           "category": "upside_premier",
           "tier": "A",
-          "ktcValue": 2689,
+          "ktcValue": 2694,
           "ktcAdp": 161.0,
           "ktcPosRank": 33,
-          "note": "KTC Superflex rank #165, value 2689, ADP 161.0. Started% 0.0.",
+          "note": "KTC Superflex rank #163, value 2694, ADP 161.0. Started% 0.0.",
           "rookie": true
+        },
+        {
+          "name": "Dallas Goedert",
+          "pos": "TE",
+          "team": "PHI",
+          "age": 32,
+          "category": "upside_premier",
+          "tier": "A",
+          "ktcValue": 2164,
+          "ktcAdp": 145.0,
+          "ktcPosRank": 32,
+          "note": "KTC Superflex rank #223, value 2164, ADP 145.0. Started% 41.1. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Brian Robinson",
+          "pos": "RB",
+          "team": "ATL",
+          "age": 27,
+          "category": "upside_premier",
+          "tier": "A",
+          "ktcValue": 2283,
+          "ktcAdp": 164.0,
+          "ktcPosRank": 55,
+          "note": "KTC Superflex rank #209, value 2283, ADP 164.0. Started% 99.2. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Jordan Mason",
+          "pos": "RB",
+          "team": "MIN",
+          "age": 27,
+          "category": "upside_premier",
+          "tier": "A",
+          "ktcValue": 2691,
+          "ktcAdp": 154.0,
+          "ktcPosRank": 47,
+          "note": "KTC Superflex rank #165, value 2691, ADP 154.0. Started% 14.2."
         },
         {
           "name": "Deebo Samuel",
@@ -2129,10 +2129,22 @@
           "age": 30,
           "category": "upside_premier",
           "tier": "A",
-          "ktcValue": 2648,
+          "ktcValue": 2642,
           "ktcAdp": 165.0,
           "ktcPosRank": 70,
-          "note": "KTC Superflex rank #171, value 2648, ADP 165.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #171, value 2642, ADP 165.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Mac Jones",
+          "pos": "QB",
+          "team": "SF",
+          "age": 28,
+          "category": "upside_premier",
+          "tier": "A",
+          "ktcValue": 2686,
+          "ktcAdp": 244.0,
+          "ktcPosRank": 34,
+          "note": "KTC Superflex rank #166, value 2686, ADP 244.0. Started% 0.0."
         },
         {
           "name": "Malik Washington",
@@ -2144,31 +2156,7 @@
           "ktcValue": 2685,
           "ktcAdp": 226.0,
           "ktcPosRank": 66,
-          "note": "KTC Superflex rank #166, value 2685, ADP 226.0. Started% 2.4."
-        },
-        {
-          "name": "Quentin Johnston",
-          "pos": "WR",
-          "team": "LAC",
-          "age": 25,
-          "category": "upside_premier",
-          "tier": "A",
-          "ktcValue": 2682,
-          "ktcAdp": 168.0,
-          "ktcPosRank": 67,
-          "note": "KTC Superflex rank #167, value 2682, ADP 168.0. Started% 29.5."
-        },
-        {
-          "name": "Mac Jones",
-          "pos": "QB",
-          "team": "SF",
-          "age": 28,
-          "category": "upside_premier",
-          "tier": "A",
-          "ktcValue": 2681,
-          "ktcAdp": 244.0,
-          "ktcPosRank": 34,
-          "note": "KTC Superflex rank #168, value 2681, ADP 244.0. Started% 0.0."
+          "note": "KTC Superflex rank #167, value 2685, ADP 226.0. Started% 2.4."
         },
         {
           "name": "Michael Pittman",
@@ -2177,10 +2165,22 @@
           "age": 29,
           "category": "upside_premier",
           "tier": "A",
-          "ktcValue": 2142,
+          "ktcValue": 2132,
           "ktcAdp": 133.0,
           "ktcPosRank": 94,
-          "note": "KTC Superflex rank #228, value 2142, ADP 133.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #227, value 2132, ADP 133.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Quentin Johnston",
+          "pos": "WR",
+          "team": "LAC",
+          "age": 25,
+          "category": "upside_premier",
+          "tier": "A",
+          "ktcValue": 2673,
+          "ktcAdp": 168.0,
+          "ktcPosRank": 67,
+          "note": "KTC Superflex rank #168, value 2673, ADP 168.0. Started% 29.5."
         },
         {
           "name": "Wan'Dale Robinson",
@@ -2189,10 +2189,10 @@
           "age": 25,
           "category": "upside_premier",
           "tier": "A",
-          "ktcValue": 2669,
+          "ktcValue": 2660,
           "ktcAdp": 163.0,
           "ktcPosRank": 68,
-          "note": "KTC Superflex rank #169, value 2669, ADP 163.0. Started% 13.9."
+          "note": "KTC Superflex rank #169, value 2660, ADP 163.0. Started% 13.9."
         },
         {
           "name": "Tre Harris",
@@ -2201,10 +2201,10 @@
           "age": 24,
           "category": "upside_premier",
           "tier": "A",
-          "ktcValue": 2630,
+          "ktcValue": 2633,
           "ktcAdp": 142.0,
           "ktcPosRank": 71,
-          "note": "KTC Superflex rank #172, value 2630, ADP 142.0. Started% 0.4."
+          "note": "KTC Superflex rank #172, value 2633, ADP 142.0. Started% 0.4."
         },
         {
           "name": "Romeo Doubs",
@@ -2213,22 +2213,22 @@
           "age": 26,
           "category": "upside_premier",
           "tier": "A",
-          "ktcValue": 2622,
+          "ktcValue": 2625,
           "ktcAdp": 189.0,
           "ktcPosRank": 72,
-          "note": "KTC Superflex rank #173, value 2622, ADP 189.0. Started% 11.5."
+          "note": "KTC Superflex rank #173, value 2625, ADP 189.0. Started% 11.5."
         },
         {
-          "name": "Mason Taylor",
-          "pos": "TE",
-          "team": "NYJ",
-          "age": 22,
+          "name": "Jaylin Noel",
+          "pos": "WR",
+          "team": "HOU",
+          "age": 24,
           "category": "upside_premier",
           "tier": "A",
-          "ktcValue": 2614,
-          "ktcAdp": 137.0,
-          "ktcPosRank": 21,
-          "note": "KTC Superflex rank #174, value 2614, ADP 137.0. Started% 1.0."
+          "ktcValue": 2610,
+          "ktcAdp": 173.0,
+          "ktcPosRank": 73,
+          "note": "KTC Superflex rank #174, value 2610, ADP 173.0. Started% 0.3."
         },
         {
           "name": "Stefon Diggs",
@@ -2237,10 +2237,22 @@
           "age": 33,
           "category": "upside_premier",
           "tier": "A",
-          "ktcValue": 2612,
+          "ktcValue": 2609,
           "ktcAdp": 164.0,
-          "ktcPosRank": 73,
-          "note": "KTC Superflex rank #175, value 2612, ADP 164.0. Started% 22.6."
+          "ktcPosRank": 74,
+          "note": "KTC Superflex rank #175, value 2609, ADP 164.0. Started% 22.6."
+        },
+        {
+          "name": "Mason Taylor",
+          "pos": "TE",
+          "team": "NYJ",
+          "age": 22,
+          "category": "upside_premier",
+          "tier": "A",
+          "ktcValue": 2608,
+          "ktcAdp": 137.0,
+          "ktcPosRank": 21,
+          "note": "KTC Superflex rank #176, value 2608, ADP 137.0. Started% 1.0."
         },
         {
           "name": "Mark Andrews",
@@ -2252,7 +2264,7 @@
           "ktcValue": 2065,
           "ktcAdp": 110.0,
           "ktcPosRank": 33,
-          "note": "KTC Superflex rank #235, value 2065, ADP 110.0. Started% 40.6. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #236, value 2065, ADP 110.0. Started% 40.6. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Keon Coleman",
@@ -2263,8 +2275,8 @@
           "tier": "A",
           "ktcValue": 2600,
           "ktcAdp": 160.0,
-          "ktcPosRank": 74,
-          "note": "KTC Superflex rank #176, value 2600, ADP 160.0. Started% 0.3."
+          "ktcPosRank": 75,
+          "note": "KTC Superflex rank #177, value 2600, ADP 160.0. Started% 0.3."
         },
         {
           "name": "Cyrus Allen",
@@ -2273,23 +2285,11 @@
           "age": 23,
           "category": "upside_premier",
           "tier": "A",
-          "ktcValue": 2600,
+          "ktcValue": 2575,
           "ktcAdp": 237.0,
-          "ktcPosRank": 75,
-          "note": "KTC Superflex rank #177, value 2600, ADP 237.0. Started% 0.3.",
-          "rookie": true
-        },
-        {
-          "name": "Jaylin Noel",
-          "pos": "WR",
-          "team": "HOU",
-          "age": 24,
-          "category": "upside_premier",
-          "tier": "A",
-          "ktcValue": 2592,
-          "ktcAdp": 173.0,
           "ktcPosRank": 77,
-          "note": "KTC Superflex rank #179, value 2592, ADP 173.0. Started% 0.3."
+          "note": "KTC Superflex rank #179, value 2575, ADP 237.0. Started% 0.3.",
+          "rookie": true
         },
         {
           "name": "Chigoziem Okonkwo",
@@ -2298,10 +2298,10 @@
           "age": 27,
           "category": "upside_premier",
           "tier": "A",
-          "ktcValue": 2582,
+          "ktcValue": 2570,
           "ktcAdp": 169.0,
           "ktcPosRank": 22,
-          "note": "KTC Superflex rank #180, value 2582, ADP 169.0. Started% 6.1."
+          "note": "KTC Superflex rank #180, value 2570, ADP 169.0. Started% 6.1."
         },
         {
           "name": "Xavier Hutchinson",
@@ -2310,10 +2310,10 @@
           "age": 26,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 2554,
+          "ktcValue": 2557,
           "ktcAdp": 340.0,
           "ktcPosRank": 78,
-          "note": "KTC Superflex rank #181, value 2554, ADP 340.0. Started% 0.1."
+          "note": "KTC Superflex rank #181, value 2557, ADP 340.0. Started% 0.1."
         },
         {
           "name": "Jack Bech",
@@ -2340,16 +2340,16 @@
           "note": "KTC Superflex rank #183, value 2531, ADP 158.0. Started% 9.1."
         },
         {
-          "name": "Chimere Dike",
+          "name": "Isaac TeSlaa",
           "pos": "WR",
-          "team": "TEN",
-          "age": 25,
+          "team": "DET",
+          "age": 24,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 2525,
-          "ktcAdp": 255.0,
+          "ktcValue": 2522,
+          "ktcAdp": 195.0,
           "ktcPosRank": 80,
-          "note": "KTC Superflex rank #184, value 2525, ADP 255.0. Started% 0.4."
+          "note": "KTC Superflex rank #184, value 2522, ADP 195.0. Started% 0.4."
         },
         {
           "name": "Rico Dowdle",
@@ -2358,22 +2358,22 @@
           "age": 28,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 2468,
+          "ktcValue": 2471,
           "ktcAdp": 184.0,
           "ktcPosRank": 48,
-          "note": "KTC Superflex rank #188, value 2468, ADP 184.0. Started% 54.4. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #189, value 2471, ADP 184.0. Started% 54.4. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
-          "name": "Isaac TeSlaa",
+          "name": "Chimere Dike",
           "pos": "WR",
-          "team": "DET",
-          "age": 24,
+          "team": "TEN",
+          "age": 25,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 2510,
-          "ktcAdp": 195.0,
+          "ktcValue": 2513,
+          "ktcAdp": 255.0,
           "ktcPosRank": 81,
-          "note": "KTC Superflex rank #185, value 2510, ADP 195.0. Started% 0.4."
+          "note": "KTC Superflex rank #185, value 2513, ADP 255.0. Started% 0.4."
         },
         {
           "name": "Drew Allar",
@@ -2382,10 +2382,10 @@
           "age": 22,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 2434,
+          "ktcValue": 2428,
           "ktcAdp": 185.0,
           "ktcPosRank": 35,
-          "note": "KTC Superflex rank #194, value 2434, ADP 185.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
+          "note": "KTC Superflex rank #195, value 2428, ADP 185.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
           "rookie": true
         },
         {
@@ -2395,10 +2395,10 @@
           "age": 25,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 2487,
+          "ktcValue": 2490,
           "ktcAdp": 180.0,
           "ktcPosRank": 82,
-          "note": "KTC Superflex rank #186, value 2487, ADP 180.0. Started% 0.5."
+          "note": "KTC Superflex rank #186, value 2490, ADP 180.0. Started% 0.5."
         },
         {
           "name": "Konata Mumpfield",
@@ -2407,22 +2407,10 @@
           "age": 24,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 2478,
+          "ktcValue": 2481,
           "ktcAdp": 340.0,
           "ktcPosRank": 83,
-          "note": "KTC Superflex rank #187, value 2478, ADP 340.0."
-        },
-        {
-          "name": "Ryan Flournoy",
-          "pos": "WR",
-          "team": "DAL",
-          "age": 27,
-          "category": "upside_premier",
-          "tier": "B",
-          "ktcValue": 2468,
-          "ktcAdp": 236.0,
-          "ktcPosRank": 84,
-          "note": "KTC Superflex rank #189, value 2468, ADP 236.0. Started% 0.6."
+          "note": "KTC Superflex rank #187, value 2481, ADP 340.0."
         },
         {
           "name": "Gunnar Helm",
@@ -2431,10 +2419,22 @@
           "age": 24,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 2461,
+          "ktcValue": 2476,
           "ktcAdp": 191.0,
           "ktcPosRank": 24,
-          "note": "KTC Superflex rank #190, value 2461, ADP 191.0. Started% 1.4."
+          "note": "KTC Superflex rank #188, value 2476, ADP 191.0. Started% 1.4."
+        },
+        {
+          "name": "Ryan Flournoy",
+          "pos": "WR",
+          "team": "DAL",
+          "age": 27,
+          "category": "upside_premier",
+          "tier": "B",
+          "ktcValue": 2465,
+          "ktcAdp": 236.0,
+          "ktcPosRank": 84,
+          "note": "KTC Superflex rank #190, value 2465, ADP 236.0. Started% 0.6."
         },
         {
           "name": "Zachariah Branch",
@@ -2446,20 +2446,8 @@
           "ktcValue": 2458,
           "ktcAdp": 173.0,
           "ktcPosRank": 85,
-          "note": "KTC Superflex rank #192, value 2458, ADP 173.0. Started% 0.2.",
+          "note": "KTC Superflex rank #191, value 2458, ADP 173.0. Started% 0.2.",
           "rookie": true
-        },
-        {
-          "name": "Juwan Johnson",
-          "pos": "TE",
-          "team": "NO",
-          "age": 30,
-          "category": "upside_premier",
-          "tier": "B",
-          "ktcValue": 2247,
-          "ktcAdp": 193.0,
-          "ktcPosRank": 28,
-          "note": "KTC Superflex rank #212, value 2247, ADP 193.0. Started% 37.3. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Courtland Sutton",
@@ -2468,22 +2456,22 @@
           "age": 31,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 1919,
+          "ktcValue": 1931,
           "ktcAdp": 111.0,
-          "ktcPosRank": 108,
-          "note": "KTC Superflex rank #253, value 1919, ADP 111.0. Started% 37.6. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "ktcPosRank": 107,
+          "note": "KTC Superflex rank #252, value 1931, ADP 111.0. Started% 37.6. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
-          "name": "Tyrone Tracy",
-          "pos": "RB",
-          "team": "NYG",
-          "age": 27,
+          "name": "Juwan Johnson",
+          "pos": "TE",
+          "team": "NO",
+          "age": 30,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 1911,
-          "ktcAdp": 143.0,
-          "ktcPosRank": 66,
-          "note": "KTC Superflex rank #254, value 1911, ADP 143.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "ktcValue": 2240,
+          "ktcAdp": 193.0,
+          "ktcPosRank": 28,
+          "note": "KTC Superflex rank #212, value 2240, ADP 193.0. Started% 37.3. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Pat Freiermuth",
@@ -2492,22 +2480,22 @@
           "age": 28,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 2432,
+          "ktcValue": 2429,
           "ktcAdp": 173.0,
           "ktcPosRank": 26,
-          "note": "KTC Superflex rank #195, value 2432, ADP 173.0. Started% 1.5."
+          "note": "KTC Superflex rank #194, value 2429, ADP 173.0. Started% 1.5."
         },
         {
-          "name": "Chris Godwin",
-          "pos": "WR",
-          "team": "TB",
-          "age": 30,
+          "name": "Tyrone Tracy",
+          "pos": "RB",
+          "team": "NYG",
+          "age": 27,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 1907,
-          "ktcAdp": 127.0,
-          "ktcPosRank": 109,
-          "note": "KTC Superflex rank #255, value 1907, ADP 127.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "ktcValue": 1917,
+          "ktcAdp": 143.0,
+          "ktcPosRank": 66,
+          "note": "KTC Superflex rank #254, value 1917, ADP 143.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Chris Rodriguez",
@@ -2516,10 +2504,22 @@
           "age": 26,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 2428,
+          "ktcValue": 2422,
           "ktcAdp": 227.0,
           "ktcPosRank": 50,
-          "note": "KTC Superflex rank #196, value 2428, ADP 227.0."
+          "note": "KTC Superflex rank #196, value 2422, ADP 227.0."
+        },
+        {
+          "name": "Chris Godwin",
+          "pos": "WR",
+          "team": "TB",
+          "age": 30,
+          "category": "upside_premier",
+          "tier": "B",
+          "ktcValue": 1898,
+          "ktcAdp": 127.0,
+          "ktcPosRank": 109,
+          "note": "KTC Superflex rank #256, value 1898, ADP 127.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Roman Wilson",
@@ -2528,10 +2528,34 @@
           "age": 25,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 2413,
+          "ktcValue": 2415,
           "ktcAdp": 242.0,
           "ktcPosRank": 86,
-          "note": "KTC Superflex rank #197, value 2413, ADP 242.0. Started% 89.8."
+          "note": "KTC Superflex rank #197, value 2415, ADP 242.0. Started% 89.8."
+        },
+        {
+          "name": "Tank Bigsby",
+          "pos": "RB",
+          "team": "PHI",
+          "age": 25,
+          "category": "upside_premier",
+          "tier": "B",
+          "ktcValue": 2408,
+          "ktcAdp": 172.0,
+          "ktcPosRank": 51,
+          "note": "KTC Superflex rank #198, value 2408, ADP 172.0. Started% 1.1."
+        },
+        {
+          "name": "J.K. Dobbins",
+          "pos": "RB",
+          "team": "JAX",
+          "age": 28,
+          "category": "upside_premier",
+          "tier": "B",
+          "ktcValue": 1878,
+          "ktcAdp": 161.0,
+          "ktcPosRank": 68,
+          "note": "KTC Superflex rank #258, value 1878, ADP 161.0. Started% 36.8. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Nicholas Singleton",
@@ -2542,21 +2566,9 @@
           "tier": "B",
           "ktcValue": 2406,
           "ktcAdp": 148.0,
-          "ktcPosRank": 51,
-          "note": "KTC Superflex rank #198, value 2406, ADP 148.0. Started% 0.2.",
-          "rookie": true
-        },
-        {
-          "name": "Tank Bigsby",
-          "pos": "RB",
-          "team": "PHI",
-          "age": 25,
-          "category": "upside_premier",
-          "tier": "B",
-          "ktcValue": 2405,
-          "ktcAdp": 172.0,
           "ktcPosRank": 52,
-          "note": "KTC Superflex rank #199, value 2405, ADP 172.0. Started% 1.1."
+          "note": "KTC Superflex rank #199, value 2406, ADP 148.0. Started% 0.2.",
+          "rookie": true
         },
         {
           "name": "Geno Smith",
@@ -2569,18 +2581,6 @@
           "ktcAdp": 136.0,
           "ktcPosRank": 36,
           "note": "KTC Superflex rank #200, value 2399, ADP 136.0. Started% 1.3."
-        },
-        {
-          "name": "J.K. Dobbins",
-          "pos": "RB",
-          "team": "JAX",
-          "age": 28,
-          "category": "upside_premier",
-          "tier": "B",
-          "ktcValue": 1877,
-          "ktcAdp": 161.0,
-          "ktcPosRank": 68,
-          "note": "KTC Superflex rank #260, value 1877, ADP 161.0. Started% 36.8. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Kenneth Gainwell",
@@ -2601,10 +2601,10 @@
           "age": 26,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 2362,
+          "ktcValue": 2359,
           "ktcAdp": 226.0,
           "ktcPosRank": 87,
-          "note": "KTC Superflex rank #203, value 2362, ADP 226.0. Started% 0.3."
+          "note": "KTC Superflex rank #203, value 2359, ADP 226.0. Started% 0.3."
         },
         {
           "name": "Drew Lock",
@@ -2613,22 +2613,10 @@
           "age": 30,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 2334,
+          "ktcValue": 2331,
           "ktcAdp": 391.0,
           "ktcPosRank": 37,
-          "note": "KTC Superflex rank #204, value 2334, ADP 391.0."
-        },
-        {
-          "name": "Kyler Murray",
-          "pos": "QB",
-          "team": "MIN",
-          "age": 29,
-          "category": "upside_premier",
-          "tier": "B",
-          "ktcValue": 2330,
-          "ktcAdp": 47.0,
-          "ktcPosRank": 38,
-          "note": "KTC Superflex rank #205, value 2330, ADP 47.0. Started% 19.2."
+          "note": "KTC Superflex rank #204, value 2331, ADP 391.0."
         },
         {
           "name": "Kayshon Boutte",
@@ -2637,10 +2625,10 @@
           "age": 24,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 2321,
+          "ktcValue": 2324,
           "ktcAdp": 248.0,
           "ktcPosRank": 88,
-          "note": "KTC Superflex rank #206, value 2321, ADP 248.0. Started% 3.3."
+          "note": "KTC Superflex rank #205, value 2324, ADP 248.0. Started% 3.3."
         },
         {
           "name": "Devaughn Vele",
@@ -2652,7 +2640,7 @@
           "ktcValue": 2321,
           "ktcAdp": 284.0,
           "ktcPosRank": 89,
-          "note": "KTC Superflex rank #207, value 2321, ADP 284.0. Started% 3.6."
+          "note": "KTC Superflex rank #206, value 2321, ADP 284.0. Started% 3.6."
         },
         {
           "name": "Max Klare",
@@ -2661,11 +2649,23 @@
           "age": 23,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 2306,
+          "ktcValue": 2315,
           "ktcAdp": 165.0,
           "ktcPosRank": 27,
-          "note": "KTC Superflex rank #208, value 2306, ADP 165.0. Started% 0.1.",
+          "note": "KTC Superflex rank #207, value 2315, ADP 165.0. Started% 0.1.",
           "rookie": true
+        },
+        {
+          "name": "Kyler Murray",
+          "pos": "QB",
+          "team": "MIN",
+          "age": 29,
+          "category": "upside_premier",
+          "tier": "B",
+          "ktcValue": 2312,
+          "ktcAdp": 47.0,
+          "ktcPosRank": 38,
+          "note": "KTC Superflex rank #208, value 2312, ADP 47.0. Started% 19.2."
         },
         {
           "name": "Zavion Thomas",
@@ -2687,22 +2687,10 @@
           "age": 25,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 2248,
+          "ktcValue": 2246,
           "ktcAdp": 248.0,
           "ktcPosRank": 91,
-          "note": "KTC Superflex rank #211, value 2248, ADP 248.0. Started% 1.4."
-        },
-        {
-          "name": "Darnell Washington",
-          "pos": "TE",
-          "team": "PIT",
-          "age": 25,
-          "category": "upside_premier",
-          "tier": "B",
-          "ktcValue": 2236,
-          "ktcAdp": 278.0,
-          "ktcPosRank": 29,
-          "note": "KTC Superflex rank #213, value 2236, ADP 278.0. Started% 0.3."
+          "note": "KTC Superflex rank #211, value 2246, ADP 248.0. Started% 1.4."
         },
         {
           "name": "Hunter Henry",
@@ -2711,10 +2699,22 @@
           "age": 32,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 2226,
+          "ktcValue": 2238,
           "ktcAdp": 174.0,
+          "ktcPosRank": 29,
+          "note": "KTC Superflex rank #213, value 2238, ADP 174.0. Started% 20.9."
+        },
+        {
+          "name": "Darnell Washington",
+          "pos": "TE",
+          "team": "PIT",
+          "age": 25,
+          "category": "upside_premier",
+          "tier": "B",
+          "ktcValue": 2227,
+          "ktcAdp": 278.0,
           "ktcPosRank": 30,
-          "note": "KTC Superflex rank #214, value 2226, ADP 174.0. Started% 20.9."
+          "note": "KTC Superflex rank #214, value 2227, ADP 278.0. Started% 0.3."
         },
         {
           "name": "Justice Hill",
@@ -2723,10 +2723,10 @@
           "age": 29,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 2218,
+          "ktcValue": 2221,
           "ktcAdp": 261.0,
           "ktcPosRank": 56,
-          "note": "KTC Superflex rank #215, value 2218, ADP 261.0. Started% 0.6."
+          "note": "KTC Superflex rank #215, value 2221, ADP 261.0. Started% 0.6."
         },
         {
           "name": "Jalon Daniels",
@@ -2735,23 +2735,11 @@
           "age": 24,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 2204,
+          "ktcValue": 2208,
           "ktcAdp": 355.0,
           "ktcPosRank": 39,
-          "note": "KTC Superflex rank #216, value 2204, ADP 355.0. Started% 72.4.",
+          "note": "KTC Superflex rank #216, value 2208, ADP 355.0. Started% 72.4.",
           "rookie": true
-        },
-        {
-          "name": "Cade Otton",
-          "pos": "TE",
-          "team": "TB",
-          "age": 27,
-          "category": "mainstay",
-          "tier": "S",
-          "ktcValue": 2183,
-          "ktcAdp": 171.0,
-          "ktcPosRank": 31,
-          "note": "KTC Superflex rank #217, value 2183, ADP 171.0. Started% 2.9."
         },
         {
           "name": "Oscar Delp",
@@ -2760,10 +2748,10 @@
           "age": 23,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 1764,
+          "ktcValue": 1776,
           "ktcAdp": 168.0,
-          "ktcPosRank": 42,
-          "note": "KTC Superflex rank #277, value 1764, ADP 168.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
+          "ktcPosRank": 41,
+          "note": "KTC Superflex rank #276, value 1776, ADP 168.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
           "rookie": true
         },
         {
@@ -2773,23 +2761,11 @@
           "age": 23,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 2181,
+          "ktcValue": 2193,
           "ktcAdp": 286.0,
           "ktcPosRank": 92,
-          "note": "KTC Superflex rank #218, value 2181, ADP 286.0. Started% 0.3.",
+          "note": "KTC Superflex rank #217, value 2193, ADP 286.0. Started% 0.3.",
           "rookie": true
-        },
-        {
-          "name": "Marvin Mims",
-          "pos": "WR",
-          "team": "DEN",
-          "age": 24,
-          "category": "mainstay",
-          "tier": "S",
-          "ktcValue": 1749,
-          "ktcAdp": 194.0,
-          "ktcPosRank": 116,
-          "note": "KTC Superflex rank #278, value 1749, ADP 194.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Tyjae Spears",
@@ -2798,23 +2774,34 @@
           "age": 25,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 2180,
+          "ktcValue": 2174,
           "ktcAdp": 171.0,
           "ktcPosRank": 57,
-          "note": "KTC Superflex rank #219, value 2180, ADP 171.0. Started% 3.7."
+          "note": "KTC Superflex rank #219, value 2174, ADP 171.0. Started% 3.7."
         },
         {
-          "name": "Chris Brazzell II",
-          "pos": "WR",
-          "team": "CAR",
-          "age": 23,
+          "name": "Cade Otton",
+          "pos": "TE",
+          "team": "TB",
+          "age": 27,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 2162,
-          "ktcAdp": 197.0,
-          "ktcPosRank": 93,
-          "note": "KTC Superflex rank #222, value 2162, ADP 197.0. Started% 0.0.",
-          "rookie": true
+          "ktcValue": 2165,
+          "ktcAdp": 171.0,
+          "ktcPosRank": 31,
+          "note": "KTC Superflex rank #220, value 2165, ADP 171.0. Started% 2.9."
+        },
+        {
+          "name": "Marvin Mims",
+          "pos": "WR",
+          "team": "DEN",
+          "age": 24,
+          "category": "mainstay",
+          "tier": "S",
+          "ktcValue": 1746,
+          "ktcAdp": 194.0,
+          "ktcPosRank": 116,
+          "note": "KTC Superflex rank #280, value 1746, ADP 194.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Spencer Rattler",
@@ -2823,10 +2810,23 @@
           "age": 26,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 2159,
+          "ktcValue": 2165,
           "ktcAdp": 242.0,
           "ktcPosRank": 41,
-          "note": "KTC Superflex rank #223, value 2159, ADP 242.0."
+          "note": "KTC Superflex rank #221, value 2165, ADP 242.0."
+        },
+        {
+          "name": "Chris Brazzell II",
+          "pos": "WR",
+          "team": "CAR",
+          "age": 23,
+          "category": "mainstay",
+          "tier": "S",
+          "ktcValue": 2165,
+          "ktcAdp": 197.0,
+          "ktcPosRank": 93,
+          "note": "KTC Superflex rank #222, value 2165, ADP 197.0. Started% 0.0.",
+          "rookie": true
         },
         {
           "name": "Kedon Slovis",
@@ -2841,18 +2841,6 @@
           "note": "KTC Superflex rank #224, value 2155, ADP 0.0."
         },
         {
-          "name": "Jalen Royals",
-          "pos": "WR",
-          "team": "KC",
-          "age": 23,
-          "category": "mainstay",
-          "tier": "S",
-          "ktcValue": 1692,
-          "ktcAdp": 202.0,
-          "ktcPosRank": 118,
-          "note": "KTC Superflex rank #284, value 1692, ADP 202.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
-        },
-        {
           "name": "Keaton Mitchell",
           "pos": "RB",
           "team": "LAC",
@@ -2863,6 +2851,18 @@
           "ktcAdp": 225.0,
           "ktcPosRank": 58,
           "note": "KTC Superflex rank #225, value 2148, ADP 225.0. Started% 1.6."
+        },
+        {
+          "name": "Jalen Royals",
+          "pos": "WR",
+          "team": "KC",
+          "age": 23,
+          "category": "mainstay",
+          "tier": "S",
+          "ktcValue": 1686,
+          "ktcAdp": 202.0,
+          "ktcPosRank": 119,
+          "note": "KTC Superflex rank #285, value 1686, ADP 202.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Audric Estime",
@@ -2877,40 +2877,28 @@
           "note": "KTC Superflex rank #226, value 2147, ADP 283.0. Started% 0.1."
         },
         {
+          "name": "Ben Sinnott",
+          "pos": "TE",
+          "team": "WAS",
+          "age": 24,
+          "category": "mainstay",
+          "tier": "S",
+          "ktcValue": 1679,
+          "ktcAdp": 204.0,
+          "ktcPosRank": 43,
+          "note": "KTC Superflex rank #287, value 1679, ADP 204.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
           "name": "Rachaad White",
           "pos": "RB",
           "team": "WAS",
           "age": 27,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 2143,
+          "ktcValue": 2122,
           "ktcAdp": 169.0,
           "ktcPosRank": 60,
-          "note": "KTC Superflex rank #227, value 2143, ADP 169.0. Started% 7.4."
-        },
-        {
-          "name": "Jaylen Wright",
-          "pos": "RB",
-          "team": "MIA",
-          "age": 23,
-          "category": "mainstay",
-          "tier": "S",
-          "ktcValue": 2110,
-          "ktcAdp": 204.0,
-          "ktcPosRank": 61,
-          "note": "KTC Superflex rank #229, value 2110, ADP 204.0. Started% 0.2."
-        },
-        {
-          "name": "Trevor Etienne",
-          "pos": "RB",
-          "team": "CAR",
-          "age": 22,
-          "category": "mainstay",
-          "tier": "S",
-          "ktcValue": 1776,
-          "ktcAdp": 229.0,
-          "ktcPosRank": 74,
-          "note": "KTC Superflex rank #275, value 1776, ADP 229.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #228, value 2122, ADP 169.0. Started% 7.4."
         },
         {
           "name": "Troy Franklin",
@@ -2919,22 +2907,34 @@
           "age": 23,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 2106,
+          "ktcValue": 2118,
           "ktcAdp": 232.0,
           "ktcPosRank": 95,
-          "note": "KTC Superflex rank #230, value 2106, ADP 232.0. Started% 0.2."
+          "note": "KTC Superflex rank #229, value 2118, ADP 232.0. Started% 0.2."
         },
         {
-          "name": "Ben Sinnott",
-          "pos": "TE",
-          "team": "WAS",
-          "age": 24,
+          "name": "Trevor Etienne",
+          "pos": "RB",
+          "team": "CAR",
+          "age": 22,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 1667,
+          "ktcValue": 1779,
+          "ktcAdp": 229.0,
+          "ktcPosRank": 74,
+          "note": "KTC Superflex rank #275, value 1779, ADP 229.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Jaylen Wright",
+          "pos": "RB",
+          "team": "MIA",
+          "age": 23,
+          "category": "mainstay",
+          "tier": "S",
+          "ktcValue": 2114,
           "ktcAdp": 204.0,
-          "ktcPosRank": 45,
-          "note": "KTC Superflex rank #290, value 1667, ADP 204.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "ktcPosRank": 61,
+          "note": "KTC Superflex rank #230, value 2114, ADP 204.0. Started% 0.2."
         },
         {
           "name": "Jacoby Brissett",
@@ -2943,10 +2943,10 @@
           "age": 34,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 2097,
+          "ktcValue": 2103,
           "ktcAdp": 215.0,
           "ktcPosRank": 43,
-          "note": "KTC Superflex rank #231, value 2097, ADP 215.0. Started% 1.4."
+          "note": "KTC Superflex rank #231, value 2103, ADP 215.0. Started% 1.4."
         },
         {
           "name": "Will Howard",
@@ -2955,10 +2955,10 @@
           "age": 25,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 1793,
+          "ktcValue": 1798,
           "ktcAdp": 231.0,
           "ktcPosRank": 46,
-          "note": "KTC Superflex rank #272, value 1793, ADP 231.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #271, value 1798, ADP 231.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Elijah Sarratt",
@@ -2974,40 +2974,28 @@
           "rookie": true
         },
         {
-          "name": "Jerry Jeudy",
-          "pos": "WR",
-          "team": "CLE",
-          "age": 27,
-          "category": "mainstay",
-          "tier": "S",
-          "ktcValue": 2073,
-          "ktcAdp": 133.0,
-          "ktcPosRank": 97,
-          "note": "KTC Superflex rank #233, value 2073, ADP 133.0. Started% 1.3."
-        },
-        {
           "name": "Kyle Williams",
           "pos": "WR",
           "team": "NE",
           "age": 24,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 2073,
+          "ktcValue": 2074,
           "ktcAdp": 165.0,
-          "ktcPosRank": 98,
-          "note": "KTC Superflex rank #234, value 2073, ADP 165.0. Started% 0.1."
+          "ktcPosRank": 97,
+          "note": "KTC Superflex rank #233, value 2074, ADP 165.0. Started% 0.1."
         },
         {
-          "name": "DJ Giddens",
-          "pos": "RB",
-          "team": "IND",
-          "age": 23,
+          "name": "Jerry Jeudy",
+          "pos": "WR",
+          "team": "CLE",
+          "age": 27,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 1629,
-          "ktcAdp": 203.0,
-          "ktcPosRank": 80,
-          "note": "KTC Superflex rank #295, value 1629, ADP 203.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "ktcValue": 2071,
+          "ktcAdp": 133.0,
+          "ktcPosRank": 98,
+          "note": "KTC Superflex rank #234, value 2071, ADP 133.0. Started% 1.3."
         },
         {
           "name": "Tory Horton",
@@ -3016,10 +3004,22 @@
           "age": 24,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 2065,
+          "ktcValue": 2068,
           "ktcAdp": 212.0,
           "ktcPosRank": 99,
-          "note": "KTC Superflex rank #236, value 2065, ADP 212.0. Started% 0.1."
+          "note": "KTC Superflex rank #235, value 2068, ADP 212.0. Started% 0.1."
+        },
+        {
+          "name": "DJ Giddens",
+          "pos": "RB",
+          "team": "IND",
+          "age": 23,
+          "category": "mainstay",
+          "tier": "S",
+          "ktcValue": 1626,
+          "ktcAdp": 203.0,
+          "ktcPosRank": 80,
+          "note": "KTC Superflex rank #295, value 1626, ADP 203.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Will Shipley",
@@ -3028,10 +3028,10 @@
           "age": 24,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 1858,
+          "ktcValue": 1861,
           "ktcAdp": 236.0,
           "ktcPosRank": 70,
-          "note": "KTC Superflex rank #263, value 1858, ADP 236.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #263, value 1861, ADP 236.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Rashid Shaheed",
@@ -3046,18 +3046,6 @@
           "note": "KTC Superflex rank #237, value 2062, ADP 173.0. Started% 6.2."
         },
         {
-          "name": "Mike Gesicki",
-          "pos": "TE",
-          "team": "CIN",
-          "age": 31,
-          "category": "mainstay",
-          "tier": "S",
-          "ktcValue": 2022,
-          "ktcAdp": 214.0,
-          "ktcPosRank": 34,
-          "note": "KTC Superflex rank #238, value 2022, ADP 214.0. Started% 0.7."
-        },
-        {
           "name": "Treylon Burks",
           "pos": "WR",
           "team": "WAS",
@@ -3067,31 +3055,7 @@
           "ktcValue": 2022,
           "ktcAdp": 337.0,
           "ktcPosRank": 101,
-          "note": "KTC Superflex rank #239, value 2022, ADP 337.0."
-        },
-        {
-          "name": "Dalton Schultz",
-          "pos": "TE",
-          "team": "HOU",
-          "age": 30,
-          "category": "mainstay",
-          "tier": "S",
-          "ktcValue": 2012,
-          "ktcAdp": 195.0,
-          "ktcPosRank": 35,
-          "note": "KTC Superflex rank #240, value 2012, ADP 195.0. Started% 12.4."
-        },
-        {
-          "name": "Tez Johnson",
-          "pos": "WR",
-          "team": "TB",
-          "age": 24,
-          "category": "mainstay",
-          "tier": "S",
-          "ktcValue": 2011,
-          "ktcAdp": 317.0,
-          "ktcPosRank": 102,
-          "note": "KTC Superflex rank #241, value 2011, ADP 317.0."
+          "note": "KTC Superflex rank #238, value 2022, ADP 337.0."
         },
         {
           "name": "Emanuel Wilson",
@@ -3100,10 +3064,46 @@
           "age": 27,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 2005,
+          "ktcValue": 2021,
           "ktcAdp": 286.0,
           "ktcPosRank": 62,
-          "note": "KTC Superflex rank #242, value 2005, ADP 286.0. Started% 0.2."
+          "note": "KTC Superflex rank #239, value 2021, ADP 286.0. Started% 0.2."
+        },
+        {
+          "name": "Tez Johnson",
+          "pos": "WR",
+          "team": "TB",
+          "age": 24,
+          "category": "mainstay",
+          "tier": "S",
+          "ktcValue": 2020,
+          "ktcAdp": 317.0,
+          "ktcPosRank": 102,
+          "note": "KTC Superflex rank #240, value 2020, ADP 317.0."
+        },
+        {
+          "name": "Mike Gesicki",
+          "pos": "TE",
+          "team": "CIN",
+          "age": 31,
+          "category": "mainstay",
+          "tier": "S",
+          "ktcValue": 2019,
+          "ktcAdp": 214.0,
+          "ktcPosRank": 34,
+          "note": "KTC Superflex rank #241, value 2019, ADP 214.0. Started% 0.7."
+        },
+        {
+          "name": "Dalton Schultz",
+          "pos": "TE",
+          "team": "HOU",
+          "age": 30,
+          "category": "mainstay",
+          "tier": "S",
+          "ktcValue": 2015,
+          "ktcAdp": 195.0,
+          "ktcPosRank": 35,
+          "note": "KTC Superflex rank #242, value 2015, ADP 195.0. Started% 12.4."
         },
         {
           "name": "Sione Vaki",
@@ -3112,10 +3112,10 @@
           "age": 25,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 1999,
+          "ktcValue": 1997,
           "ktcAdp": 390.0,
           "ktcPosRank": 63,
-          "note": "KTC Superflex rank #243, value 1999, ADP 390.0."
+          "note": "KTC Superflex rank #243, value 1997, ADP 390.0."
         },
         {
           "name": "Kaleb Johnson",
@@ -3124,10 +3124,34 @@
           "age": 23,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 1994,
+          "ktcValue": 1987,
           "ktcAdp": 120.0,
           "ktcPosRank": 64,
-          "note": "KTC Superflex rank #244, value 1994, ADP 120.0. Started% 0.4."
+          "note": "KTC Superflex rank #244, value 1987, ADP 120.0. Started% 0.4."
+        },
+        {
+          "name": "Savion Williams",
+          "pos": "WR",
+          "team": "GB",
+          "age": 25,
+          "category": "mainstay",
+          "tier": "S",
+          "ktcValue": 1979,
+          "ktcAdp": 252.0,
+          "ktcPosRank": 103,
+          "note": "KTC Superflex rank #245, value 1979, ADP 252.0. Started% 82.2."
+        },
+        {
+          "name": "Tommy Tremble",
+          "pos": "TE",
+          "team": "CAR",
+          "age": 26,
+          "category": "mainstay",
+          "tier": "S",
+          "ktcValue": 1973,
+          "ktcAdp": 309.0,
+          "ktcPosRank": 36,
+          "note": "KTC Superflex rank #246, value 1973, ADP 309.0."
         },
         {
           "name": "Kimani Vidal",
@@ -3139,31 +3163,7 @@
           "ktcValue": 1971,
           "ktcAdp": 265.0,
           "ktcPosRank": 65,
-          "note": "KTC Superflex rank #245, value 1971, ADP 265.0. Started% 0.3."
-        },
-        {
-          "name": "Daniel Jones",
-          "pos": "QB",
-          "team": "ATL",
-          "age": 29,
-          "category": "mainstay",
-          "tier": "S",
-          "ktcValue": 1964,
-          "ktcAdp": 140.0,
-          "ktcPosRank": 44,
-          "note": "KTC Superflex rank #246, value 1964, ADP 140.0. Started% 4.1."
-        },
-        {
-          "name": "Savion Williams",
-          "pos": "WR",
-          "team": "GB",
-          "age": 25,
-          "category": "mainstay",
-          "tier": "S",
-          "ktcValue": 1964,
-          "ktcAdp": 252.0,
-          "ktcPosRank": 103,
-          "note": "KTC Superflex rank #247, value 1964, ADP 252.0. Started% 82.2."
+          "note": "KTC Superflex rank #247, value 1971, ADP 265.0. Started% 0.3."
         },
         {
           "name": "Brandon Aiyuk",
@@ -3184,35 +3184,23 @@
           "age": 24,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 1577,
+          "ktcValue": 1565,
           "ktcAdp": 248.0,
           "ktcPosRank": 47,
-          "note": "KTC Superflex rank #303, value 1577, ADP 248.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
+          "note": "KTC Superflex rank #303, value 1565, ADP 248.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
           "rookie": true
         },
         {
-          "name": "Tommy Tremble",
-          "pos": "TE",
-          "team": "CAR",
-          "age": 26,
+          "name": "Daniel Jones",
+          "pos": "QB",
+          "team": "ATL",
+          "age": 29,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 1949,
-          "ktcAdp": 309.0,
-          "ktcPosRank": 36,
-          "note": "KTC Superflex rank #249, value 1949, ADP 309.0."
-        },
-        {
-          "name": "Keenan Allen",
-          "pos": "WR",
-          "team": "SF",
-          "age": 34,
-          "category": "mainstay",
-          "tier": "S",
-          "ktcValue": 1945,
-          "ktcAdp": 235.0,
-          "ktcPosRank": 105,
-          "note": "KTC Superflex rank #250, value 1945, ADP 235.0. Started% 1.7."
+          "ktcValue": 1961,
+          "ktcAdp": 140.0,
+          "ktcPosRank": 44,
+          "note": "KTC Superflex rank #249, value 1961, ADP 140.0. Started% 4.1."
         },
         {
           "name": "Jaylin Lane",
@@ -3220,11 +3208,23 @@
           "team": "WAS",
           "age": 24,
           "category": "mainstay",
-          "tier": "A",
+          "tier": "S",
           "ktcValue": 1938,
           "ktcAdp": 263.0,
+          "ktcPosRank": 105,
+          "note": "KTC Superflex rank #250, value 1938, ADP 263.0. Started% 1.4."
+        },
+        {
+          "name": "Keenan Allen",
+          "pos": "WR",
+          "team": "SF",
+          "age": 34,
+          "category": "mainstay",
+          "tier": "A",
+          "ktcValue": 1936,
+          "ktcAdp": 235.0,
           "ktcPosRank": 106,
-          "note": "KTC Superflex rank #251, value 1938, ADP 263.0. Started% 1.4."
+          "note": "KTC Superflex rank #251, value 1936, ADP 235.0. Started% 1.7."
         },
         {
           "name": "Jordan Watkins",
@@ -3235,8 +3235,8 @@
           "tier": "A",
           "ktcValue": 1931,
           "ktcAdp": 311.0,
-          "ktcPosRank": 107,
-          "note": "KTC Superflex rank #252, value 1931, ADP 311.0."
+          "ktcPosRank": 108,
+          "note": "KTC Superflex rank #253, value 1931, ADP 311.0."
         },
         {
           "name": "Bryce Lance",
@@ -3245,10 +3245,10 @@
           "age": 24,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 1682,
+          "ktcValue": 1679,
           "ktcAdp": 254.0,
           "ktcPosRank": 120,
-          "note": "KTC Superflex rank #287, value 1682, ADP 254.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
+          "note": "KTC Superflex rank #288, value 1679, ADP 254.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
           "rookie": true
         },
         {
@@ -3258,23 +3258,11 @@
           "age": 23,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 1907,
+          "ktcValue": 1914,
           "ktcAdp": 217.0,
           "ktcPosRank": 45,
-          "note": "KTC Superflex rank #256, value 1907, ADP 217.0. Started% 0.0.",
+          "note": "KTC Superflex rank #255, value 1914, ADP 217.0. Started% 0.0.",
           "rookie": true
-        },
-        {
-          "name": "Darius Cooper",
-          "pos": "WR",
-          "team": "PHI",
-          "age": 25,
-          "category": "mainstay",
-          "tier": "A",
-          "ktcValue": 1892,
-          "ktcAdp": 383.0,
-          "ktcPosRank": 110,
-          "note": "KTC Superflex rank #257, value 1892, ADP 383.0."
         },
         {
           "name": "Samaje Perine",
@@ -3283,10 +3271,22 @@
           "age": 31,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 1884,
+          "ktcValue": 1881,
           "ktcAdp": 313.0,
           "ktcPosRank": 67,
-          "note": "KTC Superflex rank #258, value 1884, ADP 313.0. Started% 0.6."
+          "note": "KTC Superflex rank #257, value 1881, ADP 313.0. Started% 0.6."
+        },
+        {
+          "name": "Darius Cooper",
+          "pos": "WR",
+          "team": "PHI",
+          "age": 25,
+          "category": "mainstay",
+          "tier": "A",
+          "ktcValue": 1877,
+          "ktcAdp": 383.0,
+          "ktcPosRank": 110,
+          "note": "KTC Superflex rank #259, value 1877, ADP 383.0."
         },
         {
           "name": "Greg Dulcich",
@@ -3295,10 +3295,10 @@
           "age": 26,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 1883,
+          "ktcValue": 1874,
           "ktcAdp": 220.0,
           "ktcPosRank": 37,
-          "note": "KTC Superflex rank #259, value 1883, ADP 220.0. Started% 1.6."
+          "note": "KTC Superflex rank #260, value 1874, ADP 220.0. Started% 1.6."
         },
         {
           "name": "Colby Parkinson",
@@ -3307,10 +3307,10 @@
           "age": 27,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 1873,
+          "ktcValue": 1865,
           "ktcAdp": 248.0,
           "ktcPosRank": 38,
-          "note": "KTC Superflex rank #261, value 1873, ADP 248.0. Started% 0.8."
+          "note": "KTC Superflex rank #261, value 1865, ADP 248.0. Started% 0.8."
         },
         {
           "name": "Corey Kiner",
@@ -3319,10 +3319,10 @@
           "age": 24,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 1859,
+          "ktcValue": 1862,
           "ktcAdp": 426.0,
           "ktcPosRank": 69,
-          "note": "KTC Superflex rank #262, value 1859, ADP 426.0."
+          "note": "KTC Superflex rank #262, value 1862, ADP 426.0."
         },
         {
           "name": "Raheim Sanders",
@@ -3331,10 +3331,10 @@
           "age": 24,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 1850,
+          "ktcValue": 1856,
           "ktcAdp": 335.0,
           "ktcPosRank": 71,
-          "note": "KTC Superflex rank #264, value 1850, ADP 335.0."
+          "note": "KTC Superflex rank #264, value 1856, ADP 335.0."
         },
         {
           "name": "Ja'Tavion Sanders",
@@ -3343,22 +3343,23 @@
           "age": 23,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 1422,
+          "ktcValue": 1416,
           "ktcAdp": 200.0,
           "ktcPosRank": 54,
-          "note": "KTC Superflex rank #324, value 1422, ADP 200.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #324, value 1416, ADP 200.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
-          "name": "Rashod Bateman",
+          "name": "Skyler Bell",
           "pos": "WR",
-          "team": "BAL",
-          "age": 27,
+          "team": "BUF",
+          "age": 24,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 1846,
-          "ktcAdp": 200.0,
+          "ktcValue": 1845,
+          "ktcAdp": 205.0,
           "ktcPosRank": 111,
-          "note": "KTC Superflex rank #265, value 1846, ADP 200.0. Started% 0.8."
+          "note": "KTC Superflex rank #265, value 1845, ADP 205.0. Started% 0.0.",
+          "rookie": true
         },
         {
           "name": "Tyler Higbee",
@@ -3367,10 +3368,10 @@
           "age": 34,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 1669,
+          "ktcValue": 1663,
           "ktcAdp": 265.0,
-          "ktcPosRank": 44,
-          "note": "KTC Superflex rank #289, value 1669, ADP 265.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "ktcPosRank": 45,
+          "note": "KTC Superflex rank #290, value 1663, ADP 265.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Tai Felton",
@@ -3379,34 +3380,10 @@
           "age": 23,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 1609,
+          "ktcValue": 1606,
           "ktcAdp": 265.0,
           "ktcPosRank": 124,
-          "note": "KTC Superflex rank #299, value 1609, ADP 265.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
-        },
-        {
-          "name": "Cole Kmet",
-          "pos": "TE",
-          "team": "CHI",
-          "age": 27,
-          "category": "mainstay",
-          "tier": "A",
-          "ktcValue": 1840,
-          "ktcAdp": 216.0,
-          "ktcPosRank": 39,
-          "note": "KTC Superflex rank #266, value 1840, ADP 216.0. Started% 0.2."
-        },
-        {
-          "name": "Xavier Restrepo",
-          "pos": "WR",
-          "team": "TEN",
-          "age": 24,
-          "category": "mainstay",
-          "tier": "A",
-          "ktcValue": 1398,
-          "ktcAdp": 266.0,
-          "ktcPosRank": 133,
-          "note": "KTC Superflex rank #326, value 1398, ADP 266.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #299, value 1606, ADP 265.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Demond Claiborne",
@@ -3418,21 +3395,32 @@
           "ktcValue": 1836,
           "ktcAdp": 186.0,
           "ktcPosRank": 72,
-          "note": "KTC Superflex rank #267, value 1836, ADP 186.0. Started% 0.1.",
+          "note": "KTC Superflex rank #266, value 1836, ADP 186.0. Started% 0.1.",
           "rookie": true
         },
         {
-          "name": "Skyler Bell",
+          "name": "Xavier Restrepo",
           "pos": "WR",
-          "team": "BUF",
+          "team": "TEN",
           "age": 24,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 1836,
-          "ktcAdp": 205.0,
-          "ktcPosRank": 112,
-          "note": "KTC Superflex rank #268, value 1836, ADP 205.0. Started% 0.0.",
-          "rookie": true
+          "ktcValue": 1413,
+          "ktcAdp": 266.0,
+          "ktcPosRank": 133,
+          "note": "KTC Superflex rank #326, value 1413, ADP 266.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Cole Kmet",
+          "pos": "TE",
+          "team": "CHI",
+          "age": 27,
+          "category": "mainstay",
+          "tier": "A",
+          "ktcValue": 1834,
+          "ktcAdp": 216.0,
+          "ktcPosRank": 39,
+          "note": "KTC Superflex rank #267, value 1834, ADP 216.0. Started% 0.2."
         },
         {
           "name": "Marlin Klein",
@@ -3441,10 +3429,10 @@
           "age": 24,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 1373,
+          "ktcValue": 1376,
           "ktcAdp": 236.0,
           "ktcPosRank": 55,
-          "note": "KTC Superflex rank #328, value 1373, ADP 236.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
+          "note": "KTC Superflex rank #327, value 1376, ADP 236.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
           "rookie": true
         },
         {
@@ -3454,10 +3442,22 @@
           "age": 23,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 1823,
+          "ktcValue": 1832,
           "ktcAdp": 153.0,
           "ktcPosRank": 40,
-          "note": "KTC Superflex rank #269, value 1823, ADP 153.0. Started% 0.2."
+          "note": "KTC Superflex rank #268, value 1832, ADP 153.0. Started% 0.2."
+        },
+        {
+          "name": "Rashod Bateman",
+          "pos": "WR",
+          "team": "BAL",
+          "age": 27,
+          "category": "mainstay",
+          "tier": "A",
+          "ktcValue": 1817,
+          "ktcAdp": 200.0,
+          "ktcPosRank": 112,
+          "note": "KTC Superflex rank #269, value 1817, ADP 200.0. Started% 0.8."
         },
         {
           "name": "Efton Chism",
@@ -3478,10 +3478,10 @@
           "age": 25,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 1517,
+          "ktcValue": 1535,
           "ktcAdp": 270.0,
           "ktcPosRank": 48,
-          "note": "KTC Superflex rank #305, value 1517, ADP 270.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
+          "note": "KTC Superflex rank #305, value 1535, ADP 270.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
           "rookie": true
         },
         {
@@ -3491,10 +3491,10 @@
           "age": 23,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 1794,
+          "ktcValue": 1788,
           "ktcAdp": 178.0,
           "ktcPosRank": 73,
-          "note": "KTC Superflex rank #271, value 1794, ADP 178.0. Started% 0.2.",
+          "note": "KTC Superflex rank #272, value 1788, ADP 178.0. Started% 0.2.",
           "rookie": true
         },
         {
@@ -3504,23 +3504,10 @@
           "age": 26,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 1790,
+          "ktcValue": 1785,
           "ktcAdp": 298.0,
           "ktcPosRank": 114,
-          "note": "KTC Superflex rank #273, value 1790, ADP 298.0. Started% 0.2."
-        },
-        {
-          "name": "Sam Roush",
-          "pos": "TE",
-          "team": "CHI",
-          "age": 23,
-          "category": "mainstay",
-          "tier": "A",
-          "ktcValue": 1786,
-          "ktcAdp": 287.0,
-          "ktcPosRank": 41,
-          "note": "KTC Superflex rank #274, value 1786, ADP 287.0.",
-          "rookie": true
+          "note": "KTC Superflex rank #273, value 1785, ADP 298.0. Started% 0.2."
         },
         {
           "name": "Reggie Virgil",
@@ -3529,10 +3516,36 @@
           "age": 22,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 1764,
+          "ktcValue": 1782,
           "ktcAdp": 349.0,
           "ktcPosRank": 115,
-          "note": "KTC Superflex rank #276, value 1764, ADP 349.0.",
+          "note": "KTC Superflex rank #274, value 1782, ADP 349.0.",
+          "rookie": true
+        },
+        {
+          "name": "Sam Roush",
+          "pos": "TE",
+          "team": "CHI",
+          "age": 23,
+          "category": "mainstay",
+          "tier": "A",
+          "ktcValue": 1771,
+          "ktcAdp": 287.0,
+          "ktcPosRank": 42,
+          "note": "KTC Superflex rank #277, value 1771, ADP 287.0.",
+          "rookie": true
+        },
+        {
+          "name": "Adam Randall",
+          "pos": "RB",
+          "team": "BAL",
+          "age": 22,
+          "category": "mainstay",
+          "tier": "A",
+          "ktcValue": 1756,
+          "ktcAdp": 211.0,
+          "ktcPosRank": 75,
+          "note": "KTC Superflex rank #278, value 1756, ADP 211.0. Started% 0.0.",
           "rookie": true
         },
         {
@@ -3542,35 +3555,10 @@
           "age": 22,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 1648,
+          "ktcValue": 1645,
           "ktcAdp": 278.0,
           "ktcPosRank": 121,
-          "note": "KTC Superflex rank #292, value 1648, ADP 278.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
-        },
-        {
-          "name": "Quinn Ewers",
-          "pos": "QB",
-          "team": "JAX",
-          "age": 23,
-          "category": "mainstay",
-          "tier": "A",
-          "ktcValue": 1294,
-          "ktcAdp": 267.0,
-          "ktcPosRank": 54,
-          "note": "KTC Superflex rank #338, value 1294, ADP 267.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
-        },
-        {
-          "name": "Adam Randall",
-          "pos": "RB",
-          "team": "BAL",
-          "age": 22,
-          "category": "mainstay",
-          "tier": "A",
-          "ktcValue": 1749,
-          "ktcAdp": 211.0,
-          "ktcPosRank": 75,
-          "note": "KTC Superflex rank #279, value 1749, ADP 211.0. Started% 0.0.",
-          "rookie": true
+          "note": "KTC Superflex rank #293, value 1645, ADP 278.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "MarShawn Lloyd",
@@ -3582,7 +3570,19 @@
           "ktcValue": 1748,
           "ktcAdp": 211.0,
           "ktcPosRank": 76,
-          "note": "KTC Superflex rank #280, value 1748, ADP 211.0. Started% 23.3."
+          "note": "KTC Superflex rank #279, value 1748, ADP 211.0. Started% 23.3."
+        },
+        {
+          "name": "Quinn Ewers",
+          "pos": "QB",
+          "team": "JAX",
+          "age": 23,
+          "category": "mainstay",
+          "tier": "A",
+          "ktcValue": 1294,
+          "ktcAdp": 267.0,
+          "ktcPosRank": 54,
+          "note": "KTC Superflex rank #339, value 1294, ADP 267.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Luke McCaffrey",
@@ -3591,22 +3591,10 @@
           "age": 25,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 1305,
+          "ktcValue": 1308,
           "ktcAdp": 280.0,
           "ktcPosRank": 139,
-          "note": "KTC Superflex rank #336, value 1305, ADP 280.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
-        },
-        {
-          "name": "Mason Rudolph",
-          "pos": "QB",
-          "team": "PIT",
-          "age": 31,
-          "category": "mainstay",
-          "tier": "A",
-          "ktcValue": 1746,
-          "ktcAdp": 289.0,
-          "ktcPosRank": 47,
-          "note": "KTC Superflex rank #281, value 1746, ADP 289.0."
+          "note": "KTC Superflex rank #336, value 1308, ADP 280.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Kyle McCord",
@@ -3615,10 +3603,22 @@
           "age": 24,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 1743,
+          "ktcValue": 1746,
           "ktcAdp": 354.0,
+          "ktcPosRank": 47,
+          "note": "KTC Superflex rank #281, value 1746, ADP 354.0."
+        },
+        {
+          "name": "Mason Rudolph",
+          "pos": "QB",
+          "team": "PIT",
+          "age": 31,
+          "category": "mainstay",
+          "tier": "A",
+          "ktcValue": 1743,
+          "ktcAdp": 289.0,
           "ktcPosRank": 48,
-          "note": "KTC Superflex rank #282, value 1743, ADP 354.0."
+          "note": "KTC Superflex rank #282, value 1743, ADP 289.0."
         },
         {
           "name": "Myles Price",
@@ -3627,23 +3627,10 @@
           "age": 25,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 1708,
+          "ktcValue": 1715,
           "ktcAdp": 347.0,
           "ktcPosRank": 117,
-          "note": "KTC Superflex rank #283, value 1708, ADP 347.0."
-        },
-        {
-          "name": "Brenen Thompson",
-          "pos": "WR",
-          "team": "LAC",
-          "age": 23,
-          "category": "mainstay",
-          "tier": "A",
-          "ktcValue": 1269,
-          "ktcAdp": 265.0,
-          "ktcPosRank": 141,
-          "note": "KTC Superflex rank #344, value 1269, ADP 265.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
-          "rookie": true
+          "note": "KTC Superflex rank #283, value 1715, ADP 347.0."
         },
         {
           "name": "Dohnte Meyers",
@@ -3652,10 +3639,22 @@
           "age": 26,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 1684,
+          "ktcValue": 1693,
           "ktcAdp": 0.0,
-          "ktcPosRank": 119,
-          "note": "KTC Superflex rank #285, value 1684, ADP 0.0. Started% 0.0."
+          "ktcPosRank": 118,
+          "note": "KTC Superflex rank #284, value 1693, ADP 0.0. Started% 0.0."
+        },
+        {
+          "name": "Luke Musgrave",
+          "pos": "TE",
+          "team": "GB",
+          "age": 26,
+          "category": "mainstay",
+          "tier": "A",
+          "ktcValue": 1270,
+          "ktcAdp": 264.0,
+          "ktcPosRank": 59,
+          "note": "KTC Superflex rank #345, value 1270, ADP 264.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Bam Knight",
@@ -3664,10 +3663,10 @@
           "age": 25,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1682,
+          "ktcValue": 1679,
           "ktcAdp": 325.0,
           "ktcPosRank": 77,
-          "note": "KTC Superflex rank #286, value 1682, ADP 325.0."
+          "note": "KTC Superflex rank #286, value 1679, ADP 325.0."
         },
         {
           "name": "Jack Endries",
@@ -3676,35 +3675,24 @@
           "age": 22,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1302,
+          "ktcValue": 1296,
           "ktcAdp": 286.0,
-          "ktcPosRank": 56,
-          "note": "KTC Superflex rank #337, value 1302, ADP 286.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
+          "ktcPosRank": 57,
+          "note": "KTC Superflex rank #338, value 1296, ADP 286.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
           "rookie": true
         },
         {
-          "name": "Luke Musgrave",
-          "pos": "TE",
-          "team": "GB",
-          "age": 26,
+          "name": "Brenen Thompson",
+          "pos": "WR",
+          "team": "LAC",
+          "age": 23,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1267,
-          "ktcAdp": 264.0,
-          "ktcPosRank": 59,
-          "note": "KTC Superflex rank #346, value 1267, ADP 264.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
-        },
-        {
-          "name": "Noah Gray",
-          "pos": "TE",
-          "team": "KC",
-          "age": 27,
-          "category": "mainstay",
-          "tier": "B",
-          "ktcValue": 1675,
-          "ktcAdp": 239.0,
-          "ktcPosRank": 43,
-          "note": "KTC Superflex rank #288, value 1675, ADP 239.0. Started% 0.1."
+          "ktcValue": 1270,
+          "ktcAdp": 265.0,
+          "ktcPosRank": 141,
+          "note": "KTC Superflex rank #346, value 1270, ADP 265.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
+          "rookie": true
         },
         {
           "name": "Devin Singletary",
@@ -3713,10 +3701,22 @@
           "age": 29,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1491,
+          "ktcValue": 1473,
           "ktcAdp": 288.0,
-          "ktcPosRank": 86,
-          "note": "KTC Superflex rank #310, value 1491, ADP 288.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "ktcPosRank": 87,
+          "note": "KTC Superflex rank #313, value 1473, ADP 288.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Noah Gray",
+          "pos": "TE",
+          "team": "KC",
+          "age": 27,
+          "category": "mainstay",
+          "tier": "B",
+          "ktcValue": 1673,
+          "ktcAdp": 239.0,
+          "ktcPosRank": 44,
+          "note": "KTC Superflex rank #289, value 1673, ADP 239.0. Started% 0.1."
         },
         {
           "name": "Eli Heidenreich",
@@ -3728,32 +3728,8 @@
           "ktcValue": 1246,
           "ktcAdp": 277.0,
           "ktcPosRank": 91,
-          "note": "KTC Superflex rank #350, value 1246, ADP 277.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
+          "note": "KTC Superflex rank #349, value 1246, ADP 277.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
           "rookie": true
-        },
-        {
-          "name": "Isaiah Davis",
-          "pos": "RB",
-          "team": "NYJ",
-          "age": 24,
-          "category": "mainstay",
-          "tier": "B",
-          "ktcValue": 1658,
-          "ktcAdp": 287.0,
-          "ktcPosRank": 78,
-          "note": "KTC Superflex rank #291, value 1658, ADP 287.0. Started% 0.2."
-        },
-        {
-          "name": "Jordan James",
-          "pos": "RB",
-          "team": "SF",
-          "age": 22,
-          "category": "mainstay",
-          "tier": "B",
-          "ktcValue": 1643,
-          "ktcAdp": 222.0,
-          "ktcPosRank": 79,
-          "note": "KTC Superflex rank #293, value 1643, ADP 222.0. Started% 0.1."
         },
         {
           "name": "Taylen Green",
@@ -3762,11 +3738,35 @@
           "age": 24,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1240,
+          "ktcValue": 1243,
           "ktcAdp": 283.0,
           "ktcPosRank": 57,
-          "note": "KTC Superflex rank #353, value 1240, ADP 283.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
+          "note": "KTC Superflex rank #350, value 1243, ADP 283.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
           "rookie": true
+        },
+        {
+          "name": "Jordan James",
+          "pos": "RB",
+          "team": "SF",
+          "age": 22,
+          "category": "mainstay",
+          "tier": "B",
+          "ktcValue": 1655,
+          "ktcAdp": 222.0,
+          "ktcPosRank": 78,
+          "note": "KTC Superflex rank #291, value 1655, ADP 222.0. Started% 0.1."
+        },
+        {
+          "name": "Isaiah Davis",
+          "pos": "RB",
+          "team": "NYJ",
+          "age": 24,
+          "category": "mainstay",
+          "tier": "B",
+          "ktcValue": 1646,
+          "ktcAdp": 287.0,
+          "ktcPosRank": 79,
+          "note": "KTC Superflex rank #292, value 1646, ADP 287.0. Started% 0.2."
         },
         {
           "name": "Jalen Nailor",
@@ -3775,10 +3775,10 @@
           "age": 27,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1638,
+          "ktcValue": 1641,
           "ktcAdp": 263.0,
           "ktcPosRank": 122,
-          "note": "KTC Superflex rank #294, value 1638, ADP 263.0. Started% 3.7."
+          "note": "KTC Superflex rank #294, value 1641, ADP 263.0. Started% 3.7."
         },
         {
           "name": "Jordan Whittington",
@@ -3787,10 +3787,10 @@
           "age": 26,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1243,
+          "ktcValue": 1237,
           "ktcAdp": 294.0,
           "ktcPosRank": 143,
-          "note": "KTC Superflex rank #351, value 1243, ADP 294.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #352, value 1237, ADP 294.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Kendre Miller",
@@ -3799,22 +3799,10 @@
           "age": 24,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1623,
+          "ktcValue": 1621,
           "ktcAdp": 241.0,
           "ktcPosRank": 81,
-          "note": "KTC Superflex rank #296, value 1623, ADP 241.0. Started% 0.2."
-        },
-        {
-          "name": "Alvin Kamara",
-          "pos": "RB",
-          "team": "NO",
-          "age": 31,
-          "category": "mainstay",
-          "tier": "B",
-          "ktcValue": 1616,
-          "ktcAdp": 136.0,
-          "ktcPosRank": 82,
-          "note": "KTC Superflex rank #297, value 1616, ADP 136.0. Started% 1.1."
+          "note": "KTC Superflex rank #296, value 1621, ADP 241.0. Started% 0.2."
         },
         {
           "name": "Jahan Dotson",
@@ -3823,10 +3811,10 @@
           "age": 26,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1614,
+          "ktcValue": 1617,
           "ktcAdp": 316.0,
           "ktcPosRank": 123,
-          "note": "KTC Superflex rank #298, value 1614, ADP 316.0. Started% 0.1."
+          "note": "KTC Superflex rank #297, value 1617, ADP 316.0. Started% 0.1."
         },
         {
           "name": "Ray Davis",
@@ -3835,10 +3823,34 @@
           "age": 27,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1606,
+          "ktcValue": 1609,
           "ktcAdp": 193.0,
+          "ktcPosRank": 82,
+          "note": "KTC Superflex rank #298, value 1609, ADP 193.0. Started% 0.4."
+        },
+        {
+          "name": "Alvin Kamara",
+          "pos": "RB",
+          "team": "NO",
+          "age": 31,
+          "category": "mainstay",
+          "tier": "B",
+          "ktcValue": 1604,
+          "ktcAdp": 136.0,
           "ktcPosRank": 83,
-          "note": "KTC Superflex rank #300, value 1606, ADP 193.0. Started% 0.4."
+          "note": "KTC Superflex rank #300, value 1604, ADP 136.0. Started% 1.1."
+        },
+        {
+          "name": "Tanner McKee",
+          "pos": "QB",
+          "team": "PHI",
+          "age": 26,
+          "category": "mainstay",
+          "tier": "B",
+          "ktcValue": 1197,
+          "ktcAdp": 299.0,
+          "ktcPosRank": 59,
+          "note": "KTC Superflex rank #360, value 1197, ADP 299.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "CJ Daniels",
@@ -3847,10 +3859,10 @@
           "age": 24,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1592,
+          "ktcValue": 1589,
           "ktcAdp": 316.0,
           "ktcPosRank": 125,
-          "note": "KTC Superflex rank #301, value 1592, ADP 316.0.",
+          "note": "KTC Superflex rank #301, value 1589, ADP 316.0.",
           "rookie": true
         },
         {
@@ -3860,10 +3872,10 @@
           "age": 34,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1589,
+          "ktcValue": 1586,
           "ktcAdp": 243.0,
           "ktcPosRank": 46,
-          "note": "KTC Superflex rank #302, value 1589, ADP 243.0. Started% 3.6."
+          "note": "KTC Superflex rank #302, value 1586, ADP 243.0. Started% 3.6."
         },
         {
           "name": "Joshua Palmer",
@@ -3872,22 +3884,10 @@
           "age": 27,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1195,
+          "ktcValue": 1192,
           "ktcAdp": 238.0,
           "ktcPosRank": 146,
-          "note": "KTC Superflex rank #362, value 1195, ADP 238.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
-        },
-        {
-          "name": "Tanner McKee",
-          "pos": "QB",
-          "team": "PHI",
-          "age": 26,
-          "category": "mainstay",
-          "tier": "B",
-          "ktcValue": 1193,
-          "ktcAdp": 299.0,
-          "ktcPosRank": 60,
-          "note": "KTC Superflex rank #363, value 1193, ADP 299.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #363, value 1192, ADP 238.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "LeQuint Allen",
@@ -3896,22 +3896,22 @@
           "age": 22,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1558,
+          "ktcValue": 1564,
           "ktcAdp": 284.0,
           "ktcPosRank": 84,
-          "note": "KTC Superflex rank #304, value 1558, ADP 284.0. Started% 0.7."
+          "note": "KTC Superflex rank #304, value 1564, ADP 284.0. Started% 0.7."
         },
         {
-          "name": "Trey Benson",
-          "pos": "RB",
-          "team": "ARI",
-          "age": 24,
+          "name": "Andrei Iosivas",
+          "pos": "WR",
+          "team": "CIN",
+          "age": 27,
           "category": "mainstay",
           "tier": "B",
           "ktcValue": 1510,
-          "ktcAdp": 163.0,
-          "ktcPosRank": 85,
-          "note": "KTC Superflex rank #306, value 1510, ADP 163.0. Started% 0.2."
+          "ktcAdp": 281.0,
+          "ktcPosRank": 126,
+          "note": "KTC Superflex rank #306, value 1510, ADP 281.0. Started% 0.3."
         },
         {
           "name": "Justin Joly",
@@ -3920,10 +3920,10 @@
           "age": 22,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1175,
+          "ktcValue": 1178,
           "ktcAdp": 189.0,
           "ktcPosRank": 64,
-          "note": "KTC Superflex rank #366, value 1175, ADP 189.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
+          "note": "KTC Superflex rank #366, value 1178, ADP 189.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
           "rookie": true
         },
         {
@@ -3933,10 +3933,10 @@
           "age": 23,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1509,
+          "ktcValue": 1507,
           "ktcAdp": 316.0,
-          "ktcPosRank": 126,
-          "note": "KTC Superflex rank #307, value 1509, ADP 316.0.",
+          "ktcPosRank": 127,
+          "note": "KTC Superflex rank #307, value 1507, ADP 316.0.",
           "rookie": true
         },
         {
@@ -3952,18 +3952,6 @@
           "note": "KTC Superflex rank #367, value 1161, ADP 280.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
-          "name": "Andrei Iosivas",
-          "pos": "WR",
-          "team": "CIN",
-          "age": 27,
-          "category": "mainstay",
-          "tier": "B",
-          "ktcValue": 1507,
-          "ktcAdp": 281.0,
-          "ktcPosRank": 127,
-          "note": "KTC Superflex rank #308, value 1507, ADP 281.0. Started% 0.3."
-        },
-        {
           "name": "Tyson Bagent",
           "pos": "QB",
           "team": "CHI",
@@ -3973,7 +3961,19 @@
           "ktcValue": 1504,
           "ktcAdp": 311.0,
           "ktcPosRank": 49,
-          "note": "KTC Superflex rank #309, value 1504, ADP 311.0."
+          "note": "KTC Superflex rank #308, value 1504, ADP 311.0."
+        },
+        {
+          "name": "Trey Benson",
+          "pos": "RB",
+          "team": "ARI",
+          "age": 24,
+          "category": "mainstay",
+          "tier": "B",
+          "ktcValue": 1501,
+          "ktcAdp": 163.0,
+          "ktcPosRank": 85,
+          "note": "KTC Superflex rank #309, value 1501, ADP 163.0. Started% 0.2."
         },
         {
           "name": "Marcus Mariota",
@@ -3982,10 +3982,23 @@
           "age": 33,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1288,
+          "ktcValue": 1291,
           "ktcAdp": 309.0,
           "ktcPosRank": 55,
-          "note": "KTC Superflex rank #340, value 1288, ADP 309.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #340, value 1291, ADP 309.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Josh Cuevas",
+          "pos": "TE",
+          "team": "BAL",
+          "age": 23,
+          "category": "mainstay",
+          "tier": "B",
+          "ktcValue": 1497,
+          "ktcAdp": 336.0,
+          "ktcPosRank": 49,
+          "note": "KTC Superflex rank #310, value 1497, ADP 336.0.",
+          "rookie": true
         },
         {
           "name": "Mack Hollins",
@@ -3994,10 +4007,10 @@
           "age": 33,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1489,
+          "ktcValue": 1486,
           "ktcAdp": 323.0,
           "ktcPosRank": 128,
-          "note": "KTC Superflex rank #311, value 1489, ADP 323.0."
+          "note": "KTC Superflex rank #311, value 1486, ADP 323.0."
         },
         {
           "name": "Tutu Atwell",
@@ -4006,22 +4019,10 @@
           "age": 27,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1430,
+          "ktcValue": 1433,
           "ktcAdp": 311.0,
           "ktcPosRank": 132,
-          "note": "KTC Superflex rank #323, value 1430, ADP 311.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
-        },
-        {
-          "name": "Noah Fant",
-          "pos": "TE",
-          "team": "NO",
-          "age": 29,
-          "category": "mainstay",
-          "tier": "B",
-          "ktcValue": 1137,
-          "ktcAdp": 245.0,
-          "ktcPosRank": 65,
-          "note": "KTC Superflex rank #371, value 1137, ADP 245.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #323, value 1433, ADP 311.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Roschon Johnson",
@@ -4030,10 +4031,10 @@
           "age": 25,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1481,
+          "ktcValue": 1484,
           "ktcAdp": 224.0,
-          "ktcPosRank": 87,
-          "note": "KTC Superflex rank #312, value 1481, ADP 224.0. Started% 0.3."
+          "ktcPosRank": 86,
+          "note": "KTC Superflex rank #312, value 1484, ADP 224.0. Started% 0.3."
         },
         {
           "name": "Riley Leonard",
@@ -4044,33 +4045,8 @@
           "tier": "B",
           "ktcValue": 1197,
           "ktcAdp": 312.0,
-          "ktcPosRank": 59,
-          "note": "KTC Superflex rank #360, value 1197, ADP 312.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
-        },
-        {
-          "name": "Josh Cuevas",
-          "pos": "TE",
-          "team": "BAL",
-          "age": 23,
-          "category": "mainstay",
-          "tier": "B",
-          "ktcValue": 1476,
-          "ktcAdp": 336.0,
-          "ktcPosRank": 49,
-          "note": "KTC Superflex rank #313, value 1476, ADP 336.0.",
-          "rookie": true
-        },
-        {
-          "name": "Mitchell Evans",
-          "pos": "TE",
-          "team": "CAR",
-          "age": 23,
-          "category": "mainstay",
-          "tier": "B",
-          "ktcValue": 1294,
-          "ktcAdp": 313.0,
-          "ktcPosRank": 57,
-          "note": "KTC Superflex rank #339, value 1294, ADP 313.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "ktcPosRank": 60,
+          "note": "KTC Superflex rank #361, value 1197, ADP 312.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Erick All",
@@ -4079,10 +4055,34 @@
           "age": 26,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1127,
+          "ktcValue": 1133,
           "ktcAdp": 289.0,
+          "ktcPosRank": 65,
+          "note": "KTC Superflex rank #372, value 1133, ADP 289.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Mitchell Evans",
+          "pos": "TE",
+          "team": "CAR",
+          "age": 23,
+          "category": "mainstay",
+          "tier": "B",
+          "ktcValue": 1297,
+          "ktcAdp": 313.0,
+          "ktcPosRank": 56,
+          "note": "KTC Superflex rank #337, value 1297, ADP 313.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Noah Fant",
+          "pos": "TE",
+          "team": "NO",
+          "age": 29,
+          "category": "mainstay",
+          "tier": "B",
+          "ktcValue": 1131,
+          "ktcAdp": 245.0,
           "ktcPosRank": 66,
-          "note": "KTC Superflex rank #373, value 1127, ADP 289.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #373, value 1131, ADP 245.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Theo Johnson",
@@ -4091,10 +4091,22 @@
           "age": 25,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1473,
+          "ktcValue": 1470,
           "ktcAdp": 195.0,
           "ktcPosRank": 50,
-          "note": "KTC Superflex rank #314, value 1473, ADP 195.0. Started% 0.5."
+          "note": "KTC Superflex rank #314, value 1470, ADP 195.0. Started% 0.5."
+        },
+        {
+          "name": "David Njoku",
+          "pos": "TE",
+          "team": "LAC",
+          "age": 30,
+          "category": "mainstay",
+          "tier": "B",
+          "ktcValue": 1465,
+          "ktcAdp": 135.0,
+          "ktcPosRank": 51,
+          "note": "KTC Superflex rank #315, value 1465, ADP 135.0. Started% 1.1."
         },
         {
           "name": "Jaleel McLaughlin",
@@ -4103,10 +4115,35 @@
           "age": 26,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1120,
+          "ktcValue": 1123,
           "ktcAdp": 297.0,
           "ktcPosRank": 98,
-          "note": "KTC Superflex rank #374, value 1120, ADP 297.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #375, value 1123, ADP 297.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Ty Johnson",
+          "pos": "RB",
+          "team": "BUF",
+          "age": 29,
+          "category": "mainstay",
+          "tier": "B",
+          "ktcValue": 1462,
+          "ktcAdp": 317.0,
+          "ktcPosRank": 88,
+          "note": "KTC Superflex rank #316, value 1462, ADP 317.0. Started% 0.0."
+        },
+        {
+          "name": "Will Kacmarek",
+          "pos": "TE",
+          "team": "MIA",
+          "age": 23,
+          "category": "mainstay",
+          "tier": "B",
+          "ktcValue": 1117,
+          "ktcAdp": 299.0,
+          "ktcPosRank": 67,
+          "note": "KTC Superflex rank #376, value 1117, ADP 299.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
+          "rookie": true
         },
         {
           "name": "Isaiah Williams",
@@ -4118,44 +4155,7 @@
           "ktcValue": 1461,
           "ktcAdp": 389.0,
           "ktcPosRank": 129,
-          "note": "KTC Superflex rank #315, value 1461, ADP 389.0. Started% 82.2."
-        },
-        {
-          "name": "Will Kacmarek",
-          "pos": "TE",
-          "team": "MIA",
-          "age": 23,
-          "category": "mainstay",
-          "tier": "B",
-          "ktcValue": 1120,
-          "ktcAdp": 299.0,
-          "ktcPosRank": 67,
-          "note": "KTC Superflex rank #375, value 1120, ADP 299.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
-          "rookie": true
-        },
-        {
-          "name": "Ty Johnson",
-          "pos": "RB",
-          "team": "BUF",
-          "age": 29,
-          "category": "mainstay",
-          "tier": "B",
-          "ktcValue": 1459,
-          "ktcAdp": 317.0,
-          "ktcPosRank": 88,
-          "note": "KTC Superflex rank #316, value 1459, ADP 317.0. Started% 0.0."
-        },
-        {
-          "name": "David Njoku",
-          "pos": "TE",
-          "team": "LAC",
-          "age": 30,
-          "category": "mainstay",
-          "tier": "B",
-          "ktcValue": 1459,
-          "ktcAdp": 135.0,
-          "ktcPosRank": 51,
-          "note": "KTC Superflex rank #317, value 1459, ADP 135.0. Started% 1.1."
+          "note": "KTC Superflex rank #317, value 1461, ADP 389.0. Started% 82.2."
         },
         {
           "name": "Tyler Huntley",
@@ -4164,10 +4164,10 @@
           "age": 28,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1324,
+          "ktcValue": 1315,
           "ktcAdp": 317.0,
-          "ktcPosRank": 52,
-          "note": "KTC Superflex rank #333, value 1324, ADP 317.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "ktcPosRank": 53,
+          "note": "KTC Superflex rank #334, value 1315, ADP 317.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Malik Benson",
@@ -4176,10 +4176,10 @@
           "age": 24,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1262,
+          "ktcValue": 1265,
           "ktcAdp": 317.0,
           "ktcPosRank": 142,
-          "note": "KTC Superflex rank #347, value 1262, ADP 317.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
+          "note": "KTC Superflex rank #347, value 1265, ADP 317.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
           "rookie": true
         },
         {
@@ -4189,10 +4189,10 @@
           "age": 27,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1117,
+          "ktcValue": 1108,
           "ktcAdp": 277.0,
           "ktcPosRank": 152,
-          "note": "KTC Superflex rank #377, value 1117, ADP 277.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #377, value 1108, ADP 277.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Devontez Walker",
@@ -4201,59 +4201,22 @@
           "age": 25,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1450,
+          "ktcValue": 1453,
           "ktcAdp": 356.0,
           "ktcPosRank": 130,
-          "note": "KTC Superflex rank #318, value 1450, ADP 356.0."
+          "note": "KTC Superflex rank #318, value 1453, ADP 356.0."
         },
         {
-          "name": "Evan Engram",
+          "name": "Dawson Knox",
           "pos": "TE",
-          "team": "DEN",
-          "age": 32,
+          "team": "BUF",
+          "age": 30,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1443,
-          "ktcAdp": 149.0,
+          "ktcValue": 1446,
+          "ktcAdp": 282.0,
           "ktcPosRank": 52,
-          "note": "KTC Superflex rank #319, value 1443, ADP 149.0. Started% 0.4."
-        },
-        {
-          "name": "Austin Ekeler",
-          "pos": "RB",
-          "team": "WAS",
-          "age": 31,
-          "category": "mainstay",
-          "tier": "B",
-          "ktcValue": 1101,
-          "ktcAdp": 202.0,
-          "ktcPosRank": 99,
-          "note": "KTC Superflex rank #379, value 1101, ADP 202.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
-        },
-        {
-          "name": "Justin Fields",
-          "pos": "QB",
-          "team": "KC",
-          "age": 27,
-          "category": "mainstay",
-          "tier": "B",
-          "ktcValue": 1443,
-          "ktcAdp": 123.0,
-          "ktcPosRank": 50,
-          "note": "KTC Superflex rank #320, value 1443, ADP 123.0. Started% 0.0."
-        },
-        {
-          "name": "Garrett Nussmeier",
-          "pos": "QB",
-          "team": "KC",
-          "age": 24,
-          "category": "mainstay",
-          "tier": "B",
-          "ktcValue": 1217,
-          "ktcAdp": 320.0,
-          "ktcPosRank": 58,
-          "note": "KTC Superflex rank #355, value 1217, ADP 320.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
-          "rookie": true
+          "note": "KTC Superflex rank #319, value 1446, ADP 282.0. Started% 0.3."
         },
         {
           "name": "Dyami Brown",
@@ -4262,22 +4225,59 @@
           "age": 27,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1098,
+          "ktcValue": 1092,
           "ktcAdp": 285.0,
           "ktcPosRank": 154,
-          "note": "KTC Superflex rank #380, value 1098, ADP 285.0. Started% 96.9. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC Superflex rank #379, value 1092, ADP 285.0. Started% 96.9. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
-          "name": "Dawson Knox",
+          "name": "Dont'e Thornton",
+          "pos": "WR",
+          "team": "LV",
+          "age": 24,
+          "category": "mainstay",
+          "tier": "B",
+          "ktcValue": 1441,
+          "ktcAdp": 218.0,
+          "ktcPosRank": 131,
+          "note": "KTC Superflex rank #320, value 1441, ADP 218.0. Started% 0.2."
+        },
+        {
+          "name": "Garrett Nussmeier",
+          "pos": "QB",
+          "team": "KC",
+          "age": 24,
+          "category": "mainstay",
+          "tier": "B",
+          "ktcValue": 1220,
+          "ktcAdp": 320.0,
+          "ktcPosRank": 58,
+          "note": "KTC Superflex rank #356, value 1220, ADP 320.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
+          "rookie": true
+        },
+        {
+          "name": "Austin Ekeler",
+          "pos": "RB",
+          "team": "WAS",
+          "age": 31,
+          "category": "mainstay",
+          "tier": "B",
+          "ktcValue": 1089,
+          "ktcAdp": 202.0,
+          "ktcPosRank": 99,
+          "note": "KTC Superflex rank #380, value 1089, ADP 202.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Evan Engram",
           "pos": "TE",
-          "team": "BUF",
-          "age": 30,
+          "team": "DEN",
+          "age": 32,
           "category": "productive_vet",
           "tier": "S",
-          "ktcValue": 1440,
-          "ktcAdp": 282.0,
+          "ktcValue": 1434,
+          "ktcAdp": 149.0,
           "ktcPosRank": 53,
-          "note": "KTC Superflex rank #321, value 1440, ADP 282.0. Started% 0.3."
+          "note": "KTC Superflex rank #321, value 1434, ADP 149.0. Started% 0.4."
         }
       ],
       "picks": [
@@ -4287,9 +4287,9 @@
           "season": 2027,
           "round": 1,
           "slot": "early",
-          "ktcValue": 6497,
+          "ktcValue": 6481,
           "ktcRank": 21,
-          "note": "KTC Superflex pick value 6497 (rank #21)."
+          "note": "KTC Superflex pick value 6481 (rank #21)."
         },
         {
           "name": "2027 Mid 1st",
@@ -4297,9 +4297,9 @@
           "season": 2027,
           "round": 1,
           "slot": "mid",
-          "ktcValue": 5505,
+          "ktcValue": 5526,
           "ktcRank": 45,
-          "note": "KTC Superflex pick value 5505 (rank #45)."
+          "note": "KTC Superflex pick value 5526 (rank #45)."
         },
         {
           "name": "2027 Late 1st",
@@ -4307,9 +4307,9 @@
           "season": 2027,
           "round": 1,
           "slot": "late",
-          "ktcValue": 4857,
+          "ktcValue": 4862,
           "ktcRank": 70,
-          "note": "KTC Superflex pick value 4857 (rank #70)."
+          "note": "KTC Superflex pick value 4862 (rank #70)."
         },
         {
           "name": "2027 Early 2nd",
@@ -4317,9 +4317,9 @@
           "season": 2027,
           "round": 2,
           "slot": "early",
-          "ktcValue": 4075,
-          "ktcRank": 93,
-          "note": "KTC Superflex pick value 4075 (rank #93)."
+          "ktcValue": 4085,
+          "ktcRank": 92,
+          "note": "KTC Superflex pick value 4085 (rank #92)."
         },
         {
           "name": "2027 Mid 2nd",
@@ -4327,9 +4327,9 @@
           "season": 2027,
           "round": 2,
           "slot": "mid",
-          "ktcValue": 3480,
+          "ktcValue": 3479,
           "ktcRank": 112,
-          "note": "KTC Superflex pick value 3480 (rank #112)."
+          "note": "KTC Superflex pick value 3479 (rank #112)."
         },
         {
           "name": "2027 Late 2nd",
@@ -4337,9 +4337,9 @@
           "season": 2027,
           "round": 2,
           "slot": "late",
-          "ktcValue": 3180,
-          "ktcRank": 132,
-          "note": "KTC Superflex pick value 3180 (rank #132)."
+          "ktcValue": 3163,
+          "ktcRank": 135,
+          "note": "KTC Superflex pick value 3163 (rank #135)."
         },
         {
           "name": "2027 Early 3rd",
@@ -4347,9 +4347,9 @@
           "season": 2027,
           "round": 3,
           "slot": "early",
-          "ktcValue": 2685,
-          "ktcRank": 185,
-          "note": "KTC Superflex pick value 2685 (rank #185)."
+          "ktcValue": 2692,
+          "ktcRank": 183,
+          "note": "KTC Superflex pick value 2692 (rank #183)."
         },
         {
           "name": "2027 Mid 3rd",
@@ -4357,9 +4357,9 @@
           "season": 2027,
           "round": 3,
           "slot": "mid",
-          "ktcValue": 2612,
-          "ktcRank": 195,
-          "note": "KTC Superflex pick value 2612 (rank #195)."
+          "ktcValue": 2624,
+          "ktcRank": 193,
+          "note": "KTC Superflex pick value 2624 (rank #193)."
         },
         {
           "name": "2027 Late 3rd",
@@ -4367,9 +4367,9 @@
           "season": 2027,
           "round": 3,
           "slot": "late",
-          "ktcValue": 2517,
-          "ktcRank": 206,
-          "note": "KTC Superflex pick value 2517 (rank #206)."
+          "ktcValue": 2532,
+          "ktcRank": 204,
+          "note": "KTC Superflex pick value 2532 (rank #204)."
         },
         {
           "name": "2027 Early 4th",
@@ -4378,8 +4378,8 @@
           "round": 4,
           "slot": "early",
           "ktcValue": 1973,
-          "ktcRank": 272,
-          "note": "KTC Superflex pick value 1973 (rank #272)."
+          "ktcRank": 274,
+          "note": "KTC Superflex pick value 1973 (rank #274)."
         },
         {
           "name": "2027 Mid 4th",
@@ -4388,8 +4388,8 @@
           "round": 4,
           "slot": "mid",
           "ktcValue": 1915,
-          "ktcRank": 282,
-          "note": "KTC Superflex pick value 1915 (rank #282)."
+          "ktcRank": 283,
+          "note": "KTC Superflex pick value 1915 (rank #283)."
         },
         {
           "name": "2027 Late 4th",
@@ -4397,9 +4397,9 @@
           "season": 2027,
           "round": 4,
           "slot": "late",
-          "ktcValue": 1780,
-          "ktcRank": 305,
-          "note": "KTC Superflex pick value 1780 (rank #305)."
+          "ktcValue": 1792,
+          "ktcRank": 302,
+          "note": "KTC Superflex pick value 1792 (rank #302)."
         },
         {
           "name": "2028 Early 1st",
@@ -4407,9 +4407,9 @@
           "season": 2028,
           "round": 1,
           "slot": "early",
-          "ktcValue": 5655,
-          "ktcRank": 39,
-          "note": "KTC Superflex pick value 5655 (rank #39)."
+          "ktcValue": 5659,
+          "ktcRank": 38,
+          "note": "KTC Superflex pick value 5659 (rank #38)."
         },
         {
           "name": "2028 Mid 1st",
@@ -4417,9 +4417,9 @@
           "season": 2028,
           "round": 1,
           "slot": "mid",
-          "ktcValue": 4879,
-          "ktcRank": 65,
-          "note": "KTC Superflex pick value 4879 (rank #65)."
+          "ktcValue": 4888,
+          "ktcRank": 64,
+          "note": "KTC Superflex pick value 4888 (rank #64)."
         },
         {
           "name": "2028 Late 1st",
@@ -4427,9 +4427,9 @@
           "season": 2028,
           "round": 1,
           "slot": "late",
-          "ktcValue": 4587,
+          "ktcValue": 4585,
           "ktcRank": 76,
-          "note": "KTC Superflex pick value 4587 (rank #76)."
+          "note": "KTC Superflex pick value 4585 (rank #76)."
         },
         {
           "name": "2028 Early 2nd",
@@ -4437,9 +4437,9 @@
           "season": 2028,
           "round": 2,
           "slot": "early",
-          "ktcValue": 3441,
-          "ktcRank": 116,
-          "note": "KTC Superflex pick value 3441 (rank #116)."
+          "ktcValue": 3435,
+          "ktcRank": 117,
+          "note": "KTC Superflex pick value 3435 (rank #117)."
         },
         {
           "name": "2028 Mid 2nd",
@@ -4447,9 +4447,9 @@
           "season": 2028,
           "round": 2,
           "slot": "mid",
-          "ktcValue": 3172,
-          "ktcRank": 134,
-          "note": "KTC Superflex pick value 3172 (rank #134)."
+          "ktcValue": 3174,
+          "ktcRank": 132,
+          "note": "KTC Superflex pick value 3174 (rank #132)."
         },
         {
           "name": "2028 Late 2nd",
@@ -4457,9 +4457,9 @@
           "season": 2028,
           "round": 2,
           "slot": "late",
-          "ktcValue": 3020,
-          "ktcRank": 149,
-          "note": "KTC Superflex pick value 3020 (rank #149)."
+          "ktcValue": 3028,
+          "ktcRank": 148,
+          "note": "KTC Superflex pick value 3028 (rank #148)."
         },
         {
           "name": "2028 Early 3rd",
@@ -4467,9 +4467,9 @@
           "season": 2028,
           "round": 3,
           "slot": "early",
-          "ktcValue": 2530,
-          "ktcRank": 204,
-          "note": "KTC Superflex pick value 2530 (rank #204)."
+          "ktcValue": 2539,
+          "ktcRank": 203,
+          "note": "KTC Superflex pick value 2539 (rank #203)."
         },
         {
           "name": "2028 Mid 3rd",
@@ -4477,9 +4477,9 @@
           "season": 2028,
           "round": 3,
           "slot": "mid",
-          "ktcValue": 2409,
-          "ktcRank": 220,
-          "note": "KTC Superflex pick value 2409 (rank #220)."
+          "ktcValue": 2421,
+          "ktcRank": 219,
+          "note": "KTC Superflex pick value 2421 (rank #219)."
         },
         {
           "name": "2028 Late 3rd",
@@ -4487,9 +4487,9 @@
           "season": 2028,
           "round": 3,
           "slot": "late",
-          "ktcValue": 2347,
+          "ktcValue": 2344,
           "ktcRank": 228,
-          "note": "KTC Superflex pick value 2347 (rank #228)."
+          "note": "KTC Superflex pick value 2344 (rank #228)."
         },
         {
           "name": "2028 Early 4th",
@@ -4498,8 +4498,8 @@
           "round": 4,
           "slot": "early",
           "ktcValue": 1823,
-          "ktcRank": 299,
-          "note": "KTC Superflex pick value 1823 (rank #299)."
+          "ktcRank": 298,
+          "note": "KTC Superflex pick value 1823 (rank #298)."
         },
         {
           "name": "2028 Mid 4th",
@@ -4507,9 +4507,9 @@
           "season": 2028,
           "round": 4,
           "slot": "mid",
-          "ktcValue": 1754,
-          "ktcRank": 309,
-          "note": "KTC Superflex pick value 1754 (rank #309)."
+          "ktcValue": 1745,
+          "ktcRank": 313,
+          "note": "KTC Superflex pick value 1745 (rank #313)."
         },
         {
           "name": "2028 Late 4th",
@@ -4518,8 +4518,8 @@
           "round": 4,
           "slot": "late",
           "ktcValue": 1571,
-          "ktcRank": 337,
-          "note": "KTC Superflex pick value 1571 (rank #337)."
+          "ktcRank": 336,
+          "note": "KTC Superflex pick value 1571 (rank #336)."
         },
         {
           "name": "2029 Early 1st",
@@ -4527,9 +4527,9 @@
           "season": 2029,
           "round": 1,
           "slot": "early",
-          "ktcValue": 4867,
-          "ktcRank": 66,
-          "note": "KTC Superflex pick value 4867 (rank #66)."
+          "ktcValue": 4873,
+          "ktcRank": 65,
+          "note": "KTC Superflex pick value 4873 (rank #65)."
         },
         {
           "name": "2029 Mid 1st",
@@ -4537,9 +4537,9 @@
           "season": 2029,
           "round": 1,
           "slot": "mid",
-          "ktcValue": 4545,
-          "ktcRank": 82,
-          "note": "KTC Superflex pick value 4545 (rank #82)."
+          "ktcValue": 4556,
+          "ktcRank": 80,
+          "note": "KTC Superflex pick value 4556 (rank #80)."
         },
         {
           "name": "2029 Late 1st",
@@ -4547,9 +4547,9 @@
           "season": 2029,
           "round": 1,
           "slot": "late",
-          "ktcValue": 4119,
+          "ktcValue": 4102,
           "ktcRank": 90,
-          "note": "KTC Superflex pick value 4119 (rank #90)."
+          "note": "KTC Superflex pick value 4102 (rank #90)."
         },
         {
           "name": "2029 Early 2nd",
@@ -4557,9 +4557,9 @@
           "season": 2029,
           "round": 2,
           "slot": "early",
-          "ktcValue": 3136,
-          "ktcRank": 138,
-          "note": "KTC Superflex pick value 3136 (rank #138)."
+          "ktcValue": 3159,
+          "ktcRank": 136,
+          "note": "KTC Superflex pick value 3159 (rank #136)."
         },
         {
           "name": "2029 Mid 2nd",
@@ -4567,9 +4567,9 @@
           "season": 2029,
           "round": 2,
           "slot": "mid",
-          "ktcValue": 2978,
+          "ktcValue": 2974,
           "ktcRank": 156,
-          "note": "KTC Superflex pick value 2978 (rank #156)."
+          "note": "KTC Superflex pick value 2974 (rank #156)."
         },
         {
           "name": "2029 Late 2nd",
@@ -4577,9 +4577,9 @@
           "season": 2029,
           "round": 2,
           "slot": "late",
-          "ktcValue": 2721,
-          "ktcRank": 171,
-          "note": "KTC Superflex pick value 2721 (rank #171)."
+          "ktcValue": 2712,
+          "ktcRank": 174,
+          "note": "KTC Superflex pick value 2712 (rank #174)."
         },
         {
           "name": "2029 Early 3rd",
@@ -4587,9 +4587,9 @@
           "season": 2029,
           "round": 3,
           "slot": "early",
-          "ktcValue": 2360,
+          "ktcValue": 2357,
           "ktcRank": 227,
-          "note": "KTC Superflex pick value 2360 (rank #227)."
+          "note": "KTC Superflex pick value 2357 (rank #227)."
         },
         {
           "name": "2029 Mid 3rd",
@@ -4597,9 +4597,9 @@
           "season": 2029,
           "round": 3,
           "slot": "mid",
-          "ktcValue": 2201,
-          "ktcRank": 242,
-          "note": "KTC Superflex pick value 2201 (rank #242)."
+          "ktcValue": 2210,
+          "ktcRank": 241,
+          "note": "KTC Superflex pick value 2210 (rank #241)."
         },
         {
           "name": "2029 Late 3rd",
@@ -4607,9 +4607,9 @@
           "season": 2029,
           "round": 3,
           "slot": "late",
-          "ktcValue": 2063,
-          "ktcRank": 263,
-          "note": "KTC Superflex pick value 2063 (rank #263)."
+          "ktcValue": 2051,
+          "ktcRank": 264,
+          "note": "KTC Superflex pick value 2051 (rank #264)."
         },
         {
           "name": "2029 Early 4th",
@@ -4617,9 +4617,9 @@
           "season": 2029,
           "round": 4,
           "slot": "early",
-          "ktcValue": 1639,
-          "ktcRank": 326,
-          "note": "KTC Superflex pick value 1639 (rank #326)."
+          "ktcValue": 1630,
+          "ktcRank": 327,
+          "note": "KTC Superflex pick value 1630 (rank #327)."
         },
         {
           "name": "2029 Mid 4th",
@@ -4627,9 +4627,9 @@
           "season": 2029,
           "round": 4,
           "slot": "mid",
-          "ktcValue": 1405,
-          "ktcRank": 360,
-          "note": "KTC Superflex pick value 1405 (rank #360)."
+          "ktcValue": 1411,
+          "ktcRank": 361,
+          "note": "KTC Superflex pick value 1411 (rank #361)."
         },
         {
           "name": "2029 Late 4th",
@@ -4637,9 +4637,9 @@
           "season": 2029,
           "round": 4,
           "slot": "late",
-          "ktcValue": 1252,
-          "ktcRank": 384,
-          "note": "KTC Superflex pick value 1252 (rank #384)."
+          "ktcValue": 1258,
+          "ktcRank": 383,
+          "note": "KTC Superflex pick value 1258 (rank #383)."
         }
       ]
     },
@@ -4647,7 +4647,7 @@
       "id": "ktc-oneqb",
       "title": "KeepTradeCut Dynasty 1QB",
       "url": "https://keeptradecut.com/dynasty-rankings",
-      "publishedAt": "2026-12-25",
+      "publishedAt": "2026-12-26",
       "format": "dynasty_1qb",
       "defaultEnabled": true,
       "players": [
@@ -4682,10 +4682,10 @@
           "age": 26,
           "category": "cornerstone",
           "tier": "S",
-          "ktcValue": 9107,
+          "ktcValue": 9104,
           "ktcAdp": 2.0,
           "ktcPosRank": 2,
-          "note": "KTC 1QB rank #3, value 9107, ADP 2.0. Started% 99.1. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #3, value 9104, ADP 2.0. Started% 99.1. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Bijan Robinson",
@@ -4694,10 +4694,10 @@
           "age": 24,
           "category": "cornerstone",
           "tier": "S",
-          "ktcValue": 9100,
+          "ktcValue": 9092,
           "ktcAdp": 3.0,
           "ktcPosRank": 2,
-          "note": "KTC 1QB rank #4, value 9100, ADP 3.0. Started% 99.2. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #4, value 9092, ADP 3.0. Started% 99.2. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Brock Bowers",
@@ -4706,10 +4706,10 @@
           "age": 24,
           "category": "cornerstone",
           "tier": "S",
-          "ktcValue": 8009,
+          "ktcValue": 8018,
           "ktcAdp": 18.0,
           "ktcPosRank": 1,
-          "note": "KTC 1QB rank #5, value 8009, ADP 18.0. Started% 12.3."
+          "note": "KTC 1QB rank #5, value 8018, ADP 18.0. Started% 12.3."
         },
         {
           "name": "Amon-Ra St. Brown",
@@ -4718,10 +4718,10 @@
           "age": 27,
           "category": "cornerstone",
           "tier": "S",
-          "ktcValue": 7836,
+          "ktcValue": 7815,
           "ktcAdp": 8.0,
           "ktcPosRank": 3,
-          "note": "KTC 1QB rank #6, value 7836, ADP 8.0. Started% 99.2."
+          "note": "KTC 1QB rank #6, value 7815, ADP 8.0. Started% 99.2."
         },
         {
           "name": "Josh Allen",
@@ -4730,10 +4730,10 @@
           "age": 30,
           "category": "cornerstone",
           "tier": "S",
-          "ktcValue": 7648,
+          "ktcValue": 7642,
           "ktcAdp": 22.0,
           "ktcPosRank": 1,
-          "note": "KTC 1QB rank #7, value 7648, ADP 22.0. Started% 96.8."
+          "note": "KTC 1QB rank #7, value 7642, ADP 22.0. Started% 96.8."
         },
         {
           "name": "CeeDee Lamb",
@@ -4742,10 +4742,10 @@
           "age": 27,
           "category": "cornerstone",
           "tier": "A",
-          "ktcValue": 7578,
+          "ktcValue": 7566,
           "ktcAdp": 8.0,
           "ktcPosRank": 4,
-          "note": "KTC 1QB rank #8, value 7578, ADP 8.0. Started% 99.2."
+          "note": "KTC 1QB rank #8, value 7566, ADP 8.0. Started% 99.2."
         },
         {
           "name": "Puka Nacua",
@@ -4754,10 +4754,10 @@
           "age": 25,
           "category": "cornerstone",
           "tier": "A",
-          "ktcValue": 7323,
+          "ktcValue": 7324,
           "ktcAdp": 8.0,
           "ktcPosRank": 6,
-          "note": "KTC 1QB rank #10, value 7323, ADP 8.0. Started% 98.3. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #11, value 7324, ADP 8.0. Started% 98.3. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Justin Jefferson",
@@ -4766,10 +4766,10 @@
           "age": 27,
           "category": "cornerstone",
           "tier": "A",
-          "ktcValue": 6942,
+          "ktcValue": 6961,
           "ktcAdp": 8.0,
           "ktcPosRank": 7,
-          "note": "KTC 1QB rank #13, value 6942, ADP 8.0. Started% 99.1. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #13, value 6961, ADP 8.0. Started% 99.1. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Malik Nabers",
@@ -4778,10 +4778,10 @@
           "age": 23,
           "category": "cornerstone",
           "tier": "A",
-          "ktcValue": 7419,
+          "ktcValue": 7417,
           "ktcAdp": 14.0,
           "ktcPosRank": 5,
-          "note": "KTC 1QB rank #9, value 7419, ADP 14.0. Started% 78.4."
+          "note": "KTC 1QB rank #9, value 7417, ADP 14.0. Started% 78.4."
         },
         {
           "name": "Trey McBride",
@@ -4790,10 +4790,10 @@
           "age": 27,
           "category": "cornerstone",
           "tier": "A",
-          "ktcValue": 7317,
+          "ktcValue": 7324,
           "ktcAdp": 23.0,
           "ktcPosRank": 2,
-          "note": "KTC 1QB rank #11, value 7317, ADP 23.0. Started% 99.0."
+          "note": "KTC 1QB rank #10, value 7324, ADP 23.0. Started% 99.0."
         },
         {
           "name": "Kenneth Walker III",
@@ -4802,10 +4802,10 @@
           "age": 26,
           "category": "cornerstone",
           "tier": "A",
-          "ktcValue": 7248,
+          "ktcValue": 7239,
           "ktcAdp": 35.0,
           "ktcPosRank": 3,
-          "note": "KTC 1QB rank #12, value 7248, ADP 35.0. Started% 97.0."
+          "note": "KTC 1QB rank #12, value 7239, ADP 35.0. Started% 97.0."
         },
         {
           "name": "Ashton Jeanty",
@@ -4814,10 +4814,10 @@
           "age": 23,
           "category": "cornerstone",
           "tier": "A",
-          "ktcValue": 6613,
+          "ktcValue": 6619,
           "ktcAdp": 13.0,
           "ktcPosRank": 4,
-          "note": "KTC 1QB rank #17, value 6613, ADP 13.0. Started% 96.8. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #17, value 6619, ADP 13.0. Started% 96.8. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Carnell Tate",
@@ -4826,10 +4826,10 @@
           "age": 21,
           "category": "cornerstone",
           "tier": "A",
-          "ktcValue": 6929,
+          "ktcValue": 6917,
           "ktcAdp": 46.0,
           "ktcPosRank": 8,
-          "note": "KTC 1QB rank #14, value 6929, ADP 46.0. Started% 49.6.",
+          "note": "KTC 1QB rank #14, value 6917, ADP 46.0. Started% 49.6.",
           "rookie": true
         },
         {
@@ -4839,10 +4839,10 @@
           "age": 23,
           "category": "cornerstone",
           "tier": "B",
-          "ktcValue": 6808,
+          "ktcValue": 6805,
           "ktcAdp": 86.0,
           "ktcPosRank": 9,
-          "note": "KTC 1QB rank #15, value 6808, ADP 86.0. Started% 9.5."
+          "note": "KTC 1QB rank #15, value 6805, ADP 86.0. Started% 9.5."
         },
         {
           "name": "Tetairoa McMillan",
@@ -4851,10 +4851,10 @@
           "age": 23,
           "category": "cornerstone",
           "tier": "B",
-          "ktcValue": 6675,
+          "ktcValue": 6693,
           "ktcAdp": 36.0,
           "ktcPosRank": 10,
-          "note": "KTC 1QB rank #16, value 6675, ADP 36.0. Started% 92.7."
+          "note": "KTC 1QB rank #16, value 6693, ADP 36.0. Started% 92.7."
         },
         {
           "name": "De'Von Achane",
@@ -4863,10 +4863,10 @@
           "age": 25,
           "category": "cornerstone",
           "tier": "B",
-          "ktcValue": 6083,
+          "ktcValue": 6097,
           "ktcAdp": 17.0,
           "ktcPosRank": 7,
-          "note": "KTC 1QB rank #28, value 6083, ADP 17.0. Started% 99.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #28, value 6097, ADP 17.0. Started% 99.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Drake London",
@@ -4875,22 +4875,10 @@
           "age": 25,
           "category": "cornerstone",
           "tier": "B",
-          "ktcValue": 6567,
+          "ktcValue": 6579,
           "ktcAdp": 18.0,
           "ktcPosRank": 11,
-          "note": "KTC 1QB rank #19, value 6567, ADP 18.0. Started% 96.6. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
-        },
-        {
-          "name": "James Cook",
-          "pos": "RB",
-          "team": "BUF",
-          "age": 27,
-          "category": "cornerstone",
-          "tier": "B",
-          "ktcValue": 6572,
-          "ktcAdp": 28.0,
-          "ktcPosRank": 5,
-          "note": "KTC 1QB rank #18, value 6572, ADP 28.0."
+          "note": "KTC 1QB rank #18, value 6579, ADP 18.0. Started% 96.6."
         },
         {
           "name": "Nico Collins",
@@ -4899,23 +4887,22 @@
           "age": 27,
           "category": "cornerstone",
           "tier": "B",
-          "ktcValue": 5989,
+          "ktcValue": 5969,
           "ktcAdp": 18.0,
           "ktcPosRank": 19,
-          "note": "KTC 1QB rank #34, value 5989, ADP 18.0. Started% 98.1. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #34, value 5969, ADP 18.0. Started% 98.1. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
-          "name": "Jeremiyah Love",
+          "name": "James Cook",
           "pos": "RB",
-          "team": "ARI",
-          "age": 21,
+          "team": "BUF",
+          "age": 27,
           "category": "cornerstone",
           "tier": "B",
-          "ktcValue": 6509,
-          "ktcAdp": 22.0,
-          "ktcPosRank": 6,
-          "note": "KTC 1QB rank #20, value 6509, ADP 22.0. Started% 79.0.",
-          "rookie": true
+          "ktcValue": 6565,
+          "ktcAdp": 27.0,
+          "ktcPosRank": 5,
+          "note": "KTC 1QB rank #19, value 6565, ADP 27.0."
         },
         {
           "name": "Jonathan Taylor",
@@ -4924,10 +4911,23 @@
           "age": 27,
           "category": "cornerstone",
           "tier": "B",
-          "ktcValue": 5932,
-          "ktcAdp": 20.0,
+          "ktcValue": 5924,
+          "ktcAdp": 19.0,
           "ktcPosRank": 11,
-          "note": "KTC 1QB rank #35, value 5932, ADP 20.0. Started% 99.1. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #37, value 5924, ADP 19.0. Started% 99.1. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Jeremiyah Love",
+          "pos": "RB",
+          "team": "ARI",
+          "age": 21,
+          "category": "cornerstone",
+          "tier": "B",
+          "ktcValue": 6503,
+          "ktcAdp": 22.0,
+          "ktcPosRank": 6,
+          "note": "KTC 1QB rank #20, value 6503, ADP 22.0. Started% 79.0.",
+          "rookie": true
         },
         {
           "name": "Parker Washington",
@@ -4936,10 +4936,10 @@
           "age": 24,
           "category": "cornerstone",
           "tier": "B",
-          "ktcValue": 6442,
-          "ktcAdp": 86.0,
+          "ktcValue": 6428,
+          "ktcAdp": 84.0,
           "ktcPosRank": 12,
-          "note": "KTC 1QB rank #21, value 6442, ADP 86.0. Started% 59.2."
+          "note": "KTC 1QB rank #21, value 6428, ADP 84.0. Started% 59.2."
         },
         {
           "name": "Zay Flowers",
@@ -4948,10 +4948,10 @@
           "age": 26,
           "category": "cornerstone",
           "tier": "B",
-          "ktcValue": 6414,
-          "ktcAdp": 48.0,
+          "ktcValue": 6401,
+          "ktcAdp": 47.0,
           "ktcPosRank": 13,
-          "note": "KTC 1QB rank #22, value 6414, ADP 48.0. Started% 92.7."
+          "note": "KTC 1QB rank #22, value 6401, ADP 47.0. Started% 92.7."
         },
         {
           "name": "Christian McCaffrey",
@@ -4960,10 +4960,10 @@
           "age": 30,
           "category": "cornerstone",
           "tier": "B",
-          "ktcValue": 5872,
+          "ktcValue": 5878,
           "ktcAdp": 22.0,
           "ktcPosRank": 12,
-          "note": "KTC 1QB rank #39, value 5872, ADP 22.0. Started% 98.3. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #39, value 5878, ADP 22.0. Started% 98.3. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Luther Burden",
@@ -4972,10 +4972,10 @@
           "age": 23,
           "category": "cornerstone",
           "tier": "C",
-          "ktcValue": 6364,
+          "ktcValue": 6362,
           "ktcAdp": 78.0,
           "ktcPosRank": 14,
-          "note": "KTC 1QB rank #23, value 6364, ADP 78.0."
+          "note": "KTC 1QB rank #23, value 6362, ADP 78.0."
         },
         {
           "name": "Chris Olave",
@@ -4984,22 +4984,10 @@
           "age": 26,
           "category": "cornerstone",
           "tier": "C",
-          "ktcValue": 6305,
+          "ktcValue": 6321,
           "ktcAdp": 49.0,
           "ktcPosRank": 15,
-          "note": "KTC 1QB rank #24, value 6305, ADP 49.0. Started% 96.9."
-        },
-        {
-          "name": "Caleb Williams",
-          "pos": "QB",
-          "team": "CHI",
-          "age": 25,
-          "category": "cornerstone",
-          "tier": "C",
-          "ktcValue": 6288,
-          "ktcAdp": 81.0,
-          "ktcPosRank": 2,
-          "note": "KTC 1QB rank #25, value 6288, ADP 81.0. Started% 86.5."
+          "note": "KTC 1QB rank #24, value 6321, ADP 49.0. Started% 96.9."
         },
         {
           "name": "Christian Watson",
@@ -5008,10 +4996,22 @@
           "age": 27,
           "category": "cornerstone",
           "tier": "C",
-          "ktcValue": 6276,
-          "ktcAdp": 97.0,
+          "ktcValue": 6290,
+          "ktcAdp": 96.0,
           "ktcPosRank": 16,
-          "note": "KTC 1QB rank #26, value 6276, ADP 97.0. Started% 69.0."
+          "note": "KTC 1QB rank #25, value 6290, ADP 96.0. Started% 69.0."
+        },
+        {
+          "name": "Caleb Williams",
+          "pos": "QB",
+          "team": "CHI",
+          "age": 25,
+          "category": "cornerstone",
+          "tier": "C",
+          "ktcValue": 6289,
+          "ktcAdp": 81.0,
+          "ktcPosRank": 2,
+          "note": "KTC 1QB rank #26, value 6289, ADP 81.0. Started% 86.5."
         },
         {
           "name": "Joe Burrow",
@@ -5020,10 +5020,10 @@
           "age": 30,
           "category": "cornerstone",
           "tier": "C",
-          "ktcValue": 6173,
-          "ktcAdp": 46.0,
+          "ktcValue": 6171,
+          "ktcAdp": 47.0,
           "ktcPosRank": 3,
-          "note": "KTC 1QB rank #27, value 6173, ADP 46.0. Started% 95.5."
+          "note": "KTC 1QB rank #27, value 6171, ADP 47.0. Started% 95.5."
         },
         {
           "name": "Omarion Hampton",
@@ -5032,58 +5032,10 @@
           "age": 23,
           "category": "cornerstone",
           "tier": "C",
-          "ktcValue": 5688,
+          "ktcValue": 5697,
           "ktcAdp": 27.0,
           "ktcPosRank": 14,
-          "note": "KTC 1QB rank #45, value 5688, ADP 27.0. Started% 98.4. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
-        },
-        {
-          "name": "Bhayshul Tuten",
-          "pos": "RB",
-          "team": "JAX",
-          "age": 23,
-          "category": "cornerstone",
-          "tier": "C",
-          "ktcValue": 6046,
-          "ktcAdp": 95.0,
-          "ktcPosRank": 8,
-          "note": "KTC 1QB rank #29, value 6046, ADP 95.0. Started% 65.4."
-        },
-        {
-          "name": "Chase Brown",
-          "pos": "RB",
-          "team": "CIN",
-          "age": 26,
-          "category": "cornerstone",
-          "tier": "C",
-          "ktcValue": 4901,
-          "ktcAdp": 29.0,
-          "ktcPosRank": 23,
-          "note": "KTC 1QB rank #71, value 4901, ADP 29.0. Started% 98.2. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
-        },
-        {
-          "name": "Saquon Barkley",
-          "pos": "RB",
-          "team": "PHI",
-          "age": 29,
-          "category": "cornerstone",
-          "tier": "C",
-          "ktcValue": 4359,
-          "ktcAdp": 23.0,
-          "ktcPosRank": 29,
-          "note": "KTC 1QB rank #89, value 4359, ADP 23.0. Started% 98.8. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
-        },
-        {
-          "name": "Tee Higgins",
-          "pos": "WR",
-          "team": "CIN",
-          "age": 27,
-          "category": "cornerstone",
-          "tier": "C",
-          "ktcValue": 6043,
-          "ktcAdp": 39.0,
-          "ktcPosRank": 17,
-          "note": "KTC 1QB rank #30, value 6043, ADP 39.0. Started% 94.9."
+          "note": "KTC 1QB rank #45, value 5697, ADP 27.0. Started% 98.4. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "George Pickens",
@@ -5092,23 +5044,70 @@
           "age": 25,
           "category": "cornerstone",
           "tier": "C",
-          "ktcValue": 6034,
+          "ktcValue": 6042,
           "ktcAdp": 45.0,
-          "ktcPosRank": 18,
-          "note": "KTC 1QB rank #31, value 6034, ADP 45.0. Started% 98.3."
+          "ktcPosRank": 17,
+          "note": "KTC 1QB rank #29, value 6042, ADP 45.0. Started% 98.3."
         },
         {
-          "name": "Jonah Coleman",
+          "name": "Chase Brown",
           "pos": "RB",
-          "team": "DEN",
+          "team": "CIN",
+          "age": 26,
+          "category": "cornerstone",
+          "tier": "C",
+          "ktcValue": 4914,
+          "ktcAdp": 29.0,
+          "ktcPosRank": 23,
+          "note": "KTC 1QB rank #71, value 4914, ADP 29.0. Started% 98.2. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Tee Higgins",
+          "pos": "WR",
+          "team": "CIN",
+          "age": 27,
+          "category": "cornerstone",
+          "tier": "C",
+          "ktcValue": 6040,
+          "ktcAdp": 38.0,
+          "ktcPosRank": 18,
+          "note": "KTC 1QB rank #30, value 6040, ADP 38.0. Started% 94.9."
+        },
+        {
+          "name": "Bhayshul Tuten",
+          "pos": "RB",
+          "team": "JAX",
           "age": 23,
           "category": "cornerstone",
           "tier": "C",
-          "ktcValue": 6029,
-          "ktcAdp": 107.0,
+          "ktcValue": 6026,
+          "ktcAdp": 95.0,
+          "ktcPosRank": 8,
+          "note": "KTC 1QB rank #31, value 6026, ADP 95.0. Started% 65.4."
+        },
+        {
+          "name": "Saquon Barkley",
+          "pos": "RB",
+          "team": "PHI",
+          "age": 29,
+          "category": "cornerstone",
+          "tier": "C",
+          "ktcValue": 4350,
+          "ktcAdp": 22.0,
+          "ktcPosRank": 29,
+          "note": "KTC 1QB rank #91, value 4350, ADP 22.0. Started% 98.8. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Chuba Hubbard",
+          "pos": "RB",
+          "team": "CAR",
+          "age": 27,
+          "category": "cornerstone",
+          "tier": "C",
+          "ktcValue": 6021,
+          "ktcAdp": 74.0,
           "ktcPosRank": 9,
-          "note": "KTC 1QB rank #32, value 6029, ADP 107.0. Started% 1.2.",
-          "rookie": true
+          "note": "KTC 1QB rank #32, value 6021, ADP 74.0. Started% 41.8."
         },
         {
           "name": "Ladd McConkey",
@@ -5117,10 +5116,23 @@
           "age": 25,
           "category": "cornerstone",
           "tier": "C",
-          "ktcValue": 5245,
+          "ktcValue": 5224,
           "ktcAdp": 32.0,
           "ktcPosRank": 29,
-          "note": "KTC 1QB rank #62, value 5245, ADP 32.0. Started% 92.4. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #63, value 5224, ADP 32.0. Started% 92.4. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Jonah Coleman",
+          "pos": "RB",
+          "team": "DEN",
+          "age": 23,
+          "category": "foundational",
+          "tier": "S",
+          "ktcValue": 6014,
+          "ktcAdp": 108.0,
+          "ktcPosRank": 10,
+          "note": "KTC 1QB rank #33, value 6014, ADP 108.0. Started% 1.2.",
+          "rookie": true
         },
         {
           "name": "Garrett Wilson",
@@ -5129,22 +5141,10 @@
           "age": 26,
           "category": "foundational",
           "tier": "S",
-          "ktcValue": 5926,
+          "ktcValue": 5930,
           "ktcAdp": 33.0,
           "ktcPosRank": 20,
-          "note": "KTC 1QB rank #36, value 5926, ADP 33.0. Started% 89.8. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
-        },
-        {
-          "name": "Chuba Hubbard",
-          "pos": "RB",
-          "team": "CAR",
-          "age": 27,
-          "category": "foundational",
-          "tier": "S",
-          "ktcValue": 6001,
-          "ktcAdp": 74.0,
-          "ktcPosRank": 10,
-          "note": "KTC 1QB rank #33, value 6001, ADP 74.0. Started% 41.8."
+          "note": "KTC 1QB rank #36, value 5930, ADP 33.0. Started% 89.8. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Kyren Williams",
@@ -5153,46 +5153,10 @@
           "age": 26,
           "category": "foundational",
           "tier": "S",
-          "ktcValue": 4967,
+          "ktcValue": 4940,
           "ktcAdp": 33.0,
           "ktcPosRank": 21,
-          "note": "KTC 1QB rank #68, value 4967, ADP 33.0. Started% 95.8. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
-        },
-        {
-          "name": "Lamar Jackson",
-          "pos": "QB",
-          "team": "BAL",
-          "age": 29,
-          "category": "foundational",
-          "tier": "S",
-          "ktcValue": 5467,
-          "ktcAdp": 35.0,
-          "ktcPosRank": 7,
-          "note": "KTC 1QB rank #52, value 5467, ADP 35.0. Started% 97.1. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
-        },
-        {
-          "name": "Breece Hall",
-          "pos": "RB",
-          "team": "NYJ",
-          "age": 25,
-          "category": "foundational",
-          "tier": "S",
-          "ktcValue": 5389,
-          "ktcAdp": 36.0,
-          "ktcPosRank": 16,
-          "note": "KTC 1QB rank #55, value 5389, ADP 36.0. Started% 93.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
-        },
-        {
-          "name": "Bucky Irving",
-          "pos": "RB",
-          "team": "TB",
-          "age": 24,
-          "category": "foundational",
-          "tier": "S",
-          "ktcValue": 4464,
-          "ktcAdp": 36.0,
-          "ktcPosRank": 28,
-          "note": "KTC 1QB rank #87, value 4464, ADP 36.0. Started% 89.7. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #68, value 4940, ADP 33.0. Started% 95.8. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Brock Purdy",
@@ -5201,10 +5165,46 @@
           "age": 27,
           "category": "foundational",
           "tier": "S",
-          "ktcValue": 5925,
-          "ktcAdp": 106.0,
+          "ktcValue": 5934,
+          "ktcAdp": 107.0,
           "ktcPosRank": 4,
-          "note": "KTC 1QB rank #37, value 5925, ADP 106.0. Started% 32.5."
+          "note": "KTC 1QB rank #35, value 5934, ADP 107.0. Started% 32.5."
+        },
+        {
+          "name": "Lamar Jackson",
+          "pos": "QB",
+          "team": "BAL",
+          "age": 29,
+          "category": "foundational",
+          "tier": "S",
+          "ktcValue": 5469,
+          "ktcAdp": 35.0,
+          "ktcPosRank": 7,
+          "note": "KTC 1QB rank #51, value 5469, ADP 35.0. Started% 97.1. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Breece Hall",
+          "pos": "RB",
+          "team": "NYJ",
+          "age": 25,
+          "category": "foundational",
+          "tier": "S",
+          "ktcValue": 5390,
+          "ktcAdp": 36.0,
+          "ktcPosRank": 16,
+          "note": "KTC 1QB rank #55, value 5390, ADP 36.0. Started% 93.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Bucky Irving",
+          "pos": "RB",
+          "team": "TB",
+          "age": 24,
+          "category": "foundational",
+          "tier": "S",
+          "ktcValue": 4454,
+          "ktcAdp": 36.0,
+          "ktcPosRank": 28,
+          "note": "KTC 1QB rank #87, value 4454, ADP 36.0. Started% 89.7. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "KC Concepcion",
@@ -5213,10 +5213,10 @@
           "age": 22,
           "category": "foundational",
           "tier": "S",
-          "ktcValue": 5878,
-          "ktcAdp": 82.0,
+          "ktcValue": 5886,
+          "ktcAdp": 83.0,
           "ktcPosRank": 21,
-          "note": "KTC 1QB rank #38, value 5878, ADP 82.0.",
+          "note": "KTC 1QB rank #38, value 5886, ADP 83.0.",
           "rookie": true
         },
         {
@@ -5226,10 +5226,10 @@
           "age": 32,
           "category": "foundational",
           "tier": "S",
-          "ktcValue": 4127,
+          "ktcValue": 4130,
           "ktcAdp": 36.0,
           "ktcPosRank": 34,
-          "note": "KTC 1QB rank #99, value 4127, ADP 36.0. Started% 98.6. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #99, value 4130, ADP 36.0. Started% 98.6. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Rome Odunze",
@@ -5238,22 +5238,10 @@
           "age": 24,
           "category": "foundational",
           "tier": "S",
-          "ktcValue": 5846,
+          "ktcValue": 5853,
           "ktcAdp": 57.0,
           "ktcPosRank": 22,
-          "note": "KTC 1QB rank #40, value 5846, ADP 57.0. Started% 52.4."
-        },
-        {
-          "name": "Colston Loveland",
-          "pos": "TE",
-          "team": "CHI",
-          "age": 22,
-          "category": "foundational",
-          "tier": "S",
-          "ktcValue": 5808,
-          "ktcAdp": 64.0,
-          "ktcPosRank": 3,
-          "note": "KTC 1QB rank #41, value 5808, ADP 64.0. Started% 98.4."
+          "note": "KTC 1QB rank #40, value 5853, ADP 57.0. Started% 52.4."
         },
         {
           "name": "Rashee Rice",
@@ -5262,10 +5250,22 @@
           "age": 26,
           "category": "foundational",
           "tier": "S",
-          "ktcValue": 4638,
-          "ktcAdp": 41.0,
+          "ktcValue": 4612,
+          "ktcAdp": 40.0,
           "ktcPosRank": 35,
-          "note": "KTC 1QB rank #82, value 4638, ADP 41.0. Started% 93.2. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #82, value 4612, ADP 40.0. Started% 93.2. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Colston Loveland",
+          "pos": "TE",
+          "team": "CHI",
+          "age": 22,
+          "category": "foundational",
+          "tier": "S",
+          "ktcValue": 5809,
+          "ktcAdp": 64.0,
+          "ktcPosRank": 3,
+          "note": "KTC 1QB rank #41, value 5809, ADP 64.0. Started% 98.4."
         },
         {
           "name": "Drake Maye",
@@ -5286,10 +5286,10 @@
           "age": 26,
           "category": "foundational",
           "tier": "S",
-          "ktcValue": 5705,
+          "ktcValue": 5721,
           "ktcAdp": 132.0,
           "ktcPosRank": 13,
-          "note": "KTC 1QB rank #43, value 5705, ADP 132.0. Started% 16.0."
+          "note": "KTC 1QB rank #43, value 5721, ADP 132.0. Started% 16.0."
         },
         {
           "name": "Harold Fannin",
@@ -5298,10 +5298,10 @@
           "age": 22,
           "category": "foundational",
           "tier": "S",
-          "ktcValue": 5692,
+          "ktcValue": 5709,
           "ktcAdp": 88.0,
           "ktcPosRank": 4,
-          "note": "KTC 1QB rank #44, value 5692, ADP 88.0."
+          "note": "KTC 1QB rank #44, value 5709, ADP 88.0."
         },
         {
           "name": "Jayden Daniels",
@@ -5310,10 +5310,10 @@
           "age": 26,
           "category": "foundational",
           "tier": "S",
-          "ktcValue": 5360,
-          "ktcAdp": 45.0,
+          "ktcValue": 5363,
+          "ktcAdp": 46.0,
           "ktcPosRank": 8,
-          "note": "KTC 1QB rank #57, value 5360, ADP 45.0. Started% 72.4. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #57, value 5363, ADP 46.0. Started% 72.4. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Jordyn Tyson",
@@ -5322,10 +5322,10 @@
           "age": 22,
           "category": "foundational",
           "tier": "S",
-          "ktcValue": 5625,
-          "ktcAdp": 68.0,
+          "ktcValue": 5621,
+          "ktcAdp": 69.0,
           "ktcPosRank": 23,
-          "note": "KTC 1QB rank #46, value 5625, ADP 68.0. Started% 4.4.",
+          "note": "KTC 1QB rank #46, value 5621, ADP 69.0. Started% 4.4.",
           "rookie": true
         },
         {
@@ -5335,10 +5335,10 @@
           "age": 28,
           "category": "foundational",
           "tier": "S",
-          "ktcValue": 5613,
+          "ktcValue": 5603,
           "ktcAdp": 46.0,
           "ktcPosRank": 24,
-          "note": "KTC 1QB rank #47, value 5613, ADP 46.0. Started% 95.9. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #47, value 5603, ADP 46.0. Started% 95.9. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Javonte Williams",
@@ -5347,10 +5347,10 @@
           "age": 26,
           "category": "foundational",
           "tier": "S",
-          "ktcValue": 5608,
-          "ktcAdp": 83.0,
+          "ktcValue": 5596,
+          "ktcAdp": 82.0,
           "ktcPosRank": 15,
-          "note": "KTC 1QB rank #48, value 5608, ADP 83.0. Started% 96.1."
+          "note": "KTC 1QB rank #48, value 5596, ADP 82.0. Started% 96.1."
         },
         {
           "name": "Isaiah Likely",
@@ -5359,10 +5359,10 @@
           "age": 26,
           "category": "foundational",
           "tier": "S",
-          "ktcValue": 5538,
+          "ktcValue": 5521,
           "ktcAdp": 133.0,
           "ktcPosRank": 5,
-          "note": "KTC 1QB rank #49, value 5538, ADP 133.0. Started% 45.7."
+          "note": "KTC 1QB rank #49, value 5521, ADP 133.0. Started% 45.7."
         },
         {
           "name": "Marvin Harrison Jr.",
@@ -5371,10 +5371,10 @@
           "age": 24,
           "category": "foundational",
           "tier": "S",
-          "ktcValue": 3980,
+          "ktcValue": 3993,
           "ktcAdp": 49.0,
           "ktcPosRank": 43,
-          "note": "KTC 1QB rank #106, value 3980, ADP 49.0. Started% 35.6. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #105, value 3993, ADP 49.0. Started% 35.6. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Trevor Lawrence",
@@ -5389,18 +5389,6 @@
           "note": "KTC 1QB rank #50, value 5488, ADP 113.0. Started% 56.2."
         },
         {
-          "name": "Jameson Williams",
-          "pos": "WR",
-          "team": "DET",
-          "age": 25,
-          "category": "foundational",
-          "tier": "A",
-          "ktcValue": 5468,
-          "ktcAdp": 60.0,
-          "ktcPosRank": 25,
-          "note": "KTC 1QB rank #51, value 5468, ADP 60.0. Started% 82.2."
-        },
-        {
           "name": "Emeka Egbuka",
           "pos": "WR",
           "team": "TB",
@@ -5413,16 +5401,16 @@
           "note": "KTC 1QB rank #56, value 5382, ADP 51.0. Started% 85.3. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
-          "name": "Jalen Hurts",
-          "pos": "QB",
-          "team": "PHI",
-          "age": 28,
+          "name": "Jameson Williams",
+          "pos": "WR",
+          "team": "DET",
+          "age": 25,
           "category": "foundational",
           "tier": "A",
-          "ktcValue": 3993,
-          "ktcAdp": 52.0,
-          "ktcPosRank": 17,
-          "note": "KTC 1QB rank #105, value 3993, ADP 52.0. Started% 91.8. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "ktcValue": 5452,
+          "ktcAdp": 59.0,
+          "ktcPosRank": 25,
+          "note": "KTC 1QB rank #52, value 5452, ADP 59.0. Started% 82.2."
         },
         {
           "name": "Tyler Warren",
@@ -5431,10 +5419,22 @@
           "age": 24,
           "category": "foundational",
           "tier": "A",
-          "ktcValue": 5413,
+          "ktcValue": 5422,
           "ktcAdp": 62.0,
           "ktcPosRank": 6,
-          "note": "KTC 1QB rank #53, value 5413, ADP 62.0. Started% 96.4."
+          "note": "KTC 1QB rank #53, value 5422, ADP 62.0. Started% 96.4."
+        },
+        {
+          "name": "Jalen Hurts",
+          "pos": "QB",
+          "team": "PHI",
+          "age": 28,
+          "category": "foundational",
+          "tier": "A",
+          "ktcValue": 3990,
+          "ktcAdp": 53.0,
+          "ktcPosRank": 17,
+          "note": "KTC 1QB rank #106, value 3990, ADP 53.0. Started% 91.8. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Denzel Boston",
@@ -5444,9 +5444,9 @@
           "category": "foundational",
           "tier": "A",
           "ktcValue": 5393,
-          "ktcAdp": 108.0,
+          "ktcAdp": 109.0,
           "ktcPosRank": 26,
-          "note": "KTC 1QB rank #54, value 5393, ADP 108.0. Started% 1.6.",
+          "note": "KTC 1QB rank #54, value 5393, ADP 109.0. Started% 1.6.",
           "rookie": true
         },
         {
@@ -5462,16 +5462,28 @@
           "note": "KTC 1QB rank #58, value 5337, ADP 71.0. Started% 86.1."
         },
         {
+          "name": "Jaylen Waddle",
+          "pos": "WR",
+          "team": "DEN",
+          "age": 28,
+          "category": "foundational",
+          "tier": "A",
+          "ktcValue": 3953,
+          "ktcAdp": 58.0,
+          "ktcPosRank": 44,
+          "note": "KTC 1QB rank #108, value 3953, ADP 58.0. Started% 91.6. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
           "name": "Makai Lemon",
           "pos": "WR",
           "team": "PHI",
           "age": 22,
           "category": "foundational",
           "tier": "A",
-          "ktcValue": 5259,
-          "ktcAdp": 73.0,
+          "ktcValue": 5268,
+          "ktcAdp": 74.0,
           "ktcPosRank": 28,
-          "note": "KTC 1QB rank #59, value 5259, ADP 73.0. Started% 7.7.",
+          "note": "KTC 1QB rank #59, value 5268, ADP 74.0. Started% 7.7.",
           "rookie": true
         },
         {
@@ -5481,22 +5493,10 @@
           "age": 29,
           "category": "foundational",
           "tier": "A",
-          "ktcValue": 4342,
+          "ktcValue": 4357,
           "ktcAdp": 59.0,
           "ktcPosRank": 37,
-          "note": "KTC 1QB rank #91, value 4342, ADP 59.0. Started% 74.3. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
-        },
-        {
-          "name": "Jaylen Waddle",
-          "pos": "WR",
-          "team": "DEN",
-          "age": 28,
-          "category": "foundational",
-          "tier": "A",
-          "ktcValue": 3962,
-          "ktcAdp": 59.0,
-          "ktcPosRank": 44,
-          "note": "KTC 1QB rank #108, value 3962, ADP 59.0. Started% 91.6. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #90, value 4357, ADP 59.0. Started% 74.3. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Patrick Mahomes",
@@ -5505,23 +5505,10 @@
           "age": 31,
           "category": "foundational",
           "tier": "A",
-          "ktcValue": 5251,
-          "ktcAdp": 72.0,
+          "ktcValue": 5248,
+          "ktcAdp": 73.0,
           "ktcPosRank": 9,
-          "note": "KTC 1QB rank #60, value 5251, ADP 72.0. Started% 29.1."
-        },
-        {
-          "name": "Jadarian Price",
-          "pos": "RB",
-          "team": "SEA",
-          "age": 23,
-          "category": "foundational",
-          "tier": "A",
-          "ktcValue": 4916,
-          "ktcAdp": 60.0,
-          "ktcPosRank": 22,
-          "note": "KTC 1QB rank #69, value 4916, ADP 60.0. Started% 56.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
-          "rookie": true
+          "note": "KTC 1QB rank #60, value 5248, ADP 73.0. Started% 29.1."
         },
         {
           "name": "Quinshon Judkins",
@@ -5530,10 +5517,10 @@
           "age": 23,
           "category": "foundational",
           "tier": "A",
-          "ktcValue": 5248,
+          "ktcValue": 5246,
           "ktcAdp": 64.0,
           "ktcPosRank": 18,
-          "note": "KTC 1QB rank #61, value 5248, ADP 64.0. Started% 74.9."
+          "note": "KTC 1QB rank #61, value 5246, ADP 64.0. Started% 74.9."
         },
         {
           "name": "Emmett Johnson",
@@ -5542,10 +5529,23 @@
           "age": 23,
           "category": "foundational",
           "tier": "A",
-          "ktcValue": 5233,
-          "ktcAdp": 130.0,
+          "ktcValue": 5245,
+          "ktcAdp": 131.0,
           "ktcPosRank": 19,
-          "note": "KTC 1QB rank #63, value 5233, ADP 130.0. Started% 1.1.",
+          "note": "KTC 1QB rank #62, value 5245, ADP 131.0. Started% 1.1.",
+          "rookie": true
+        },
+        {
+          "name": "Jadarian Price",
+          "pos": "RB",
+          "team": "SEA",
+          "age": 23,
+          "category": "foundational",
+          "tier": "A",
+          "ktcValue": 4919,
+          "ktcAdp": 62.0,
+          "ktcPosRank": 22,
+          "note": "KTC 1QB rank #70, value 4919, ADP 62.0. Started% 56.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
           "rookie": true
         },
         {
@@ -5555,35 +5555,10 @@
           "age": 34,
           "category": "foundational",
           "tier": "A",
-          "ktcValue": 3781,
+          "ktcValue": 3766,
           "ktcAdp": 63.0,
           "ktcPosRank": 49,
-          "note": "KTC 1QB rank #123, value 3781, ADP 63.0. Started% 83.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
-        },
-        {
-          "name": "Sam LaPorta",
-          "pos": "TE",
-          "team": "DET",
-          "age": 25,
-          "category": "foundational",
-          "tier": "A",
-          "ktcValue": 5116,
-          "ktcAdp": 64.0,
-          "ktcPosRank": 7,
-          "note": "KTC 1QB rank #66, value 5116, ADP 64.0. Started% 93.8. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
-        },
-        {
-          "name": "Omar Cooper Jr.",
-          "pos": "WR",
-          "team": "NYJ",
-          "age": 23,
-          "category": "foundational",
-          "tier": "A",
-          "ktcValue": 5154,
-          "ktcAdp": 112.0,
-          "ktcPosRank": 30,
-          "note": "KTC 1QB rank #64, value 5154, ADP 112.0. Started% 0.5.",
-          "rookie": true
+          "note": "KTC 1QB rank #123, value 3766, ADP 63.0. Started% 83.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Jordan Love",
@@ -5592,22 +5567,35 @@
           "age": 28,
           "category": "foundational",
           "tier": "A",
-          "ktcValue": 5150,
-          "ktcAdp": 126.0,
+          "ktcValue": 5154,
+          "ktcAdp": 127.0,
           "ktcPosRank": 10,
-          "note": "KTC 1QB rank #65, value 5150, ADP 126.0. Started% 17.2."
+          "note": "KTC 1QB rank #64, value 5154, ADP 127.0. Started% 17.2."
         },
         {
-          "name": "Brian Thomas Jr.",
-          "pos": "WR",
-          "team": "JAX",
-          "age": 24,
+          "name": "Sam LaPorta",
+          "pos": "TE",
+          "team": "DET",
+          "age": 25,
           "category": "foundational",
           "tier": "A",
-          "ktcValue": 3761,
-          "ktcAdp": 38.0,
-          "ktcPosRank": 51,
-          "note": "KTC 1QB rank #125, value 3761, ADP 38.0. Started% 36.4. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "ktcValue": 5117,
+          "ktcAdp": 65.0,
+          "ktcPosRank": 7,
+          "note": "KTC 1QB rank #66, value 5117, ADP 65.0. Started% 93.8. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Omar Cooper Jr.",
+          "pos": "WR",
+          "team": "NYJ",
+          "age": 23,
+          "category": "foundational",
+          "tier": "A",
+          "ktcValue": 5121,
+          "ktcAdp": 112.0,
+          "ktcPosRank": 30,
+          "note": "KTC 1QB rank #65, value 5121, ADP 112.0. Started% 0.5.",
+          "rookie": true
         },
         {
           "name": "Zach Charbonnet",
@@ -5616,22 +5604,22 @@
           "age": 25,
           "category": "foundational",
           "tier": "A",
-          "ktcValue": 5022,
+          "ktcValue": 5023,
           "ktcAdp": 104.0,
           "ktcPosRank": 20,
-          "note": "KTC 1QB rank #67, value 5022, ADP 104.0. Started% 1.1."
+          "note": "KTC 1QB rank #67, value 5023, ADP 104.0. Started% 1.1."
         },
         {
-          "name": "Mike Evans",
+          "name": "Brian Thomas Jr.",
           "pos": "WR",
-          "team": "SF",
-          "age": 33,
+          "team": "JAX",
+          "age": 24,
           "category": "foundational",
-          "tier": "B",
-          "ktcValue": 3937,
-          "ktcAdp": 69.0,
-          "ktcPosRank": 45,
-          "note": "KTC 1QB rank #110, value 3937, ADP 69.0. Started% 68.8. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "tier": "A",
+          "ktcValue": 3748,
+          "ktcAdp": 38.0,
+          "ktcPosRank": 52,
+          "note": "KTC 1QB rank #127, value 3748, ADP 38.0. Started% 36.4. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Antonio Williams",
@@ -5640,11 +5628,23 @@
           "age": 22,
           "category": "foundational",
           "tier": "B",
-          "ktcValue": 4914,
+          "ktcValue": 4925,
           "ktcAdp": 118.0,
           "ktcPosRank": 31,
-          "note": "KTC 1QB rank #70, value 4914, ADP 118.0. Started% 0.2.",
+          "note": "KTC 1QB rank #69, value 4925, ADP 118.0. Started% 0.2.",
           "rookie": true
+        },
+        {
+          "name": "Mike Evans",
+          "pos": "WR",
+          "team": "SF",
+          "age": 33,
+          "category": "foundational",
+          "tier": "B",
+          "ktcValue": 3929,
+          "ktcAdp": 69.0,
+          "ktcPosRank": 45,
+          "note": "KTC 1QB rank #111, value 3929, ADP 69.0. Started% 68.8. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "George Kittle",
@@ -5653,10 +5653,22 @@
           "age": 33,
           "category": "foundational",
           "tier": "B",
-          "ktcValue": 4810,
+          "ktcValue": 4798,
           "ktcAdp": 70.0,
           "ktcPosRank": 8,
-          "note": "KTC 1QB rank #73, value 4810, ADP 70.0. Started% 52.2. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #75, value 4798, ADP 70.0. Started% 52.2. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "RJ Harvey",
+          "pos": "RB",
+          "team": "DEN",
+          "age": 25,
+          "category": "foundational",
+          "tier": "B",
+          "ktcValue": 3938,
+          "ktcAdp": 70.0,
+          "ktcPosRank": 38,
+          "note": "KTC 1QB rank #110, value 3938, ADP 70.0. Started% 38.6. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "A.J. Brown",
@@ -5671,16 +5683,16 @@
           "note": "KTC 1QB rank #130, value 3717, ADP 30.0. Started% 96.9. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
-          "name": "RJ Harvey",
-          "pos": "RB",
-          "team": "DEN",
+          "name": "Jalen Coker",
+          "pos": "WR",
+          "team": "CAR",
           "age": 25,
           "category": "foundational",
           "tier": "B",
-          "ktcValue": 3925,
-          "ktcAdp": 71.0,
-          "ktcPosRank": 39,
-          "note": "KTC 1QB rank #112, value 3925, ADP 71.0. Started% 38.6. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "ktcValue": 4819,
+          "ktcAdp": 145.0,
+          "ktcPosRank": 32,
+          "note": "KTC 1QB rank #72, value 4819, ADP 145.0. Started% 22.1."
         },
         {
           "name": "Cam Skattebo",
@@ -5689,22 +5701,10 @@
           "age": 24,
           "category": "foundational",
           "tier": "B",
-          "ktcValue": 4819,
+          "ktcValue": 4817,
           "ktcAdp": 74.0,
           "ktcPosRank": 24,
-          "note": "KTC 1QB rank #72, value 4819, ADP 74.0. Started% 92.9."
-        },
-        {
-          "name": "Jalen Coker",
-          "pos": "WR",
-          "team": "CAR",
-          "age": 25,
-          "category": "foundational",
-          "tier": "B",
-          "ktcValue": 4810,
-          "ktcAdp": 146.0,
-          "ktcPosRank": 32,
-          "note": "KTC 1QB rank #74, value 4810, ADP 146.0. Started% 22.1."
+          "note": "KTC 1QB rank #73, value 4817, ADP 74.0. Started% 92.9."
         },
         {
           "name": "Fernando Mendoza",
@@ -5713,23 +5713,11 @@
           "age": 23,
           "category": "foundational",
           "tier": "B",
-          "ktcValue": 4796,
+          "ktcValue": 4802,
           "ktcAdp": 99.0,
           "ktcPosRank": 11,
-          "note": "KTC 1QB rank #75, value 4796, ADP 99.0. Started% 1.3.",
+          "note": "KTC 1QB rank #74, value 4802, ADP 99.0. Started% 1.3.",
           "rookie": true
-        },
-        {
-          "name": "C.J. Stroud",
-          "pos": "QB",
-          "team": "HOU",
-          "age": 25,
-          "category": "foundational",
-          "tier": "B",
-          "ktcValue": 4784,
-          "ktcAdp": 127.0,
-          "ktcPosRank": 12,
-          "note": "KTC 1QB rank #76, value 4784, ADP 127.0. Started% 6.4."
         },
         {
           "name": "Travis Etienne",
@@ -5738,22 +5726,22 @@
           "age": 27,
           "category": "foundational",
           "tier": "B",
-          "ktcValue": 3937,
-          "ktcAdp": 76.0,
-          "ktcPosRank": 38,
-          "note": "KTC 1QB rank #111, value 3937, ADP 76.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "ktcValue": 3924,
+          "ktcAdp": 75.0,
+          "ktcPosRank": 39,
+          "note": "KTC 1QB rank #112, value 3924, ADP 75.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
-          "name": "Braelon Allen",
-          "pos": "RB",
-          "team": "NYJ",
-          "age": 22,
+          "name": "C.J. Stroud",
+          "pos": "QB",
+          "team": "HOU",
+          "age": 25,
           "category": "foundational",
           "tier": "B",
-          "ktcValue": 4719,
-          "ktcAdp": 154.0,
-          "ktcPosRank": 25,
-          "note": "KTC 1QB rank #77, value 4719, ADP 154.0. Started% 0.7."
+          "ktcValue": 4783,
+          "ktcAdp": 129.0,
+          "ktcPosRank": 12,
+          "note": "KTC 1QB rank #76, value 4783, ADP 129.0. Started% 6.4."
         },
         {
           "name": "Kyle Monangai",
@@ -5762,22 +5750,10 @@
           "age": 24,
           "category": "foundational",
           "tier": "B",
-          "ktcValue": 4715,
-          "ktcAdp": 127.0,
-          "ktcPosRank": 26,
-          "note": "KTC 1QB rank #78, value 4715, ADP 127.0. Started% 15.5."
-        },
-        {
-          "name": "Jaxson Dart",
-          "pos": "QB",
-          "team": "NYG",
-          "age": 23,
-          "category": "foundational",
-          "tier": "B",
-          "ktcValue": 4703,
-          "ktcAdp": 106.0,
-          "ktcPosRank": 13,
-          "note": "KTC 1QB rank #79, value 4703, ADP 106.0. Started% 59.1."
+          "ktcValue": 4732,
+          "ktcAdp": 126.0,
+          "ktcPosRank": 25,
+          "note": "KTC 1QB rank #77, value 4732, ADP 126.0. Started% 15.5."
         },
         {
           "name": "Michael Wilson",
@@ -5786,10 +5762,34 @@
           "age": 26,
           "category": "foundational",
           "tier": "B",
-          "ktcValue": 4702,
-          "ktcAdp": 123.0,
+          "ktcValue": 4728,
+          "ktcAdp": 121.0,
           "ktcPosRank": 33,
-          "note": "KTC 1QB rank #80, value 4702, ADP 123.0. Started% 34.6."
+          "note": "KTC 1QB rank #78, value 4728, ADP 121.0. Started% 34.6."
+        },
+        {
+          "name": "Braelon Allen",
+          "pos": "RB",
+          "team": "NYJ",
+          "age": 22,
+          "category": "foundational",
+          "tier": "B",
+          "ktcValue": 4723,
+          "ktcAdp": 154.0,
+          "ktcPosRank": 26,
+          "note": "KTC 1QB rank #79, value 4723, ADP 154.0. Started% 0.7."
+        },
+        {
+          "name": "Jaxson Dart",
+          "pos": "QB",
+          "team": "NYG",
+          "age": 23,
+          "category": "foundational",
+          "tier": "B",
+          "ktcValue": 4706,
+          "ktcAdp": 107.0,
+          "ktcPosRank": 13,
+          "note": "KTC 1QB rank #80, value 4706, ADP 107.0. Started% 59.1."
         },
         {
           "name": "Josh Downs",
@@ -5798,22 +5798,10 @@
           "age": 25,
           "category": "foundational",
           "tier": "B",
-          "ktcValue": 4643,
+          "ktcValue": 4624,
           "ktcAdp": 102.0,
           "ktcPosRank": 34,
-          "note": "KTC 1QB rank #81, value 4643, ADP 102.0. Started% 28.6."
-        },
-        {
-          "name": "Jaylen Warren",
-          "pos": "RB",
-          "team": "PIT",
-          "age": 28,
-          "category": "foundational",
-          "tier": "B",
-          "ktcValue": 4620,
-          "ktcAdp": 89.0,
-          "ktcPosRank": 27,
-          "note": "KTC 1QB rank #83, value 4620, ADP 89.0. Started% 76.5."
+          "note": "KTC 1QB rank #81, value 4624, ADP 102.0. Started% 28.6."
         },
         {
           "name": "Caleb Douglas",
@@ -5822,11 +5810,23 @@
           "age": 23,
           "category": "foundational",
           "tier": "B",
-          "ktcValue": 4617,
+          "ktcValue": 4607,
           "ktcAdp": 164.0,
           "ktcPosRank": 36,
-          "note": "KTC 1QB rank #84, value 4617, ADP 164.0. Started% 0.8.",
+          "note": "KTC 1QB rank #83, value 4607, ADP 164.0. Started% 0.8.",
           "rookie": true
+        },
+        {
+          "name": "Jaylen Warren",
+          "pos": "RB",
+          "team": "PIT",
+          "age": 28,
+          "category": "foundational",
+          "tier": "B",
+          "ktcValue": 4597,
+          "ktcAdp": 88.0,
+          "ktcPosRank": 27,
+          "note": "KTC 1QB rank #84, value 4597, ADP 88.0. Started% 76.5."
         },
         {
           "name": "DK Metcalf",
@@ -5835,34 +5835,10 @@
           "age": 29,
           "category": "foundational",
           "tier": "B",
-          "ktcValue": 3406,
-          "ktcAdp": 67.0,
+          "ktcValue": 3405,
+          "ktcAdp": 68.0,
           "ktcPosRank": 59,
-          "note": "KTC 1QB rank #144, value 3406, ADP 67.0. Started% 53.6. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
-        },
-        {
-          "name": "Tucker Kraft",
-          "pos": "TE",
-          "team": "GB",
-          "age": 26,
-          "category": "foundational",
-          "tier": "B",
-          "ktcValue": 4571,
-          "ktcAdp": 90.0,
-          "ktcPosRank": 9,
-          "note": "KTC 1QB rank #85, value 4571, ADP 90.0. Started% 85.1."
-        },
-        {
-          "name": "Bo Nix",
-          "pos": "QB",
-          "team": "DEN",
-          "age": 26,
-          "category": "foundational",
-          "tier": "B",
-          "ktcValue": 3918,
-          "ktcAdp": 86.0,
-          "ktcPosRank": 19,
-          "note": "KTC 1QB rank #113, value 3918, ADP 86.0. Started% 38.7. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #144, value 3405, ADP 68.0. Started% 53.6. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Kenyon Sadiq",
@@ -5871,11 +5847,35 @@
           "age": 21,
           "category": "foundational",
           "tier": "B",
-          "ktcValue": 4569,
-          "ktcAdp": 103.0,
-          "ktcPosRank": 10,
-          "note": "KTC 1QB rank #86, value 4569, ADP 103.0. Started% 3.2.",
+          "ktcValue": 4585,
+          "ktcAdp": 106.0,
+          "ktcPosRank": 9,
+          "note": "KTC 1QB rank #85, value 4585, ADP 106.0. Started% 3.2.",
           "rookie": true
+        },
+        {
+          "name": "Tucker Kraft",
+          "pos": "TE",
+          "team": "GB",
+          "age": 26,
+          "category": "foundational",
+          "tier": "B",
+          "ktcValue": 4574,
+          "ktcAdp": 90.0,
+          "ktcPosRank": 10,
+          "note": "KTC 1QB rank #86, value 4574, ADP 90.0. Started% 85.1."
+        },
+        {
+          "name": "Bo Nix",
+          "pos": "QB",
+          "team": "DEN",
+          "age": 26,
+          "category": "foundational",
+          "tier": "C",
+          "ktcValue": 3915,
+          "ktcAdp": 87.0,
+          "ktcPosRank": 19,
+          "note": "KTC 1QB rank #113, value 3915, ADP 87.0. Started% 38.7. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Dak Prescott",
@@ -5884,10 +5884,10 @@
           "age": 33,
           "category": "foundational",
           "tier": "C",
-          "ktcValue": 4424,
+          "ktcValue": 4427,
           "ktcAdp": 102.0,
           "ktcPosRank": 14,
-          "note": "KTC 1QB rank #88, value 4424, ADP 102.0. Started% 75.3."
+          "note": "KTC 1QB rank #88, value 4427, ADP 102.0. Started% 75.3."
         },
         {
           "name": "Bryce Young",
@@ -5896,10 +5896,10 @@
           "age": 25,
           "category": "foundational",
           "tier": "C",
-          "ktcValue": 4358,
+          "ktcValue": 4359,
           "ktcAdp": 155.0,
           "ktcPosRank": 15,
-          "note": "KTC 1QB rank #90, value 4358, ADP 155.0. Started% 3.7."
+          "note": "KTC 1QB rank #89, value 4359, ADP 155.0. Started% 3.7."
         },
         {
           "name": "Tony Pollard",
@@ -5908,10 +5908,10 @@
           "age": 29,
           "category": "foundational",
           "tier": "C",
-          "ktcValue": 4295,
+          "ktcValue": 4283,
           "ktcAdp": 93.0,
           "ktcPosRank": 30,
-          "note": "KTC 1QB rank #92, value 4295, ADP 93.0. Started% 42.5."
+          "note": "KTC 1QB rank #92, value 4283, ADP 93.0. Started% 42.5."
         },
         {
           "name": "Jordan Addison",
@@ -5920,10 +5920,10 @@
           "age": 24,
           "category": "foundational",
           "tier": "C",
-          "ktcValue": 4269,
-          "ktcAdp": 85.0,
+          "ktcValue": 4273,
+          "ktcAdp": 86.0,
           "ktcPosRank": 38,
-          "note": "KTC 1QB rank #93, value 4269, ADP 85.0. Started% 28.6."
+          "note": "KTC 1QB rank #93, value 4273, ADP 86.0. Started% 28.6."
         },
         {
           "name": "Ollie Gordon II",
@@ -5932,10 +5932,10 @@
           "age": 22,
           "category": "foundational",
           "tier": "C",
-          "ktcValue": 4228,
+          "ktcValue": 4234,
           "ktcAdp": 149.0,
           "ktcPosRank": 31,
-          "note": "KTC 1QB rank #94, value 4228, ADP 149.0. Started% 0.1."
+          "note": "KTC 1QB rank #94, value 4234, ADP 149.0. Started% 0.1."
         },
         {
           "name": "Jared Goff",
@@ -5950,28 +5950,28 @@
           "note": "KTC 1QB rank #95, value 4206, ADP 121.0. Started% 35.0."
         },
         {
-          "name": "TreVeyon Henderson",
-          "pos": "RB",
-          "team": "NE",
-          "age": 24,
-          "category": "foundational",
-          "tier": "C",
-          "ktcValue": 4201,
-          "ktcAdp": 47.0,
-          "ktcPosRank": 32,
-          "note": "KTC 1QB rank #96, value 4201, ADP 47.0. Started% 15.3."
-        },
-        {
           "name": "Pat Bryant",
           "pos": "WR",
           "team": "DEN",
           "age": 24,
           "category": "foundational",
           "tier": "C",
-          "ktcValue": 4179,
+          "ktcValue": 4200,
           "ktcAdp": 164.0,
           "ktcPosRank": 39,
-          "note": "KTC 1QB rank #97, value 4179, ADP 164.0. Started% 0.9."
+          "note": "KTC 1QB rank #96, value 4200, ADP 164.0. Started% 0.9."
+        },
+        {
+          "name": "TreVeyon Henderson",
+          "pos": "RB",
+          "team": "NE",
+          "age": 24,
+          "category": "foundational",
+          "tier": "C",
+          "ktcValue": 4191,
+          "ktcAdp": 47.0,
+          "ktcPosRank": 32,
+          "note": "KTC 1QB rank #97, value 4191, ADP 47.0. Started% 15.3."
         },
         {
           "name": "Rhamondre Stevenson",
@@ -5980,22 +5980,10 @@
           "age": 28,
           "category": "foundational",
           "tier": "C",
-          "ktcValue": 4152,
-          "ktcAdp": 107.0,
+          "ktcValue": 4173,
+          "ktcAdp": 106.0,
           "ktcPosRank": 33,
-          "note": "KTC 1QB rank #98, value 4152, ADP 107.0. Started% 73.6."
-        },
-        {
-          "name": "Justin Herbert",
-          "pos": "QB",
-          "team": "LAC",
-          "age": 28,
-          "category": "foundational",
-          "tier": "C",
-          "ktcValue": 3969,
-          "ktcAdp": 99.0,
-          "ktcPosRank": 18,
-          "note": "KTC 1QB rank #107, value 3969, ADP 99.0. Started% 76.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #98, value 4173, ADP 106.0. Started% 73.6."
         },
         {
           "name": "Kyle Pitts",
@@ -6004,23 +5992,22 @@
           "age": 26,
           "category": "foundational",
           "tier": "C",
-          "ktcValue": 3797,
-          "ktcAdp": 99.0,
+          "ktcValue": 3806,
+          "ktcAdp": 98.0,
           "ktcPosRank": 13,
-          "note": "KTC 1QB rank #120, value 3797, ADP 99.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #120, value 3806, ADP 98.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
-          "name": "Malachi Fields",
-          "pos": "WR",
-          "team": "NYG",
-          "age": 23,
+          "name": "Justin Herbert",
+          "pos": "QB",
+          "team": "LAC",
+          "age": 28,
           "category": "foundational",
           "tier": "C",
-          "ktcValue": 4118,
-          "ktcAdp": 140.0,
-          "ktcPosRank": 40,
-          "note": "KTC 1QB rank #100, value 4118, ADP 140.0. Started% 1.5.",
-          "rookie": true
+          "ktcValue": 3972,
+          "ktcAdp": 100.0,
+          "ktcPosRank": 18,
+          "note": "KTC 1QB rank #107, value 3972, ADP 100.0. Started% 76.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "De'Zhaun Stribling",
@@ -6029,10 +6016,23 @@
           "age": 24,
           "category": "foundational",
           "tier": "C",
-          "ktcValue": 4118,
+          "ktcValue": 4117,
           "ktcAdp": 112.0,
+          "ktcPosRank": 40,
+          "note": "KTC 1QB rank #100, value 4117, ADP 112.0. Started% 3.9.",
+          "rookie": true
+        },
+        {
+          "name": "Malachi Fields",
+          "pos": "WR",
+          "team": "NYG",
+          "age": 23,
+          "category": "foundational",
+          "tier": "C",
+          "ktcValue": 4106,
+          "ktcAdp": 140.0,
           "ktcPosRank": 41,
-          "note": "KTC 1QB rank #101, value 4118, ADP 112.0. Started% 3.9.",
+          "note": "KTC 1QB rank #101, value 4106, ADP 140.0. Started% 1.5.",
           "rookie": true
         },
         {
@@ -6042,10 +6042,10 @@
           "age": 23,
           "category": "foundational",
           "tier": "C",
-          "ktcValue": 4094,
+          "ktcValue": 4089,
           "ktcAdp": 115.0,
           "ktcPosRank": 42,
-          "note": "KTC 1QB rank #102, value 4094, ADP 115.0. Started% 0.3.",
+          "note": "KTC 1QB rank #102, value 4089, ADP 115.0. Started% 0.3.",
           "rookie": true
         },
         {
@@ -6055,10 +6055,10 @@
           "age": 25,
           "category": "foundational",
           "tier": "C",
-          "ktcValue": 4056,
+          "ktcValue": 4065,
           "ktcAdp": 153.0,
           "ktcPosRank": 35,
-          "note": "KTC 1QB rank #103, value 4056, ADP 153.0. Started% 0.3.",
+          "note": "KTC 1QB rank #103, value 4065, ADP 153.0. Started% 0.3.",
           "rookie": true
         },
         {
@@ -6068,10 +6068,10 @@
           "age": 28,
           "category": "foundational",
           "tier": "C",
-          "ktcValue": 4055,
+          "ktcValue": 4052,
           "ktcAdp": 46.0,
           "ktcPosRank": 36,
-          "note": "KTC 1QB rank #104, value 4055, ADP 46.0. Started% 13.0."
+          "note": "KTC 1QB rank #104, value 4052, ADP 46.0. Started% 13.0."
         },
         {
           "name": "Travis Hunter",
@@ -6080,10 +6080,10 @@
           "age": 23,
           "category": "foundational",
           "tier": "D",
-          "ktcValue": 3240,
-          "ktcAdp": 87.0,
+          "ktcValue": 3235,
+          "ktcAdp": 88.0,
           "ktcPosRank": 73,
-          "note": "KTC 1QB rank #165, value 3240, ADP 87.0. Started% 90.2. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #165, value 3235, ADP 88.0. Started% 90.2. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Terry McLaurin",
@@ -6092,10 +6092,10 @@
           "age": 31,
           "category": "foundational",
           "tier": "D",
-          "ktcValue": 3179,
+          "ktcValue": 3180,
           "ktcAdp": 61.0,
-          "ktcPosRank": 75,
-          "note": "KTC 1QB rank #167, value 3179, ADP 61.0. Started% 75.3. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "ktcPosRank": 76,
+          "note": "KTC 1QB rank #168, value 3180, ADP 61.0. Started% 75.3. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Jacory Croskey-Merritt",
@@ -6104,10 +6104,10 @@
           "age": 25,
           "category": "foundational",
           "tier": "D",
-          "ktcValue": 3959,
+          "ktcValue": 3945,
           "ktcAdp": 121.0,
           "ktcPosRank": 37,
-          "note": "KTC 1QB rank #109, value 3959, ADP 121.0. Started% 13.0."
+          "note": "KTC 1QB rank #109, value 3945, ADP 121.0. Started% 13.0."
         },
         {
           "name": "Jayden Reed",
@@ -6116,10 +6116,10 @@
           "age": 26,
           "category": "foundational",
           "tier": "D",
-          "ktcValue": 3303,
+          "ktcValue": 3309,
           "ktcAdp": 109.0,
           "ktcPosRank": 67,
-          "note": "KTC 1QB rank #157, value 3303, ADP 109.0. Started% 40.2. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #156, value 3309, ADP 109.0. Started% 40.2. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Travis Kelce",
@@ -6128,10 +6128,10 @@
           "age": 37,
           "category": "foundational",
           "tier": "D",
-          "ktcValue": 3287,
+          "ktcValue": 3285,
           "ktcAdp": 110.0,
           "ktcPosRank": 19,
-          "note": "KTC 1QB rank #160, value 3287, ADP 110.0. Started% 60.2. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #160, value 3285, ADP 110.0. Started% 60.2. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "David Montgomery",
@@ -6140,10 +6140,10 @@
           "age": 29,
           "category": "foundational",
           "tier": "D",
-          "ktcValue": 3130,
-          "ktcAdp": 78.0,
+          "ktcValue": 3135,
+          "ktcAdp": 77.0,
           "ktcPosRank": 49,
-          "note": "KTC 1QB rank #173, value 3130, ADP 78.0. Started% 89.8. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #173, value 3135, ADP 77.0. Started% 89.8. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Alec Pierce",
@@ -6152,10 +6152,10 @@
           "age": 26,
           "category": "foundational",
           "tier": "D",
-          "ktcValue": 3909,
-          "ktcAdp": 127.0,
+          "ktcValue": 3911,
+          "ktcAdp": 126.0,
           "ktcPosRank": 46,
-          "note": "KTC 1QB rank #114, value 3909, ADP 127.0. Started% 13.2."
+          "note": "KTC 1QB rank #114, value 3911, ADP 126.0. Started% 13.2."
         },
         {
           "name": "Cam Ward",
@@ -6176,23 +6176,10 @@
           "age": 27,
           "category": "foundational",
           "tier": "D",
-          "ktcValue": 3900,
-          "ktcAdp": 118.0,
+          "ktcValue": 3894,
+          "ktcAdp": 119.0,
           "ktcPosRank": 11,
-          "note": "KTC 1QB rank #116, value 3900, ADP 118.0. Started% 53.2."
-        },
-        {
-          "name": "Ja'Kobi Lane",
-          "pos": "WR",
-          "team": "BAL",
-          "age": 22,
-          "category": "foundational",
-          "tier": "D",
-          "ktcValue": 3848,
-          "ktcAdp": 151.0,
-          "ktcPosRank": 47,
-          "note": "KTC 1QB rank #117, value 3848, ADP 151.0. Started% 1.4.",
-          "rookie": true
+          "note": "KTC 1QB rank #116, value 3894, ADP 119.0. Started% 53.2."
         },
         {
           "name": "Eli Raridon",
@@ -6201,10 +6188,23 @@
           "age": 22,
           "category": "foundational",
           "tier": "D",
-          "ktcValue": 3846,
+          "ktcValue": 3852,
           "ktcAdp": 163.0,
           "ktcPosRank": 12,
-          "note": "KTC 1QB rank #118, value 3846, ADP 163.0. Started% 0.1.",
+          "note": "KTC 1QB rank #117, value 3852, ADP 163.0. Started% 0.1.",
+          "rookie": true
+        },
+        {
+          "name": "Ja'Kobi Lane",
+          "pos": "WR",
+          "team": "BAL",
+          "age": 22,
+          "category": "foundational",
+          "tier": "D",
+          "ktcValue": 3832,
+          "ktcAdp": 151.0,
+          "ktcPosRank": 47,
+          "note": "KTC 1QB rank #118, value 3832, ADP 151.0. Started% 1.4.",
           "rookie": true
         },
         {
@@ -6214,10 +6214,10 @@
           "age": 22,
           "category": "foundational",
           "tier": "D",
-          "ktcValue": 3809,
+          "ktcValue": 3827,
           "ktcAdp": 140.0,
           "ktcPosRank": 48,
-          "note": "KTC 1QB rank #119, value 3809, ADP 140.0.",
+          "note": "KTC 1QB rank #119, value 3827, ADP 140.0.",
           "rookie": true
         },
         {
@@ -6227,10 +6227,10 @@
           "age": 22,
           "category": "foundational",
           "tier": "D",
-          "ktcValue": 3796,
+          "ktcValue": 3791,
           "ktcAdp": 143.0,
           "ktcPosRank": 40,
-          "note": "KTC 1QB rank #121, value 3796, ADP 143.0. Started% 1.6."
+          "note": "KTC 1QB rank #121, value 3791, ADP 143.0. Started% 1.6."
         },
         {
           "name": "Mike Washington Jr.",
@@ -6252,10 +6252,10 @@
           "age": 30,
           "category": "foundational",
           "tier": "D",
-          "ktcValue": 3302,
+          "ktcValue": 3290,
           "ktcAdp": 122.0,
           "ktcPosRank": 68,
-          "note": "KTC 1QB rank #158, value 3302, ADP 122.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #158, value 3290, ADP 122.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Adonai Mitchell",
@@ -6264,22 +6264,22 @@
           "age": 24,
           "category": "foundational",
           "tier": "D",
-          "ktcValue": 3763,
+          "ktcValue": 3766,
           "ktcAdp": 178.0,
           "ktcPosRank": 50,
-          "note": "KTC 1QB rank #124, value 3763, ADP 178.0. Started% 0.8."
+          "note": "KTC 1QB rank #124, value 3766, ADP 178.0. Started% 0.8."
         },
         {
           "name": "Terrance Ferguson",
           "pos": "TE",
           "team": "LAR",
           "age": 23,
-          "category": "upside_premier",
-          "tier": "S",
-          "ktcValue": 3756,
-          "ktcAdp": 150.0,
+          "category": "foundational",
+          "tier": "D",
+          "ktcValue": 3766,
+          "ktcAdp": 151.0,
           "ktcPosRank": 14,
-          "note": "KTC 1QB rank #126, value 3756, ADP 150.0. Started% 1.7."
+          "note": "KTC 1QB rank #125, value 3766, ADP 151.0. Started% 1.7."
         },
         {
           "name": "Khalil Shakir",
@@ -6288,23 +6288,10 @@
           "age": 26,
           "category": "upside_premier",
           "tier": "S",
-          "ktcValue": 3754,
+          "ktcValue": 3761,
           "ktcAdp": 110.0,
-          "ktcPosRank": 52,
-          "note": "KTC 1QB rank #127, value 3754, ADP 110.0. Started% 12.8."
-        },
-        {
-          "name": "Chris Bell",
-          "pos": "WR",
-          "team": "MIA",
-          "age": 22,
-          "category": "upside_premier",
-          "tier": "S",
-          "ktcValue": 3733,
-          "ktcAdp": 125.0,
-          "ktcPosRank": 53,
-          "note": "KTC 1QB rank #128, value 3733, ADP 125.0. Started% 0.4.",
-          "rookie": true
+          "ktcPosRank": 51,
+          "note": "KTC 1QB rank #126, value 3761, ADP 110.0. Started% 12.8."
         },
         {
           "name": "Tyler Shough",
@@ -6314,9 +6301,22 @@
           "category": "upside_premier",
           "tier": "S",
           "ktcValue": 3731,
-          "ktcAdp": 134.0,
+          "ktcAdp": 135.0,
           "ktcPosRank": 21,
-          "note": "KTC 1QB rank #129, value 3731, ADP 134.0. Started% 12.6."
+          "note": "KTC 1QB rank #128, value 3731, ADP 135.0. Started% 12.6."
+        },
+        {
+          "name": "Chris Bell",
+          "pos": "WR",
+          "team": "MIA",
+          "age": 22,
+          "category": "upside_premier",
+          "tier": "S",
+          "ktcValue": 3727,
+          "ktcAdp": 126.0,
+          "ktcPosRank": 53,
+          "note": "KTC 1QB rank #129, value 3727, ADP 126.0. Started% 0.4.",
+          "rookie": true
         },
         {
           "name": "Jayden Higgins",
@@ -6325,10 +6325,10 @@
           "age": 24,
           "category": "upside_premier",
           "tier": "S",
-          "ktcValue": 3684,
+          "ktcValue": 3680,
           "ktcAdp": 113.0,
           "ktcPosRank": 55,
-          "note": "KTC 1QB rank #131, value 3684, ADP 113.0. Started% 0.3."
+          "note": "KTC 1QB rank #131, value 3680, ADP 113.0. Started% 0.3."
         },
         {
           "name": "T.J. Hockenson",
@@ -6337,22 +6337,10 @@
           "age": 29,
           "category": "upside_premier",
           "tier": "S",
-          "ktcValue": 3629,
-          "ktcAdp": 118.0,
+          "ktcValue": 3630,
+          "ktcAdp": 119.0,
           "ktcPosRank": 15,
-          "note": "KTC 1QB rank #132, value 3629, ADP 118.0. Started% 8.0."
-        },
-        {
-          "name": "Jake Ferguson",
-          "pos": "TE",
-          "team": "DAL",
-          "age": 27,
-          "category": "upside_premier",
-          "tier": "S",
-          "ktcValue": 2939,
-          "ktcAdp": 127.0,
-          "ktcPosRank": 25,
-          "note": "KTC 1QB rank #192, value 2939, ADP 127.0. Started% 37.3. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #132, value 3630, ADP 119.0. Started% 8.0."
         },
         {
           "name": "Sean Tucker",
@@ -6361,10 +6349,22 @@
           "age": 25,
           "category": "upside_premier",
           "tier": "S",
-          "ktcValue": 3600,
+          "ktcValue": 3610,
           "ktcAdp": 207.0,
           "ktcPosRank": 42,
-          "note": "KTC 1QB rank #133, value 3600, ADP 207.0. Started% 0.1."
+          "note": "KTC 1QB rank #133, value 3610, ADP 207.0. Started% 0.1."
+        },
+        {
+          "name": "Jake Ferguson",
+          "pos": "TE",
+          "team": "DAL",
+          "age": 27,
+          "category": "upside_premier",
+          "tier": "S",
+          "ktcValue": 2925,
+          "ktcAdp": 127.0,
+          "ktcPosRank": 25,
+          "note": "KTC 1QB rank #193, value 2925, ADP 127.0. Started% 37.3. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Brenton Strange",
@@ -6373,10 +6373,10 @@
           "age": 26,
           "category": "upside_premier",
           "tier": "S",
-          "ktcValue": 3592,
+          "ktcValue": 3590,
           "ktcAdp": 164.0,
           "ktcPosRank": 16,
-          "note": "KTC 1QB rank #134, value 3592, ADP 164.0. Started% 11.5."
+          "note": "KTC 1QB rank #134, value 3590, ADP 164.0. Started% 11.5."
         },
         {
           "name": "Aaron Jones",
@@ -6385,10 +6385,34 @@
           "age": 32,
           "category": "upside_premier",
           "tier": "S",
-          "ktcValue": 2900,
+          "ktcValue": 2891,
           "ktcAdp": 112.0,
           "ktcPosRank": 53,
-          "note": "KTC 1QB rank #194, value 2900, ADP 112.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #194, value 2891, ADP 112.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Woody Marks",
+          "pos": "RB",
+          "team": "HOU",
+          "age": 26,
+          "category": "upside_premier",
+          "tier": "S",
+          "ktcValue": 3510,
+          "ktcAdp": 147.0,
+          "ktcPosRank": 43,
+          "note": "KTC 1QB rank #135, value 3510, ADP 147.0. Started% 5.4."
+        },
+        {
+          "name": "Rico Dowdle",
+          "pos": "RB",
+          "team": "PIT",
+          "age": 28,
+          "category": "upside_premier",
+          "tier": "S",
+          "ktcValue": 3156,
+          "ktcAdp": 135.0,
+          "ktcPosRank": 48,
+          "note": "KTC 1QB rank #171, value 3156, ADP 135.0. Started% 54.4. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Tyler Allgeier",
@@ -6398,9 +6422,9 @@
           "category": "upside_premier",
           "tier": "S",
           "ktcValue": 3505,
-          "ktcAdp": 148.0,
-          "ktcPosRank": 43,
-          "note": "KTC 1QB rank #135, value 3505, ADP 148.0. Started% 9.6."
+          "ktcAdp": 147.0,
+          "ktcPosRank": 44,
+          "note": "KTC 1QB rank #136, value 3505, ADP 147.0. Started% 9.6."
         },
         {
           "name": "Jonathon Brooks",
@@ -6409,22 +6433,10 @@
           "age": 23,
           "category": "upside_premier",
           "tier": "S",
-          "ktcValue": 3505,
-          "ktcAdp": 131.0,
-          "ktcPosRank": 44,
-          "note": "KTC 1QB rank #136, value 3505, ADP 131.0. Started% 12.4."
-        },
-        {
-          "name": "Rico Dowdle",
-          "pos": "RB",
-          "team": "PIT",
-          "age": 28,
-          "category": "upside_premier",
-          "tier": "S",
-          "ktcValue": 3154,
-          "ktcAdp": 136.0,
-          "ktcPosRank": 48,
-          "note": "KTC 1QB rank #171, value 3154, ADP 136.0. Started% 54.4. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "ktcValue": 3502,
+          "ktcAdp": 129.0,
+          "ktcPosRank": 45,
+          "note": "KTC 1QB rank #137, value 3502, ADP 129.0. Started% 12.4."
         },
         {
           "name": "Josh Cameron",
@@ -6433,35 +6445,10 @@
           "age": 23,
           "category": "upside_premier",
           "tier": "S",
-          "ktcValue": 3170,
+          "ktcValue": 3184,
           "ktcAdp": 137.0,
-          "ktcPosRank": 77,
-          "note": "KTC 1QB rank #169, value 3170, ADP 137.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
-          "rookie": true
-        },
-        {
-          "name": "Woody Marks",
-          "pos": "RB",
-          "team": "HOU",
-          "age": 26,
-          "category": "upside_premier",
-          "tier": "S",
-          "ktcValue": 3502,
-          "ktcAdp": 147.0,
-          "ktcPosRank": 45,
-          "note": "KTC 1QB rank #137, value 3502, ADP 147.0. Started% 5.4."
-        },
-        {
-          "name": "Seth McGowan",
-          "pos": "RB",
-          "team": "IND",
-          "age": 25,
-          "category": "upside_premier",
-          "tier": "S",
-          "ktcValue": 3469,
-          "ktcAdp": 170.0,
-          "ktcPosRank": 46,
-          "note": "KTC 1QB rank #138, value 3469, ADP 170.0. Started% 0.1.",
+          "ktcPosRank": 75,
+          "note": "KTC 1QB rank #167, value 3184, ADP 137.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
           "rookie": true
         },
         {
@@ -6471,10 +6458,23 @@
           "age": 25,
           "category": "upside_premier",
           "tier": "S",
-          "ktcValue": 3466,
+          "ktcValue": 3479,
           "ktcAdp": 176.0,
           "ktcPosRank": 56,
-          "note": "KTC 1QB rank #139, value 3466, ADP 176.0. Started% 7.8."
+          "note": "KTC 1QB rank #138, value 3479, ADP 176.0. Started% 7.8."
+        },
+        {
+          "name": "Seth McGowan",
+          "pos": "RB",
+          "team": "IND",
+          "age": 25,
+          "category": "upside_premier",
+          "tier": "S",
+          "ktcValue": 3472,
+          "ktcAdp": 170.0,
+          "ktcPosRank": 46,
+          "note": "KTC 1QB rank #139, value 3472, ADP 170.0. Started% 0.1.",
+          "rookie": true
         },
         {
           "name": "Eli Stowers",
@@ -6483,10 +6483,10 @@
           "age": 23,
           "category": "upside_premier",
           "tier": "S",
-          "ktcValue": 3463,
+          "ktcValue": 3466,
           "ktcAdp": 107.0,
           "ktcPosRank": 17,
-          "note": "KTC 1QB rank #140, value 3463, ADP 107.0. Started% 0.3.",
+          "note": "KTC 1QB rank #140, value 3466, ADP 107.0. Started% 0.3.",
           "rookie": true
         },
         {
@@ -6496,22 +6496,10 @@
           "age": 30,
           "category": "upside_premier",
           "tier": "S",
-          "ktcValue": 3417,
+          "ktcValue": 3421,
           "ktcAdp": 104.0,
           "ktcPosRank": 57,
-          "note": "KTC 1QB rank #141, value 3417, ADP 104.0. Started% 15.6."
-        },
-        {
-          "name": "Xavier Worthy",
-          "pos": "WR",
-          "team": "KC",
-          "age": 23,
-          "category": "upside_premier",
-          "tier": "S",
-          "ktcValue": 3415,
-          "ktcAdp": 80.0,
-          "ktcPosRank": 58,
-          "note": "KTC 1QB rank #142, value 3415, ADP 80.0. Started% 8.0."
+          "note": "KTC 1QB rank #141, value 3421, ADP 104.0. Started% 15.6."
         },
         {
           "name": "Michael Mayer",
@@ -6520,10 +6508,22 @@
           "age": 25,
           "category": "upside_premier",
           "tier": "S",
-          "ktcValue": 3412,
+          "ktcValue": 3407,
           "ktcAdp": 215.0,
           "ktcPosRank": 18,
-          "note": "KTC 1QB rank #143, value 3412, ADP 215.0. Started% 20.3."
+          "note": "KTC 1QB rank #142, value 3407, ADP 215.0. Started% 20.3."
+        },
+        {
+          "name": "Xavier Worthy",
+          "pos": "WR",
+          "team": "KC",
+          "age": 23,
+          "category": "upside_premier",
+          "tier": "S",
+          "ktcValue": 3406,
+          "ktcAdp": 81.0,
+          "ktcPosRank": 58,
+          "note": "KTC 1QB rank #143, value 3406, ADP 81.0. Started% 8.0."
         },
         {
           "name": "Harrison Wallace",
@@ -6532,10 +6532,10 @@
           "age": 23,
           "category": "upside_premier",
           "tier": "S",
-          "ktcValue": 3325,
+          "ktcValue": 3349,
           "ktcAdp": 144.0,
-          "ktcPosRank": 66,
-          "note": "KTC 1QB rank #154, value 3325, ADP 144.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
+          "ktcPosRank": 65,
+          "note": "KTC 1QB rank #151, value 3349, ADP 144.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
           "rookie": true
         },
         {
@@ -6545,10 +6545,10 @@
           "age": 27,
           "category": "upside_premier",
           "tier": "S",
-          "ktcValue": 2879,
+          "ktcValue": 2884,
           "ktcAdp": 144.0,
           "ktcPosRank": 54,
-          "note": "KTC 1QB rank #196, value 2879, ADP 144.0. Started% 99.2. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #196, value 2884, ADP 144.0. Started% 99.2. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Dallas Goedert",
@@ -6557,46 +6557,10 @@
           "age": 32,
           "category": "upside_premier",
           "tier": "S",
-          "ktcValue": 2798,
-          "ktcAdp": 138.0,
+          "ktcValue": 2791,
+          "ktcAdp": 137.0,
           "ktcPosRank": 27,
-          "note": "KTC 1QB rank #204, value 2798, ADP 138.0. Started% 41.1. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
-        },
-        {
-          "name": "Matthew Stafford",
-          "pos": "QB",
-          "team": "LAR",
-          "age": 38,
-          "category": "upside_premier",
-          "tier": "S",
-          "ktcValue": 3339,
-          "ktcAdp": 145.0,
-          "ktcPosRank": 23,
-          "note": "KTC 1QB rank #152, value 3339, ADP 145.0. Started% 44.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
-        },
-        {
-          "name": "Tank Dell",
-          "pos": "WR",
-          "team": "HOU",
-          "age": 27,
-          "category": "upside_premier",
-          "tier": "S",
-          "ktcValue": 3396,
-          "ktcAdp": 187.0,
-          "ktcPosRank": 60,
-          "note": "KTC 1QB rank #145, value 3396, ADP 187.0. Started% 0.1."
-        },
-        {
-          "name": "Malik Washington",
-          "pos": "WR",
-          "team": "MIA",
-          "age": 25,
-          "category": "upside_premier",
-          "tier": "S",
-          "ktcValue": 3396,
-          "ktcAdp": 156.0,
-          "ktcPosRank": 61,
-          "note": "KTC 1QB rank #146, value 3396, ADP 156.0. Started% 2.4."
+          "note": "KTC 1QB rank #204, value 2791, ADP 137.0. Started% 41.1. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Sam Darnold",
@@ -6605,10 +6569,46 @@
           "age": 29,
           "category": "upside_premier",
           "tier": "S",
-          "ktcValue": 3387,
+          "ktcValue": 3391,
           "ktcAdp": 158.0,
           "ktcPosRank": 22,
-          "note": "KTC 1QB rank #147, value 3387, ADP 158.0. Started% 10.9."
+          "note": "KTC 1QB rank #145, value 3391, ADP 158.0. Started% 10.9."
+        },
+        {
+          "name": "Matthew Stafford",
+          "pos": "QB",
+          "team": "LAR",
+          "age": 38,
+          "category": "upside_premier",
+          "tier": "S",
+          "ktcValue": 3336,
+          "ktcAdp": 145.0,
+          "ktcPosRank": 23,
+          "note": "KTC 1QB rank #154, value 3336, ADP 145.0. Started% 44.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Malik Washington",
+          "pos": "WR",
+          "team": "MIA",
+          "age": 25,
+          "category": "upside_premier",
+          "tier": "S",
+          "ktcValue": 3387,
+          "ktcAdp": 155.0,
+          "ktcPosRank": 60,
+          "note": "KTC 1QB rank #146, value 3387, ADP 155.0. Started% 2.4."
+        },
+        {
+          "name": "Tank Dell",
+          "pos": "WR",
+          "team": "HOU",
+          "age": 27,
+          "category": "upside_premier",
+          "tier": "S",
+          "ktcValue": 3377,
+          "ktcAdp": 186.0,
+          "ktcPosRank": 61,
+          "note": "KTC 1QB rank #147, value 3377, ADP 186.0. Started% 0.1."
         },
         {
           "name": "Elic Ayomanor",
@@ -6617,10 +6617,10 @@
           "age": 23,
           "category": "upside_premier",
           "tier": "S",
-          "ktcValue": 3365,
+          "ktcValue": 3364,
           "ktcAdp": 159.0,
           "ktcPosRank": 62,
-          "note": "KTC 1QB rank #148, value 3365, ADP 159.0. Started% 0.1."
+          "note": "KTC 1QB rank #148, value 3364, ADP 159.0. Started% 0.1."
         },
         {
           "name": "Wan'Dale Robinson",
@@ -6629,10 +6629,10 @@
           "age": 25,
           "category": "upside_premier",
           "tier": "S",
-          "ktcValue": 3360,
-          "ktcAdp": 133.0,
+          "ktcValue": 3363,
+          "ktcAdp": 132.0,
           "ktcPosRank": 63,
-          "note": "KTC 1QB rank #149, value 3360, ADP 133.0. Started% 13.9."
+          "note": "KTC 1QB rank #149, value 3363, ADP 132.0. Started% 13.9."
         },
         {
           "name": "Ricky Pearsall",
@@ -6641,10 +6641,10 @@
           "age": 26,
           "category": "upside_premier",
           "tier": "S",
-          "ktcValue": 3354,
+          "ktcValue": 3356,
           "ktcAdp": 94.0,
           "ktcPosRank": 64,
-          "note": "KTC 1QB rank #150, value 3354, ADP 94.0. Started% 0.8."
+          "note": "KTC 1QB rank #150, value 3356, ADP 94.0. Started% 0.8."
         },
         {
           "name": "Jordan Mason",
@@ -6653,10 +6653,10 @@
           "age": 27,
           "category": "upside_premier",
           "tier": "A",
-          "ktcValue": 3347,
+          "ktcValue": 3340,
           "ktcAdp": 121.0,
           "ktcPosRank": 47,
-          "note": "KTC 1QB rank #151, value 3347, ADP 121.0. Started% 14.2."
+          "note": "KTC 1QB rank #152, value 3340, ADP 121.0. Started% 14.2."
         },
         {
           "name": "Tre Harris",
@@ -6665,10 +6665,10 @@
           "age": 24,
           "category": "upside_premier",
           "tier": "A",
-          "ktcValue": 3339,
-          "ktcAdp": 135.0,
-          "ktcPosRank": 65,
-          "note": "KTC 1QB rank #153, value 3339, ADP 135.0. Started% 0.4."
+          "ktcValue": 3338,
+          "ktcAdp": 136.0,
+          "ktcPosRank": 66,
+          "note": "KTC 1QB rank #153, value 3338, ADP 136.0. Started% 0.4."
         },
         {
           "name": "Michael Pittman",
@@ -6677,10 +6677,10 @@
           "age": 29,
           "category": "upside_premier",
           "tier": "A",
-          "ktcValue": 2675,
+          "ktcValue": 2669,
           "ktcAdp": 100.0,
           "ktcPosRank": 94,
-          "note": "KTC 1QB rank #213, value 2675, ADP 100.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #213, value 2669, ADP 100.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Ty Simpson",
@@ -6689,23 +6689,11 @@
           "age": 24,
           "category": "upside_premier",
           "tier": "A",
-          "ktcValue": 3318,
+          "ktcValue": 3321,
           "ktcAdp": 132.0,
           "ktcPosRank": 24,
-          "note": "KTC 1QB rank #155, value 3318, ADP 132.0. Started% 0.1.",
+          "note": "KTC 1QB rank #155, value 3321, ADP 132.0. Started% 0.1.",
           "rookie": true
-        },
-        {
-          "name": "Baker Mayfield",
-          "pos": "QB",
-          "team": "TB",
-          "age": 31,
-          "category": "upside_premier",
-          "tier": "A",
-          "ktcValue": 3313,
-          "ktcAdp": 110.0,
-          "ktcPosRank": 25,
-          "note": "KTC 1QB rank #156, value 3313, ADP 110.0. Started% 25.9."
         },
         {
           "name": "Chris Rodriguez",
@@ -6714,10 +6702,22 @@
           "age": 26,
           "category": "upside_premier",
           "tier": "A",
-          "ktcValue": 3040,
-          "ktcAdp": 156.0,
+          "ktcValue": 3043,
+          "ktcAdp": 155.0,
           "ktcPosRank": 51,
-          "note": "KTC 1QB rank #183, value 3040, ADP 156.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #183, value 3043, ADP 155.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Baker Mayfield",
+          "pos": "QB",
+          "team": "TB",
+          "age": 31,
+          "category": "upside_premier",
+          "tier": "A",
+          "ktcValue": 3307,
+          "ktcAdp": 111.0,
+          "ktcPosRank": 25,
+          "note": "KTC 1QB rank #157, value 3307, ADP 111.0. Started% 25.9."
         },
         {
           "name": "Romeo Doubs",
@@ -6726,10 +6726,10 @@
           "age": 26,
           "category": "upside_premier",
           "tier": "A",
-          "ktcValue": 3289,
+          "ktcValue": 3286,
           "ktcAdp": 160.0,
           "ktcPosRank": 69,
-          "note": "KTC 1QB rank #159, value 3289, ADP 160.0. Started% 11.5."
+          "note": "KTC 1QB rank #159, value 3286, ADP 160.0. Started% 11.5."
         },
         {
           "name": "Keon Coleman",
@@ -6744,16 +6744,16 @@
           "note": "KTC 1QB rank #161, value 3283, ADP 134.0. Started% 0.3."
         },
         {
-          "name": "Mark Andrews",
-          "pos": "TE",
-          "team": "BAL",
-          "age": 31,
+          "name": "Jaylin Noel",
+          "pos": "WR",
+          "team": "HOU",
+          "age": 24,
           "category": "upside_premier",
           "tier": "A",
-          "ktcValue": 2541,
-          "ktcAdp": 113.0,
-          "ktcPosRank": 32,
-          "note": "KTC 1QB rank #221, value 2541, ADP 113.0. Started% 40.6. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "ktcValue": 3277,
+          "ktcAdp": 149.0,
+          "ktcPosRank": 71,
+          "note": "KTC 1QB rank #162, value 3277, ADP 149.0. Started% 0.3."
         },
         {
           "name": "AJ Barner",
@@ -6765,7 +6765,19 @@
           "ktcValue": 3276,
           "ktcAdp": 182.0,
           "ktcPosRank": 20,
-          "note": "KTC 1QB rank #162, value 3276, ADP 182.0. Started% 9.8."
+          "note": "KTC 1QB rank #163, value 3276, ADP 182.0. Started% 9.8."
+        },
+        {
+          "name": "Mark Andrews",
+          "pos": "TE",
+          "team": "BAL",
+          "age": 31,
+          "category": "upside_premier",
+          "tier": "A",
+          "ktcValue": 2538,
+          "ktcAdp": 114.0,
+          "ktcPosRank": 32,
+          "note": "KTC 1QB rank #223, value 2538, ADP 114.0. Started% 40.6. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Stefon Diggs",
@@ -6774,22 +6786,10 @@
           "age": 33,
           "category": "upside_premier",
           "tier": "A",
-          "ktcValue": 3258,
-          "ktcAdp": 118.0,
-          "ktcPosRank": 71,
-          "note": "KTC 1QB rank #163, value 3258, ADP 118.0. Started% 22.6."
-        },
-        {
-          "name": "Jaylin Noel",
-          "pos": "WR",
-          "team": "HOU",
-          "age": 24,
-          "category": "upside_premier",
-          "tier": "A",
-          "ktcValue": 3248,
-          "ktcAdp": 149.0,
+          "ktcValue": 3252,
+          "ktcAdp": 117.0,
           "ktcPosRank": 72,
-          "note": "KTC 1QB rank #164, value 3248, ADP 149.0. Started% 0.3."
+          "note": "KTC 1QB rank #164, value 3252, ADP 117.0. Started% 22.6."
         },
         {
           "name": "Quentin Johnston",
@@ -6798,23 +6798,10 @@
           "age": 25,
           "category": "upside_premier",
           "tier": "A",
-          "ktcValue": 3230,
+          "ktcValue": 3231,
           "ktcAdp": 135.0,
           "ktcPosRank": 74,
-          "note": "KTC 1QB rank #166, value 3230, ADP 135.0. Started% 29.5."
-        },
-        {
-          "name": "Cyrus Allen",
-          "pos": "WR",
-          "team": "KC",
-          "age": 23,
-          "category": "upside_premier",
-          "tier": "A",
-          "ktcValue": 3178,
-          "ktcAdp": 184.0,
-          "ktcPosRank": 76,
-          "note": "KTC 1QB rank #168, value 3178, ADP 184.0. Started% 0.3.",
-          "rookie": true
+          "note": "KTC 1QB rank #166, value 3231, ADP 135.0. Started% 29.5."
         },
         {
           "name": "Juwan Johnson",
@@ -6823,10 +6810,10 @@
           "age": 30,
           "category": "upside_premier",
           "tier": "A",
-          "ktcValue": 2707,
+          "ktcValue": 2704,
           "ktcAdp": 168.0,
           "ktcPosRank": 30,
-          "note": "KTC 1QB rank #209, value 2707, ADP 168.0. Started% 37.3. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #209, value 2704, ADP 168.0. Started% 37.3. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Mason Taylor",
@@ -6835,10 +6822,23 @@
           "age": 22,
           "category": "upside_premier",
           "tier": "A",
-          "ktcValue": 3165,
+          "ktcValue": 3166,
           "ktcAdp": 155.0,
           "ktcPosRank": 21,
-          "note": "KTC 1QB rank #170, value 3165, ADP 155.0. Started% 1.0."
+          "note": "KTC 1QB rank #169, value 3166, ADP 155.0. Started% 1.0."
+        },
+        {
+          "name": "Cyrus Allen",
+          "pos": "WR",
+          "team": "KC",
+          "age": 23,
+          "category": "upside_premier",
+          "tier": "A",
+          "ktcValue": 3164,
+          "ktcAdp": 184.0,
+          "ktcPosRank": 77,
+          "note": "KTC 1QB rank #170, value 3164, ADP 184.0. Started% 0.3.",
+          "rookie": true
         },
         {
           "name": "Isaac TeSlaa",
@@ -6847,10 +6847,22 @@
           "age": 24,
           "category": "upside_premier",
           "tier": "A",
-          "ktcValue": 3150,
-          "ktcAdp": 182.0,
+          "ktcValue": 3153,
+          "ktcAdp": 181.0,
           "ktcPosRank": 78,
-          "note": "KTC 1QB rank #172, value 3150, ADP 182.0. Started% 0.4."
+          "note": "KTC 1QB rank #172, value 3153, ADP 181.0. Started% 0.4."
+        },
+        {
+          "name": "Savion Williams",
+          "pos": "WR",
+          "team": "GB",
+          "age": 25,
+          "category": "upside_premier",
+          "tier": "A",
+          "ktcValue": 2451,
+          "ktcAdp": 168.0,
+          "ktcPosRank": 103,
+          "note": "KTC 1QB rank #233, value 2451, ADP 168.0. Started% 82.2. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Ryan Flournoy",
@@ -6860,21 +6872,9 @@
           "category": "upside_premier",
           "tier": "A",
           "ktcValue": 3128,
-          "ktcAdp": 183.0,
+          "ktcAdp": 182.0,
           "ktcPosRank": 79,
-          "note": "KTC 1QB rank #174, value 3128, ADP 183.0. Started% 0.6."
-        },
-        {
-          "name": "Savion Williams",
-          "pos": "WR",
-          "team": "GB",
-          "age": 25,
-          "category": "upside_premier",
-          "tier": "A",
-          "ktcValue": 2445,
-          "ktcAdp": 168.0,
-          "ktcPosRank": 104,
-          "note": "KTC 1QB rank #234, value 2445, ADP 168.0. Started% 82.2. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #174, value 3128, ADP 182.0. Started% 0.6."
         },
         {
           "name": "J.J. McCarthy",
@@ -6883,10 +6883,10 @@
           "age": 23,
           "category": "upside_premier",
           "tier": "A",
-          "ktcValue": 3123,
+          "ktcValue": 3120,
           "ktcAdp": 155.0,
           "ktcPosRank": 26,
-          "note": "KTC 1QB rank #175, value 3123, ADP 155.0. Started% 0.1."
+          "note": "KTC 1QB rank #175, value 3120, ADP 155.0. Started% 0.1."
         },
         {
           "name": "Courtland Sutton",
@@ -6895,10 +6895,10 @@
           "age": 31,
           "category": "upside_premier",
           "tier": "A",
-          "ktcValue": 2440,
-          "ktcAdp": 80.0,
+          "ktcValue": 2443,
+          "ktcAdp": 79.0,
           "ktcPosRank": 105,
-          "note": "KTC 1QB rank #235, value 2440, ADP 80.0. Started% 37.6. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #235, value 2443, ADP 79.0. Started% 37.6. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Chigoziem Okonkwo",
@@ -6907,10 +6907,10 @@
           "age": 27,
           "category": "upside_premier",
           "tier": "A",
-          "ktcValue": 3115,
+          "ktcValue": 3104,
           "ktcAdp": 181.0,
           "ktcPosRank": 22,
-          "note": "KTC 1QB rank #176, value 3115, ADP 181.0. Started% 6.1."
+          "note": "KTC 1QB rank #176, value 3104, ADP 181.0. Started% 6.1."
         },
         {
           "name": "Oronde Gadsden",
@@ -6919,10 +6919,10 @@
           "age": 23,
           "category": "upside_premier",
           "tier": "A",
-          "ktcValue": 3107,
-          "ktcAdp": 143.0,
+          "ktcValue": 3101,
+          "ktcAdp": 144.0,
           "ktcPosRank": 23,
-          "note": "KTC 1QB rank #177, value 3107, ADP 143.0. Started% 9.1."
+          "note": "KTC 1QB rank #177, value 3101, ADP 144.0. Started% 9.1."
         },
         {
           "name": "Anthony Richardson",
@@ -6931,10 +6931,10 @@
           "age": 24,
           "category": "upside_premier",
           "tier": "A",
-          "ktcValue": 2571,
+          "ktcValue": 2580,
           "ktcAdp": 178.0,
-          "ktcPosRank": 33,
-          "note": "KTC 1QB rank #219, value 2571, ADP 178.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "ktcPosRank": 32,
+          "note": "KTC 1QB rank #218, value 2580, ADP 178.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Michael Penix Jr.",
@@ -6943,10 +6943,10 @@
           "age": 26,
           "category": "upside_premier",
           "tier": "A",
-          "ktcValue": 3074,
+          "ktcValue": 3077,
           "ktcAdp": 156.0,
           "ktcPosRank": 27,
-          "note": "KTC 1QB rank #178, value 3074, ADP 156.0. Started% 0.2."
+          "note": "KTC 1QB rank #178, value 3077, ADP 156.0. Started% 0.2."
         },
         {
           "name": "Zachariah Branch",
@@ -6955,23 +6955,24 @@
           "age": 22,
           "category": "upside_premier",
           "tier": "A",
-          "ktcValue": 3073,
+          "ktcValue": 3076,
           "ktcAdp": 148.0,
           "ktcPosRank": 80,
-          "note": "KTC 1QB rank #179, value 3073, ADP 148.0. Started% 0.2.",
+          "note": "KTC 1QB rank #179, value 3076, ADP 148.0. Started% 0.2.",
           "rookie": true
         },
         {
-          "name": "Chimere Dike",
-          "pos": "WR",
+          "name": "Nicholas Singleton",
+          "pos": "RB",
           "team": "TEN",
-          "age": 25,
+          "age": 22,
           "category": "upside_premier",
           "tier": "A",
-          "ktcValue": 3072,
-          "ktcAdp": 174.0,
-          "ktcPosRank": 81,
-          "note": "KTC 1QB rank #180, value 3072, ADP 174.0. Started% 0.4."
+          "ktcValue": 3075,
+          "ktcAdp": 137.0,
+          "ktcPosRank": 50,
+          "note": "KTC 1QB rank #180, value 3075, ADP 137.0. Started% 0.2.",
+          "rookie": true
         },
         {
           "name": "J.K. Dobbins",
@@ -6980,10 +6981,10 @@
           "age": 28,
           "category": "upside_premier",
           "tier": "A",
-          "ktcValue": 2384,
-          "ktcAdp": 118.0,
+          "ktcValue": 2386,
+          "ktcAdp": 117.0,
           "ktcPosRank": 65,
-          "note": "KTC 1QB rank #240, value 2384, ADP 118.0. Started% 36.8. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #240, value 2386, ADP 117.0. Started% 36.8. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Jack Bech",
@@ -6992,35 +6993,22 @@
           "age": 24,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 3069,
+          "ktcValue": 3072,
           "ktcAdp": 159.0,
-          "ktcPosRank": 82,
-          "note": "KTC 1QB rank #181, value 3069, ADP 159.0. Started% 0.2."
+          "ktcPosRank": 81,
+          "note": "KTC 1QB rank #181, value 3072, ADP 159.0. Started% 0.2."
         },
         {
-          "name": "Nicholas Singleton",
-          "pos": "RB",
-          "team": "TEN",
-          "age": 22,
-          "category": "upside_premier",
-          "tier": "B",
-          "ktcValue": 3066,
-          "ktcAdp": 135.0,
-          "ktcPosRank": 50,
-          "note": "KTC 1QB rank #182, value 3066, ADP 135.0. Started% 0.2.",
-          "rookie": true
-        },
-        {
-          "name": "Demario Douglas",
+          "name": "Chimere Dike",
           "pos": "WR",
-          "team": "NE",
-          "age": 26,
+          "team": "TEN",
+          "age": 25,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 3028,
-          "ktcAdp": 179.0,
-          "ktcPosRank": 83,
-          "note": "KTC 1QB rank #184, value 3028, ADP 179.0. Started% 0.3."
+          "ktcValue": 3069,
+          "ktcAdp": 174.0,
+          "ktcPosRank": 82,
+          "note": "KTC 1QB rank #182, value 3069, ADP 174.0. Started% 0.4."
         },
         {
           "name": "Tyrone Tracy",
@@ -7029,34 +7017,22 @@
           "age": 27,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 2349,
-          "ktcAdp": 116.0,
+          "ktcValue": 2355,
+          "ktcAdp": 117.0,
           "ktcPosRank": 66,
-          "note": "KTC 1QB rank #244, value 2349, ADP 116.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #243, value 2355, ADP 117.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
-          "name": "Konata Mumpfield",
+          "name": "Demario Douglas",
           "pos": "WR",
-          "team": "LAR",
-          "age": 24,
-          "category": "upside_premier",
-          "tier": "B",
-          "ktcValue": 2979,
-          "ktcAdp": 185.0,
-          "ktcPosRank": 87,
-          "note": "KTC 1QB rank #189, value 2979, ADP 185.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
-        },
-        {
-          "name": "Roman Wilson",
-          "pos": "WR",
-          "team": "PIT",
-          "age": 25,
+          "team": "NE",
+          "age": 26,
           "category": "upside_premier",
           "tier": "B",
           "ktcValue": 3025,
-          "ktcAdp": 206.0,
-          "ktcPosRank": 84,
-          "note": "KTC 1QB rank #185, value 3025, ADP 206.0. Started% 89.8."
+          "ktcAdp": 179.0,
+          "ktcPosRank": 83,
+          "note": "KTC 1QB rank #184, value 3025, ADP 179.0. Started% 0.3."
         },
         {
           "name": "Chris Godwin",
@@ -7065,10 +7041,10 @@
           "age": 30,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 2341,
+          "ktcValue": 2334,
           "ktcAdp": 96.0,
-          "ktcPosRank": 111,
-          "note": "KTC 1QB rank #245, value 2341, ADP 96.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "ktcPosRank": 110,
+          "note": "KTC 1QB rank #244, value 2334, ADP 96.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Jalen McMillan",
@@ -7077,10 +7053,34 @@
           "age": 25,
           "category": "upside_premier",
           "tier": "B",
+          "ktcValue": 3025,
+          "ktcAdp": 166.0,
+          "ktcPosRank": 84,
+          "note": "KTC 1QB rank #185, value 3025, ADP 166.0. Started% 0.5."
+        },
+        {
+          "name": "Konata Mumpfield",
+          "pos": "WR",
+          "team": "LAR",
+          "age": 24,
+          "category": "upside_premier",
+          "tier": "B",
+          "ktcValue": 2982,
+          "ktcAdp": 185.0,
+          "ktcPosRank": 87,
+          "note": "KTC 1QB rank #189, value 2982, ADP 185.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Roman Wilson",
+          "pos": "WR",
+          "team": "PIT",
+          "age": 25,
+          "category": "upside_premier",
+          "tier": "B",
           "ktcValue": 3024,
-          "ktcAdp": 167.0,
+          "ktcAdp": 206.0,
           "ktcPosRank": 85,
-          "note": "KTC 1QB rank #186, value 3024, ADP 167.0. Started% 0.5."
+          "note": "KTC 1QB rank #186, value 3024, ADP 206.0. Started% 89.8."
         },
         {
           "name": "Xavier Hutchinson",
@@ -7089,10 +7089,10 @@
           "age": 26,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 3023,
-          "ktcAdp": 187.0,
+          "ktcValue": 3018,
+          "ktcAdp": 183.0,
           "ktcPosRank": 86,
-          "note": "KTC 1QB rank #187, value 3023, ADP 187.0. Started% 0.1."
+          "note": "KTC 1QB rank #187, value 3018, ADP 183.0. Started% 0.1."
         },
         {
           "name": "Sione Vaki",
@@ -7101,10 +7101,10 @@
           "age": 25,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 2324,
+          "ktcValue": 2321,
           "ktcAdp": 174.0,
           "ktcPosRank": 67,
-          "note": "KTC 1QB rank #247, value 2324, ADP 174.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #247, value 2321, ADP 174.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Kenneth Gainwell",
@@ -7113,10 +7113,10 @@
           "age": 27,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 3008,
-          "ktcAdp": 137.0,
+          "ktcValue": 3011,
+          "ktcAdp": 136.0,
           "ktcPosRank": 52,
-          "note": "KTC 1QB rank #188, value 3008, ADP 137.0. Started% 22.4."
+          "note": "KTC 1QB rank #188, value 3011, ADP 136.0. Started% 22.4."
         },
         {
           "name": "Will Shipley",
@@ -7137,10 +7137,10 @@
           "age": 28,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 2959,
+          "ktcValue": 2960,
           "ktcAdp": 184.0,
           "ktcPosRank": 24,
-          "note": "KTC 1QB rank #190, value 2959, ADP 184.0. Started% 1.5."
+          "note": "KTC 1QB rank #190, value 2960, ADP 184.0. Started% 1.5."
         },
         {
           "name": "Malik Willis",
@@ -7149,10 +7149,10 @@
           "age": 27,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 2959,
+          "ktcValue": 2953,
           "ktcAdp": 163.0,
           "ktcPosRank": 28,
-          "note": "KTC 1QB rank #191, value 2959, ADP 163.0. Started% 6.0."
+          "note": "KTC 1QB rank #191, value 2953, ADP 163.0. Started% 6.0."
         },
         {
           "name": "Kirk Cousins",
@@ -7164,7 +7164,7 @@
           "ktcValue": 2925,
           "ktcAdp": 182.0,
           "ktcPosRank": 29,
-          "note": "KTC 1QB rank #193, value 2925, ADP 182.0. Started% 1.7."
+          "note": "KTC 1QB rank #192, value 2925, ADP 182.0. Started% 1.7."
         },
         {
           "name": "Raheim Sanders",
@@ -7173,10 +7173,10 @@
           "age": 24,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 2249,
+          "ktcValue": 2255,
           "ktcAdp": 159.0,
           "ktcPosRank": 71,
-          "note": "KTC 1QB rank #254, value 2249, ADP 159.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #253, value 2255, ADP 159.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Dontayvion Wicks",
@@ -7185,10 +7185,10 @@
           "age": 25,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 2893,
+          "ktcValue": 2889,
           "ktcAdp": 193.0,
           "ktcPosRank": 88,
-          "note": "KTC 1QB rank #195, value 2893, ADP 193.0. Started% 1.4."
+          "note": "KTC 1QB rank #195, value 2889, ADP 193.0. Started% 1.4."
         },
         {
           "name": "Corey Kiner",
@@ -7197,22 +7197,10 @@
           "age": 24,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 2276,
+          "ktcValue": 2282,
           "ktcAdp": 195.0,
           "ktcPosRank": 70,
-          "note": "KTC 1QB rank #251, value 2276, ADP 195.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
-        },
-        {
-          "name": "Rachaad White",
-          "pos": "RB",
-          "team": "WAS",
-          "age": 27,
-          "category": "upside_premier",
-          "tier": "B",
-          "ktcValue": 2866,
-          "ktcAdp": 132.0,
-          "ktcPosRank": 55,
-          "note": "KTC 1QB rank #197, value 2866, ADP 132.0. Started% 7.4."
+          "note": "KTC 1QB rank #251, value 2282, ADP 195.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Kayshon Boutte",
@@ -7221,10 +7209,22 @@
           "age": 24,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 2853,
+          "ktcValue": 2856,
           "ktcAdp": 182.0,
           "ktcPosRank": 89,
-          "note": "KTC 1QB rank #198, value 2853, ADP 182.0. Started% 3.3."
+          "note": "KTC 1QB rank #197, value 2856, ADP 182.0. Started% 3.3."
+        },
+        {
+          "name": "Rachaad White",
+          "pos": "RB",
+          "team": "WAS",
+          "age": 27,
+          "category": "upside_premier",
+          "tier": "B",
+          "ktcValue": 2850,
+          "ktcAdp": 132.0,
+          "ktcPosRank": 55,
+          "note": "KTC 1QB rank #198, value 2850, ADP 132.0. Started% 7.4."
         },
         {
           "name": "Tez Johnson",
@@ -7236,7 +7236,7 @@
           "ktcValue": 2531,
           "ktcAdp": 198.0,
           "ktcPosRank": 99,
-          "note": "KTC 1QB rank #224, value 2531, ADP 198.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #225, value 2531, ADP 198.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Tank Bigsby",
@@ -7245,10 +7245,46 @@
           "age": 25,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 2848,
+          "ktcValue": 2849,
           "ktcAdp": 151.0,
           "ktcPosRank": 56,
-          "note": "KTC 1QB rank #199, value 2848, ADP 151.0. Started% 1.1."
+          "note": "KTC 1QB rank #199, value 2849, ADP 151.0. Started% 1.1."
+        },
+        {
+          "name": "Keaton Mitchell",
+          "pos": "RB",
+          "team": "LAC",
+          "age": 24,
+          "category": "upside_premier",
+          "tier": "B",
+          "ktcValue": 2830,
+          "ktcAdp": 177.0,
+          "ktcPosRank": 57,
+          "note": "KTC 1QB rank #200, value 2830, ADP 177.0. Started% 1.6."
+        },
+        {
+          "name": "Tyjae Spears",
+          "pos": "RB",
+          "team": "TEN",
+          "age": 25,
+          "category": "upside_premier",
+          "tier": "B",
+          "ktcValue": 2827,
+          "ktcAdp": 147.0,
+          "ktcPosRank": 58,
+          "note": "KTC 1QB rank #201, value 2827, ADP 147.0. Started% 3.7."
+        },
+        {
+          "name": "Gunnar Helm",
+          "pos": "TE",
+          "team": "TEN",
+          "age": 24,
+          "category": "upside_premier",
+          "tier": "B",
+          "ktcValue": 2819,
+          "ktcAdp": 186.0,
+          "ktcPosRank": 26,
+          "note": "KTC 1QB rank #202, value 2819, ADP 186.0. Started% 1.4."
         },
         {
           "name": "Jalon Daniels",
@@ -7260,32 +7296,8 @@
           "ktcValue": 2204,
           "ktcAdp": 163.0,
           "ktcPosRank": 35,
-          "note": "KTC 1QB rank #260, value 2204, ADP 163.0. Started% 72.4. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
+          "note": "KTC 1QB rank #262, value 2204, ADP 163.0. Started% 72.4. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
           "rookie": true
-        },
-        {
-          "name": "Keaton Mitchell",
-          "pos": "RB",
-          "team": "LAC",
-          "age": 24,
-          "category": "upside_premier",
-          "tier": "B",
-          "ktcValue": 2837,
-          "ktcAdp": 177.0,
-          "ktcPosRank": 57,
-          "note": "KTC 1QB rank #200, value 2837, ADP 177.0. Started% 1.6."
-        },
-        {
-          "name": "Tyjae Spears",
-          "pos": "RB",
-          "team": "TEN",
-          "age": 25,
-          "category": "upside_premier",
-          "tier": "B",
-          "ktcValue": 2825,
-          "ktcAdp": 147.0,
-          "ktcPosRank": 58,
-          "note": "KTC 1QB rank #201, value 2825, ADP 147.0. Started% 3.7."
         },
         {
           "name": "Devaughn Vele",
@@ -7294,22 +7306,10 @@
           "age": 29,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 2803,
-          "ktcAdp": 190.0,
+          "ktcValue": 2806,
+          "ktcAdp": 189.0,
           "ktcPosRank": 90,
-          "note": "KTC 1QB rank #202, value 2803, ADP 190.0. Started% 3.6."
-        },
-        {
-          "name": "Gunnar Helm",
-          "pos": "TE",
-          "team": "TEN",
-          "age": 24,
-          "category": "upside_premier",
-          "tier": "B",
-          "ktcValue": 2803,
-          "ktcAdp": 186.0,
-          "ktcPosRank": 26,
-          "note": "KTC 1QB rank #203, value 2803, ADP 186.0. Started% 1.4."
+          "note": "KTC 1QB rank #203, value 2806, ADP 189.0. Started% 3.6."
         },
         {
           "name": "Oscar Delp",
@@ -7318,23 +7318,10 @@
           "age": 23,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 2198,
+          "ktcValue": 2203,
           "ktcAdp": 181.0,
           "ktcPosRank": 40,
-          "note": "KTC 1QB rank #263, value 2198, ADP 181.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
-          "rookie": true
-        },
-        {
-          "name": "Bryce Lance",
-          "pos": "WR",
-          "team": "NO",
-          "age": 24,
-          "category": "upside_premier",
-          "tier": "B",
-          "ktcValue": 2173,
-          "ktcAdp": 175.0,
-          "ktcPosRank": 115,
-          "note": "KTC 1QB rank #264, value 2173, ADP 175.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
+          "note": "KTC 1QB rank #263, value 2203, ADP 181.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
           "rookie": true
         },
         {
@@ -7344,34 +7331,10 @@
           "age": 24,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 2748,
+          "ktcValue": 2751,
           "ktcAdp": 155.0,
           "ktcPosRank": 30,
-          "note": "KTC 1QB rank #205, value 2748, ADP 155.0. Started% 0.2."
-        },
-        {
-          "name": "Darnell Washington",
-          "pos": "TE",
-          "team": "PIT",
-          "age": 25,
-          "category": "upside_premier",
-          "tier": "B",
-          "ktcValue": 2745,
-          "ktcAdp": 205.0,
-          "ktcPosRank": 28,
-          "note": "KTC 1QB rank #206, value 2745, ADP 205.0. Started% 0.3."
-        },
-        {
-          "name": "Hunter Henry",
-          "pos": "TE",
-          "team": "NE",
-          "age": 32,
-          "category": "upside_premier",
-          "tier": "B",
-          "ktcValue": 2722,
-          "ktcAdp": 162.0,
-          "ktcPosRank": 29,
-          "note": "KTC 1QB rank #207, value 2722, ADP 162.0. Started% 20.9."
+          "note": "KTC 1QB rank #205, value 2751, ADP 155.0. Started% 0.2."
         },
         {
           "name": "Trevor Etienne",
@@ -7380,10 +7343,47 @@
           "age": 22,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 2161,
+          "ktcValue": 2170,
           "ktcAdp": 160.0,
-          "ktcPosRank": 76,
-          "note": "KTC 1QB rank #267, value 2161, ADP 160.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "ktcPosRank": 75,
+          "note": "KTC 1QB rank #265, value 2170, ADP 160.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Hunter Henry",
+          "pos": "TE",
+          "team": "NE",
+          "age": 32,
+          "category": "upside_premier",
+          "tier": "B",
+          "ktcValue": 2734,
+          "ktcAdp": 162.0,
+          "ktcPosRank": 28,
+          "note": "KTC 1QB rank #206, value 2734, ADP 162.0. Started% 20.9."
+        },
+        {
+          "name": "Bryce Lance",
+          "pos": "WR",
+          "team": "NO",
+          "age": 24,
+          "category": "upside_premier",
+          "tier": "B",
+          "ktcValue": 2169,
+          "ktcAdp": 175.0,
+          "ktcPosRank": 116,
+          "note": "KTC 1QB rank #266, value 2169, ADP 175.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
+          "rookie": true
+        },
+        {
+          "name": "Darnell Washington",
+          "pos": "TE",
+          "team": "PIT",
+          "age": 25,
+          "category": "upside_premier",
+          "tier": "B",
+          "ktcValue": 2730,
+          "ktcAdp": 205.0,
+          "ktcPosRank": 29,
+          "note": "KTC 1QB rank #207, value 2730, ADP 205.0. Started% 0.3."
         },
         {
           "name": "Zavion Thomas",
@@ -7392,10 +7392,10 @@
           "age": 22,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 2721,
+          "ktcValue": 2727,
           "ktcAdp": 190.0,
           "ktcPosRank": 91,
-          "note": "KTC 1QB rank #208, value 2721, ADP 190.0. Started% 0.1.",
+          "note": "KTC 1QB rank #208, value 2727, ADP 190.0. Started% 0.1.",
           "rookie": true
         },
         {
@@ -7405,34 +7405,10 @@
           "age": 24,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 2421,
+          "ktcValue": 2412,
           "ktcAdp": 208.0,
           "ktcPosRank": 107,
-          "note": "KTC 1QB rank #239, value 2421, ADP 208.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
-        },
-        {
-          "name": "Joe Milton",
-          "pos": "QB",
-          "team": "PHI",
-          "age": 26,
-          "category": "upside_premier",
-          "tier": "B",
-          "ktcValue": 2691,
-          "ktcAdp": 223.0,
-          "ktcPosRank": 31,
-          "note": "KTC 1QB rank #210, value 2691, ADP 223.0."
-        },
-        {
-          "name": "Marvin Mims",
-          "pos": "WR",
-          "team": "DEN",
-          "age": 24,
-          "category": "upside_premier",
-          "tier": "B",
-          "ktcValue": 2127,
-          "ktcAdp": 156.0,
-          "ktcPosRank": 117,
-          "note": "KTC 1QB rank #270, value 2127, ADP 156.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #239, value 2412, ADP 208.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Kevin Coleman",
@@ -7441,11 +7417,35 @@
           "age": 23,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 2689,
+          "ktcValue": 2695,
           "ktcAdp": 138.0,
           "ktcPosRank": 92,
-          "note": "KTC 1QB rank #211, value 2689, ADP 138.0. Started% 0.3.",
+          "note": "KTC 1QB rank #210, value 2695, ADP 138.0. Started% 0.3.",
           "rookie": true
+        },
+        {
+          "name": "Joe Milton",
+          "pos": "QB",
+          "team": "PHI",
+          "age": 26,
+          "category": "upside_premier",
+          "tier": "B",
+          "ktcValue": 2685,
+          "ktcAdp": 223.0,
+          "ktcPosRank": 31,
+          "note": "KTC 1QB rank #211, value 2685, ADP 223.0."
+        },
+        {
+          "name": "Marvin Mims",
+          "pos": "WR",
+          "team": "DEN",
+          "age": 24,
+          "category": "upside_premier",
+          "tier": "B",
+          "ktcValue": 2124,
+          "ktcAdp": 156.0,
+          "ktcPosRank": 118,
+          "note": "KTC 1QB rank #271, value 2124, ADP 156.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Chris Brazzell II",
@@ -7454,10 +7454,10 @@
           "age": 23,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 2677,
+          "ktcValue": 2683,
           "ktcAdp": 139.0,
           "ktcPosRank": 93,
-          "note": "KTC 1QB rank #212, value 2677, ADP 139.0. Started% 0.0.",
+          "note": "KTC 1QB rank #212, value 2683, ADP 139.0. Started% 0.0.",
           "rookie": true
         },
         {
@@ -7469,7 +7469,7 @@
           "tier": "B",
           "ktcValue": 2119,
           "ktcAdp": 158.0,
-          "ktcPosRank": 118,
+          "ktcPosRank": 119,
           "note": "KTC 1QB rank #272, value 2119, ADP 158.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
@@ -7479,10 +7479,23 @@
           "age": 29,
           "category": "upside_premier",
           "tier": "B",
-          "ktcValue": 2641,
+          "ktcValue": 2642,
           "ktcAdp": 192.0,
           "ktcPosRank": 59,
-          "note": "KTC 1QB rank #214, value 2641, ADP 192.0. Started% 0.6."
+          "note": "KTC 1QB rank #214, value 2642, ADP 192.0. Started% 0.6."
+        },
+        {
+          "name": "Reggie Virgil",
+          "pos": "WR",
+          "team": "ARI",
+          "age": 22,
+          "category": "upside_premier",
+          "tier": "B",
+          "ktcValue": 2087,
+          "ktcAdp": 175.0,
+          "ktcPosRank": 120,
+          "note": "KTC 1QB rank #274, value 2087, ADP 175.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
+          "rookie": true
         },
         {
           "name": "Tory Horton",
@@ -7497,29 +7510,16 @@
           "note": "KTC 1QB rank #215, value 2640, ADP 183.0. Started% 0.1."
         },
         {
-          "name": "Reggie Virgil",
-          "pos": "WR",
-          "team": "ARI",
-          "age": 22,
-          "category": "upside_premier",
-          "tier": "B",
-          "ktcValue": 2078,
-          "ktcAdp": 175.0,
-          "ktcPosRank": 120,
-          "note": "KTC 1QB rank #275, value 2078, ADP 175.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
-          "rookie": true
-        },
-        {
           "name": "Max Klare",
           "pos": "TE",
           "team": "LAR",
           "age": 23,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 2618,
+          "ktcValue": 2625,
           "ktcAdp": 154.0,
           "ktcPosRank": 31,
-          "note": "KTC 1QB rank #216, value 2618, ADP 154.0. Started% 0.1.",
+          "note": "KTC 1QB rank #216, value 2625, ADP 154.0. Started% 0.1.",
           "rookie": true
         },
         {
@@ -7529,10 +7529,10 @@
           "age": 34,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 2071,
+          "ktcValue": 2067,
           "ktcAdp": 196.0,
           "ktcPosRank": 42,
-          "note": "KTC 1QB rank #276, value 2071, ADP 196.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #276, value 2067, ADP 196.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Kyle Williams",
@@ -7547,29 +7547,29 @@
           "note": "KTC 1QB rank #217, value 2591, ADP 145.0. Started% 0.1."
         },
         {
-          "name": "Carson Beck",
-          "pos": "QB",
-          "team": "ARI",
-          "age": 25,
-          "category": "mainstay",
-          "tier": "S",
-          "ktcValue": 2581,
-          "ktcAdp": 164.0,
-          "ktcPosRank": 32,
-          "note": "KTC 1QB rank #218, value 2581, ADP 164.0. Started% 0.0.",
-          "rookie": true
-        },
-        {
           "name": "DJ Giddens",
           "pos": "RB",
           "team": "IND",
           "age": 23,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 2041,
+          "ktcValue": 2044,
           "ktcAdp": 163.0,
-          "ktcPosRank": 80,
-          "note": "KTC 1QB rank #278, value 2041, ADP 163.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "ktcPosRank": 79,
+          "note": "KTC 1QB rank #277, value 2044, ADP 163.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Carson Beck",
+          "pos": "QB",
+          "team": "ARI",
+          "age": 25,
+          "category": "mainstay",
+          "tier": "S",
+          "ktcValue": 2572,
+          "ktcAdp": 164.0,
+          "ktcPosRank": 33,
+          "note": "KTC 1QB rank #219, value 2572, ADP 164.0. Started% 0.0.",
+          "rookie": true
         },
         {
           "name": "Audric Estime",
@@ -7578,23 +7578,10 @@
           "age": 23,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 2547,
+          "ktcValue": 2556,
           "ktcAdp": 216.0,
           "ktcPosRank": 60,
-          "note": "KTC 1QB rank #220, value 2547, ADP 216.0. Started% 0.1."
-        },
-        {
-          "name": "Elijah Sarratt",
-          "pos": "WR",
-          "team": "BAL",
-          "age": 23,
-          "category": "mainstay",
-          "tier": "S",
-          "ktcValue": 2539,
-          "ktcAdp": 153.0,
-          "ktcPosRank": 97,
-          "note": "KTC 1QB rank #222, value 2539, ADP 153.0. Started% 0.1.",
-          "rookie": true
+          "note": "KTC 1QB rank #220, value 2556, ADP 216.0. Started% 0.1."
         },
         {
           "name": "Troy Franklin",
@@ -7603,46 +7590,10 @@
           "age": 23,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 2536,
-          "ktcAdp": 188.0,
-          "ktcPosRank": 98,
-          "note": "KTC 1QB rank #223, value 2536, ADP 188.0. Started% 0.2."
-        },
-        {
-          "name": "Isaiah Bond",
-          "pos": "WR",
-          "team": "CLE",
-          "age": 22,
-          "category": "mainstay",
-          "tier": "S",
-          "ktcValue": 2000,
-          "ktcAdp": 156.0,
-          "ktcPosRank": 122,
-          "note": "KTC 1QB rank #283, value 2000, ADP 156.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
-        },
-        {
-          "name": "Mike Gesicki",
-          "pos": "TE",
-          "team": "CIN",
-          "age": 31,
-          "category": "mainstay",
-          "tier": "S",
-          "ktcValue": 2530,
-          "ktcAdp": 196.0,
-          "ktcPosRank": 33,
-          "note": "KTC 1QB rank #225, value 2530, ADP 196.0. Started% 0.7."
-        },
-        {
-          "name": "Ben Sinnott",
-          "pos": "TE",
-          "team": "WAS",
-          "age": 24,
-          "category": "mainstay",
-          "tier": "S",
-          "ktcValue": 1962,
-          "ktcAdp": 214.0,
-          "ktcPosRank": 43,
-          "note": "KTC 1QB rank #285, value 1962, ADP 214.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "ktcValue": 2549,
+          "ktcAdp": 187.0,
+          "ktcPosRank": 97,
+          "note": "KTC 1QB rank #221, value 2549, ADP 187.0. Started% 0.2."
         },
         {
           "name": "Jaylen Wright",
@@ -7651,22 +7602,47 @@
           "age": 23,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 2529,
+          "ktcValue": 2541,
           "ktcAdp": 180.0,
           "ktcPosRank": 61,
-          "note": "KTC 1QB rank #226, value 2529, ADP 180.0. Started% 0.2."
+          "note": "KTC 1QB rank #222, value 2541, ADP 180.0. Started% 0.2."
         },
         {
-          "name": "Efton Chism",
+          "name": "Elijah Sarratt",
           "pos": "WR",
-          "team": "NE",
-          "age": 25,
+          "team": "BAL",
+          "age": 23,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 2218,
-          "ktcAdp": 226.0,
-          "ktcPosRank": 113,
-          "note": "KTC 1QB rank #258, value 2218, ADP 226.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "ktcValue": 2537,
+          "ktcAdp": 153.0,
+          "ktcPosRank": 98,
+          "note": "KTC 1QB rank #224, value 2537, ADP 153.0. Started% 0.1.",
+          "rookie": true
+        },
+        {
+          "name": "Isaiah Bond",
+          "pos": "WR",
+          "team": "CLE",
+          "age": 22,
+          "category": "mainstay",
+          "tier": "S",
+          "ktcValue": 1991,
+          "ktcAdp": 156.0,
+          "ktcPosRank": 123,
+          "note": "KTC 1QB rank #284, value 1991, ADP 156.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Ben Sinnott",
+          "pos": "TE",
+          "team": "WAS",
+          "age": 24,
+          "category": "mainstay",
+          "tier": "S",
+          "ktcValue": 1969,
+          "ktcAdp": 214.0,
+          "ktcPosRank": 43,
+          "note": "KTC 1QB rank #285, value 1969, ADP 214.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Jerry Jeudy",
@@ -7675,10 +7651,34 @@
           "age": 27,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 2525,
+          "ktcValue": 2522,
           "ktcAdp": 111.0,
           "ktcPosRank": 100,
-          "note": "KTC 1QB rank #227, value 2525, ADP 111.0. Started% 1.3."
+          "note": "KTC 1QB rank #226, value 2522, ADP 111.0. Started% 1.3."
+        },
+        {
+          "name": "Efton Chism",
+          "pos": "WR",
+          "team": "NE",
+          "age": 25,
+          "category": "mainstay",
+          "tier": "S",
+          "ktcValue": 2215,
+          "ktcAdp": 226.0,
+          "ktcPosRank": 113,
+          "note": "KTC 1QB rank #258, value 2215, ADP 226.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Mike Gesicki",
+          "pos": "TE",
+          "team": "CIN",
+          "age": 31,
+          "category": "mainstay",
+          "tier": "S",
+          "ktcValue": 2521,
+          "ktcAdp": 196.0,
+          "ktcPosRank": 33,
+          "note": "KTC 1QB rank #227, value 2521, ADP 196.0. Started% 0.7."
         },
         {
           "name": "Cade Otton",
@@ -7687,10 +7687,10 @@
           "age": 27,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 2523,
+          "ktcValue": 2517,
           "ktcAdp": 191.0,
           "ktcPosRank": 34,
-          "note": "KTC 1QB rank #228, value 2523, ADP 191.0. Started% 2.9."
+          "note": "KTC 1QB rank #228, value 2517, ADP 191.0. Started% 2.9."
         },
         {
           "name": "Rashid Shaheed",
@@ -7699,10 +7699,10 @@
           "age": 28,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 2507,
+          "ktcValue": 2502,
           "ktcAdp": 148.0,
           "ktcPosRank": 101,
-          "note": "KTC 1QB rank #229, value 2507, ADP 148.0. Started% 6.2."
+          "note": "KTC 1QB rank #229, value 2502, ADP 148.0. Started% 6.2."
         },
         {
           "name": "Bam Knight",
@@ -7711,10 +7711,10 @@
           "age": 25,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 2049,
+          "ktcValue": 2043,
           "ktcAdp": 229.0,
-          "ktcPosRank": 79,
-          "note": "KTC 1QB rank #277, value 2049, ADP 229.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "ktcPosRank": 80,
+          "note": "KTC 1QB rank #278, value 2043, ADP 229.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Treylon Burks",
@@ -7723,10 +7723,10 @@
           "age": 26,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 2498,
+          "ktcValue": 2495,
           "ktcAdp": 263.0,
           "ktcPosRank": 102,
-          "note": "KTC 1QB rank #230, value 2498, ADP 263.0."
+          "note": "KTC 1QB rank #230, value 2495, ADP 263.0."
         },
         {
           "name": "Kimani Vidal",
@@ -7735,10 +7735,10 @@
           "age": 25,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 2473,
-          "ktcAdp": 188.0,
+          "ktcValue": 2479,
+          "ktcAdp": 187.0,
           "ktcPosRank": 62,
-          "note": "KTC 1QB rank #231, value 2473, ADP 188.0. Started% 0.3."
+          "note": "KTC 1QB rank #231, value 2479, ADP 187.0. Started% 0.3."
         },
         {
           "name": "Sam Roush",
@@ -7747,10 +7747,10 @@
           "age": 23,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 1935,
+          "ktcValue": 1924,
           "ktcAdp": 79.0,
           "ktcPosRank": 46,
-          "note": "KTC 1QB rank #291, value 1935, ADP 79.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
+          "note": "KTC 1QB rank #291, value 1924, ADP 79.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
           "rookie": true
         },
         {
@@ -7773,33 +7773,21 @@
           "category": "mainstay",
           "tier": "S",
           "ktcValue": 2467,
-          "ktcAdp": 100.0,
+          "ktcAdp": 101.0,
           "ktcPosRank": 63,
-          "note": "KTC 1QB rank #232, value 2467, ADP 100.0. Started% 0.4."
+          "note": "KTC 1QB rank #232, value 2467, ADP 101.0. Started% 0.4."
         },
         {
-          "name": "Keenan Allen",
+          "name": "Jaylin Lane",
           "pos": "WR",
-          "team": "SF",
-          "age": 34,
+          "team": "WAS",
+          "age": 24,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 2448,
-          "ktcAdp": 169.0,
-          "ktcPosRank": 103,
-          "note": "KTC 1QB rank #233, value 2448, ADP 169.0. Started% 1.7."
-        },
-        {
-          "name": "Devin Singletary",
-          "pos": "RB",
-          "team": "NYG",
-          "age": 29,
-          "category": "mainstay",
-          "tier": "S",
-          "ktcValue": 1870,
-          "ktcAdp": 215.0,
-          "ktcPosRank": 86,
-          "note": "KTC 1QB rank #294, value 1870, ADP 215.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "ktcValue": 2450,
+          "ktcAdp": 195.0,
+          "ktcPosRank": 104,
+          "note": "KTC 1QB rank #234, value 2450, ADP 195.0. Started% 1.4."
         },
         {
           "name": "Tai Felton",
@@ -7811,19 +7799,31 @@
           "ktcValue": 1869,
           "ktcAdp": 181.0,
           "ktcPosRank": 124,
-          "note": "KTC 1QB rank #295, value 1869, ADP 181.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #294, value 1869, ADP 181.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
-          "name": "Jaylin Lane",
+          "name": "Keenan Allen",
           "pos": "WR",
-          "team": "WAS",
-          "age": 24,
+          "team": "SF",
+          "age": 34,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 2438,
-          "ktcAdp": 195.0,
+          "ktcValue": 2442,
+          "ktcAdp": 169.0,
           "ktcPosRank": 106,
-          "note": "KTC 1QB rank #236, value 2438, ADP 195.0. Started% 1.4."
+          "note": "KTC 1QB rank #236, value 2442, ADP 169.0. Started% 1.7."
+        },
+        {
+          "name": "Devin Singletary",
+          "pos": "RB",
+          "team": "NYG",
+          "age": 29,
+          "category": "mainstay",
+          "tier": "S",
+          "ktcValue": 1851,
+          "ktcAdp": 213.0,
+          "ktcPosRank": 86,
+          "note": "KTC 1QB rank #296, value 1851, ADP 213.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Emanuel Wilson",
@@ -7832,10 +7832,10 @@
           "age": 27,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 2431,
+          "ktcValue": 2437,
           "ktcAdp": 206.0,
           "ktcPosRank": 64,
-          "note": "KTC 1QB rank #237, value 2431, ADP 206.0. Started% 0.2."
+          "note": "KTC 1QB rank #237, value 2437, ADP 206.0. Started% 0.2."
         },
         {
           "name": "Deion Burks",
@@ -7844,10 +7844,10 @@
           "age": 23,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 1840,
+          "ktcValue": 1834,
           "ktcAdp": 106.0,
           "ktcPosRank": 126,
-          "note": "KTC 1QB rank #297, value 1840, ADP 106.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
+          "note": "KTC 1QB rank #297, value 1834, ADP 106.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
           "rookie": true
         },
         {
@@ -7857,10 +7857,10 @@
           "age": 30,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 2422,
-          "ktcAdp": 185.0,
+          "ktcValue": 2425,
+          "ktcAdp": 184.0,
           "ktcPosRank": 35,
-          "note": "KTC 1QB rank #238, value 2422, ADP 185.0. Started% 12.4."
+          "note": "KTC 1QB rank #238, value 2425, ADP 184.0. Started% 12.4."
         },
         {
           "name": "Matthew Hibner",
@@ -7869,10 +7869,10 @@
           "age": 24,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 1833,
+          "ktcValue": 1821,
           "ktcAdp": 222.0,
           "ktcPosRank": 47,
-          "note": "KTC 1QB rank #298, value 1833, ADP 222.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
+          "note": "KTC 1QB rank #299, value 1821, ADP 222.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
           "rookie": true
         },
         {
@@ -7882,10 +7882,10 @@
           "age": 28,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 2374,
+          "ktcValue": 2377,
           "ktcAdp": 125.0,
           "ktcPosRank": 108,
-          "note": "KTC 1QB rank #241, value 2374, ADP 125.0. Started% 0.1."
+          "note": "KTC 1QB rank #241, value 2377, ADP 125.0. Started% 0.1."
         },
         {
           "name": "Darius Cooper",
@@ -7894,22 +7894,10 @@
           "age": 25,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 2370,
+          "ktcValue": 2364,
           "ktcAdp": 0.0,
           "ktcPosRank": 109,
-          "note": "KTC 1QB rank #242, value 2370, ADP 0.0."
-        },
-        {
-          "name": "Rashod Bateman",
-          "pos": "WR",
-          "team": "BAL",
-          "age": 27,
-          "category": "mainstay",
-          "tier": "S",
-          "ktcValue": 2354,
-          "ktcAdp": 152.0,
-          "ktcPosRank": 110,
-          "note": "KTC 1QB rank #243, value 2354, ADP 152.0. Started% 0.8."
+          "note": "KTC 1QB rank #242, value 2364, ADP 0.0."
         },
         {
           "name": "Tutu Atwell",
@@ -7920,8 +7908,20 @@
           "tier": "S",
           "ktcValue": 1782,
           "ktcAdp": 235.0,
-          "ktcPosRank": 129,
-          "note": "KTC 1QB rank #303, value 1782, ADP 235.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "ktcPosRank": 128,
+          "note": "KTC 1QB rank #302, value 1782, ADP 235.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Rashod Bateman",
+          "pos": "WR",
+          "team": "BAL",
+          "age": 27,
+          "category": "mainstay",
+          "tier": "S",
+          "ktcValue": 2326,
+          "ktcAdp": 153.0,
+          "ktcPosRank": 111,
+          "note": "KTC 1QB rank #245, value 2326, ADP 153.0. Started% 0.8."
         },
         {
           "name": "CJ Daniels",
@@ -7930,10 +7930,23 @@
           "age": 24,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 1797,
+          "ktcValue": 1798,
           "ktcAdp": 245.0,
           "ktcPosRank": 127,
-          "note": "KTC 1QB rank #301, value 1797, ADP 245.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
+          "note": "KTC 1QB rank #300, value 1798, ADP 245.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
+          "rookie": true
+        },
+        {
+          "name": "Nate Boerkircher",
+          "pos": "TE",
+          "team": "JAX",
+          "age": 25,
+          "category": "mainstay",
+          "tier": "S",
+          "ktcValue": 1778,
+          "ktcAdp": 179.0,
+          "ktcPosRank": 48,
+          "note": "KTC 1QB rank #305, value 1778, ADP 179.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
           "rookie": true
         },
         {
@@ -7943,23 +7956,10 @@
           "age": 29,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 2327,
+          "ktcValue": 2324,
           "ktcAdp": 110.0,
           "ktcPosRank": 34,
-          "note": "KTC 1QB rank #246, value 2327, ADP 110.0. Started% 19.2."
-        },
-        {
-          "name": "Nate Boerkircher",
-          "pos": "TE",
-          "team": "JAX",
-          "age": 25,
-          "category": "mainstay",
-          "tier": "S",
-          "ktcValue": 1760,
-          "ktcAdp": 179.0,
-          "ktcPosRank": 49,
-          "note": "KTC 1QB rank #306, value 1760, ADP 179.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
-          "rookie": true
+          "note": "KTC 1QB rank #246, value 2324, ADP 110.0. Started% 19.2."
         },
         {
           "name": "Demond Claiborne",
@@ -7975,52 +7975,16 @@
           "rookie": true
         },
         {
-          "name": "Kalif Raymond",
-          "pos": "WR",
-          "team": "CHI",
-          "age": 32,
-          "category": "mainstay",
-          "tier": "S",
-          "ktcValue": 1743,
-          "ktcAdp": 159.0,
-          "ktcPosRank": 131,
-          "note": "KTC 1QB rank #309, value 1743, ADP 159.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
-        },
-        {
           "name": "Colby Parkinson",
           "pos": "TE",
           "team": "LAR",
           "age": 27,
           "category": "mainstay",
           "tier": "S",
-          "ktcValue": 2289,
-          "ktcAdp": 198.0,
+          "ktcValue": 2283,
+          "ktcAdp": 197.0,
           "ktcPosRank": 36,
-          "note": "KTC 1QB rank #250, value 2289, ADP 198.0. Started% 0.8."
-        },
-        {
-          "name": "Tyquan Thornton",
-          "pos": "WR",
-          "team": "KC",
-          "age": 26,
-          "category": "mainstay",
-          "tier": "A",
-          "ktcValue": 2261,
-          "ktcAdp": 223.0,
-          "ktcPosRank": 112,
-          "note": "KTC 1QB rank #252, value 2261, ADP 223.0. Started% 0.2."
-        },
-        {
-          "name": "Mack Hollins",
-          "pos": "WR",
-          "team": "NE",
-          "age": 33,
-          "category": "mainstay",
-          "tier": "A",
-          "ktcValue": 1723,
-          "ktcAdp": 194.0,
-          "ktcPosRank": 134,
-          "note": "KTC 1QB rank #312, value 1723, ADP 194.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #250, value 2283, ADP 197.0. Started% 0.8."
         },
         {
           "name": "Greg Dulcich",
@@ -8029,10 +7993,46 @@
           "age": 26,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 2257,
-          "ktcAdp": 207.0,
+          "ktcValue": 2261,
+          "ktcAdp": 206.0,
           "ktcPosRank": 37,
-          "note": "KTC 1QB rank #253, value 2257, ADP 207.0. Started% 1.6."
+          "note": "KTC 1QB rank #252, value 2261, ADP 206.0. Started% 1.6."
+        },
+        {
+          "name": "Kalif Raymond",
+          "pos": "WR",
+          "team": "CHI",
+          "age": 32,
+          "category": "mainstay",
+          "tier": "A",
+          "ktcValue": 1730,
+          "ktcAdp": 159.0,
+          "ktcPosRank": 133,
+          "note": "KTC 1QB rank #312, value 1730, ADP 159.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Mack Hollins",
+          "pos": "WR",
+          "team": "NE",
+          "age": 33,
+          "category": "mainstay",
+          "tier": "A",
+          "ktcValue": 1727,
+          "ktcAdp": 194.0,
+          "ktcPosRank": 134,
+          "note": "KTC 1QB rank #313, value 1727, ADP 194.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Tyquan Thornton",
+          "pos": "WR",
+          "team": "KC",
+          "age": 26,
+          "category": "mainstay",
+          "tier": "A",
+          "ktcValue": 2254,
+          "ktcAdp": 219.0,
+          "ktcPosRank": 112,
+          "note": "KTC 1QB rank #254, value 2254, ADP 219.0. Started% 0.2."
         },
         {
           "name": "John Metchie",
@@ -8041,10 +8041,34 @@
           "age": 26,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 1694,
+          "ktcValue": 1690,
           "ktcAdp": 206.0,
           "ktcPosRank": 135,
-          "note": "KTC 1QB rank #314, value 1694, ADP 206.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #314, value 1690, ADP 206.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Elijah Arroyo",
+          "pos": "TE",
+          "team": "SEA",
+          "age": 23,
+          "category": "mainstay",
+          "tier": "A",
+          "ktcValue": 2233,
+          "ktcAdp": 154.0,
+          "ktcPosRank": 38,
+          "note": "KTC 1QB rank #255, value 2233, ADP 154.0. Started% 0.2."
+        },
+        {
+          "name": "Luke McCaffrey",
+          "pos": "WR",
+          "team": "WAS",
+          "age": 25,
+          "category": "mainstay",
+          "tier": "A",
+          "ktcValue": 1689,
+          "ktcAdp": 226.0,
+          "ktcPosRank": 136,
+          "note": "KTC 1QB rank #315, value 1689, ADP 226.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Kaytron Allen",
@@ -8053,10 +8077,10 @@
           "age": 23,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 2238,
+          "ktcValue": 2232,
           "ktcAdp": 147.0,
           "ktcPosRank": 72,
-          "note": "KTC 1QB rank #255, value 2238, ADP 147.0. Started% 0.2.",
+          "note": "KTC 1QB rank #256, value 2232, ADP 147.0. Started% 0.2.",
           "rookie": true
         },
         {
@@ -8069,7 +8093,7 @@
           "ktcValue": 1683,
           "ktcAdp": 200.0,
           "ktcPosRank": 52,
-          "note": "KTC 1QB rank #315, value 1683, ADP 200.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #316, value 1683, ADP 200.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Adam Randall",
@@ -8078,47 +8102,24 @@
           "age": 22,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 2229,
+          "ktcValue": 2230,
           "ktcAdp": 191.0,
           "ktcPosRank": 73,
-          "note": "KTC 1QB rank #256, value 2229, ADP 191.0. Started% 0.0.",
+          "note": "KTC 1QB rank #257, value 2230, ADP 191.0. Started% 0.0.",
           "rookie": true
         },
         {
-          "name": "Luke McCaffrey",
+          "name": "Skyler Bell",
           "pos": "WR",
-          "team": "WAS",
-          "age": 25,
+          "team": "BUF",
+          "age": 24,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 1680,
-          "ktcAdp": 226.0,
-          "ktcPosRank": 136,
-          "note": "KTC 1QB rank #316, value 1680, ADP 226.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
-        },
-        {
-          "name": "Elijah Arroyo",
-          "pos": "TE",
-          "team": "SEA",
-          "age": 23,
-          "category": "mainstay",
-          "tier": "A",
-          "ktcValue": 2226,
-          "ktcAdp": 154.0,
-          "ktcPosRank": 38,
-          "note": "KTC 1QB rank #257, value 2226, ADP 154.0. Started% 0.2."
-        },
-        {
-          "name": "Samaje Perine",
-          "pos": "RB",
-          "team": "CIN",
-          "age": 31,
-          "category": "mainstay",
-          "tier": "A",
-          "ktcValue": 2206,
-          "ktcAdp": 205.0,
-          "ktcPosRank": 74,
-          "note": "KTC 1QB rank #259, value 2206, ADP 205.0. Started% 0.6."
+          "ktcValue": 2214,
+          "ktcAdp": 162.0,
+          "ktcPosRank": 114,
+          "note": "KTC 1QB rank #259, value 2214, ADP 162.0. Started% 0.0.",
+          "rookie": true
         },
         {
           "name": "Brenen Thompson",
@@ -8134,29 +8135,28 @@
           "rookie": true
         },
         {
-          "name": "Skyler Bell",
-          "pos": "WR",
-          "team": "BUF",
-          "age": 24,
-          "category": "mainstay",
-          "tier": "A",
-          "ktcValue": 2201,
-          "ktcAdp": 162.0,
-          "ktcPosRank": 114,
-          "note": "KTC 1QB rank #261, value 2201, ADP 162.0. Started% 0.0.",
-          "rookie": true
-        },
-        {
           "name": "Tommy Tremble",
           "pos": "TE",
           "team": "CAR",
           "age": 26,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 2198,
+          "ktcValue": 2210,
           "ktcAdp": 0.0,
           "ktcPosRank": 39,
-          "note": "KTC 1QB rank #262, value 2198, ADP 0.0."
+          "note": "KTC 1QB rank #260, value 2210, ADP 0.0."
+        },
+        {
+          "name": "Samaje Perine",
+          "pos": "RB",
+          "team": "CIN",
+          "age": 31,
+          "category": "mainstay",
+          "tier": "A",
+          "ktcValue": 2207,
+          "ktcAdp": 205.0,
+          "ktcPosRank": 74,
+          "note": "KTC 1QB rank #261, value 2207, ADP 205.0. Started% 0.6."
         },
         {
           "name": "Myles Price",
@@ -8165,10 +8165,10 @@
           "age": 25,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 2171,
+          "ktcValue": 2176,
           "ktcAdp": 0.0,
-          "ktcPosRank": 116,
-          "note": "KTC 1QB rank #265, value 2171, ADP 0.0."
+          "ktcPosRank": 115,
+          "note": "KTC 1QB rank #264, value 2176, ADP 0.0."
         },
         {
           "name": "Xavier Restrepo",
@@ -8177,10 +8177,23 @@
           "age": 24,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 1600,
+          "ktcValue": 1612,
           "ktcAdp": 153.0,
           "ktcPosRank": 140,
-          "note": "KTC 1QB rank #325, value 1600, ADP 153.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #324, value 1612, ADP 153.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Colbie Young",
+          "pos": "WR",
+          "team": "CIN",
+          "age": 24,
+          "category": "mainstay",
+          "tier": "A",
+          "ktcValue": 1594,
+          "ktcAdp": 248.0,
+          "ktcPosRank": 141,
+          "note": "KTC 1QB rank #326, value 1594, ADP 248.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
+          "rookie": true
         },
         {
           "name": "MarShawn Lloyd",
@@ -8190,34 +8203,21 @@
           "category": "mainstay",
           "tier": "A",
           "ktcValue": 2166,
-          "ktcAdp": 165.0,
-          "ktcPosRank": 75,
-          "note": "KTC 1QB rank #266, value 2166, ADP 165.0. Started% 23.3."
+          "ktcAdp": 164.0,
+          "ktcPosRank": 76,
+          "note": "KTC 1QB rank #267, value 2166, ADP 164.0. Started% 23.3."
         },
         {
-          "name": "Colbie Young",
+          "name": "Malik Benson",
           "pos": "WR",
-          "team": "CIN",
+          "team": "LV",
           "age": 24,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 1597,
-          "ktcAdp": 248.0,
-          "ktcPosRank": 141,
-          "note": "KTC 1QB rank #326, value 1597, ADP 248.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
-          "rookie": true
-        },
-        {
-          "name": "Eli Heidenreich",
-          "pos": "RB",
-          "team": "PIT",
-          "age": 23,
-          "category": "mainstay",
-          "tier": "A",
-          "ktcValue": 1596,
-          "ktcAdp": 167.0,
-          "ktcPosRank": 92,
-          "note": "KTC 1QB rank #327, value 1596, ADP 167.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
+          "ktcValue": 1594,
+          "ktcAdp": 215.0,
+          "ktcPosRank": 142,
+          "note": "KTC 1QB rank #327, value 1594, ADP 215.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
           "rookie": true
         },
         {
@@ -8227,22 +8227,22 @@
           "age": 24,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 2159,
+          "ktcValue": 2156,
           "ktcAdp": 197.0,
           "ktcPosRank": 77,
-          "note": "KTC 1QB rank #268, value 2159, ADP 197.0. Started% 0.2."
+          "note": "KTC 1QB rank #268, value 2156, ADP 197.0. Started% 0.2."
         },
         {
-          "name": "Malik Benson",
-          "pos": "WR",
-          "team": "LV",
-          "age": 24,
+          "name": "Eli Heidenreich",
+          "pos": "RB",
+          "team": "PIT",
+          "age": 23,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 1591,
-          "ktcAdp": 215.0,
-          "ktcPosRank": 142,
-          "note": "KTC 1QB rank #328, value 1591, ADP 215.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
+          "ktcValue": 1590,
+          "ktcAdp": 167.0,
+          "ktcPosRank": 92,
+          "note": "KTC 1QB rank #328, value 1590, ADP 167.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
           "rookie": true
         },
         {
@@ -8252,34 +8252,10 @@
           "age": 27,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 2130,
+          "ktcValue": 2125,
           "ktcAdp": 189.0,
           "ktcPosRank": 41,
-          "note": "KTC 1QB rank #269, value 2130, ADP 189.0. Started% 0.2."
-        },
-        {
-          "name": "Jordan Whittington",
-          "pos": "WR",
-          "team": "LAR",
-          "age": 26,
-          "category": "mainstay",
-          "tier": "A",
-          "ktcValue": 1572,
-          "ktcAdp": 199.0,
-          "ktcPosRank": 143,
-          "note": "KTC 1QB rank #330, value 1572, ADP 199.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
-        },
-        {
-          "name": "Jacoby Brissett",
-          "pos": "QB",
-          "team": "BAL",
-          "age": 34,
-          "category": "mainstay",
-          "tier": "A",
-          "ktcValue": 2121,
-          "ktcAdp": 185.0,
-          "ktcPosRank": 36,
-          "note": "KTC 1QB rank #271, value 2121, ADP 185.0. Started% 1.4."
+          "note": "KTC 1QB rank #269, value 2125, ADP 189.0. Started% 0.2."
         },
         {
           "name": "Dohnte Meyers",
@@ -8288,22 +8264,34 @@
           "age": 26,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 2116,
+          "ktcValue": 2125,
           "ktcAdp": 185.0,
-          "ktcPosRank": 119,
-          "note": "KTC 1QB rank #273, value 2116, ADP 185.0. Started% 0.0."
+          "ktcPosRank": 117,
+          "note": "KTC 1QB rank #270, value 2125, ADP 185.0. Started% 0.0."
         },
         {
-          "name": "Joshua Palmer",
+          "name": "Jordan Whittington",
           "pos": "WR",
-          "team": "BUF",
-          "age": 27,
+          "team": "LAR",
+          "age": 26,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 1561,
-          "ktcAdp": 189.0,
-          "ktcPosRank": 144,
-          "note": "KTC 1QB rank #333, value 1561, ADP 189.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "ktcValue": 1566,
+          "ktcAdp": 199.0,
+          "ktcPosRank": 143,
+          "note": "KTC 1QB rank #331, value 1566, ADP 199.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Jacoby Brissett",
+          "pos": "QB",
+          "team": "BAL",
+          "age": 34,
+          "category": "mainstay",
+          "tier": "A",
+          "ktcValue": 2117,
+          "ktcAdp": 185.0,
+          "ktcPosRank": 36,
+          "note": "KTC 1QB rank #273, value 2117, ADP 185.0. Started% 1.4."
         },
         {
           "name": "Alvin Kamara",
@@ -8312,10 +8300,22 @@
           "age": 31,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 2087,
-          "ktcAdp": 108.0,
+          "ktcValue": 2077,
+          "ktcAdp": 109.0,
           "ktcPosRank": 78,
-          "note": "KTC 1QB rank #274, value 2087, ADP 108.0. Started% 1.1."
+          "note": "KTC 1QB rank #275, value 2077, ADP 109.0. Started% 1.1."
+        },
+        {
+          "name": "Joshua Palmer",
+          "pos": "WR",
+          "team": "BUF",
+          "age": 27,
+          "category": "mainstay",
+          "tier": "A",
+          "ktcValue": 1558,
+          "ktcAdp": 189.0,
+          "ktcPosRank": 145,
+          "note": "KTC 1QB rank #335, value 1558, ADP 189.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Mitchell Evans",
@@ -8324,10 +8324,10 @@
           "age": 23,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 1540,
+          "ktcValue": 1543,
           "ktcAdp": 239.0,
           "ktcPosRank": 55,
-          "note": "KTC 1QB rank #337, value 1540, ADP 239.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #338, value 1543, ADP 239.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Isaiah Davis",
@@ -8336,22 +8336,10 @@
           "age": 24,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 2025,
+          "ktcValue": 2019,
           "ktcAdp": 217.0,
           "ktcPosRank": 81,
-          "note": "KTC 1QB rank #279, value 2025, ADP 217.0. Started% 0.2."
-        },
-        {
-          "name": "Luke Musgrave",
-          "pos": "TE",
-          "team": "GB",
-          "age": 26,
-          "category": "mainstay",
-          "tier": "A",
-          "ktcValue": 1536,
-          "ktcAdp": 246.0,
-          "ktcPosRank": 56,
-          "note": "KTC 1QB rank #339, value 1536, ADP 246.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #279, value 2019, ADP 217.0. Started% 0.2."
         },
         {
           "name": "Jahan Dotson",
@@ -8366,17 +8354,16 @@
           "note": "KTC 1QB rank #280, value 2010, ADP 234.0. Started% 0.1."
         },
         {
-          "name": "Marlin Klein",
+          "name": "Luke Musgrave",
           "pos": "TE",
-          "team": "HOU",
-          "age": 24,
+          "team": "GB",
+          "age": 26,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 1528,
-          "ktcAdp": 235.0,
+          "ktcValue": 1533,
+          "ktcAdp": 246.0,
           "ktcPosRank": 57,
-          "note": "KTC 1QB rank #340, value 1528, ADP 235.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
-          "rookie": true
+          "note": "KTC 1QB rank #340, value 1533, ADP 246.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Ray Davis",
@@ -8385,10 +8372,10 @@
           "age": 27,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 2005,
+          "ktcValue": 2010,
           "ktcAdp": 163.0,
           "ktcPosRank": 82,
-          "note": "KTC 1QB rank #281, value 2005, ADP 163.0. Started% 0.4."
+          "note": "KTC 1QB rank #281, value 2010, ADP 163.0. Started% 0.4."
         },
         {
           "name": "Devontez Walker",
@@ -8397,10 +8384,23 @@
           "age": 25,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 1732,
+          "ktcValue": 1741,
           "ktcAdp": 281.0,
-          "ktcPosRank": 133,
-          "note": "KTC 1QB rank #311, value 1732, ADP 281.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "ktcPosRank": 131,
+          "note": "KTC 1QB rank #309, value 1741, ADP 281.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Marlin Klein",
+          "pos": "TE",
+          "team": "HOU",
+          "age": 24,
+          "category": "mainstay",
+          "tier": "A",
+          "ktcValue": 1529,
+          "ktcAdp": 235.0,
+          "ktcPosRank": 58,
+          "note": "KTC 1QB rank #341, value 1529, ADP 235.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
+          "rookie": true
         },
         {
           "name": "Jordan James",
@@ -8409,23 +8409,10 @@
           "age": 22,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 2005,
+          "ktcValue": 2008,
           "ktcAdp": 180.0,
           "ktcPosRank": 83,
-          "note": "KTC 1QB rank #282, value 2005, ADP 180.0. Started% 0.1."
-        },
-        {
-          "name": "Justin Joly",
-          "pos": "TE",
-          "team": "MIA",
-          "age": 22,
-          "category": "mainstay",
-          "tier": "A",
-          "ktcValue": 1490,
-          "ktcAdp": 151.0,
-          "ktcPosRank": 59,
-          "note": "KTC 1QB rank #343, value 1490, ADP 151.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
-          "rookie": true
+          "note": "KTC 1QB rank #282, value 2008, ADP 180.0. Started% 0.1."
         },
         {
           "name": "Jalen Nailor",
@@ -8436,8 +8423,21 @@
           "tier": "A",
           "ktcValue": 1995,
           "ktcAdp": 199.0,
-          "ktcPosRank": 123,
-          "note": "KTC 1QB rank #284, value 1995, ADP 199.0. Started% 3.7."
+          "ktcPosRank": 122,
+          "note": "KTC 1QB rank #283, value 1995, ADP 199.0. Started% 3.7."
+        },
+        {
+          "name": "Justin Joly",
+          "pos": "TE",
+          "team": "MIA",
+          "age": 22,
+          "category": "mainstay",
+          "tier": "A",
+          "ktcValue": 1493,
+          "ktcAdp": 151.0,
+          "ktcPosRank": 59,
+          "note": "KTC 1QB rank #343, value 1493, ADP 151.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
+          "rookie": true
         },
         {
           "name": "Josh Cuevas",
@@ -8446,10 +8446,10 @@
           "age": 23,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 1514,
+          "ktcValue": 1538,
           "ktcAdp": 284.0,
-          "ktcPosRank": 58,
-          "note": "KTC 1QB rank #341, value 1514, ADP 284.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
+          "ktcPosRank": 56,
+          "note": "KTC 1QB rank #339, value 1538, ADP 284.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
           "rookie": true
         },
         {
@@ -8459,10 +8459,34 @@
           "age": 25,
           "category": "mainstay",
           "tier": "A",
-          "ktcValue": 1489,
+          "ktcValue": 1492,
           "ktcAdp": 233.0,
           "ktcPosRank": 149,
-          "note": "KTC 1QB rank #344, value 1489, ADP 233.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #344, value 1492, ADP 233.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "LeQuint Allen",
+          "pos": "RB",
+          "team": "JAX",
+          "age": 22,
+          "category": "mainstay",
+          "tier": "B",
+          "ktcValue": 1966,
+          "ktcAdp": 197.0,
+          "ktcPosRank": 84,
+          "note": "KTC 1QB rank #286, value 1966, ADP 197.0. Started% 0.7."
+        },
+        {
+          "name": "Roschon Johnson",
+          "pos": "RB",
+          "team": "CHI",
+          "age": 25,
+          "category": "mainstay",
+          "tier": "B",
+          "ktcValue": 1961,
+          "ktcAdp": 179.0,
+          "ktcPosRank": 85,
+          "note": "KTC 1QB rank #287, value 1961, ADP 179.0. Started% 0.3."
         },
         {
           "name": "Mac Jones",
@@ -8474,31 +8498,7 @@
           "ktcValue": 1959,
           "ktcAdp": 197.0,
           "ktcPosRank": 37,
-          "note": "KTC 1QB rank #286, value 1959, ADP 197.0. Started% 0.0."
-        },
-        {
-          "name": "LeQuint Allen",
-          "pos": "RB",
-          "team": "JAX",
-          "age": 22,
-          "category": "mainstay",
-          "tier": "B",
-          "ktcValue": 1957,
-          "ktcAdp": 197.0,
-          "ktcPosRank": 84,
-          "note": "KTC 1QB rank #287, value 1957, ADP 197.0. Started% 0.7."
-        },
-        {
-          "name": "Roschon Johnson",
-          "pos": "RB",
-          "team": "CHI",
-          "age": 25,
-          "category": "mainstay",
-          "tier": "B",
-          "ktcValue": 1955,
-          "ktcAdp": 179.0,
-          "ktcPosRank": 85,
-          "note": "KTC 1QB rank #288, value 1955, ADP 179.0. Started% 0.3."
+          "note": "KTC 1QB rank #288, value 1959, ADP 197.0. Started% 0.0."
         },
         {
           "name": "Darren Waller",
@@ -8507,10 +8507,10 @@
           "age": 34,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1953,
+          "ktcValue": 1950,
           "ktcAdp": 182.0,
           "ktcPosRank": 44,
-          "note": "KTC 1QB rank #289, value 1953, ADP 182.0. Started% 3.6."
+          "note": "KTC 1QB rank #289, value 1950, ADP 182.0. Started% 3.6."
         },
         {
           "name": "Jack Endries",
@@ -8519,10 +8519,10 @@
           "age": 22,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1460,
+          "ktcValue": 1457,
           "ktcAdp": 38.0,
           "ktcPosRank": 62,
-          "note": "KTC 1QB rank #349, value 1460, ADP 38.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
+          "note": "KTC 1QB rank #349, value 1457, ADP 38.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
           "rookie": true
         },
         {
@@ -8532,10 +8532,10 @@
           "age": 27,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1949,
+          "ktcValue": 1950,
           "ktcAdp": 212.0,
           "ktcPosRank": 45,
-          "note": "KTC 1QB rank #290, value 1949, ADP 212.0. Started% 0.1."
+          "note": "KTC 1QB rank #290, value 1950, ADP 212.0. Started% 0.1."
         },
         {
           "name": "Jaleel McLaughlin",
@@ -8544,34 +8544,22 @@
           "age": 26,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1450,
+          "ktcValue": 1447,
           "ktcAdp": 205.0,
           "ktcPosRank": 98,
-          "note": "KTC 1QB rank #350, value 1450, ADP 205.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #351, value 1447, ADP 205.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
-          "name": "Noah Fant",
-          "pos": "TE",
-          "team": "NO",
-          "age": 29,
+          "name": "Jahdae Walker",
+          "pos": "WR",
+          "team": "CHI",
+          "age": 24,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1444,
-          "ktcAdp": 244.0,
-          "ktcPosRank": 63,
-          "note": "KTC 1QB rank #351, value 1444, ADP 244.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
-        },
-        {
-          "name": "Drew Lock",
-          "pos": "QB",
-          "team": "SEA",
-          "age": 30,
-          "category": "mainstay",
-          "tier": "B",
-          "ktcValue": 1441,
-          "ktcAdp": 209.0,
-          "ktcPosRank": 42,
-          "note": "KTC 1QB rank #352, value 1441, ADP 209.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "ktcValue": 1442,
+          "ktcAdp": 215.0,
+          "ktcPosRank": 150,
+          "note": "KTC 1QB rank #352, value 1442, ADP 215.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Geno Smith",
@@ -8586,16 +8574,16 @@
           "note": "KTC 1QB rank #293, value 1876, ADP 186.0. Started% 1.3."
         },
         {
-          "name": "Jahdae Walker",
-          "pos": "WR",
-          "team": "CHI",
-          "age": 24,
+          "name": "Noah Fant",
+          "pos": "TE",
+          "team": "NO",
+          "age": 29,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1438,
-          "ktcAdp": 215.0,
-          "ktcPosRank": 150,
-          "note": "KTC 1QB rank #353, value 1438, ADP 215.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "ktcValue": 1440,
+          "ktcAdp": 244.0,
+          "ktcPosRank": 64,
+          "note": "KTC 1QB rank #353, value 1440, ADP 244.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Will Howard",
@@ -8604,10 +8592,22 @@
           "age": 25,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1437,
+          "ktcValue": 1440,
           "ktcAdp": 115.0,
+          "ktcPosRank": 42,
+          "note": "KTC 1QB rank #354, value 1440, ADP 115.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Drew Lock",
+          "pos": "QB",
+          "team": "SEA",
+          "age": 30,
+          "category": "mainstay",
+          "tier": "B",
+          "ktcValue": 1438,
+          "ktcAdp": 209.0,
           "ktcPosRank": 43,
-          "note": "KTC 1QB rank #354, value 1437, ADP 115.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #355, value 1438, ADP 209.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Andrei Iosivas",
@@ -8619,19 +8619,7 @@
           "ktcValue": 1852,
           "ktcAdp": 211.0,
           "ktcPosRank": 125,
-          "note": "KTC 1QB rank #296, value 1852, ADP 211.0. Started% 0.3."
-        },
-        {
-          "name": "Dyami Brown",
-          "pos": "WR",
-          "team": "WAS",
-          "age": 27,
-          "category": "mainstay",
-          "tier": "B",
-          "ktcValue": 1430,
-          "ktcAdp": 210.0,
-          "ktcPosRank": 151,
-          "note": "KTC 1QB rank #356, value 1430, ADP 210.0. Started% 96.9. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #295, value 1852, ADP 211.0. Started% 0.3."
         },
         {
           "name": "Erick All",
@@ -8640,10 +8628,10 @@
           "age": 26,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1427,
+          "ktcValue": 1436,
           "ktcAdp": 248.0,
           "ktcPosRank": 65,
-          "note": "KTC 1QB rank #357, value 1427, ADP 248.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #356, value 1436, ADP 248.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Trey Benson",
@@ -8655,55 +8643,19 @@
           "ktcValue": 1824,
           "ktcAdp": 134.0,
           "ktcPosRank": 87,
-          "note": "KTC 1QB rank #299, value 1824, ADP 134.0. Started% 0.2."
+          "note": "KTC 1QB rank #298, value 1824, ADP 134.0. Started% 0.2."
         },
         {
-          "name": "Jalen Tolbert",
+          "name": "Dyami Brown",
           "pos": "WR",
-          "team": "MIA",
+          "team": "WAS",
           "age": 27,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1425,
-          "ktcAdp": 219.0,
-          "ktcPosRank": 152,
-          "note": "KTC 1QB rank #359, value 1425, ADP 219.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
-        },
-        {
-          "name": "Isiah Pacheco",
-          "pos": "RB",
-          "team": "DET",
-          "age": 27,
-          "category": "mainstay",
-          "tier": "B",
-          "ktcValue": 1798,
-          "ktcAdp": 120.0,
-          "ktcPosRank": 88,
-          "note": "KTC 1QB rank #300, value 1798, ADP 120.0. Started% 0.2."
-        },
-        {
-          "name": "Malachi Corley",
-          "pos": "WR",
-          "team": "CLE",
-          "age": 24,
-          "category": "mainstay",
-          "tier": "B",
-          "ktcValue": 1421,
-          "ktcAdp": 250.0,
-          "ktcPosRank": 153,
-          "note": "KTC 1QB rank #361, value 1421, ADP 250.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
-        },
-        {
-          "name": "Dont'e Thornton",
-          "pos": "WR",
-          "team": "LV",
-          "age": 24,
-          "category": "mainstay",
-          "tier": "B",
-          "ktcValue": 1789,
-          "ktcAdp": 165.0,
-          "ktcPosRank": 128,
-          "note": "KTC 1QB rank #302, value 1789, ADP 165.0. Started% 0.2."
+          "ktcValue": 1424,
+          "ktcAdp": 210.0,
+          "ktcPosRank": 151,
+          "note": "KTC 1QB rank #358, value 1424, ADP 210.0. Started% 96.9. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Brevyn Spann-Ford",
@@ -8715,19 +8667,55 @@
           "ktcValue": 1421,
           "ktcAdp": 146.0,
           "ktcPosRank": 66,
-          "note": "KTC 1QB rank #362, value 1421, ADP 146.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #360, value 1421, ADP 146.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
-          "name": "Austin Ekeler",
+          "name": "Isiah Pacheco",
           "pos": "RB",
-          "team": "WAS",
-          "age": 31,
+          "team": "DET",
+          "age": 27,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1404,
-          "ktcAdp": 145.0,
-          "ktcPosRank": 99,
-          "note": "KTC 1QB rank #363, value 1404, ADP 145.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "ktcValue": 1794,
+          "ktcAdp": 120.0,
+          "ktcPosRank": 88,
+          "note": "KTC 1QB rank #301, value 1794, ADP 120.0. Started% 0.2."
+        },
+        {
+          "name": "Malachi Corley",
+          "pos": "WR",
+          "team": "CLE",
+          "age": 24,
+          "category": "mainstay",
+          "tier": "B",
+          "ktcValue": 1418,
+          "ktcAdp": 250.0,
+          "ktcPosRank": 152,
+          "note": "KTC 1QB rank #361, value 1418, ADP 250.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Jalen Tolbert",
+          "pos": "WR",
+          "team": "MIA",
+          "age": 27,
+          "category": "mainstay",
+          "tier": "B",
+          "ktcValue": 1416,
+          "ktcAdp": 215.0,
+          "ktcPosRank": 153,
+          "note": "KTC 1QB rank #362, value 1416, ADP 215.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Dont'e Thornton",
+          "pos": "WR",
+          "team": "LV",
+          "age": 24,
+          "category": "mainstay",
+          "tier": "B",
+          "ktcValue": 1782,
+          "ktcAdp": 165.0,
+          "ktcPosRank": 129,
+          "note": "KTC 1QB rank #303, value 1782, ADP 165.0. Started% 0.2."
         },
         {
           "name": "Isaiah Williams",
@@ -8736,10 +8724,10 @@
           "age": 25,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1782,
+          "ktcValue": 1779,
           "ktcAdp": 0.0,
           "ktcPosRank": 130,
-          "note": "KTC 1QB rank #304, value 1782, ADP 0.0. Started% 82.2."
+          "note": "KTC 1QB rank #304, value 1779, ADP 0.0. Started% 82.2."
         },
         {
           "name": "Kendrick Bourne",
@@ -8748,22 +8736,10 @@
           "age": 31,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1396,
+          "ktcValue": 1395,
           "ktcAdp": 201.0,
-          "ktcPosRank": 154,
-          "note": "KTC 1QB rank #364, value 1396, ADP 201.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
-        },
-        {
-          "name": "Theo Johnson",
-          "pos": "TE",
-          "team": "NYG",
-          "age": 25,
-          "category": "mainstay",
-          "tier": "B",
-          "ktcValue": 1779,
-          "ktcAdp": 199.0,
-          "ktcPosRank": 48,
-          "note": "KTC 1QB rank #305, value 1779, ADP 199.0. Started% 0.5."
+          "ktcPosRank": 155,
+          "note": "KTC 1QB rank #364, value 1395, ADP 201.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Jacob Cowing",
@@ -8772,10 +8748,34 @@
           "age": 25,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1510,
+          "ktcValue": 1507,
           "ktcAdp": 305.0,
           "ktcPosRank": 148,
-          "note": "KTC 1QB rank #342, value 1510, ADP 305.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #342, value 1507, ADP 305.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Austin Ekeler",
+          "pos": "RB",
+          "team": "WAS",
+          "age": 31,
+          "category": "mainstay",
+          "tier": "B",
+          "ktcValue": 1395,
+          "ktcAdp": 145.0,
+          "ktcPosRank": 99,
+          "note": "KTC 1QB rank #365, value 1395, ADP 145.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+        },
+        {
+          "name": "Theo Johnson",
+          "pos": "TE",
+          "team": "NYG",
+          "age": 25,
+          "category": "mainstay",
+          "tier": "B",
+          "ktcValue": 1766,
+          "ktcAdp": 199.0,
+          "ktcPosRank": 49,
+          "note": "KTC 1QB rank #306, value 1766, ADP 199.0. Started% 0.5."
         },
         {
           "name": "David Njoku",
@@ -8784,10 +8784,10 @@
           "age": 30,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1746,
+          "ktcValue": 1750,
           "ktcAdp": 119.0,
           "ktcPosRank": 50,
-          "note": "KTC 1QB rank #307, value 1746, ADP 119.0. Started% 1.1."
+          "note": "KTC 1QB rank #307, value 1750, ADP 119.0. Started% 1.1."
         },
         {
           "name": "Ty Johnson",
@@ -8796,10 +8796,10 @@
           "age": 29,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1743,
+          "ktcValue": 1746,
           "ktcAdp": 229.0,
           "ktcPosRank": 89,
-          "note": "KTC 1QB rank #308, value 1743, ADP 229.0. Started% 0.0."
+          "note": "KTC 1QB rank #308, value 1746, ADP 229.0. Started% 0.0."
         },
         {
           "name": "Cedric Tillman",
@@ -8820,23 +8820,10 @@
           "age": 25,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1740,
+          "ktcValue": 1734,
           "ktcAdp": 177.0,
           "ktcPosRank": 132,
-          "note": "KTC 1QB rank #310, value 1740, ADP 177.0. Started% 0.1."
-        },
-        {
-          "name": "Will Kacmarek",
-          "pos": "TE",
-          "team": "MIA",
-          "age": 23,
-          "category": "mainstay",
-          "tier": "B",
-          "ktcValue": 1309,
-          "ktcAdp": 146.0,
-          "ktcPosRank": 67,
-          "note": "KTC 1QB rank #372, value 1309, ADP 146.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
-          "rookie": true
+          "note": "KTC 1QB rank #310, value 1734, ADP 177.0. Started% 0.1."
         },
         {
           "name": "Dawson Knox",
@@ -8845,10 +8832,23 @@
           "age": 30,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1720,
+          "ktcValue": 1733,
           "ktcAdp": 252.0,
           "ktcPosRank": 51,
-          "note": "KTC 1QB rank #313, value 1720, ADP 252.0. Started% 0.3."
+          "note": "KTC 1QB rank #311, value 1733, ADP 252.0. Started% 0.3."
+        },
+        {
+          "name": "Will Kacmarek",
+          "pos": "TE",
+          "team": "MIA",
+          "age": 23,
+          "category": "mainstay",
+          "tier": "B",
+          "ktcValue": 1307,
+          "ktcAdp": 146.0,
+          "ktcPosRank": 67,
+          "note": "KTC 1QB rank #372, value 1307, ADP 146.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus).",
+          "rookie": true
         },
         {
           "name": "Jalin Hyatt",
@@ -8881,10 +8881,10 @@
           "age": 26,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1273,
+          "ktcValue": 1283,
           "ktcAdp": 265.0,
           "ktcPosRank": 68,
-          "note": "KTC 1QB rank #377, value 1273, ADP 265.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "note": "KTC 1QB rank #377, value 1283, ADP 265.0. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
         },
         {
           "name": "Devin Neal",
@@ -8893,22 +8893,23 @@
           "age": 23,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1654,
+          "ktcValue": 1651,
           "ktcAdp": 152.0,
           "ktcPosRank": 90,
-          "note": "KTC 1QB rank #318, value 1654, ADP 152.0. Started% 0.1."
+          "note": "KTC 1QB rank #318, value 1651, ADP 152.0. Started% 0.1."
         },
         {
-          "name": "Elijah Moore",
+          "name": "Barion Brown",
           "pos": "WR",
-          "team": "PHI",
-          "age": 26,
+          "team": "NO",
+          "age": 23,
           "category": "mainstay",
           "tier": "B",
-          "ktcValue": 1260,
-          "ktcAdp": 225.0,
-          "ktcPosRank": 161,
-          "note": "KTC 1QB rank #379, value 1260, ADP 225.0. Started% 74.3. Tier driven by ADP (market runs ahead of KTC's algorithmic rank, started% confirms real consensus)."
+          "ktcValue": 1625,
+          "ktcAdp": 205.0,
+          "ktcPosRank": 139,
+          "note": "KTC 1QB rank #320, value 1625, ADP 205.0. Started% 0.1.",
+          "rookie": true
         }
       ],
       "picks": [
@@ -8918,9 +8919,9 @@
           "season": 2027,
           "round": 1,
           "slot": "early",
-          "ktcValue": 6868,
+          "ktcValue": 6870,
           "ktcRank": 15,
-          "note": "KTC 1QB pick value 6868 (rank #15)."
+          "note": "KTC 1QB pick value 6870 (rank #15)."
         },
         {
           "name": "2027 Mid 1st",
@@ -8928,9 +8929,9 @@
           "season": 2027,
           "round": 1,
           "slot": "mid",
-          "ktcValue": 5913,
+          "ktcValue": 5901,
           "ktcRank": 40,
-          "note": "KTC 1QB pick value 5913 (rank #40)."
+          "note": "KTC 1QB pick value 5901 (rank #40)."
         },
         {
           "name": "2027 Late 1st",
@@ -8938,9 +8939,9 @@
           "season": 2027,
           "round": 1,
           "slot": "late",
-          "ktcValue": 5433,
+          "ktcValue": 5432,
           "ktcRank": 57,
-          "note": "KTC 1QB pick value 5433 (rank #57)."
+          "note": "KTC 1QB pick value 5432 (rank #57)."
         },
         {
           "name": "2027 Early 2nd",
@@ -8948,9 +8949,9 @@
           "season": 2027,
           "round": 2,
           "slot": "early",
-          "ktcValue": 4576,
-          "ktcRank": 94,
-          "note": "KTC 1QB pick value 4576 (rank #94)."
+          "ktcValue": 4582,
+          "ktcRank": 95,
+          "note": "KTC 1QB pick value 4582 (rank #95)."
         },
         {
           "name": "2027 Mid 2nd",
@@ -8958,9 +8959,9 @@
           "season": 2027,
           "round": 2,
           "slot": "mid",
-          "ktcValue": 4198,
-          "ktcRank": 107,
-          "note": "KTC 1QB pick value 4198 (rank #107)."
+          "ktcValue": 4201,
+          "ktcRank": 106,
+          "note": "KTC 1QB pick value 4201 (rank #106)."
         },
         {
           "name": "2027 Late 2nd",
@@ -8968,9 +8969,9 @@
           "season": 2027,
           "round": 2,
           "slot": "late",
-          "ktcValue": 3940,
+          "ktcValue": 3943,
           "ktcRank": 122,
-          "note": "KTC 1QB pick value 3940 (rank #122)."
+          "note": "KTC 1QB pick value 3943 (rank #122)."
         },
         {
           "name": "2027 Early 3rd",
@@ -8979,8 +8980,8 @@
           "round": 3,
           "slot": "early",
           "ktcValue": 3305,
-          "ktcRank": 175,
-          "note": "KTC 1QB pick value 3305 (rank #175)."
+          "ktcRank": 176,
+          "note": "KTC 1QB pick value 3305 (rank #176)."
         },
         {
           "name": "2027 Mid 3rd",
@@ -8988,9 +8989,9 @@
           "season": 2027,
           "round": 3,
           "slot": "mid",
-          "ktcValue": 3154,
-          "ktcRank": 191,
-          "note": "KTC 1QB pick value 3154 (rank #191)."
+          "ktcValue": 3157,
+          "ktcRank": 190,
+          "note": "KTC 1QB pick value 3157 (rank #190)."
         },
         {
           "name": "2027 Late 3rd",
@@ -9048,9 +9049,9 @@
           "season": 2028,
           "round": 1,
           "slot": "mid",
-          "ktcValue": 5421,
-          "ktcRank": 58,
-          "note": "KTC 1QB pick value 5421 (rank #58)."
+          "ktcValue": 5422,
+          "ktcRank": 59,
+          "note": "KTC 1QB pick value 5422 (rank #59)."
         },
         {
           "name": "2028 Late 1st",
@@ -9058,9 +9059,9 @@
           "season": 2028,
           "round": 1,
           "slot": "late",
-          "ktcValue": 5117,
+          "ktcValue": 5120,
           "ktcRank": 72,
-          "note": "KTC 1QB pick value 5117 (rank #72)."
+          "note": "KTC 1QB pick value 5120 (rank #72)."
         },
         {
           "name": "2028 Early 2nd",
@@ -9068,9 +9069,9 @@
           "season": 2028,
           "round": 2,
           "slot": "early",
-          "ktcValue": 4125,
+          "ktcValue": 4122,
           "ktcRank": 111,
-          "note": "KTC 1QB pick value 4125 (rank #111)."
+          "note": "KTC 1QB pick value 4122 (rank #111)."
         },
         {
           "name": "2028 Mid 2nd",
@@ -9088,9 +9089,9 @@
           "season": 2028,
           "round": 2,
           "slot": "late",
-          "ktcValue": 3656,
+          "ktcValue": 3662,
           "ktcRank": 147,
-          "note": "KTC 1QB pick value 3656 (rank #147)."
+          "note": "KTC 1QB pick value 3662 (rank #147)."
         },
         {
           "name": "2028 Early 3rd",
@@ -9108,9 +9109,9 @@
           "season": 2028,
           "round": 3,
           "slot": "mid",
-          "ktcValue": 2880,
-          "ktcRank": 218,
-          "note": "KTC 1QB pick value 2880 (rank #218)."
+          "ktcValue": 2872,
+          "ktcRank": 219,
+          "note": "KTC 1QB pick value 2872 (rank #219)."
         },
         {
           "name": "2028 Late 3rd",
@@ -9118,9 +9119,9 @@
           "season": 2028,
           "round": 3,
           "slot": "late",
-          "ktcValue": 2672,
-          "ktcRank": 238,
-          "note": "KTC 1QB pick value 2672 (rank #238)."
+          "ktcValue": 2675,
+          "ktcRank": 237,
+          "note": "KTC 1QB pick value 2675 (rank #237)."
         },
         {
           "name": "2028 Early 4th",
@@ -9128,9 +9129,9 @@
           "season": 2028,
           "round": 4,
           "slot": "early",
-          "ktcValue": 2160,
+          "ktcValue": 2157,
           "ktcRank": 297,
-          "note": "KTC 1QB pick value 2160 (rank #297)."
+          "note": "KTC 1QB pick value 2157 (rank #297)."
         },
         {
           "name": "2028 Mid 4th",
@@ -9138,9 +9139,9 @@
           "season": 2028,
           "round": 4,
           "slot": "mid",
-          "ktcValue": 1980,
+          "ktcValue": 1983,
           "ktcRank": 316,
-          "note": "KTC 1QB pick value 1980 (rank #316)."
+          "note": "KTC 1QB pick value 1983 (rank #316)."
         },
         {
           "name": "2028 Late 4th",
@@ -9158,9 +9159,9 @@
           "season": 2029,
           "round": 1,
           "slot": "early",
-          "ktcValue": 5468,
-          "ktcRank": 55,
-          "note": "KTC 1QB pick value 5468 (rank #55)."
+          "ktcValue": 5471,
+          "ktcRank": 54,
+          "note": "KTC 1QB pick value 5471 (rank #54)."
         },
         {
           "name": "2029 Mid 1st",
@@ -9168,9 +9169,9 @@
           "season": 2029,
           "round": 1,
           "slot": "mid",
-          "ktcValue": 5026,
+          "ktcValue": 5034,
           "ktcRank": 74,
-          "note": "KTC 1QB pick value 5026 (rank #74)."
+          "note": "KTC 1QB pick value 5034 (rank #74)."
         },
         {
           "name": "2029 Late 1st",
@@ -9178,9 +9179,9 @@
           "season": 2029,
           "round": 1,
           "slot": "late",
-          "ktcValue": 4597,
+          "ktcValue": 4595,
           "ktcRank": 93,
-          "note": "KTC 1QB pick value 4597 (rank #93)."
+          "note": "KTC 1QB pick value 4595 (rank #93)."
         },
         {
           "name": "2029 Early 2nd",
@@ -9188,9 +9189,9 @@
           "season": 2029,
           "round": 2,
           "slot": "early",
-          "ktcValue": 3891,
-          "ktcRank": 131,
-          "note": "KTC 1QB pick value 3891 (rank #131)."
+          "ktcValue": 3897,
+          "ktcRank": 130,
+          "note": "KTC 1QB pick value 3897 (rank #130)."
         },
         {
           "name": "2029 Mid 2nd",
@@ -9198,9 +9199,9 @@
           "season": 2029,
           "round": 2,
           "slot": "mid",
-          "ktcValue": 3598,
+          "ktcValue": 3594,
           "ktcRank": 150,
-          "note": "KTC 1QB pick value 3598 (rank #150)."
+          "note": "KTC 1QB pick value 3594 (rank #150)."
         },
         {
           "name": "2029 Late 2nd",
@@ -9208,9 +9209,9 @@
           "season": 2029,
           "round": 2,
           "slot": "late",
-          "ktcValue": 3432,
+          "ktcValue": 3429,
           "ktcRank": 158,
-          "note": "KTC 1QB pick value 3432 (rank #158)."
+          "note": "KTC 1QB pick value 3429 (rank #158)."
         },
         {
           "name": "2029 Early 3rd",
@@ -9218,9 +9219,9 @@
           "season": 2029,
           "round": 3,
           "slot": "early",
-          "ktcValue": 2690,
+          "ktcValue": 2688,
           "ktcRank": 234,
-          "note": "KTC 1QB pick value 2690 (rank #234)."
+          "note": "KTC 1QB pick value 2688 (rank #234)."
         },
         {
           "name": "2029 Mid 3rd",
@@ -9238,9 +9239,9 @@
           "season": 2029,
           "round": 3,
           "slot": "late",
-          "ktcValue": 2365,
-          "ktcRank": 269,
-          "note": "KTC 1QB pick value 2365 (rank #269)."
+          "ktcValue": 2368,
+          "ktcRank": 268,
+          "note": "KTC 1QB pick value 2368 (rank #268)."
         },
         {
           "name": "2029 Early 4th",
@@ -9258,9 +9259,9 @@
           "season": 2029,
           "round": 4,
           "slot": "mid",
-          "ktcValue": 1832,
-          "ktcRank": 332,
-          "note": "KTC 1QB pick value 1832 (rank #332)."
+          "ktcValue": 1835,
+          "ktcRank": 330,
+          "note": "KTC 1QB pick value 1835 (rank #330)."
         },
         {
           "name": "2029 Late 4th",
@@ -9268,9 +9269,9 @@
           "season": 2029,
           "round": 4,
           "slot": "late",
-          "ktcValue": 1564,
-          "ktcRank": 368,
-          "note": "KTC 1QB pick value 1564 (rank #368)."
+          "ktcValue": 1567,
+          "ktcRank": 366,
+          "note": "KTC 1QB pick value 1567 (rank #366)."
         }
       ]
     }

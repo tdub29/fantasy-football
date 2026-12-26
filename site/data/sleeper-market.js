@@ -1,308 +1,308 @@
 window.SLEEPER_MARKET = {
-  "fetched": "2026-12-25",
+  "fetched": "2026-12-26",
   "season": "2026",
   "risers": [
     {
       "player_id": "11435",
-      "count": 2918601,
+      "count": 2983599,
       "name": "Emanuel Wilson"
     },
     {
+      "player_id": "8154",
+      "count": 2138856,
+      "name": "Brian Robinson Jr."
+    },
+    {
       "player_id": "NO",
-      "count": 1864220,
+      "count": 1967045,
       "name": "New Orleans Saints"
     },
     {
       "player_id": "9225",
-      "count": 1684753,
+      "count": 1710576,
       "name": "Tank Bigsby"
     },
     {
-      "player_id": "8154",
-      "count": 1430004,
-      "name": "Brian Robinson Jr."
-    },
-    {
-      "player_id": "7694",
-      "count": 1248792,
-      "name": "Tommy Tremble"
-    },
-    {
       "player_id": "13269",
-      "count": 1120936,
+      "count": 1185240,
       "name": "Fernando Mendoza"
     },
     {
-      "player_id": "12502",
-      "count": 1035496,
-      "name": "Gunnar Helm"
-    },
-    {
       "player_id": "12499",
-      "count": 944960,
+      "count": 1165004,
       "name": "Elic Ayomanor"
     },
     {
-      "player_id": "12472",
-      "count": 915360,
-      "name": "Raheim Sanders"
+      "player_id": "12502",
+      "count": 1140657,
+      "name": "Gunnar Helm"
+    },
+    {
+      "player_id": "7694",
+      "count": 1033492,
+      "name": "Tommy Tremble"
     },
     {
       "player_id": "DET",
-      "count": 642276,
+      "count": 697914,
       "name": "Detroit Lions"
     },
     {
-      "player_id": "HOU",
-      "count": 642215,
-      "name": "Houston Texans"
-    },
-    {
-      "player_id": "9506",
-      "count": 618795,
-      "name": "Sean Tucker"
-    },
-    {
       "player_id": "6083",
-      "count": 611555,
+      "count": 637820,
       "name": "Matt Gay"
     },
     {
+      "player_id": "9506",
+      "count": 619632,
+      "name": "Sean Tucker"
+    },
+    {
+      "player_id": "HOU",
+      "count": 618025,
+      "name": "Houston Texans"
+    },
+    {
+      "player_id": "12472",
+      "count": 568360,
+      "name": "Raheim Sanders"
+    },
+    {
       "player_id": "11562",
-      "count": 485920,
+      "count": 510344,
       "name": "Spencer Rattler"
     },
     {
       "player_id": "12492",
-      "count": 472104,
+      "count": 498800,
       "name": "Pat Bryant"
     },
     {
       "player_id": "12511",
-      "count": 429325,
+      "count": 444965,
       "name": "Will Howard"
     },
     {
       "player_id": "4147",
-      "count": 402528,
+      "count": 438896,
       "name": "Samaje Perine"
     },
     {
-      "player_id": "12787",
-      "count": 390132,
-      "name": "Josh Williams"
-    },
-    {
       "player_id": "5995",
-      "count": 362880,
+      "count": 415566,
       "name": "Justice Hill"
     },
     {
-      "player_id": "9230",
-      "count": 336096,
-      "name": "Tanner McKee"
-    },
-    {
-      "player_id": "5119",
-      "count": 333515,
-      "name": "Jason Sanders"
-    },
-    {
-      "player_id": "9754",
-      "count": 329392,
-      "name": "Quentin Johnston"
-    },
-    {
-      "player_id": "11653",
-      "count": 314568,
-      "name": "Charlie Smyth"
-    },
-    {
-      "player_id": "9756",
-      "count": 312102,
-      "name": "Jordan Addison"
-    },
-    {
-      "player_id": "BAL",
-      "count": 264057,
-      "name": "Baltimore Ravens"
-    },
-    {
       "player_id": "12535",
-      "count": 264016,
+      "count": 401144,
       "name": "Isaac TeSlaa"
     },
     {
-      "player_id": "11539",
-      "count": 239584,
-      "name": "Jake Bates"
+      "player_id": "11653",
+      "count": 389080,
+      "name": "Charlie Smyth"
     },
     {
-      "player_id": "9480",
-      "count": 238770,
-      "name": "Brenton Strange"
+      "player_id": "9754",
+      "count": 367465,
+      "name": "Quentin Johnston"
     },
     {
-      "player_id": "12500",
-      "count": 238311,
-      "name": "Quinn Ewers"
+      "player_id": "9756",
+      "count": 339120,
+      "name": "Jordan Addison"
+    },
+    {
+      "player_id": "9230",
+      "count": 338080,
+      "name": "Tanner McKee"
     },
     {
       "player_id": "12520",
-      "count": 236726,
+      "count": 303202,
       "name": "Xavier Restrepo"
+    },
+    {
+      "player_id": "BAL",
+      "count": 290667,
+      "name": "Baltimore Ravens"
+    },
+    {
+      "player_id": "5119",
+      "count": 284535,
+      "name": "Jason Sanders"
+    },
+    {
+      "player_id": "13296",
+      "count": 275296,
+      "name": "Caleb Douglas"
+    },
+    {
+      "player_id": "9480",
+      "count": 264618,
+      "name": "Brenton Strange"
+    },
+    {
+      "player_id": "11539",
+      "count": 263128,
+      "name": "Jake Bates"
+    },
+    {
+      "player_id": "8134",
+      "count": 233037,
+      "name": "Khalil Shakir"
     }
   ],
   "fallers": [
     {
       "player_id": "12787",
-      "count": 1300050,
+      "count": 1371177,
       "name": "Josh Williams"
     },
     {
       "player_id": "8205",
-      "count": 895408,
+      "count": 828328,
       "name": "Isiah Pacheco"
     },
     {
-      "player_id": "11729",
-      "count": 773766,
-      "name": "Sione Vaki"
-    },
-    {
       "player_id": "8111",
-      "count": 761502,
+      "count": 799956,
       "name": "Cade Otton"
     },
     {
-      "player_id": "WAS",
-      "count": 702849,
-      "name": "Washington Commanders"
-    },
-    {
       "player_id": "12472",
-      "count": 665776,
+      "count": 795792,
       "name": "Raheim Sanders"
     },
     {
+      "player_id": "WAS",
+      "count": 758870,
+      "name": "Washington Commanders"
+    },
+    {
+      "player_id": "11729",
+      "count": 708722,
+      "name": "Sione Vaki"
+    },
+    {
       "player_id": "13337",
-      "count": 583767,
+      "count": 646362,
       "name": "Emmett Johnson"
     },
     {
       "player_id": "CLE",
-      "count": 515305,
+      "count": 524482,
       "name": "Cleveland Browns"
     },
     {
-      "player_id": "10219",
-      "count": 499140,
-      "name": "Chris Rodriguez Jr."
-    },
-    {
       "player_id": "3271",
-      "count": 498411,
+      "count": 513072,
       "name": "Tyler Higbee"
     },
     {
       "player_id": "13317",
-      "count": 482670,
+      "count": 502500,
       "name": "Ted Hurst III"
     },
     {
+      "player_id": "10219",
+      "count": 488799,
+      "name": "Chris Rodriguez Jr."
+    },
+    {
       "player_id": "2505",
-      "count": 458568,
+      "count": 454959,
       "name": "Darren Waller"
     },
     {
-      "player_id": "12524",
-      "count": 425800,
-      "name": "Shedeur Sanders"
-    },
-    {
-      "player_id": "12718",
-      "count": 422865,
-      "name": "Konata Mumpfield"
-    },
-    {
-      "player_id": "13276",
-      "count": 412024,
-      "name": "Omar Cooper Jr."
-    },
-    {
       "player_id": "12533",
-      "count": 393453,
+      "count": 448101,
       "name": "Jacory Croskey-Merritt"
     },
     {
-      "player_id": "6130",
-      "count": 334818,
-      "name": "Devin Singletary"
+      "player_id": "12524",
+      "count": 446528,
+      "name": "Shedeur Sanders"
     },
     {
-      "player_id": "421",
-      "count": 321975,
-      "name": "Matthew Stafford"
+      "player_id": "13276",
+      "count": 445192,
+      "name": "Omar Cooper Jr."
     },
     {
-      "player_id": "13281",
-      "count": 318712,
-      "name": "Jordyn Tyson"
+      "player_id": "12718",
+      "count": 440613,
+      "name": "Konata Mumpfield"
     },
     {
       "player_id": "12469",
-      "count": 314195,
+      "count": 359270,
       "name": "Dylan Sampson"
     },
     {
       "player_id": "9482",
-      "count": 309285,
+      "count": 356247,
       "name": "Michael Mayer"
     },
     {
-      "player_id": "9480",
-      "count": 302607,
-      "name": "Brenton Strange"
+      "player_id": "421",
+      "count": 353655,
+      "name": "Matthew Stafford"
+    },
+    {
+      "player_id": "6130",
+      "count": 345627,
+      "name": "Devin Singletary"
+    },
+    {
+      "player_id": "13281",
+      "count": 338472,
+      "name": "Jordyn Tyson"
     },
     {
       "player_id": "11566",
-      "count": 295632,
+      "count": 320560,
       "name": "Jayden Daniels"
     },
     {
       "player_id": "11834",
-      "count": 291592,
+      "count": 312557,
       "name": "Devaughn Vele"
     },
     {
       "player_id": "13968",
-      "count": 277720,
+      "count": 305264,
       "name": "Drew Stevens"
     },
     {
-      "player_id": "JAX",
-      "count": 270870,
-      "name": "Jacksonville Jaguars"
+      "player_id": "11435",
+      "count": 292302,
+      "name": "Emanuel Wilson"
+    },
+    {
+      "player_id": "9480",
+      "count": 291060,
+      "name": "Brenton Strange"
     },
     {
       "player_id": "11625",
-      "count": 265840,
+      "count": 286112,
       "name": "Adonai Mitchell"
     },
     {
-      "player_id": "13322",
-      "count": 261996,
-      "name": "Sam Roush"
+      "player_id": "JAX",
+      "count": 272184,
+      "name": "Jacksonville Jaguars"
     },
     {
       "player_id": "10218",
-      "count": 254317,
+      "count": 264341,
       "name": "Xavier Hutchinson"
     },
     {
-      "player_id": "11557",
-      "count": 249928,
-      "name": "Joe Milton"
+      "player_id": "13322",
+      "count": 258713,
+      "name": "Sam Roush"
     }
   ]
 };
