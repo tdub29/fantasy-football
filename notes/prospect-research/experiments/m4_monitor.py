@@ -226,8 +226,8 @@ def run(t=None):
 
 
 def population_check():
-    """The monitor's population equals the scored one: per position, closed fit-era rows here match the
-    hit-line rows in M4-oof.csv, and every frozen chance reproduces from the table at the same picks."""
+    """The monitor's population holds the scored one: per position, every hit-line row in M4-oof.csv is a
+    closed fit-era row here, and every frozen chance reproduces from the table at the same picks."""
     import pandas as pd
     cm = load_js(ROOT / "site" / "data" / "prospect-cut-model.js")
     oof = pd.read_csv(pathlib.Path(__file__).with_name("M4-oof.csv"))
@@ -237,9 +237,12 @@ def population_check():
         lo, hi = cm["fit"][f"{pos}{cut}"]["classes"]
         mine = linked[(linked.pos == pos) & linked.draft_year.between(lo, hi) & linked.hit.notna()]
         ref = oof[(oof.pos == pos) & (oof.cut == cut)]
-        assert len(mine) == len(ref) == cm["fit"][f"{pos}{cut}"]["n"], (pos, len(mine), len(ref))
-        assert sorted(mine.gsis_id) == sorted(ref.gsis_id), f"{pos}: monitor rows differ from M4-oof.csv"
-        print(f"{pos}{cut}: {len(mine)} closed rows match M4-oof.csv")
+        assert ref.gsis_id.nunique() == len(ref) == cm["fit"][f"{pos}{cut}"]["n"] and mine.gsis_id.is_unique, (pos, len(ref))
+        lost = ref[~ref.gsis_id.isin(mine.gsis_id)]
+        assert lost.empty, f"{pos}: scored players missing here: {sorted(lost.name)}"
+        # A college link found after the freeze adds a player the frozen fit never saw: reported, not a failure.
+        added = sorted(mine.gsis_id[~mine.gsis_id.isin(ref.gsis_id)])
+        print(f"{pos}{cut}: all {len(ref)} M4-oof.csv rows present" + (f"; linked since the freeze: {added}" if added else ""))
     return t
 
 

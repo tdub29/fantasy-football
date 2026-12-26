@@ -37,6 +37,7 @@ import pathlib
 import re
 import sqlite3
 import sys
+import tempfile
 import warnings
 
 # Hundreds of tiny fits: BLAS/OpenMP thread pools only add contention here (one 12 ms
@@ -553,6 +554,9 @@ def link_college(draft: pd.DataFrame, espn_ids: pd.Series, ps: pd.DataFrame, met
             c = c[c._k == key]
         if len(c) > 1:   # same name, same school: the id that played closest to his draft (data lane, Stevie Johnson)
             c = c[c.last_season == c.last_season.max()]
+        if len(c) > 1:   # still tied: the id with more games on file (Zay Jones, a one-game second id); equal stays unlinked
+            g = ps[ps.player_id.isin(c.index)].groupby("player_id").games.sum()
+            c = c.loc[g.index[g == g.max()]]
         if len(c) == 1:
             out[i] = int(c.index[0])
             methods[i] = "name_school"
@@ -1632,6 +1636,18 @@ def record_build(res) -> str | None:
     return rid
 
 
+def check_links_kept(new: dict, path: pathlib.Path) -> None:
+    """Stop the build, before anything is written, if a drafted player linked to a college record in
+    the published file is unlinked in this one. A player absent from `new` lost his Sleeper id, not his link."""
+    if not path.exists():
+        return
+    old = json.loads(path.read_text(encoding="utf-8").split("=", 1)[1].rstrip().rstrip(";"))["nfl"]
+    lost = [f"{r['n']} ({r['p']}, {r['y']})" for k, r in old.items()
+            if not r.get("nocfb") and new.get(k, {}).get("nocfb")]
+    if lost:
+        raise SystemExit(f"college link lost since the published {path.name}, nothing written: {', '.join(lost)}")
+
+
 def write_payload(res, run_id=None):
     pos_meta = {}
     for pos, r in res["results"].items():
@@ -1886,6 +1902,24 @@ def self_check():
     got = link_college(dr4, pd.Series([np.nan, np.nan]), ps4)
     assert got.get(0) == 71, "same name and school: the id that played closest to the draft"
     assert got.get(1) == 80, "Beanie is Chris (Christopher) Wells"
+    # Two ids tied on name, school and last season: more games on file wins, an equal count is never guessed.
+    ps5 = pd.DataFrame({"player_id": pd.array([90, 90, 91], dtype="Int64"), "season": [2015, 2016, 2016],
+                        "name": ["Zay Jones"] * 3, "pos_team": ["East Carolina"] * 3, "games": [11, 10, 1]})
+    dr5 = pd.DataFrame({"pfr_player_name": ["Zay Jones"], "season": [2017], "college": ["East Carolina"]})
+    assert link_college(dr5, pd.Series([np.nan]), ps5).get(0) == 90, "the one-game second id loses the tie"
+    assert link_college(dr5, pd.Series([np.nan]), ps5.assign(games=[1, 10, 11])).empty, "equal games stays unlinked"
+    # A link in the published file that this build lost stops it by name; one it kept or never had does not.
+    with tempfile.TemporaryDirectory() as td:
+        pub = pathlib.Path(td) / "published.js"
+        row = {"n": "Zay Jones", "p": "WR", "y": 2017}
+        pub.write_text(f"window.PROSPECT_MODEL={json.dumps({'nfl': {'1': row, '2': {**row, 'nocfb': 1}}})};\n", encoding="utf-8")
+        check_links_kept({"1": row, "2": {**row, "nocfb": 1}}, pub)
+        try:
+            check_links_kept({"1": {**row, "nocfb": 1}}, pub)
+        except SystemExit as e:
+            assert e.code and "Zay Jones" in str(e.code)
+        else:
+            raise AssertionError("a lost link must stop the build")
 
     # 3. no post-draft input in any talent model, and the talent profile ignores the pick.
     for pos, cols in FEATS.items():
@@ -2029,6 +2063,7 @@ def main():
     warnings.filterwarnings("ignore", category=FutureWarning)
     warnings.filterwarnings("ignore", message="X does not have valid feature names")
     res = build()
+    check_links_kept(res["nfl"], OUT)
     write_payload(res, record_build(res))
     write_card(res)
     # Experiment record for the college profile model (ledger-m4.md, 2026-12-02).
