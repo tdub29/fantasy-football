@@ -256,6 +256,14 @@ in 2013-2019 and 2020+ at every position except TE 2013-2019 (0.446 vs 0.452, n 
 the cause (fold medians move about 2-4 points). Fixes are tested as research (`experiments/ledger-m7.md` on
 branch `agent/m6d`); M7 has since replaced M6 on the cards (next section).
 
+## N1: superflex top-24 QB chance (served in superflex leagues; reviewed 2026-12-26)
+
+Drafted QBs with a linked college record show one extra line in superflex leagues: the chance of a top-24 season (8+
+games, PPR per game, NFL years 1 to 4) from draft slot alone. Forward folds, classes 2013 to 2022, n 105, 29 hits: log
+loss 0.3712 against 0.5879 for the base rate, slope 0.80 with a 90% interval of 0.57 to 1.16. These classes had been scored
+many times before, so this is not a fresh confirmation. The card rounds to 5 points and stops at 90%. Limits, the review
+and the simple curves that score about as well: `experiments/ledger-n.md`.
+
 ## M7: K0 offset plus college-profile adjustment (served for drafted players; scored 2026-11-28)
 
 **M7's edge over draft slot alone is unproven at every position.** The review of 2026-11-28

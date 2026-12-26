@@ -157,3 +157,22 @@ AUC on identical rows. A gap counts only when the player and class intervals bot
   n 169, 28 hits) and QB (0.770 against 0.862, n 63, 10 hits), and leads at TE (0.920 against 0.849, n 77, 15 hits). The
   class intervals include zero in every case. Average picks in this block rest on 11 to 32 drafts, and their scale
   differs by year, which hurts ADP when classes are pooled. Do not read it as a real ADP weakness.
+
+# N1 review and serving, 2026-12-26
+
+An independent reviewer rebuilt the labels, folds and scores. Every N1 number above reproduced and all five rules
+hold. N2 to N4 were not reviewed.
+Accepted for showing on drafted QBs with a linked college record, in superflex leagues only.
+
+- **Unlinked QBs are excluded.** Scored on all 113 drafted QBs, the gain over the top-12 number falls to 78.9% of
+  resamples and 2020 on turns worse (0.581 against 0.565). Removing Trey Lance alone reverses both. Their cards show nothing.
+- **It is a level, not a better curve.** The top-12 number read as a top-24 chance is too low by construction. A smoothed
+  round 1 and later table scores 0.3930 (N1 better in 70% of resamples) and beats N1 on 2020 on. A straight line in log
+  pick scores 0.3635. No claim that this spline is the best version.
+- **Calibration is loose.** The slope's 90% interval is 0.57 to 1.16. Picks 1 to 3 ran hot: 96% forecast, 9 of 11 hit.
+  So the card rounds to 5 points, says "about", stops at 90% and says "under 5%" at the bottom.
+- **Served values** (`n1_freeze.py`, `site/data/prospect-sf-qb.js`): classes 2013 to 2022 show their own forward
+  out-of-fold chance. Classes 2023 on read the spline fitted on 2008 to 2022 (n 158, 45 hits). Hidden when the served
+  top-12 chance is higher: that number is M7, which also uses the college profile. N1 against M7's top-12 number read as it
+  stands: 0.3712 against 0.4186, better in 91.9% of resamples (reviewer's check).
+- First fresh test: the 2023 class, after the 2026 season closes.
