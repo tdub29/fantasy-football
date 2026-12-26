@@ -140,6 +140,11 @@ INTL_VENUES = {
 }
 
 
+def text(x):
+    """JSON-safe label: a blank schedule cell arrives as NaN and becomes None."""
+    return x if isinstance(x, str) and x.strip() else None
+
+
 def num(x):
     """JSON-safe number: NaN/inf/None become None; ints stay ints."""
     if x is None:
@@ -357,9 +362,9 @@ def build(season: int) -> dict:
             "kickoff": kickoff.isoformat() if kickoff else None,
             "home": home,
             "away": away,
-            "stadium": row.get("stadium"),
+            "stadium": text(row.get("stadium")),
             "roof": roof_label,
-            "surface": row.get("surface"),
+            "surface": text(row.get("surface")),
             "temp_f": temp_f,
             "wind_mph": wind_mph,
             "gust_mph": gust_mph,
@@ -452,6 +457,8 @@ def self_check() -> int:
         fake_by_team[a] = gid
     for team in ("GB", "CHI", "KC", "DEN"):
         assert team in fake_by_team
+
+    assert text(float("nan")) is None and text("grass") == "grass"
 
     # Every current-team code has real coordinates; LA/LAC and NYG/NYJ share venues.
     assert len(HOME_STADIUMS) == 32
