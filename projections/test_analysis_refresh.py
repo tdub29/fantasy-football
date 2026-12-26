@@ -31,6 +31,7 @@ def checks():
         slow.write_bytes(b'import time\ntime.sleep(20)\n')
         pipeline.STEPS = [("okay", okay, True, ["seed=3"]), ("bad", bad, True),
                           ("slow", slow, True, [], .15), ("missing", root / "missing.py", True)]
+        adapter.REGISTRY_CHECK = root / "absent.py"  # the real one reads the private harness
         original_run = pipeline.run
         code, summary, output = invoke(["--quiet"])
         assert code == 1 and summary["failed"] == 3 and summary["completed"] == 4
@@ -48,6 +49,10 @@ def checks():
         assert code == 0 and summary["completed"] == 1
         code, summary, _ = invoke(["--stamp-only", "--quiet"])
         assert code == 0 and summary["completed"] == 0
+        adapter.REGISTRY_CHECK = bad
+        code, summary, _ = invoke(["--core", "--quiet"])
+        assert code == 1 and summary["completed"] == 2 and summary["failed"] == 1
+        adapter.REGISTRY_CHECK = root / "absent.py"
         with adapter.one_refresh(root / ".agents/artifacts/analysis-refresh"):
             code, summary, _ = invoke(["--quiet"])
             assert code == 2 and summary["state"] == "not_started"
