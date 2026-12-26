@@ -27,6 +27,10 @@ import build_all as pipeline
 os.environ.setdefault("KICKER_SITE_JS", str(Path(__file__).resolve().parents[1] / "site" / "data" / "kickers.js"))
 
 
+# Private harness script, absent from a clone of this repo alone.
+REGISTRY_CHECK = Path(__file__).resolve().parents[2] / ".agents" / "scripts" / "check-ff-model-registry.py"
+
+
 def atomic_json(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = None
@@ -136,6 +140,8 @@ def main(argv=None):
             native_output = io.StringIO()
             with contextlib.redirect_stdout(native_output):
                 native_result = pipeline.main()
+                if REGISTRY_CHECK.is_file() and not args.stamp_only:
+                    recorded_run("served models are registered", REGISTRY_CHECK, timeout=60)
             (run_dir / "pipeline.log").write_bytes(native_output.getvalue().encode("utf-8"))
             if not args.quiet:
                 print(native_output.getvalue(), end="")
