@@ -1,0 +1,431 @@
+cls,name,nn,pos,mock,n,how,dcls,pick,dname,dpos,gsis
+2014,Teddy Bridgewater,teddy bridgewater,QB,2.0,2,exact,2014.0,32.0,Teddy Bridgewater,QB,00-0031237
+2014,Johnny Manziel,johnny manziel,QB,6.0,2,exact,2014.0,22.0,Johnny Manziel,QB,00-0031409
+2014,Sammy Watkins,sammy watkins,WR,8.5,2,exact,2014.0,4.0,Sammy Watkins,WR,00-0031325
+2014,Blake Bortles,blake bortles,QB,6.0,2,exact,2014.0,3.0,Blake Bortles,QB,00-0031407
+2014,Mike Evans,mike evans,WR,11.5,2,exact,2014.0,7.0,Mike Evans,WR,00-0031408
+2014,Marqise Lee,marqise lee,WR,19.5,2,exact,2014.0,39.0,Marqise Lee,WR,00-0031431
+2014,Derek Carr,derek carr,QB,5.0,1,exact,2014.0,36.0,Derek Carr,QB,00-0031280
+2014,Davante Adams,davante adams,WR,15.0,1,exact,2014.0,53.0,Davante Adams,WR,00-0031381
+2014,Jace Amaro,jace amaro,TE,18.0,1,exact,2014.0,49.0,Jace Amaro,TE,00-0031042
+2014,Eric Ebron,eric ebron,TE,28.0,1,exact,2014.0,10.0,Eric Ebron,TE,00-0031387
+2014,Austin Seferian-Jenkins,austin seferian jenkins,TE,29.0,1,exact,2014.0,38.0,Austin Seferian-Jenkins,TE,00-0031418
+2014,Tajh Boyd,tajh boyd,QB,39.0,1,exact,2014.0,213.0,Tajh Boyd,QB,
+2014,Bishop Sankey,bishop sankey,RB,43.0,1,exact,2014.0,54.0,Bishop Sankey,RB,00-0031413
+2014,Jordan Matthews,jordan matthews,WR,44.0,1,exact,2014.0,42.0,Jordan Matthews,WR,00-0031299
+2014,A.J. McCarron,aj mccarron,QB,53.0,1,exact,2014.0,164.0,A.J. McCarron,QB,00-0031288
+2014,Allen Robinson,allen robinson,WR,54.0,1,exact,2014.0,61.0,Allen Robinson,WR,00-0031428
+2014,Brandin Cooks,brandin cooks,WR,56.0,1,exact,2014.0,20.0,Brandin Cooks,WR,00-0031236
+2014,Odell Beckham,odell beckham,WR,58.0,1,exact,2014.0,12.0,Odell Beckham Jr.,WR,00-0031235
+2014,Lache Seastrunk,lache seastrunk,RB,59.0,1,exact,2014.0,186.0,Lache Seastrunk,RB,00-0031078
+2014,Ka'Deem Carey,kadeem carey,RB,67.0,1,exact,2014.0,117.0,Ka'Deem Carey,RB,00-0031057
+2014,Carlos Hyde,carlos hyde,RB,70.0,1,exact,2014.0,57.0,Carlos Hyde,RB,00-0031045
+2014,Zach Mettenberger,zach mettenberger,QB,76.0,1,exact,2014.0,178.0,Zach Mettenberger,QB,00-0031266
+2014,Charles Sims,charles sims,RB,78.0,1,exact,2014.0,69.0,Charles Sims,RB,00-0031390
+2014,Stephen Morris,stephen morris,QB,84.0,1,none,,,,,
+2014,Brandon Coleman,brandon coleman,WR,89.0,1,none,,,,,
+2014,Donte Moncrief,donte moncrief,WR,90.0,1,exact,2014.0,90.0,Donte Moncrief,WR,00-0031339
+2014,Paul Richardson,paul richardson,WR,92.0,1,exact,2014.0,45.0,Paul Richardson,WR,00-0031257
+2014,Jarvis Landry,jarvis landry,WR,94.0,1,exact,2014.0,63.0,Jarvis Landry,WR,00-0031382
+2015,Jameis Winston,jameis winston,QB,1.5,2,exact,2015.0,1.0,Jameis Winston,QB,00-0031503
+2015,Marcus Mariota,marcus mariota,QB,1.5,2,exact,2015.0,2.0,Marcus Mariota,QB,00-0032268
+2015,Amari Cooper,amari cooper,WR,5.0,2,exact,2015.0,4.0,Amari Cooper,WR,00-0031544
+2015,Todd Gurley,todd gurley,RB,11.0,1,exact,2015.0,10.0,Todd Gurley,RB,00-0032241
+2015,Melvin Gordon,melvin gordon,RB,15.0,1,exact,2015.0,15.0,Melvin Gordon,RB,00-0032144
+2015,Kevin White,kevin white,WR,13.0,2,exact,2015.0,7.0,Kevin White,WR,00-0031545
+2015,DeVante Parker,devante parker,WR,14.0,1,exact,2015.0,14.0,DeVante Parker,WR,00-0031547
+2015,Jaelen Strong,jaelen strong,WR,16.0,1,exact,2015.0,70.0,Jaelen Strong,WR,00-0031560
+2016,Paxton Lynch,paxton lynch,QB,3.0,3,exact,2016.0,26.0,Paxton Lynch,QB,00-0033108
+2016,Jared Goff,jared goff,QB,5.0,3,exact,2016.0,1.0,Jared Goff,QB,00-0033106
+2016,Connor Cook,connor cook,QB,11.0,2,exact,2016.0,100.0,Connor Cook,QB,00-0032893
+2016,Laquon Treadwell,laquon treadwell,WR,14.0,2,exact,2016.0,23.0,Laquon Treadwell,WR,00-0032951
+2016,Ezekiel Elliott,ezekiel elliott,RB,19.0,1,exact,2016.0,4.0,Ezekiel Elliott,RB,00-0033045
+2016,Derrick Henry,derrick henry,RB,29.0,1,exact,2016.0,45.0,Derrick Henry,RB,00-0032764
+2016,Travin Duval,travin duval,WR,68.0,1,none,,,,,
+2016,Alex Collins,alex collins,RB,69.0,1,exact,2016.0,171.0,Alex Collins,RB,00-0032426
+2016,Sterling Shepard,sterling shepard,WR,79.0,1,exact,2016.0,40.0,Sterling Shepard,WR,00-0032385
+2016,Devontae Booker,devontae booker,RB,87.0,1,exact,2016.0,136.0,Devontae Booker,RB,00-0032972
+2016,Leonte Carroo,leonte carroo,WR,89.0,1,exact,2016.0,86.0,Leonte Carroo,WR,00-0033060
+2016,Rashard Higgins,rashard higgins,WR,91.0,1,exact,2016.0,172.0,Rashard Higgins,WR,00-0032977
+2016,De'Runnya Wilson,derunnya wilson,WR,92.0,1,none,,,,,
+2016,Jacoby Brissett,jacoby brissett,QB,100.0,1,exact,2016.0,91.0,Jacoby Brissett,QB,00-0033119
+2016,Braxton Miller,braxton miller,WR,103.0,1,exact,2016.0,85.0,Braxton Miller,WR,00-0033069
+2016,Jordan Leggett,jordan leggett,TE,107.0,1,exact,2017.0,150.0,Jordan Leggett,TE,00-0033953
+2016,Brandon Doughty,brandon doughty,QB,109.0,1,exact,2016.0,223.0,Brandon Doughty,QB,00-0032446
+2016,Paul Perkins,paul perkins,RB,111.0,1,exact,2016.0,149.0,Paul Perkins,RB,00-0032417
+2016,Nick Vannett,nick vannett,TE,115.0,1,exact,2016.0,94.0,Nick Vannett,TE,00-0032394
+2016,Bryce Williams,bryce williams,TE,117.0,1,none,,,,,
+2016,Ricky Seals-Jones,ricky seals jones,WR,119.0,1,none,,,,,
+2016,Kareem Hunt,kareem hunt,RB,121.0,1,exact,2017.0,86.0,Kareem Hunt,RB,00-0033923
+2016,Tre Madden,tre madden,RB,122.0,1,none,,,,,
+2016,Kenyan Drake,kenyan drake,RB,123.0,1,exact,2016.0,73.0,Kenyan Drake,RB,00-0033118
+2016,Aaron Green,aaron green,RB,127.0,1,none,,,,,
+2017,Leonard Fournette,leonard fournette,RB,5.0,3,exact,2017.0,4.0,Leonard Fournette,RB,00-0033856
+2017,DeShone Kizer,deshone kizer,QB,4.0,3,exact,2017.0,52.0,DeShone Kizer,QB,00-0033899
+2017,Deshaun Watson,deshaun watson,QB,37.0,2,exact,2017.0,12.0,Deshaun Watson,QB,00-0033537
+2017,Mitch Trubisky,mitch trubisky,QB,4.0,2,exact,2017.0,2.0,Mitchell Trubisky,QB,00-0033869
+2017,Mike Williams,mike williams,WR,16.0,2,exact,2017.0,7.0,Mike Williams,WR,00-0033536
+2017,O.J. Howard,oj howard,TE,30.5,2,exact,2017.0,19.0,O.J. Howard,TE,00-0033879
+2017,Dalvin Cook,dalvin cook,RB,21.0,2,exact,2017.0,41.0,Dalvin Cook,RB,00-0033893
+2017,John Ross,john ross,WR,27.5,2,exact,2017.0,9.0,John Ross,WR,00-0033460
+2017,JuJu Smith-Schuster,juju smith schuster,WR,31.5,2,exact,2017.0,62.0,JuJu Smith-Schuster,WR,00-0033857
+2017,Christian McCaffrey,christian mccaffrey,RB,31.0,1,exact,2017.0,8.0,Christian McCaffrey,RB,00-0033280
+2017,Pat Mahomes,pat mahomes,QB,33.0,1,exact,2017.0,10.0,Patrick Mahomes,QB,00-0033873
+2017,Alvin Kamara,alvin kamara,RB,46.0,1,exact,2017.0,67.0,Alvin Kamara,RB,00-0033906
+2017,Evan Engram,evan engram,TE,52.0,1,exact,2017.0,23.0,Evan Engram,TE,00-0033881
+2017,Royce Freeman,royce freeman,RB,54.0,1,exact,2018.0,71.0,Royce Freeman,RB,00-0034838
+2017,Brad Kaaya,brad kaaya,QB,58.0,1,exact,2017.0,215.0,Brad Kaaya,QB,00-0033585
+2017,Jake Butt,jake butt,TE,64.0,1,exact,2017.0,145.0,Jake Butt,TE,00-0033564
+2017,Courtland Sutton,courtland sutton,WR,68.0,1,exact,2018.0,40.0,Courtland Sutton,WR,00-0034348
+2017,Isaiah Ford,isaiah ford,WR,71.0,1,exact,2017.0,237.0,Isaiah Ford,WR,00-0033471
+2017,Corey Davis,corey davis,WR,72.0,1,exact,2017.0,5.0,Corey Davis,WR,00-0033871
+2017,Nick Chubb,nick chubb,RB,74.0,1,exact,2018.0,35.0,Nick Chubb,RB,00-0034791
+2017,D'Onta Foreman,donta foreman,RB,75.0,1,exact,2017.0,89.0,D'Onta Foreman,RB,00-0033925
+2017,Mason Rudolph,mason rudolph,QB,77.0,1,exact,2018.0,76.0,Mason Rudolph,QB,00-0034771
+2017,Cooper Kupp,cooper kupp,WR,80.0,1,exact,2017.0,69.0,Cooper Kupp,WR,00-0033908
+2017,Jordan Leggett,jordan leggett,TE,81.0,1,exact,2017.0,150.0,Jordan Leggett,TE,00-0033953
+2017,Wayne Gallman,wayne gallman,RB,83.0,1,exact,2017.0,140.0,Wayne Gallman,RB,00-0033950
+2017,Samaje Perine,samaje perine,RB,84.0,1,exact,2017.0,114.0,Samaje Perine,RB,00-0033526
+2017,Dede Westbrook,dede westbrook,WR,85.0,1,exact,2017.0,110.0,Dede Westbrook,WR,00-0033839
+2017,Amara Darboh,amara darboh,WR,92.0,1,exact,2017.0,106.0,Amara Darboh,WR,00-0033937
+2017,Jerod Evans,jerod evans,QB,101.0,1,none,,,,,
+2017,K.D. Cannon,kd cannon,WR,105.0,1,none,,,,,
+2017,Davis Webb,davis webb,QB,106.0,1,exact,2017.0,87.0,Davis Webb,QB,00-0033550
+2017,Zay Jones,zay jones,WR,108.0,1,exact,2017.0,37.0,Zay Jones,WR,00-0033891
+2017,Amba Etta-Tawo,amba etta tawo,WR,115.0,1,none,,,,,
+2017,Corey Clement,corey clement,RB,117.0,1,none,,,,,
+2017,Artavis Scott,artavis scott,WR,119.0,1,none,,,,,
+2017,Taywan Taylor,taywan taylor,WR,124.0,1,exact,2017.0,72.0,Taywan Taylor,WR,00-0033911
+2017,Malachi Dupre,malachi dupre,WR,125.0,1,exact,2017.0,247.0,Malachi Dupre,WR,00-0033305
+2018,Josh Rosen,josh rosen,QB,1.0,3,exact,2018.0,10.0,Josh Rosen,QB,00-0034343
+2018,Sam Darnold,sam darnold,QB,2.0,2,exact,2018.0,3.0,Sam Darnold,QB,00-0034869
+2018,Saquon Barkley,saquon barkley,RB,3.0,3,exact,2018.0,2.0,Saquon Barkley,RB,00-0034844
+2018,Josh Allen,josh allen,QB,25.0,3,exact,2018.0,7.0,Josh Allen,QB,00-0034857
+2018,Lamar Jackson,lamar jackson,QB,10.0,3,exact,2018.0,32.0,Lamar Jackson,QB,00-0034796
+2018,Calvin Ridley,calvin ridley,WR,13.0,3,exact,2018.0,26.0,Calvin Ridley,WR,00-0034837
+2018,Courtland Sutton,courtland sutton,WR,22.0,2,exact,2018.0,40.0,Courtland Sutton,WR,00-0034348
+2018,James Washington,james washington,WR,46.5,2,exact,2018.0,60.0,James Washington,WR,00-0034676
+2018,Mason Rudolph,mason rudolph,QB,22.0,1,exact,2018.0,76.0,Mason Rudolph,QB,00-0034771
+2018,Baker Mayfield,baker mayfield,QB,29.0,2,exact,2018.0,1.0,Baker Mayfield,QB,00-0034855
+2018,Derrius Guice,derrius guice,RB,34.5,2,exact,2018.0,59.0,Derrius Guice,RB,00-0034358
+2018,Christian Kirk,christian kirk,WR,45.5,2,exact,2018.0,47.0,Christian Kirk,WR,00-0034775
+2018,Bryce Love,bryce love,RB,34.0,2,exact,2019.0,112.0,Bryce Love,RB,00-0035256
+2018,Mark Andrews,mark andrews,TE,46.5,2,exact,2018.0,86.0,Mark Andrews,TE,00-0034753
+2018,Deontay Burnett,deontay burnett,WR,47.0,1,none,,,,,
+2018,Anthony Miller,anthony miller,WR,73.5,2,exact,2018.0,51.0,Anthony Miller,WR,00-0034353
+2018,Damien Harris,damien harris,RB,42.5,2,exact,2019.0,87.0,Damien Harris,RB,00-0035657
+2018,Marcell Ateman,marcell ateman,WR,58.0,1,exact,2018.0,228.0,Marcell Ateman,WR,00-0034747
+2018,Dallas Goedert,dallas goedert,TE,75.0,2,exact,2018.0,49.0,Dallas Goedert,TE,00-0034351
+2018,Deon Cain,deon cain,WR,84.5,2,exact,2018.0,185.0,Deon Cain,WR,00-0034406
+2018,Nick Chubb,nick chubb,RB,54.5,2,exact,2018.0,35.0,Nick Chubb,RB,00-0034791
+2018,Ronald Jones,ronald jones,RB,56.5,2,exact,2018.0,38.0,Ronald Jones II,RB,00-0034816
+2018,Clayton Thorson,clayton thorson,QB,72.0,1,exact,2019.0,167.0,Clayton Thorson,QB,00-0035283
+2018,Simmie Cobbs Jr.,simmie cobbs,WR,78.0,2,none,,,,,
+2018,Royce Freeman,royce freeman,RB,92.5,2,exact,2018.0,71.0,Royce Freeman,RB,00-0034838
+2018,Michael Gallup,michael gallup,WR,83.0,1,exact,2018.0,81.0,Michael Gallup,WR,00-0034764
+2018,Dante Pettis,dante pettis,WR,92.5,2,exact,2018.0,44.0,Dante Pettis,WR,00-0034860
+2018,Antonio Callaway,antonio callaway,WR,70.5,2,exact,2018.0,105.0,Antonio Callaway,WR,00-0034772
+2018,Troy Fumagalli,troy fumagalli,TE,76.5,2,exact,2018.0,156.0,Troy Fumagalli,TE,00-0034393
+2018,Parris Campbell,parris campbell,WR,37.0,1,exact,2019.0,59.0,Parris Campbell,WR,00-0035639
+2018,Kerryon Johnson,kerryon johnson,RB,43.0,1,exact,2018.0,43.0,Kerryon Johnson,RB,00-0034349
+2018,Hayden Hurst,hayden hurst,TE,45.0,1,exact,2018.0,25.0,Hayden Hurst,TE,00-0034830
+2018,Equanimeous St. Brown,equanimeous st brown,WR,46.0,1,exact,2018.0,207.0,Equanimeous St. Brown,WR,00-0034279
+2018,D.J. Moore,dj moore,WR,65.0,1,exact,2018.0,24.0,D.J. Moore,WR,00-0034827
+2018,Drew Lock,drew lock,QB,72.0,1,exact,2019.0,42.0,Drew Lock,QB,00-0035704
+2018,Jaylen Samuels,jaylen samuels,TE,80.0,1,exact,2018.0,165.0,Jaylen Samuels,TE,00-0034331
+2018,Akrum Wadley,akrum wadley,RB,83.0,1,none,,,,,
+2018,Bo Scarbrough,bo scarbrough,RB,86.0,1,exact,2018.0,236.0,Bo Scarbrough,RB,00-0034432
+2018,Luke Falk,luke falk,QB,93.0,1,exact,2018.0,199.0,Luke Falk,QB,00-0034412
+2018,Mark Walton,mark walton,RB,99.0,1,exact,2018.0,112.0,Mark Walton,RB,00-0034679
+2018,David Sills,david sills,WR,111.0,1,none,,,,,
+2018,Steve Ishmael,steve ishmael,WR,113.0,1,none,,,,,
+2018,Mike Gesicki,mike gesicki,TE,115.0,1,exact,2018.0,42.0,Mike Gesicki,TE,00-0034829
+2018,Allen Lazard,allen lazard,WR,118.0,1,none,,,,,
+2018,Jaleel Scott,jaleel scott,WR,119.0,1,exact,2018.0,132.0,Jaleel Scott,WR,00-0034267
+2018,Kyle Hicks,kyle hicks,RB,127.0,1,none,,,,,
+2018,Dalton Schultz,dalton schultz,TE,128.0,1,exact,2018.0,137.0,Dalton Schultz,TE,00-0034383
+2019,Justin Herbert,justin herbert,QB,3.0,3,exact,2020.0,6.0,Justin Herbert,QB,00-0036355
+2019,Drew Lock,drew lock,QB,12.0,3,exact,2019.0,42.0,Drew Lock,QB,00-0035704
+2019,A.J. Brown,aj brown,WR,16.0,3,exact,2019.0,51.0,A.J. Brown,WR,00-0035676
+2019,Damien Harris,damien harris,RB,37.0,3,exact,2019.0,87.0,Damien Harris,RB,00-0035657
+2019,Dwayne Haskins,dwayne haskins,QB,8.0,1,exact,2019.0,15.0,Dwayne Haskins,QB,00-0035232
+2019,N'Keal Harry,nkeal harry,WR,34.0,2,exact,2019.0,32.0,N'Keal Harry,WR,00-0035624
+2019,Noah Fant,noah fant,TE,39.0,2,exact,2019.0,20.0,Noah Fant,TE,00-0035644
+2019,Marquise Brown,marquise brown,WR,34.5,2,exact,2019.0,25.0,Marquise Brown,WR,00-0035662
+2019,Kelvin Harmon,kelvin harmon,WR,43.0,2,exact,2019.0,206.0,Kelvin Harmon,WR,00-0035297
+2019,Will Grier,will grier,QB,40.0,1,exact,2019.0,100.0,Will Grier,QB,00-0035251
+2019,D.K. Metcalf,dk metcalf,WR,41.0,1,exact,2019.0,64.0,D.K. Metcalf,WR,00-0035640
+2019,Daniel Jones,daniel jones,QB,44.0,1,exact,2019.0,6.0,Daniel Jones,QB,00-0035710
+2019,Irv Smith Jr.,irv smith,TE,37.0,2,exact,2019.0,50.0,Irv Smith Jr.,TE,00-0034970
+2019,David Montgomery,david montgomery,RB,82.5,2,exact,2019.0,73.0,David Montgomery,RB,00-0035685
+2019,Albert Okwuegbunam,albert okwuegbunam,TE,55.0,1,exact,2020.0,118.0,Albert Okwuegbunam,TE,00-0036423
+2019,JJ Arcega-Whiteside,jj arcega whiteside,WR,59.0,1,exact,2019.0,57.0,JJ Arcega-Whiteside,WR,00-0035246
+2019,Justice Hill,justice hill,RB,52.5,2,exact,2019.0,113.0,Justice Hill,RB,00-0034975
+2019,Ryan Finley,ryan finley,QB,64.5,2,exact,2019.0,104.0,Ryan Finley,QB,00-0035652
+2019,Kaden Smith,kaden smith,TE,77.0,1,exact,2019.0,176.0,Kaden Smith,TE,00-0034988
+2019,Deebo Samuel,deebo samuel,WR,79.0,1,exact,2019.0,36.0,Deebo Samuel,WR,00-0035719
+2019,Clayton Thorson,clayton thorson,QB,69.5,2,exact,2019.0,167.0,Clayton Thorson,QB,00-0035283
+2019,Bryce Love,bryce love,RB,60.0,2,exact,2019.0,112.0,Bryce Love,RB,00-0035256
+2019,Hakeem Butler,hakeem butler,WR,84.0,1,exact,2019.0,103.0,Hakeem Butler,WR,00-0035529
+2019,Collin Johnson,collin johnson,WR,74.5,2,exact,2020.0,165.0,Collin Johnson,WR,00-0036254
+2019,C.J. Conrad,cj conrad,TE,89.0,1,none,,,,,
+2019,Caleb Wilson,caleb wilson,TE,86.0,2,exact,2019.0,254.0,Caleb Wilson,TE,00-0035320
+2019,Benny Snell Jr.,benny snell,RB,96.0,1,exact,2019.0,122.0,Benny Snell Jr.,RB,00-0035217
+2019,Albert Okwuegbunan,albert okwuegbunan,TE,23.0,1,exact,2020.0,118.0,Albert Okwuegbunam,TE,00-0036423
+2019,Parris Campbell,parris campbell,WR,40.0,1,exact,2019.0,59.0,Parris Campbell,WR,00-0035639
+2019,Tyrie Cleveland,tyrie cleveland,WR,47.0,1,exact,2020.0,252.0,Tyrie Cleveland,WR,00-0036439
+2019,Emanuel Hall,emanuel hall,WR,71.0,1,none,,,,,
+2019,Bennie Snell Jr.,bennie snell,RB,73.0,1,fuzzy,2019.0,122.0,Benny Snell Jr.,RB,00-0035217
+2019,Lil'Jordan Humphrey,liljordan humphrey,WR,74.0,1,none,,,,,
+2019,Juwan Johnson,juwan johnson,WR,79.0,1,none,,,,,
+2019,L.J. Scott,lj scott,RB,80.0,1,none,,,,,
+2019,Bryan Edwards,bryan edwards,WR,93.0,1,exact,2020.0,81.0,Bryan Edwards,WR,00-0036365
+2019,Brett Rypien,brett rypien,QB,101.0,1,none,,,,,
+2019,Devin Singletary,devin singletary,RB,103.0,1,exact,2019.0,74.0,Devin Singletary,RB,00-0035250
+2019,Jared Pinkney,jared pinkney,TE,106.0,1,none,,,,,
+2019,Mike Weber,mike weber,RB,109.0,1,exact,2019.0,218.0,Mike Weber,RB,00-0035303
+2019,DaMarkus Lodge,damarkus lodge,WR,110.0,1,none,,,,,
+2019,David Sills,david sills,WR,114.0,1,none,,,,,
+2019,Wes Hills,wes hills,RB,118.0,1,none,,,,,
+2019,Dax Raymond,dax raymond,TE,124.0,1,none,,,,,
+2020,Joe Burrow,joe burrow,QB,1.0,2,exact,2020.0,1.0,Joe Burrow,QB,00-0036442
+2020,Justin Herbert,justin herbert,QB,6.0,2,exact,2020.0,6.0,Justin Herbert,QB,00-0036355
+2020,Jerry Jeudy,jerry jeudy,WR,5.0,2,exact,2020.0,15.0,Jerry Jeudy,WR,00-0036407
+2020,CeeDee Lamb,ceedee lamb,WR,9.0,2,exact,2020.0,17.0,CeeDee Lamb,WR,00-0036358
+2020,Tua Tagovailoa,tua tagovailoa,QB,6.0,2,exact,2020.0,5.0,Tua Tagovailoa,QB,00-0036212
+2020,Jake Fromm,jake fromm,QB,42.0,3,exact,2020.0,167.0,Jake Fromm,QB,00-0036197
+2020,Laviska Shenault,laviska shenault,WR,18.5,2,exact,2020.0,42.0,Laviska Shenault Jr.,WR,00-0036268
+2020,Henry Ruggs,henry ruggs,WR,64.0,2,exact,2020.0,12.0,Henry Ruggs III,WR,00-0036357
+2020,Tee Higgins,tee higgins,WR,34.0,2,exact,2020.0,33.0,Tee Higgins,WR,00-0036410
+2020,D'Andre Swift,dandre swift,RB,26.5,2,exact,2020.0,35.0,D'Andre Swift,RB,00-0036275
+2020,Jonathan Taylor,jonathan taylor,RB,38.0,1,exact,2020.0,41.0,Jonathan Taylor,RB,00-0036223
+2020,Albert Okwuegbunam,albert okwuegbunam,TE,35.5,2,exact,2020.0,118.0,Albert Okwuegbunam,TE,00-0036423
+2020,Jalen Reagor,jalen reagor,WR,34.0,2,exact,2020.0,21.0,Jalen Reagor,WR,00-0036387
+2020,Justin Jefferson,justin jefferson,WR,50.0,2,exact,2020.0,22.0,Justin Jefferson,WR,00-0036322
+2020,Jalen Hurts,jalen hurts,QB,52.0,1,exact,2020.0,53.0,Jalen Hurts,QB,00-0036389
+2020,Travis Etienne,travis etienne,RB,55.0,1,exact,2021.0,25.0,Travis Etienne,RB,00-0036973
+2020,J.K. Dobbins,jk dobbins,RB,50.5,2,exact,2020.0,55.0,J.K. Dobbins,RB,00-0036158
+2020,Devonta Smith,devonta smith,WR,58.0,1,exact,2021.0,10.0,DeVonta Smith,WR,00-0036912
+2020,Tyler Johnson,tyler johnson,WR,60.0,1,exact,2020.0,161.0,Tyler Johnson,WR,00-0036427
+2020,Najee Harris,najee harris,RB,55.5,2,exact,2021.0,24.0,Najee Harris,RB,00-0036893
+2020,Brycen Hopkins,brycen hopkins,TE,76.0,1,exact,2020.0,136.0,Brycen Hopkins,TE,00-0036424
+2020,Chuba Hubbard,chuba hubbard,RB,64.5,2,exact,2021.0,126.0,Chuba Hubbard,RB,00-0036555
+2020,Collin Johnson,collin johnson,WR,85.0,1,exact,2020.0,165.0,Collin Johnson,WR,00-0036254
+2020,Antonio Gandy-Golden,antonio gandy golden,WR,66.0,2,exact,2020.0,142.0,Antonio Gandy-Golden,WR,00-0036340
+2020,Tylan Wallace,tylan wallace,WR,94.0,1,exact,2021.0,131.0,Tylan Wallace,WR,00-0036630
+2020,KJ Hamler,kj hamler,WR,96.0,1,exact,2020.0,46.0,KJ Hamler,WR,00-0036412
+2020,Jacob Eason,jacob eason,QB,35.0,1,exact,2020.0,122.0,Jacob Eason,QB,00-0036226
+2020,Tamorrion Terry,tamorrion terry,WR,52.0,1,none,,,,,
+2020,Steven Montez,steven montez,QB,54.0,1,none,,,,,
+2020,Gabriel Davis,gabriel davis,WR,60.0,1,fuzzy,2020.0,128.0,Gabe Davis,WR,00-0036196
+2020,Jared Pinkney,jared pinkney,TE,98.0,1,none,,,,,
+2020,Jordan Love,jordan love,QB,99.0,1,exact,2020.0,26.0,Jordan Love,QB,00-0036264
+2020,Colin Johnson,colin johnson,WR,102.0,1,fuzzy,2020.0,165.0,Collin Johnson,WR,00-0036254
+2020,Tarik Black,tarik black,WR,103.0,1,none,,,,,
+2020,Hunter Bryant,hunter bryant,TE,106.0,1,none,,,,,
+2020,K.J. Hill,kj hill,WR,107.0,1,exact,2020.0,220.0,K.J. Hill,WR,00-0036382
+2020,Bryan Edwards,bryan edwards,WR,108.0,1,exact,2020.0,81.0,Bryan Edwards,WR,00-0036365
+2020,Michael Pittman Jr.,michael pittman,WR,110.0,1,exact,2020.0,34.0,Michael Pittman Jr.,WR,00-0036252
+2020,Quartney Davis,quartney davis,WR,111.0,1,none,,,,,
+2020,Stephen Guidry,stephen guidry,WR,113.0,1,none,,,,,
+2020,Adam Trautman,adam trautman,TE,115.0,1,exact,2020.0,105.0,Adam Trautman,TE,00-0036422
+2020,Marquez Callaway,marquez callaway,WR,119.0,1,none,,,,,
+2020,Trishton Jackson,trishton jackson,WR,120.0,1,none,,,,,
+2020,Cam Akers,cam akers,RB,122.0,1,exact,2020.0,52.0,Cam Akers,RB,00-0036414
+2020,Quintez Cephus,quintez cephus,WR,123.0,1,exact,2020.0,166.0,Quintez Cephus,WR,00-0036277
+2020,K.J. Costello,kj costello,QB,124.0,1,none,,,,,
+2020,J.J. Taylor,jj taylor,RB,127.0,1,none,,,,,
+2021,Trevor Lawrence,trevor lawrence,QB,1.0,1,exact,2021.0,1.0,Trevor Lawrence,QB,00-0036971
+2021,Justin Fields,justin fields,QB,2.0,1,exact,2021.0,11.0,Justin Fields,QB,00-0036945
+2021,Ja'Marr Chase,jamarr chase,WR,6.0,1,exact,2021.0,5.0,Ja'Marr Chase,WR,00-0036900
+2021,DeVonta Smith,devonta smith,WR,14.0,2,exact,2021.0,10.0,DeVonta Smith,WR,00-0036912
+2021,Jaylen Waddle,jaylen waddle,WR,11.0,1,exact,2021.0,6.0,Jaylen Waddle,WR,00-0036613
+2021,Zach Wilson,zach wilson,QB,15.5,2,exact,2021.0,2.0,Zach Wilson,QB,00-0037013
+2021,Trey Lance,trey lance,QB,13.0,1,exact,2021.0,3.0,Trey Lance,QB,00-0037012
+2021,Kyle Pitts,kyle pitts,TE,17.5,2,exact,2021.0,4.0,Kyle Pitts,TE,00-0036970
+2021,Rashod Bateman,rashod bateman,WR,39.5,2,exact,2021.0,27.0,Rashod Bateman,WR,00-0036550
+2021,Rondale Moore,rondale moore,WR,42.5,2,exact,2021.0,49.0,Rondale Moore,WR,00-0036936
+2021,Travis Etienne,travis etienne,RB,26.0,2,exact,2021.0,25.0,Travis Etienne,RB,00-0036973
+2021,Pat Freiermuth,pat freiermuth,TE,30.0,1,exact,2021.0,55.0,Pat Freiermuth,TE,00-0036894
+2021,Terrace Marshall Jr.,terrace marshall,WR,28.5,2,exact,2021.0,59.0,Terrace Marshall Jr.,WR,00-0036955
+2021,Najee Harris,najee harris,RB,37.0,1,exact,2021.0,24.0,Najee Harris,RB,00-0036893
+2021,Mac Jones,mac jones,QB,48.5,2,exact,2021.0,15.0,Mac Jones,QB,00-0036972
+2021,Chris Olave,chris olave,WR,39.0,2,exact,2022.0,11.0,Chris Olave,WR,00-0037239
+2021,Kyle Trask,kyle trask,QB,38.5,2,exact,2021.0,64.0,Kyle Trask,QB,00-0036928
+2021,Amon-Ra St. Brown,amon ra st brown,WR,58.0,1,exact,2021.0,112.0,Amon-Ra St. Brown,WR,00-0036963
+2021,Brevin Jordan,brevin jordan,TE,70.0,1,exact,2021.0,147.0,Brevin Jordan,TE,00-0036556
+2021,Jamie Newman,jamie newman,QB,66.5,2,none,,,,,
+2021,Tylan Wallace,tylan wallace,WR,79.0,1,exact,2021.0,131.0,Tylan Wallace,WR,00-0036630
+2021,Kadarius Toney,kadarius toney,WR,81.0,1,exact,2021.0,20.0,Kadarius Toney,WR,00-0036913
+2021,Javonte Williams,javonte williams,RB,92.0,1,exact,2021.0,35.0,Javonte Williams,RB,00-0036997
+2021,Sage Surratt,sage surratt,WR,95.0,1,none,,,,,
+2021,Marques Stevenson,marques stevenson,WR,46.0,1,fuzzy,2021.0,203.0,Marquez Stevenson,WR,00-0036571
+2022,Kenny Pickett,kenny pickett,QB,3.0,3,exact,2022.0,20.0,Kenny Pickett,QB,00-0038102
+2022,Garrett Wilson,garrett wilson,WR,14.0,3,exact,2022.0,10.0,Garrett Wilson,WR,00-0037740
+2022,Wan'Dale Robinson,wandale robinson,WR,23.0,3,exact,2022.0,43.0,Wan'Dale Robinson,WR,00-0038117
+2022,Jameson Williams,jameson williams,WR,16.0,3,exact,2022.0,12.0,Jameson Williams,WR,00-0037240
+2022,Matt Corral,matt corral,QB,9.0,1,exact,2022.0,94.0,Matt Corral,QB,00-0038132
+2022,Treylon Burks,treylon burks,WR,24.0,2,exact,2022.0,18.0,Treylon Burks,WR,00-0037742
+2022,Chris Olave,chris olave,WR,26.0,2,exact,2022.0,11.0,Chris Olave,WR,00-0037239
+2022,Drake London,drake london,WR,44.0,2,exact,2022.0,8.0,Drake London,WR,00-0037238
+2022,Malik Willis,malik willis,QB,28.0,2,exact,2022.0,86.0,Malik Willis,QB,00-0038128
+2022,Jahan Dotson,jahan dotson,WR,32.0,1,exact,2022.0,16.0,Jahan Dotson,WR,00-0037741
+2022,David Bell,david bell,WR,35.0,2,exact,2022.0,99.0,David Bell,WR,00-0037257
+2022,Sam Howell,sam howell,QB,43.0,2,exact,2022.0,144.0,Sam Howell,QB,00-0037077
+2022,Desmond Ridder,desmond ridder,QB,44.0,1,exact,2022.0,74.0,Desmond Ridder,QB,00-0038122
+2022,Isaiah Spiller,isaiah spiller,RB,43.0,2,exact,2022.0,123.0,Isaiah Spiller,RB,00-0038045
+2022,Carson Strong,carson strong,QB,42.0,2,none,,,,,
+2022,Breece Hall,breece hall,RB,53.0,1,exact,2022.0,36.0,Breece Hall,RB,00-0038120
+2022,John Metchie,john metchie,WR,59.5,2,exact,2022.0,44.0,John Metchie,WR,00-0037614
+2022,Jalen Wydermyer,jalen wydermyer,TE,44.0,2,none,,,,,
+2022,Kenneth Walker III,kenneth walker,RB,60.0,1,exact,2022.0,41.0,Kenneth Walker III,RB,00-0038134
+2022,George Pickens,george pickens,WR,63.0,1,exact,2022.0,52.0,George Pickens,WR,00-0037247
+2022,Trey McBride,trey mcbride,TE,65.0,1,exact,2022.0,55.0,Trey McBride,TE,00-0037744
+2022,Kyren Williams,kyren williams,RB,68.0,1,exact,2022.0,164.0,Kyren Williams,RB,00-0037840
+2022,Charlie Kolar,charlie kolar,TE,70.0,2,exact,2022.0,128.0,Charlie Kolar,TE,00-0038046
+2022,Justyn Ross,justyn ross,WR,56.5,2,none,,,,,
+2022,Alec Pierce,alec pierce,WR,35.0,1,exact,2022.0,53.0,Alec Pierce,WR,00-0037664
+2022,Jayden Daniels,jayden daniels,QB,54.0,1,exact,2024.0,2.0,Jayden Daniels,QB,00-0039910
+2022,Zamir White,zamir white,RB,69.0,1,exact,2022.0,122.0,Zamir White,RB,00-0038040
+2022,C.J. Verdell,cj verdell,RB,78.0,1,none,,,,,
+2022,Zay Flowers,zay flowers,WR,80.0,1,exact,2023.0,22.0,Zay Flowers,WR,00-0039064
+2022,Calvin Austin,calvin austin,WR,82.0,1,exact,2022.0,138.0,Calvin Austin III,WR,00-0037837
+2022,Will Mallory,will mallory,TE,86.0,1,exact,2023.0,162.0,Will Mallory,TE,00-0038394
+2023,Bryce Young,bryce young,QB,1.0,3,exact,2023.0,1.0,Bryce Young,QB,00-0039150
+2023,C.J. Stroud,cj stroud,QB,3.0,3,exact,2023.0,2.0,C.J. Stroud,QB,00-0039163
+2023,Bijan Robinson,bijan robinson,RB,5.0,3,exact,2023.0,8.0,Bijan Robinson,RB,00-0038542
+2023,Will Levis,will levis,QB,6.0,3,exact,2023.0,33.0,Will Levis,QB,00-0039152
+2023,Quentin Johnston,quentin johnston,WR,8.0,3,exact,2023.0,21.0,Quentin Johnston,WR,00-0038544
+2023,Jordan Addison,jordan addison,WR,14.0,1,exact,2023.0,23.0,Jordan Addison,WR,00-0038994
+2023,Jaxon Smith-Njigba,jaxon smith njigba,WR,16.0,2,exact,2023.0,20.0,Jaxon Smith-Njigba,WR,00-0038543
+2023,Michael Mayer,michael mayer,TE,18.0,1,exact,2023.0,35.0,Michael Mayer,TE,00-0039066
+2023,Anthony Richardson,anthony richardson,QB,19.0,1,exact,2023.0,4.0,Anthony Richardson,QB,00-0039164
+2023,Jalin Hyatt,jalin hyatt,WR,29.0,1,exact,2023.0,73.0,Jalin Hyatt,WR,00-0038938
+2023,Jahmyr Gibbs,jahmyr gibbs,RB,31.0,1,exact,2023.0,12.0,Jahmyr Gibbs,RB,00-0039139
+2023,Darnell Washington,darnell washington,TE,40.0,1,exact,2023.0,93.0,Darnell Washington,TE,00-0038558
+2023,Rashee Rice,rashee rice,WR,42.0,1,exact,2023.0,55.0,Rashee Rice,WR,00-0039067
+2023,Josh Downs,josh downs,WR,69.0,2,exact,2023.0,79.0,Josh Downs,WR,00-0038997
+2023,Hendon Hooker,hendon hooker,QB,56.0,2,exact,2023.0,68.0,Hendon Hooker,QB,00-0038550
+2023,Dalton Kincaid,dalton kincaid,TE,67.0,2,exact,2023.0,25.0,Dalton Kincaid,TE,00-0038933
+2023,Zach Evans,zach evans,RB,54.0,1,exact,2023.0,215.0,Zach Evans,RB,00-0039136
+2023,Zay Flowers,zay flowers,WR,56.0,1,exact,2023.0,22.0,Zay Flowers,WR,00-0039064
+2023,Cedric Tillman,cedric tillman,WR,57.0,1,exact,2023.0,74.0,Cedric Tillman,WR,00-0038979
+2023,Devon Achane,devon achane,RB,67.0,1,exact,2023.0,84.0,De'Von Achane,RB,00-0039040
+2023,Luke Musgrave,luke musgrave,TE,74.0,1,exact,2023.0,42.0,Luke Musgrave,TE,00-0039144
+2023,Marvin Mims,marvin mims,WR,80.0,1,exact,2023.0,63.0,Marvin Mims,WR,00-0038976
+2023,Zach Charbonnet,zach charbonnet,RB,76.0,2,exact,2023.0,52.0,Zach Charbonnet,RB,00-0039165
+2023,Tanner McKee,tanner mckee,QB,88.0,1,exact,2023.0,188.0,Tanner McKee,QB,00-0038400
+2023,Sam LaPorta,sam laporta,TE,90.0,1,exact,2023.0,34.0,Sam LaPorta,TE,00-0039065
+2023,Tucker Kraft,tucker kraft,TE,101.0,1,exact,2023.0,78.0,Tucker Kraft,TE,00-0038996
+2023,Dontayvion Wicks,dontayvion wicks,WR,73.0,1,exact,2023.0,159.0,Dontayvion Wicks,WR,00-0038393
+2023,Tyler Van Dyke,tyler van dyke,QB,74.0,1,none,,,,,
+2023,Jonathan Mingo,jonathan mingo,WR,80.0,1,exact,2023.0,39.0,Jonathan Mingo,WR,00-0039062
+2023,Chris Rodriguez Jr.,chris rodriguez,RB,85.0,1,exact,2023.0,193.0,Chris Rodriguez,RB,00-0038611
+2023,Dontay Demus Jr.,dontay demus,WR,86.0,1,none,,,,,
+2023,Jayden Daniels,jayden daniels,QB,90.0,1,exact,2024.0,2.0,Jayden Daniels,QB,00-0039910
+2024,Caleb Williams,caleb williams,QB,1.0,2,exact,2024.0,1.0,Caleb Williams,QB,00-0039918
+2024,Drake Maye,drake maye,QB,2.0,2,exact,2024.0,3.0,Drake Maye,QB,00-0039851
+2024,Marvin Harrison Jr.,marvin harrison,WR,3.0,2,exact,2024.0,4.0,Marvin Harrison Jr.,WR,00-0039849
+2024,Malik Nabers,malik nabers,WR,6.5,2,exact,2024.0,6.0,Malik Nabers,WR,00-0039337
+2024,Jayden Daniels,jayden daniels,QB,6.0,2,exact,2024.0,2.0,Jayden Daniels,QB,00-0039910
+2024,Brock Bowers,brock bowers,TE,11.5,2,exact,2024.0,13.0,Brock Bowers,TE,00-0039338
+2024,Rome Odunze,rome odunze,WR,21.5,2,exact,2024.0,9.0,Rome Odunze,WR,00-0039919
+2024,J.J. McCarthy,jj mccarthy,QB,15.0,2,exact,2024.0,10.0,J.J. McCarthy,QB,00-0039923
+2024,Bo Nix,bo nix,QB,20.0,1,exact,2024.0,12.0,Bo Nix,QB,00-0039732
+2024,Keon Coleman,keon coleman,WR,23.0,1,exact,2024.0,33.0,Keon Coleman,WR,00-0039901
+2024,Emeka Egbuka,emeka egbuka,WR,25.0,1,exact,2025.0,19.0,Emeka Egbuka,WR,00-0040129
+2024,Adonai Mitchell,adonai mitchell,WR,32.5,2,exact,2024.0,52.0,Adonai Mitchell,WR,00-0039890
+2024,Brian Thomas Jr.,brian thomas,WR,25.0,2,exact,2024.0,23.0,Brian Thomas,WR,00-0039893
+2024,Xavier Worthy,xavier worthy,WR,42.0,2,exact,2024.0,28.0,Xavier Worthy,WR,00-0039894
+2024,Ja'Tavion Sanders,jatavion sanders,TE,37.5,2,exact,2024.0,101.0,Ja'Tavion Sanders,TE,00-0039356
+2024,Michael Penix Jr.,michael penix,QB,47.5,2,exact,2024.0,8.0,Michael Penix,QB,00-0039917
+2024,Xavier Legette,xavier legette,WR,41.0,2,exact,2024.0,32.0,Xavier Legette,WR,00-0039342
+2024,Troy Franklin,troy franklin,WR,46.0,1,exact,2024.0,102.0,Troy Franklin,WR,00-0039868
+2024,Quinn Ewers,quinn ewers,QB,52.0,1,exact,2025.0,231.0,Quinn Ewers,QB,00-0040234
+2024,Ladd McConkey,ladd mcconkey,WR,54.0,2,exact,2024.0,34.0,Ladd McConkey,WR,00-0039915
+2024,TreVeyon Henderson,treveyon henderson,RB,47.5,2,exact,2025.0,38.0,TreVeyon Henderson,RB,00-0040734
+2024,Ja'Lynn Polk,jalynn polk,WR,69.0,1,exact,2024.0,37.0,Ja'Lynn Polk,WR,00-0039907
+2024,Trey Benson,trey benson,RB,81.0,1,exact,2024.0,66.0,Trey Benson,RB,00-0039921
+2024,Johnny Wilson,johnny wilson,WR,68.0,2,exact,2024.0,185.0,Johnny Wilson,WR,00-0039236
+2024,Blake Corum,blake corum,RB,65.0,2,exact,2024.0,83.0,Blake Corum,RB,00-0039738
+2024,Malachi Corley,malachi corley,WR,86.0,1,exact,2024.0,65.0,Malachi Corley,WR,00-0039920
+2024,Cade Stover,cade stover,TE,87.0,1,exact,2024.0,123.0,Cade Stover,TE,00-0039359
+2024,Tez Walker,tez walker,WR,91.0,1,exact,2024.0,113.0,Devontez Walker,WR,00-0039792
+2024,Jonathon Brooks,jonathon brooks,RB,95.0,1,exact,2024.0,46.0,Jonathon Brooks,RB,00-0039344
+2024,Brenden Rice,brenden rice,WR,98.0,1,exact,2024.0,225.0,Brenden Rice,WR,00-0039415
+2024,Beaux Collins,beaux collins,WR,63.0,1,none,,,,,
+2025,Shedeur Sanders,shedeur sanders,QB,1.5,2,exact,2025.0,144.0,Shedeur Sanders,QB,00-0040668
+2025,Jalen Milroe,jalen milroe,QB,27.0,3,exact,2025.0,92.0,Jalen Milroe,QB,00-0040673
+2025,Tetairoa McMillan,tetairoa mcmillan,WR,4.5,2,exact,2025.0,8.0,Tetairoa McMillan,WR,00-0040124
+2025,Quinn Ewers,quinn ewers,QB,37.0,3,exact,2025.0,231.0,Quinn Ewers,QB,00-0040234
+2025,Cam Ward,cam ward,QB,7.0,1,exact,2025.0,1.0,Cam Ward,QB,00-0040676
+2025,Cameron Ward,cameron ward,QB,4.0,1,fuzzy,2025.0,1.0,Cam Ward,QB,00-0040676
+2025,Colston Loveland,colston loveland,TE,45.0,2,exact,2025.0,10.0,Colston Loveland,TE,00-0040126
+2025,Ashton Jeanty,ashton jeanty,RB,14.0,1,exact,2025.0,6.0,Ashton Jeanty,RB,00-0040122
+2025,Luther Burden III,luther burden,WR,18.0,2,exact,2025.0,39.0,Luther Burden,WR,00-0040735
+2025,Tyler Warren,tyler warren,TE,20.0,1,exact,2025.0,14.0,Tyler Warren,TE,00-0040128
+2025,Emeka Egbuka,emeka egbuka,WR,35.5,2,exact,2025.0,19.0,Emeka Egbuka,WR,00-0040129
+2025,Isaiah Bond,isaiah bond,WR,35.0,1,none,,,,,
+2025,Omarion Hampton,omarion hampton,RB,49.5,2,exact,2025.0,22.0,Omarion Hampton,RB,00-0040666
+2025,Tre Harris,tre harris,WR,50.0,1,exact,2025.0,55.0,Tre Harris,WR,00-0040727
+2025,Harold Fannin Jr.,harold fannin,TE,53.0,1,exact,2025.0,67.0,Harold Fannin,TE,00-0040663
+2025,Elic Ayomanor,elic ayomanor,WR,54.0,1,exact,2025.0,136.0,Elic Ayomanor,WR,00-0040170
+2025,Ollie Gordon II,ollie gordon,RB,53.5,2,exact,2025.0,179.0,Ollie Gordon,RB,00-0040198
+2025,Quinshon Judkins,quinshon judkins,RB,61.5,2,exact,2025.0,36.0,Quinshon Judkins,RB,00-0040784
+2025,Evan Stewart,evan stewart,WR,57.5,2,none,,,,,
+2025,Jalen Royals,jalen royals,WR,79.0,1,exact,2025.0,133.0,Jalen Royals,WR,00-0040646
+2025,Kaleb Johnson,kaleb johnson,RB,80.0,1,exact,2025.0,83.0,Kaleb Johnson,RB,00-0040142
+2025,Carson Beck,carson beck,QB,60.5,2,exact,2026.0,65.0,Carson Beck,QB,00-0041561
+2025,TreVeyon Henderson,treveyon henderson,RB,84.0,1,exact,2025.0,38.0,TreVeyon Henderson,RB,00-0040734
+2025,Jayden Higgins,jayden higgins,WR,86.0,1,exact,2025.0,34.0,Jayden Higgins,WR,00-0040130
+2025,Gunnar Helm,gunnar helm,TE,88.0,1,exact,2025.0,120.0,Gunnar Helm,TE,00-0040584
+2025,Savion Williams,savion williams,WR,72.5,2,exact,2025.0,87.0,Savion Williams,WR,00-0040009
+2025,Mason Taylor,mason taylor,TE,95.0,1,exact,2025.0,42.0,Mason Taylor,TE,00-0040736
+2025,Nicholas Singleton,nicholas singleton,RB,97.0,1,exact,2026.0,165.0,Nicholas Singleton,RB,00-0040886
+2025,Nic Anderson,nic anderson,WR,38.0,1,none,,,,,
+2025,Kaden Prather,kaden prather,WR,43.0,1,exact,2025.0,240.0,Kaden Prather,WR,00-0040239
+2025,Trey Harris,trey harris,WR,62.0,1,fuzzy,2025.0,55.0,Tre Harris,WR,00-0040727
+2025,Jack Velling,jack velling,TE,63.0,1,none,,,,,
+2026,Fernando Mendoza,fernando mendoza,QB,2.0,3,exact,2026.0,1.0,Fernando Mendoza,QB,00-0041562
+2026,Jeremiyah Love,jeremiyah love,RB,6.0,3,exact,2026.0,3.0,Jeremiyah Love,RB,00-0041027
+2026,Ty Simpson,ty simpson,QB,11.0,3,exact,2026.0,13.0,Ty Simpson,QB,00-0041568
+2026,Dante Moore,dante moore,QB,3.0,3,none,,,,,
+2026,Kenyon Sadiq,kenyon sadiq,TE,19.0,3,exact,2026.0,16.0,Kenyon Sadiq,TE,00-0041032
+2026,Jordyn Tyson,jordyn tyson,WR,8.0,2,exact,2026.0,8.0,Jordyn Tyson,WR,00-0041029
+2026,Carnell Tate,carnell tate,WR,16.0,2,exact,2026.0,4.0,Carnell Tate,WR,00-0041438
+2026,Makai Lemon,makai lemon,WR,28.5,2,exact,2026.0,20.0,Makai Lemon,WR,00-0040867
+2026,Denzel Boston,denzel boston,WR,23.0,2,exact,2026.0,39.0,Denzel Boston,WR,00-0041037
+2026,KC Concepcion,kc concepcion,WR,26.0,1,exact,2026.0,24.0,KC Concepcion,WR,00-0041547
+2026,Chris Bell,chris bell,WR,27.5,2,exact,2026.0,94.0,Chris Bell,WR,00-0041525
+2026,Chris Brazzell II,chris brazzell,WR,36.0,1,exact,2026.0,83.0,Chris Brazzell II,WR,00-0041047
+2026,Germie Bernard,germie bernard,WR,53.5,2,exact,2026.0,47.0,Germie Bernard,WR,00-0041489
+2026,Garrett Nussmeier,garrett nussmeier,QB,52.0,1,exact,2026.0,249.0,Garrett Nussmeier,QB,00-0040906
+2026,Ja'Kobi Lane,jakobi lane,WR,57.0,1,exact,2026.0,80.0,Ja'Kobi Lane,WR,00-0040870
+2026,Elijah Sarratt,elijah sarratt,WR,62.0,1,exact,2026.0,115.0,Elijah Sarratt,WR,00-0040876
+2026,Max Klare,max klare,TE,64.0,1,exact,2026.0,61.0,Max Klare,TE,00-0041510
+2026,Eli Stowers,eli stowers,TE,65.0,1,exact,2026.0,54.0,Eli Stowers,TE,00-0041483
+2026,Antonio Williams,antonio williams,WR,68.0,1,exact,2026.0,71.0,Antonio Williams,WR,00-0041040
+2026,Jadarian Price,jadarian price,RB,70.0,1,exact,2026.0,32.0,Jadarian Price,RB,00-0041512
+2026,Jonah Coleman,jonah coleman,RB,76.0,1,exact,2026.0,108.0,Jonah Coleman,RB,00-0041496
+2026,Justice Haynes,justice haynes,RB,78.0,1,none,,,,,
+2026,Michael Trigg,michael trigg,TE,79.0,1,none,,,,,
+2026,Zachariah Branch,zachariah branch,WR,82.0,1,exact,2026.0,79.0,Zachariah Branch,WR,00-0041044
+2026,Omar Cooper Jr.,omar cooper,WR,84.0,1,exact,2026.0,30.0,Omar Cooper,WR,00-0041511
+2026,John Mateer,john mateer,QB,86.0,1,none,,,,,
+2026,Ian Strong,ian strong,WR,95.0,1,none,,,,,
+2026,Jack Endries,jack endries,TE,100.0,1,exact,2026.0,221.0,Jack Endries,TE,00-0041116
+2026,Deion Burks,deion burks,WR,70.0,2,exact,2026.0,254.0,Deion Burks,WR,00-0041132
+2026,Carson Beck,carson beck,QB,106.0,1,exact,2026.0,65.0,Carson Beck,QB,00-0041561
+2026,Eric Singleton Jr.,eric singleton,WR,110.0,1,none,,,,,
+2026,Skyler Bell,skyler bell,WR,111.0,1,exact,2026.0,125.0,Skyler Bell,WR,00-0041443
+2026,Nicholas Singleton,nicholas singleton,RB,82.0,2,exact,2026.0,165.0,Nicholas Singleton,RB,00-0040886
+2026,CJ Daniels,cj daniels,WR,119.0,1,exact,2026.0,197.0,CJ Daniels,WR,00-0041399
+2026,Emmett Johnson,emmett johnson,RB,121.0,1,exact,2026.0,161.0,Emmett Johnson,RB,00-0041013
+2026,Kaytron Allen,kaytron allen,RB,128.0,1,exact,2026.0,187.0,Kaytron Allen,RB,00-0041096
+2026,Malachi Fields,malachi fields,WR,130.0,1,exact,2026.0,74.0,Malachi Fields,WR,00-0041042
+2026,Joe Royer,joe royer,TE,135.0,1,exact,2026.0,170.0,Joe Royer,TE,00-0041087
+2026,Justin Joly,justin joly,TE,137.0,1,exact,2026.0,152.0,Justin Joly,TE,00-0041077
+2026,Nyck Harbor,nyck harbor,WR,33.0,1,none,,,,,
+2026,K.C. Concepceion,kc concepceion,WR,34.0,1,none,,,,,
+2026,Noah Thomas,noah thomas,WR,39.0,1,none,,,,,
+2026,John Michael Gyllenborg,john michael gyllenborg,TE,63.0,1,none,,,,,
