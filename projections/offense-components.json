@@ -2382,7 +2382,7 @@
    "pp_stats": {
     "rush_yd": 607.09,
     "rec_yd": 2.5,
-    "rush_td": 6.58,
+    "rush_td": 6.54,
     "rec": 19.0,
     "rec_td": 1.0
    },
@@ -2669,7 +2669,7 @@
     "fum_lost": 1.0
    },
    "pp_stats": {
-    "rush_td": 12.13,
+    "rush_td": 12.1,
     "rush_yd": 304.0,
     "rec": 10.0,
     "rec_yd": 75.0,
@@ -2754,7 +2754,7 @@
    "pp_stats": {
     "rush_yd": 39.5,
     "rec_yd": 2.5,
-    "rush_td": 4.14,
+    "rush_td": 4.05,
     "rec": 11.0
    },
    "pp_borrowed": [
@@ -3022,7 +3022,7 @@
     "rush_yd": 477.87,
     "rec_yd": 15.5,
     "rec": 2.5,
-    "rush_td": 5.7,
+    "rush_td": 5.36,
     "rec_td": 1.0
    },
    "pp_borrowed": [
@@ -3935,13 +3935,16 @@
     "fum_lost": 2.0
    },
    "pp_stats": {
-    "rush_yd": 859.28,
-    "rec_yd": 349.5,
+    "rush_yd": 55.5,
+    "rec_yd": 21.5,
     "rec": 3.5,
-    "rush_td": 6.5,
-    "rec_td": 3.67
+    "rush_td": 8.0,
+    "rec_td": 3.0
    },
-   "pp_borrowed": []
+   "pp_borrowed": [
+    "rush_td",
+    "rec_td"
+   ]
   },
   {
    "sleeper_id": "9225",
@@ -6038,7 +6041,7 @@
    },
    "pp_stats": {
     "rec_yd": 5.5,
-    "rec_td": 1.35,
+    "rec_td": 0.59,
     "rec": 10.0
    },
    "pp_borrowed": [
@@ -9310,11 +9313,13 @@
     "rec_td": 4.0
    },
    "pp_stats": {
-    "rec_yd": 425.5,
+    "rec_yd": 30.5,
     "rec": 3,
-    "rec_td": 3.67
+    "rec_td": 4.0
    },
-   "pp_borrowed": []
+   "pp_borrowed": [
+    "rec_td"
+   ]
   },
   {
    "sleeper_id": "7602",
