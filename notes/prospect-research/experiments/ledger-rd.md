@@ -55,3 +55,22 @@ Order each class 2014 to 2026 with the adopted rule from the final fit, then ave
 
 Four classes. The fit reads real NFL picks and the page feeds it mock picks, whose error is unmeasured. The rule knows
 only position and pick, so it cannot see a player the market likes more than the NFL did.
+
+# Results (2026-12-27, one run, scored after lock commit d222a8c)
+
+Mean slot error over the actual top 24, leaving one class out. RD1 passes in both formats.
+
+| Format | RD1 | B0, NFL pick order | B1, Score order | Classes RD1 beats B0 | Classes RD1 beats B1 |
+|---|---|---|---|---|---|
+| 1QB | 4.50 | 6.95 | 5.54 | 4 of 4 | 3 of 4 (2024 lost, 3.67 against 3.29) |
+| Superflex | 4.28 | 5.32 | 5.09 | 4 of 4 | 3 of 4 (2024 lost, 3.13 against 3.04) |
+
+- 2026 was the worst class, 5.6 slots in 1QB and 6.9 in superflex.
+- Against MFL June ADP, all formats mixed: 4.5, 4.8 and 5.8 slots for 2020 to 2022, classes the fit never used, against
+  7.8, 7.7 and 7.5 for NFL pick order.
+- Ordering 2023 to 2026 by their real June values moves the usual score by 4.2 points at most over the first 24 slots.
+- The premium line misses KTC's own tight end premium by up to 11%, worst at low values.
+- The fitted value runs past KTC's 9,999 cap at the very top, so the page uses it to order players and never shows it.
+
+Display choices made after seeing the page: no score-minus-usual column. Scores are ranked within a position, so every
+tight end showed a large plus and most superflex quarterbacks a minus, which says nothing about the player.
