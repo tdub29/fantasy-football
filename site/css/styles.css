@@ -6542,8 +6542,20 @@ td.gm-swing { white-space: nowrap; }
    and pick ride in the cell's title. */
 table.data.prm-table .name-cell { flex-direction: column; align-items: flex-start; gap: 0; min-width: 0; max-width: 15rem; }
 table.data.prm-table .name-cell > * { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-@media (max-width: 720px) { table.data.prm-table .name-cell { max-width: 7.5rem; } }
 .prm-school { font-size: 0.72rem; }
+.prm-pos-inline { display: none; }
+/* Phone: slot, player, pick, score and usual fit without a swipe. Position moves beside the school, which
+   sits inside the name button's 44px hit area instead of adding a line under it. */
+@media (max-width: 720px) {
+  table.data.prm-table > * > tr > :is(th, td) { padding: 4px; }
+  table.data.prm-table .hs-cell { gap: 4px; }
+  #main table.data.prm-table > thead > tr > th { font-size: 0.7rem; letter-spacing: 0; }
+  table.data.prm-table .prm-pos { display: none; }
+  .prm-pos-inline { display: inline; font-weight: 800; }
+  table.data.prm-table .name-cell { max-width: 5.75rem; }
+  table.data.prm-table .name-cell > .name { padding-bottom: 20px; }
+  table.data.prm-table .name-cell > .prm-school { margin-top: -22px; line-height: 20px; pointer-events: none; }
+}
 .prm-legend { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .chart-svg .pt.pos-QB { fill: var(--red); }
 .chart-svg .pt.pos-RB { fill: var(--green); }
@@ -6795,10 +6807,11 @@ td.sos-out .team-chip { filter: grayscale(1); }
 .prm-rail-key { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 1.5px dashed var(--ink); background: var(--chalk); }
 .source-note-list { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 4px; }
 /* Prospects conditional formatting: app.js sets --cf (0-34%) from the cell's percentile at its position. */
+table.data.prm-table tr.prm-round > td { border-top: 3px solid var(--ink); }
+.prm-viewbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.prm-viewbar > .prm-format { display: flex; gap: 8px; }
 table.data.prm-table td.cf-good { background-color: color-mix(in srgb, var(--green) var(--cf), transparent); }
 table.data.prm-table td.cf-bad { background-color: color-mix(in srgb, var(--red) var(--cf), transparent); }
-.prm-cf-key { display: inline-block; width: 22px; height: 14px; border: 2px solid var(--ink); border-radius: 3px;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--red) 34%, transparent), transparent, color-mix(in srgb, var(--green) 34%, transparent)); }
 
 /* Draft-room KPIs sit on turf: the plate rules give them ink, turf needs chalk. */
 .on-turf .mini-kpi-num, .on-turf .mini-kpi-label { color: var(--chalk); }
