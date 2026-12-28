@@ -164,6 +164,9 @@ res["coef"] = {f: dict(zip([f"a_{p}" for p in POS] + [f"b_{p}" for p in POS], ma
 res["git_head"] = pe.git_head()
 res["sources_sha256"] = {n: sha(ROOT / "site" / "data" / n, text=True) for n in ("ktc-history.js", "prospect-cut-model.js", "prospect-model.js")}
 
+res["sources_sha256"].update({p.name: sha(p) for p in [DATA / "draft_picks.parquet", DATA / "players.parquet", pathlib.Path(os.environ["N_KTC"]),
+                                                       *sorted(pathlib.Path(os.environ["N_MFL"]).glob("*_202[0-6].json"))]})
+
 for k in ("coverage", "loco", "mfl"):
     print(k, *(f"{a}: {b}" for a, b in res[k].items()), sep="\n  ")
 print("pass", res["pass"], "\nshift", res["real_order_shift"], "\ntep", res["tep"], "\ncoef", res["coef"])
@@ -173,8 +176,8 @@ if "--check" not in sys.argv:
     (EXP / "RD1.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
     T.drop(columns="gsis_id").to_csv(EXP / "RD1-rows.csv", index=False)
     body = {"id": "rd1-rookie-order", "order": "market" if res["pass"] else "pick",
-            "coef": {f: {k: round(v, 4) for k, v in c.items()} for f, c in res["coef"].items()},
-            "tep": {f: {k: round(c[k], 4) for k in "ab"} for f, c in res["tep"].items()},
+            "coef": {f: {k: round(v, 8) for k, v in c.items()} for f, c in res["coef"].items()},
+            "tep": {f: {k: round(c[k], 8) for k in "ab"} for f, c in res["tep"].items()},
             "fit_classes": [2023, 2026], "score_classes": [2014, 2026], "hit_classes": [2014, HIT_LAST],
             "fields": ["mean draft-slot score", "classes", "hits in this slot and its neighbours", "players in those slots"],
             "slots": res["slots"]}

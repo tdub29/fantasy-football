@@ -16254,7 +16254,7 @@
     main.appendChild(pageHeader({
       eyebrow:'PROSPECT MODEL',
       title: hist ? 'Prospects' : 'College prospects',
-      sub: draft ? `${cls} projected rookie draft` : '0-100 prospect score and early-career hit odds',
+      sub: draft ? `${cls} rookie draft from NFL mocks` : '0-100 prospect score and early-career hit odds',
     }));
 
     const filterBar = h('div', { class:'filters prm-filters' });
@@ -16300,6 +16300,7 @@
     main.appendChild(viewBar);
     main.appendChild(filterBar);
     const slotOf = draft ? pmDraftSlots(upcoming.filter(r => r.cls === Number(cls)), fmt) : null;
+    const nMock = (r) => window.CAPITAL_RATINGS.projected.players[r.cid].n;
     const usual = (r) => window.ROOKIE_SLOTS.slots[fmt][slotOf.get(r.cid) - 1];
 
     const stat = one ? pmInputCols(pos, hist) : [];
@@ -16349,7 +16350,7 @@
         : h('em', { title:`From ${pmMockNote(r)}; pre-draft accuracy unvalidated`
             + (k === 'sc' ? `. Percentile vs drafted ${r.p}s' draft-slot odds (no college-profile adjustment)` : '') },
           k === 't1' ? pmPct(v) : String(v));
-      if (k === 'pk' && !r.y) return v == null ? '·' : v === 999 ? h('em', { class:'muted', title:pmNoPick(r) }, 'UFD') : h('em', { title:pmMockGap(r) || pmMockNote(r) }, pmDec(v) + (pmMockGap(r) ? '*' : ''));
+      if (k === 'pk' && !r.y) return v == null ? '·' : v === 999 ? h('em', { class:'muted', title:pmNoPick(r) }, 'UFD') : h('em', { title:pmMockGap(r) || pmMockNote(r) }, [pmDec(v) + (pmMockGap(r) ? '*' : ''), draft && nMock(r) <= 3 ? h('span', { class:'prm-sub muted' }, `${nMock(r)} mock${nMock(r) === 1 ? '' : 's'}`) : null]);
       return v == null ? '·' : String(v);
     };
     const card = h('div', { class:'card' });
@@ -16357,20 +16358,20 @@
     main.appendChild(h('details', { class:'source-note' }, h('summary', null, 'How the score works'),
       h('ul', { class:'source-note-list' }, ...[
         ...(draft ? [
-          'Slot: the order KeepTradeCut values have put rookies in by June, from position and NFL pick alone (2023-2026 classes), read here at each mock pick. Leaving out one class at a time, it missed the real top 24 by about 4 slots on average; NFL pick order missed by 7 in 1QB and 5 in superflex. Slots assume 12 teams.',
-          'Usual: average score at that slot over the 2014-2026 drafts, every class put in the same order, each player scored at his real NFL pick. Scores rank a player within his position, so tight ends tend to read above their slot and quarterbacks below it.',
-          'Usual starter %: share who reached the starter line at that slot or the one either side, 2014-2022 (up to 27 players).',
+          'Slot: the order KeepTradeCut values have put rookies in by June, from position and NFL pick alone (2023-2026 classes), read here at each mock pick. Given real NFL picks, it missed the real top 24 by 4.5 slots on average in 1QB and 4.3 in superflex (3 to 7 by class). Ordering by Score missed by 5.5 and 5.1, by NFL pick 6.9 and 5.3. Mock picks add error nobody has measured. Slots assume 12 teams; #11 and later show the overall pick for smaller leagues.',
+          'Usual: average score at that slot over the 2014-2026 drafts, every class put in the same order, each player scored at his real NFL pick. Scores rank a player within his position, so tight ends tend to read above their slot; quarterbacks read below it in superflex but often above it in 1QB.',
+          'Usual starter %: share who reached the starter line at that slot or the one either side, 2014-2022. At most 27 players each, so a rate can be off by about 15 points either way.',
           'TEP uses KeepTradeCut\'s current half-point tight end premium. It has not been tested on past drafts.',
         ] : []),
         `Percentile of hit-line odds vs drafted peers, ${pmPoolYears()} classes (QB/TE: top-12 yrs 1-4; RB/WR: top-24 yrs 1-3, 8+ G).`,
-        'Hit odds start from draft slot and adjust for the college profile (production, size/speed, age, recruiting, conference); each card shows how much each part added. Players with no college record use draft slot only.',
+        draft ? null : 'Hit odds start from draft slot and adjust for the college profile (production, size/speed, age, recruiting, conference); each card shows how much each part added. Players with no college record use draft slot only.',
         'Top-6 QB/TE and top-12 RB/WR odds are not shown: that cutoff is not one the model was validated on, and at QB and WR its odds were miscalibrated on past classes.',
         PM_NO_PREDRAFT,
         'An edge over draft slot alone is unproven at every position. For players drafted since 2016 the average gain is close to zero (0.0003 log loss, 571 players, 90% interval -0.006 to +0.007); each card shows its position\'s check.',
         '* on a mock pick: at least one other mock left him out, or too few mocks list him. His card says which.',
         'Offense only (no QB breakout age).',
         'Green = better, red = worse than the players at his position in this table (lower is better for Pick, Finish and Breakout age).',
-      ].map(s => h('li', null, s)))));
+      ].filter(Boolean).map(s => h('li', null, s)))));
     // Sort and search redraw only the table, so the search box keeps focus while typing.
     function render() {
       card.innerHTML = '';
@@ -16430,7 +16431,7 @@
       const tbl = h('table', { class:'data prm-table fit-num snug' },
         h('thead', null, h('tr', null, draft ? sortHdr(['slot', 'Slot', { right:true, asc:true, title:'Projected rookie draft slot, 12 teams' }]) : h('th', { class:'right' }, '#'), ...cols.map(sortHdr))),
         h('tbody', null, ...rows.map((r, i) => h('tr', { class:`clickable${hist && !r.id ? ' prm-future' : ''}${draft && key === 'slot' && i && slotOf.get(r.cid) % 12 === 1 ? ' prm-round' : ''}`, title: hist && !r.id ? 'Future class (undrafted)' : null, onclick:() => openRow(r) },
-          h('td', { class:'right tnum' }, draft ? pmSlotLabel(slotOf.get(r.cid)) : String(i + 1)),
+          h('td', { class:'right tnum' }, draft ? [pmSlotLabel(slotOf.get(r.cid)), slotOf.get(r.cid) > 10 ? h('span', { class:'prm-sub muted' }, `#${slotOf.get(r.cid)}`) : null] : String(i + 1)),
           ...cols.map(([k, , o]) => { const cf = cfAttr(r, k);
             return h('td', { class:`${o.right ? 'right ' : ''}${o.fit ? 'fit ' : ''}tnum${o.cls || ''}${cf ? cf.cls : ''}`, style: cf ? cf.style : null }, fmtCell(r, k)); })))));
       if (hist && rows.some(r => !r.id)) card.appendChild(h('div', { class:'prm-legend muted' }, h('span', { class:'prm-future-key', 'aria-hidden':'true' }), 'Hatched = Future class'));

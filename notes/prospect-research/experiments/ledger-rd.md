@@ -74,3 +74,16 @@ Mean slot error over the actual top 24, leaving one class out. RD1 passes in bot
 
 Display choices made after seeing the page: no score-minus-usual column. Scores are ranked within a position, so every
 tight end showed a large plus and most superflex quarterbacks a minus, which says nothing about the player.
+
+# Independent review (2026-12-27): accept with fixes, all applied
+
+The reviewer rebuilt the errors, gate, scores, hit labels, 192 slot rows and the page's four orders with separate code;
+everything matched. Fixes: the copy now gives the errors by format beside Score order, says what quarterbacks do in 1QB,
+states the starter rate's noise and drops a line that applies to drafted players only; the table marks players backed by
+three or fewer mocks and shows the overall pick. Coefficients are stored to 8 decimals (4 swapped five adjacent past
+pairs) and the remaining inputs are hashed. The scoring did not change.
+
+- **Survivorship also touches the fit classes.** Will Levis, Hendon Hooker, Ja'Lynn Polk and Jermaine Burton have no
+  June value. With rough values filled in from MFL ADP the rule still passes: 4.7 against 7.5 (NFL pick) and 6.0 (Score)
+  in 1QB, 3.9 against 5.7 and 5.6 in superflex. The 2027 top 24 moves about 1 slot on average, 6 at most.
+- Not verified by anyone: the error from using mock picks, and the tight end premium order against a past draft.

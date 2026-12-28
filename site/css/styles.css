@@ -6544,6 +6544,7 @@ table.data.prm-table .name-cell { flex-direction: column; align-items: flex-star
 table.data.prm-table .name-cell > * { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .prm-school { font-size: 0.72rem; }
 .prm-pos-inline { display: none; }
+.prm-sub { display: block; font-size: 0.7rem; line-height: 1.1; white-space: nowrap; }
 /* Phone: slot, player, pick, score and usual fit without a swipe. Position moves beside the school, which
    sits inside the name button's 44px hit area instead of adding a line under it. */
 @media (max-width: 720px) {
@@ -6552,7 +6553,7 @@ table.data.prm-table .name-cell > * { display: block; max-width: 100%; overflow:
   #main table.data.prm-table > thead > tr > th { font-size: 0.7rem; letter-spacing: 0; }
   table.data.prm-table .prm-pos { display: none; }
   .prm-pos-inline { display: inline; font-weight: 800; }
-  table.data.prm-table .name-cell { max-width: 5.75rem; }
+  table.data.prm-table .name-cell { max-width: 5rem; }
   table.data.prm-table .name-cell > .name { padding-bottom: 20px; }
   table.data.prm-table .name-cell > .prm-school { margin-top: -22px; line-height: 20px; pointer-events: none; }
 }
