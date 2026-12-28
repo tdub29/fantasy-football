@@ -16188,6 +16188,20 @@
       pmComps(me.cp));
   }
 
+  // Projected rookie draft (data/rookie-slots.js; RD1 in notes/prospect-research/experiments/ledger-rd.md): log of the June
+  // KeepTradeCut value a position and NFL pick has fetched, per format. Used only to order a class, never shown as a value.
+  const RD_KEY = 'ff.mock_draft_format';
+  const pmDraftFmt = () => { try { const v = localStorage.getItem(accountKey(RD_KEY)); return window.ROOKIE_SLOTS.slots[v] ? v : '1qb'; } catch { return '1qb'; } };
+  function pmDraftValue(r, fmt) {
+    const T = window.ROOKIE_SLOTS, base = fmt.replace('_tep', ''), c = T.coef[base], t = T.tep[base];
+    const v = c[`a_${r.p}`] + c[`b_${r.p}`] * Math.log(pmPick(r));
+    return r.p === 'TE' && fmt !== base ? v + t.a + t.b * v : v;
+  }
+  // cid -> overall slot for one future class; ties go to the earlier NFL pick.
+  const pmDraftSlots = (rows, fmt) => new Map(rows.filter(r => pmPick(r))
+    .sort((a, b) => pmDraftValue(b, fmt) - pmDraftValue(a, fmt) || pmPick(a) - pmPick(b)).map((r, i) => [r.cid, i + 1]));
+  const pmSlotLabel = (s) => `${Math.ceil(s / 12)}.${String((s - 1) % 12 + 1).padStart(2, '0')}`;
+
   // #prospects: one table filtered like Players: position chips, a Class select, and a name search.
   // Route: #prospects/<ALL|QB|RB|WR|TE>/<all|year>; no class is Future classes, the default.
   // Future classes are college players in an upcoming draft. All classes adds every drafted class
@@ -16203,25 +16217,29 @@
     const next = M.season + 1;
     const upcoming = M.college.filter(r => r.cls > M.season);
     const years = [...new Set(upcoming.map(r => r.cls))].sort((a, b) => a - b);
+    const mockCls = ((window.CAPITAL_RATINGS || {}).projected || {}).class;
     // 'next' and 'later' are the old mode routes; they land on the matching class. The old rookies
     // board and any drafted class year land on All classes, where those players now live.
-    const cls = clsArg === 'next' ? String(next) : clsArg === 'later' ? String(next + 1)
+    let cls = clsArg === 'next' ? String(next) : clsArg === 'later' ? String(next + 1)
       : clsArg === 'last5' || clsArg === 'last10' ? clsArg
       : years.includes(Number(clsArg)) ? String(clsArg)
       : clsArg === 'all' || clsArg === 'rookies' || (clsArg && Number(clsArg) <= M.season) ? 'all' : 'future';
     // last5 / last10: the latest N drafted classes plus every future one. Anchored on the newest class
     // drafted in the data, not the calendar, so January does not roll it before the draft happens.
-    const hist = cls === 'all' || cls === 'last5' || cls === 'last10';
+    const hist = !(prospectSort.view === 'draft') && (cls === 'all' || cls === 'last5' || cls === 'last10');
     const lastDraft = Math.max(...Object.values(M.nfl).map(r => r.y));
     const since = cls === 'last5' ? lastDraft - 4 : cls === 'last10' ? lastDraft - 9 : -Infinity;
     const hashFor = (p, c) => `#prospects/${p}${c === 'future' ? '' : `/${c}`}`;
+    // The mock draft needs one future class; anything else lands on the class the mocks cover.
+    const draft = prospectSort.view === 'draft';
+    if (draft && !years.includes(Number(cls))) { cls = String(mockCls); history.replaceState(null, '', hashFor(pos, cls)); }
     if (clsArg && clsArg !== 'next' && clsArg !== 'later' && String(clsArg) !== cls) history.replaceState(null, '', hashFor(pos, cls));
     // Redraw in place like Players, so the phone filter panel stays open between taps.
-    const go = (p, c) => {
+    const go = (p, c, keepOpen = true) => {
       history.pushState(null, '', hashFor(p, c));
       viewProspects(p, c);
       requestAnimationFrame(() => { wrapDataTables(); collapseFiltersOnPhone();
-        const btn = document.querySelector('#main .filters-toggle');
+        const btn = keepOpen && document.querySelector('#main .filters-toggle');
         if (btn && btn.getAttribute('aria-expanded') === 'false') btn.click(); });
     };
     const pick = (p) => !one || p === pos;
@@ -16236,18 +16254,8 @@
     main.appendChild(pageHeader({
       eyebrow:'PROSPECT MODEL',
       title: hist ? 'Prospects' : 'College prospects',
-      sub: 'Drafted players: 0-100 prospect score & early-career hit odds from draft slot and the college profile (production, size/speed, age, recruiting, conference). College players: the same draft-slot odds at their mock pick (pre-draft accuracy unvalidated).',
+      sub: draft ? `${cls} rookie draft from NFL mocks` : '0-100 prospect score and early-career hit odds',
     }));
-    main.appendChild(h('details', { class:'source-note' }, h('summary', null, 'How the score works'),
-      h('ul', { class:'source-note-list' }, ...[
-        `Percentile of hit-line odds vs drafted peers, ${pmPoolYears()} classes (QB/TE: top-12 yrs 1-4; RB/WR: top-24 yrs 1-3, 8+ G).`,
-        'Hit odds start from draft slot and adjust for the college profile (production, size/speed, age, recruiting, conference); each card shows how much each part added. Players with no college record use draft slot only.',
-        'Top-6 QB/TE and top-12 RB/WR odds are not shown: that cutoff is not one the model was validated on, and at QB and WR its odds were miscalibrated on past classes.',
-        PM_NO_PREDRAFT,
-        'An edge over draft slot alone is unproven at every position. For players drafted since 2016 the average gain is close to zero (0.0003 log loss, 571 players, 90% interval -0.006 to +0.007); each card shows its position\'s check.',
-        '* on a mock pick: at least one other mock left him out, or too few mocks list him. His card says which.',
-        'Offense only (no QB breakout age).',
-      ].map(s => h('li', null, s)))));
 
     const filterBar = h('div', { class:'filters prm-filters' });
     const search = h('input', { type:'search', placeholder:'Search prospects', value:prospectSort.q, 'aria-label':'Search prospects',
@@ -16258,39 +16266,64 @@
         ...['ALL', ...POSL].map(p => h('button', { class:`toggle${p === pos ? ' active' : ''}`, 'aria-pressed':String(p === pos),
           onclick:() => go(p, cls) }, p)))));
     const clsSel = h('select', { 'aria-label':'Filter by draft class', onchange:(e) => go(pos, e.target.value) },
-      h('option', { value:'all', selected: cls === 'all' ? '' : null }, 'All classes'),
-      ...[['last5', 5], ['last10', 10]].map(([v, n]) => h('option', { value:v, selected: cls === v ? '' : null,
+      draft ? null : h('option', { value:'all', selected: cls === 'all' ? '' : null }, 'All classes'),
+      ...(draft ? [] : [['last5', 5], ['last10', 10]]).map(([v, n]) => h('option', { value:v, selected: cls === v ? '' : null,
         title:`${lastDraft - n + 1}-${lastDraft} drafted classes plus every future class` }, `Last ${n} + future`)),
-      h('option', { value:'future', selected: cls === 'future' ? '' : null }, 'Future classes'),
+      draft ? null : h('option', { value:'future', selected: cls === 'future' ? '' : null }, 'Future classes'),
       ...years.map(y => h('option', { value:String(y), selected: cls === String(y) ? '' : null }, String(y))));
     filterBar.appendChild(h('div', { class:'group' }, h('label', null, 'Class'), clsSel));
-    const views = [['table', 'Table'], ['scatter', 'Scatter']];
+    const views = [['table', 'Table'], ['scatter', 'Scatter'], ...(window.ROOKIE_SLOTS && mockCls ? [['draft', 'Mock draft']] : [])];
     const viewBtns = views.map(([v, label]) => h('button', { class:`toggle${prospectSort.view === v ? ' active' : ''}`, 'aria-pressed':String(prospectSort.view === v),
       onclick:() => {
+        if (v !== prospectSort.view && (draft || v === 'draft')) {   // its columns and classes differ, so rebuild the page
+          Object.assign(prospectSort, { view:v }, v === 'draft' ? { key:'slot', dir:'asc' } : { key:'sc', dir:'desc' });
+          return go(pos, v === 'draft' ? String(years.includes(Number(cls)) ? cls : mockCls) : v === 'scatter' ? 'all' : cls, false);
+        }
         prospectSort.view = v;
-        if (v === 'scatter' && !hist) return go(pos, 'all');   // only drafted classes have an NFL result to plot
+        if (v === 'scatter' && !hist) return go(pos, 'all', false);   // only drafted classes have an NFL result to plot
         viewBtns.forEach((b, i) => { b.classList.toggle('active', views[i][0] === v); b.setAttribute('aria-pressed', String(views[i][0] === v)); });
         render();
       } }, label));
-    filterBar.appendChild(h('div', { class:'group' }, h('label', null, 'View'), h('div', { class:'toggle-group', role:'group', 'aria-label':'View' }, ...viewBtns)));
+    // Outside the filter bar: the phone collapses that, and these are the page's tabs.
+    const viewBar = h('div', { class:'prm-viewbar' }, h('div', { class:'toggle-group', role:'group', 'aria-label':'View' }, ...viewBtns));
+    const fmt = draft ? pmDraftFmt() : null;
+    if (draft) {
+      const tep = fmt.endsWith('_tep'), base = fmt.replace('_tep', '');
+      const btn = (label, on, v, title) => h('button', { class:`toggle${on ? ' active' : ''}`, 'aria-pressed':String(on), title,
+        onclick:() => { try { localStorage.setItem(accountKey(RD_KEY), v); } catch {} viewProspects(pos, cls); requestAnimationFrame(() => { wrapDataTables(); collapseFiltersOnPhone(); }); } }, label);
+      viewBar.appendChild(h('div', { class:'prm-format' }, h('div', { class:'toggle-group', role:'group', 'aria-label':'Quarterback format' },
+        btn('1QB', base === '1qb', tep ? '1qb_tep' : '1qb', 'One starting quarterback'),
+        btn('SF', base === 'sf', tep ? 'sf_tep' : 'sf', 'Superflex')),
+        h('div', { class:'toggle-group', role:'group', 'aria-label':'Tight end premium' },
+          btn('TEP', tep, tep ? base : `${base}_tep`, 'Half-point tight end premium'))));
+    }
+    main.appendChild(viewBar);
     main.appendChild(filterBar);
+    const slotOf = draft ? pmDraftSlots(upcoming.filter(r => r.cls === Number(cls)), fmt) : null;
+    const nMock = (r) => window.CAPITAL_RATINGS.projected.players[r.cid].n;
+    const usual = (r) => window.ROOKIE_SLOTS.slots[fmt][slotOf.get(r.cid) - 1];
 
     const stat = one ? pmInputCols(pos, hist) : [];
     const cols = [
       ['n', 'Player', { asc:true }],
-      one ? null : ['p', 'Pos', { asc:true, fit:true }],
+      one ? null : ['p', 'Pos', { asc:true, fit:true, cls:' prm-pos' }],
       hist || cls === 'future' ? ['cls', 'Class', { right:true, asc:true, title:'Draft he went in, or the first one he is eligible for' }] : null,
-      hist || cls === 'future' || Number(cls) === next ? ['pk', 'Pick', { right:true, asc:true, title:'Draft pick (italic = mock consensus; UFD = unmocked in next class)' }] : null,
+      hist || cls === 'future' || Number(cls) === next || draft ? ['pk', 'Pick', { right:true, asc:true, title:'Draft pick (italic = mock consensus; UFD = unmocked in next class)' }] : null,
       ['sc', 'Score', { right:true, title:`0-100 prospect score (draft-pick odds, percentile vs drafted ${pmPoolYears()})` }],
+      draft ? ['us', 'Usual', { right:true, title:'Average score at this slot, 2014-2026 drafts in the same order' }] : null,
       ['ts', 'Profile %ile', { right:true, title:'Profile percentile from college stats only. Drafted players: vs drafted players in the 8 classes up to his own. College players: vs drafted players in the latest 8 classes, all scored on a model fit on every FBS exit at his position, drafted or not, undrafted counted as a miss. A rank, not a chance' }],
       ['t1', one ? `${pos}${pmHit(pos)} %` : 'Starter %', { right:true,
         title:`${one ? `Top-${pmHit(pos)} ${pos}` : 'QB/TE top-12, RB/WR top-24'} odds (yrs ${one ? pmWindow(pos) : '1-3; QB/TE 1-4'}); college players from mock pick, pre-draft accuracy unvalidated` }],
+      draft ? ['ur', 'Usual starter %', { right:true, title:'Share who reached the starter line at this slot or the one either side, 2014-2022' }] : null,
       hist ? ['best', one ? `Best, yrs ${pmWindow(pos)}` : 'Best, early yrs', { right:true, asc:true, title:'Best window PPR/G rank (8+ G)' }] : null,
       hist ? ['cb', 'Career best', { right:true, asc:true, title:'Best career PPR/G rank (display only)' }] : null,
       pos === 'QB' ? null : ['ba', 'Breakout age', { right:true, asc:true, title:'Sept 1 age at first dominator season (muted = class estimate)' }],
       ...stat.map(([k, label, , t]) => [`st.${k}`, label, { right:true, title:t }]),
     ].filter(Boolean);
     const get = (r, k) => k.startsWith('st.') ? pmInputVal(r, k.slice(3))
+      : k === 'slot' ? slotOf.get(r.cid)
+      : k === 'us' ? (usual(r) ? Math.round(usual(r)[0]) : null)
+      : k === 'ur' ? (usual(r) ? usual(r)[2] / usual(r)[3] : null)
       : k === 'sc' ? pmScore(r)
       : k === 't1' ? pmChance(r)
       : k === 'best' ? (r.out ? r.out[2] || 999 : null)
@@ -16303,8 +16336,10 @@
       if (k === 'n') return h('div', { class:'hs-cell' }, playerShot(r, 22), h('div', { class:'name-cell', title:[v, r.sch, r.id ? `${r.y} pick ${r.pk}` : null].filter(Boolean).join(', ') },
         tablePlayerName(v, r.p, r.id, { tag:'button', type:'button', class:'name player-name-button',
           onclick:(e) => { e.stopPropagation(); openRow(r); } }),
-        r.sch || (hist && !r.id) ? h('span', { class:'muted prm-school' },
+        r.sch || !one || (hist && !r.id) ? h('span', { class:'muted prm-school' },
+          one ? null : h('span', { class:'prm-pos-inline', 'aria-hidden':'true' }, `${r.p} `),
           hist && !r.id ? h('span', { class:'prm-future-tag' }, 'Future') : null, r.sch || '') : null));
+      if (k === 'ur') return v == null ? '·' : h('span', { title:`${usual(r)[2]} of ${usual(r)[3]} players` }, pmPct(v));
       if (k.startsWith('st.')) return stat.find(s => `st.${s[0]}` === k)[2](v);
       if (k === 'ba') return r.p === 'QB' ? h('span', { class:'muted', title:'N/A for QBs' }, 'n/a') : pmAge(r, v);
       if (k === 'cb') return v == null ? '·' : h('span', { title:`${pmDec(r.cb[0])} PPR/G` }, `${r.p}${v}`);
@@ -16315,18 +16350,35 @@
         : h('em', { title:`From ${pmMockNote(r)}; pre-draft accuracy unvalidated`
             + (k === 'sc' ? `. Percentile vs drafted ${r.p}s' draft-slot odds (no college-profile adjustment)` : '') },
           k === 't1' ? pmPct(v) : String(v));
-      if (k === 'pk' && !r.y) return v == null ? '·' : v === 999 ? h('em', { class:'muted', title:pmNoPick(r) }, 'UFD') : h('em', { title:pmMockGap(r) || pmMockNote(r) }, pmDec(v) + (pmMockGap(r) ? '*' : ''));
+      if (k === 'pk' && !r.y) return v == null ? '·' : v === 999 ? h('em', { class:'muted', title:pmNoPick(r) }, 'UFD') : h('em', { title:pmMockGap(r) || pmMockNote(r) }, [pmDec(v) + (pmMockGap(r) ? '*' : ''), draft && nMock(r) <= 3 ? h('span', { class:'prm-sub muted' }, `${nMock(r)} mock${nMock(r) === 1 ? '' : 's'}`) : null]);
       return v == null ? '·' : String(v);
     };
     const card = h('div', { class:'card' });
     main.appendChild(card);
+    main.appendChild(h('details', { class:'source-note' }, h('summary', null, 'How the score works'),
+      h('ul', { class:'source-note-list' }, ...[
+        ...(draft ? [
+          'Slot: the order KeepTradeCut values have put rookies in by June, from position and NFL pick alone (2023-2026 classes), read here at each mock pick. Given real NFL picks, it missed the real top 24 by 4.5 slots on average in 1QB and 4.3 in superflex (3 to 7 by class). Ordering by Score missed by 5.5 and 5.1, by NFL pick 6.9 and 5.3. Mock picks add error nobody has measured. Slots assume 12 teams; #11 and later show the overall pick for smaller leagues.',
+          'Usual: average score at that slot over the 2014-2026 drafts, every class put in the same order, each player scored at his real NFL pick. Scores rank a player within his position, so tight ends tend to read above their slot; quarterbacks read below it in superflex but often above it in 1QB.',
+          'Usual starter %: share who reached the starter line at that slot or the one either side, 2014-2022. At most 27 players each, so a rate can be off by about 15 points either way.',
+          'TEP uses KeepTradeCut\'s current half-point tight end premium. It has not been tested on past drafts.',
+        ] : []),
+        `Percentile of hit-line odds vs drafted peers, ${pmPoolYears()} classes (QB/TE: top-12 yrs 1-4; RB/WR: top-24 yrs 1-3, 8+ G).`,
+        draft ? null : 'Hit odds start from draft slot and adjust for the college profile (production, size/speed, age, recruiting, conference); each card shows how much each part added. Players with no college record use draft slot only.',
+        'Top-6 QB/TE and top-12 RB/WR odds are not shown: that cutoff is not one the model was validated on, and at QB and WR its odds were miscalibrated on past classes.',
+        PM_NO_PREDRAFT,
+        'An edge over draft slot alone is unproven at every position. For players drafted since 2016 the average gain is close to zero (0.0003 log loss, 571 players, 90% interval -0.006 to +0.007); each card shows its position\'s check.',
+        '* on a mock pick: at least one other mock left him out, or too few mocks list him. His card says which.',
+        'Offense only (no QB breakout age).',
+        'Green = better, red = worse than the players at his position in this table (lower is better for Pick, Finish and Breakout age).',
+      ].filter(Boolean).map(s => h('li', null, s)))));
     // Sort and search redraw only the table, so the search box keeps focus while typing.
     function render() {
       card.innerHTML = '';
       const q = (prospectSort.q || '').toLowerCase();
-      const rows = q ? all.filter(r => `${r.n} ${r.sch || ''}`.toLowerCase().includes(q)) : all.slice();
+      const rows = all.filter(r => (!draft || slotOf.has(r.cid)) && (!q || `${r.n} ${r.sch || ''}`.toLowerCase().includes(q)));
       if (prospectSort.view === 'scatter') { card.appendChild(prospectScatter(rows, openRow, one)); return; }
-      const { key, dir } = cols.some(c => c[0] === prospectSort.key) ? prospectSort : { key:'n', dir:'asc' };
+      const { key, dir } = cols.some(c => c[0] === prospectSort.key) || (draft && prospectSort.key === 'slot') ? prospectSort : { key:'n', dir:'asc' };
       const sgn = dir === 'desc' ? -1 : 1;
       // Blanks last both ways; ties (and blanks) fall to the pick, real or mock, so UFD and unmocked sink.
       const byPick = (a, b) => { const x = get(a, 'pk'), y = get(b, 'pk');
@@ -16337,7 +16389,8 @@
         return (typeof x === 'string' ? x.localeCompare(y) : x - y) * sgn || byPick(a, b);
       });
       if (!rows.length) {
-        card.appendChild(h('div', { class:'empty' }, q ? 'No prospects match that search.'
+        card.appendChild(h('div', { class:'empty' }, draft && !slotOf.size ? `No mock drafts cover ${cls} yet, so there is no projected order.`
+          : q ? 'No prospects match that search.'
           : 'No prospects in this group.'));
         return;
       }
@@ -16348,7 +16401,7 @@
           prospectSort.dir = on ? (dir === 'desc' ? 'asc' : 'desc') : (o.asc ? 'asc' : 'desc');
           render();
         };
-        return h('th', { class:`clickable${on ? ' sort-active' : ''}${o.right ? ' right' : ''}${o.fit ? ' fit' : ''}`, title:o.title, tabindex:'0',
+        return h('th', { class:`clickable${on ? ' sort-active' : ''}${o.right ? ' right' : ''}${o.fit ? ' fit' : ''}${o.cls || ''}`, title:o.title, tabindex:'0',
           'aria-sort':on ? (dir === 'desc' ? 'descending' : 'ascending') : 'none', onclick:activate,
           onkeydown:(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); } } },
           label + (on ? (dir === 'desc' ? ' ↓' : ' ↑') : ''));
@@ -16376,14 +16429,12 @@
       };
       // snug: the table hugs its columns, so fit-num cannot hand every spare pixel to the name.
       const tbl = h('table', { class:'data prm-table fit-num snug' },
-        h('thead', null, h('tr', null, h('th', { class:'right' }, '#'), ...cols.map(sortHdr))),
-        h('tbody', null, ...rows.map((r, i) => h('tr', { class:`clickable${hist && !r.id ? ' prm-future' : ''}`, title: hist && !r.id ? 'Future class (undrafted)' : null, onclick:() => openRow(r) },
-          h('td', { class:'right tnum' }, String(i + 1)),
+        h('thead', null, h('tr', null, draft ? sortHdr(['slot', 'Slot', { right:true, asc:true, title:'Projected rookie draft slot, 12 teams' }]) : h('th', { class:'right' }, '#'), ...cols.map(sortHdr))),
+        h('tbody', null, ...rows.map((r, i) => h('tr', { class:`clickable${hist && !r.id ? ' prm-future' : ''}${draft && key === 'slot' && i && slotOf.get(r.cid) % 12 === 1 ? ' prm-round' : ''}`, title: hist && !r.id ? 'Future class (undrafted)' : null, onclick:() => openRow(r) },
+          h('td', { class:'right tnum' }, draft ? [pmSlotLabel(slotOf.get(r.cid)), slotOf.get(r.cid) > 10 ? h('span', { class:'prm-sub muted' }, `#${slotOf.get(r.cid)}`) : null] : String(i + 1)),
           ...cols.map(([k, , o]) => { const cf = cfAttr(r, k);
-            return h('td', { class:`${o.right ? 'right ' : ''}${o.fit ? 'fit ' : ''}tnum${cf ? cf.cls : ''}`, style: cf ? cf.style : null }, fmtCell(r, k)); })))));
+            return h('td', { class:`${o.right ? 'right ' : ''}${o.fit ? 'fit ' : ''}tnum${o.cls || ''}${cf ? cf.cls : ''}`, style: cf ? cf.style : null }, fmtCell(r, k)); })))));
       if (hist && rows.some(r => !r.id)) card.appendChild(h('div', { class:'prm-legend muted' }, h('span', { class:'prm-future-key', 'aria-hidden':'true' }), 'Hatched = Future class'));
-      card.appendChild(h('div', { class:'prm-legend muted' }, h('span', { class:'prm-cf-key', 'aria-hidden':'true' }),
-        'Green = better, red = worse vs position peers here (lower = better for Pick, Finish, Breakout age).'));
       appendTable(card, tbl);
     }
     render();

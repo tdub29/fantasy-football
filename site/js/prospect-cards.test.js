@@ -7,7 +7,7 @@ const path = require('node:path');
 
 const app = fs.readFileSync(path.join(__dirname, 'app.js'), 'utf8');
 global.window = {};
-for (const f of ['prospect-model.js', 'prospect-cut-model.js', 'prospect-sf-qb.js', 'capital-ratings.js', 'mock-consensus.js']) require(path.join(__dirname, '..', 'data', f));
+for (const f of ['prospect-model.js', 'prospect-cut-model.js', 'prospect-sf-qb.js', 'rookie-slots.js', 'capital-ratings.js', 'mock-consensus.js']) require(path.join(__dirname, '..', 'data', f));
 const M = window.PROSPECT_MODEL;
 assert(M && M.college.length, 'prospect-model.js missing');
 
@@ -35,8 +35,8 @@ const env = {
   playerShot: () => null, tablePlayerName: (name, pos, id, { tag, ...attrs }) => h(tag, attrs, name),
   history: { replaceState: (...a) => calls.push(['replace', ...a]) },
 };
-const { collegeProspectBlock, prospectModelBlock, viewProspects, pmPct } = new Function(...Object.keys(env),
-  `${app.slice(start, end)}; return { collegeProspectBlock, prospectModelBlock, viewProspects, pmPct };`)(...Object.values(env));
+const { collegeProspectBlock, prospectModelBlock, viewProspects, pmPct, pmDraftSlots, pmSlotLabel } = new Function(...Object.keys(env),
+  `${app.slice(start, end)}; return { collegeProspectBlock, prospectModelBlock, viewProspects, pmPct, pmDraftSlots, pmSlotLabel };`)(...Object.values(env));
 
 // Every college player at every position and class gets a card, from his own record. A chance needs a
 // mock pick to read the draft-slot curve at; without one the card says so and shows no number.
@@ -190,4 +190,14 @@ for (const id of qbs) {
 assert(shown > 60, `superflex line on ${shown} QBs`);
 for (const p of ['RB', 'WR', 'TE']) assert(!sfLine(Object.keys(M.nfl).find(id => M.nfl[id].p === p)).length, `${p}: QB only`);
 league = null;
+// Mock draft: one slot per mocked player in every format, quarterbacks rise in superflex and tight ends in TEP.
+{
+  const cls = M.college.filter(r => r.cls === mocked.class), n = cls.filter(r => mocked.players[r.cid]).length;
+  const S = Object.fromEntries(Object.keys(window.ROOKIE_SLOTS.slots).map(f => [f, pmDraftSlots(cls, f)]));
+  for (const f in S) assert.deepEqual([...S[f].values()], Array.from({ length:n }, (_, i) => i + 1), f);
+  const mean = (f, p) => { const v = cls.filter(r => r.p === p && S[f].has(r.cid)).map(r => S[f].get(r.cid)); return v.reduce((a, b) => a + b, 0) / v.length; };
+  assert(mean('sf', 'QB') < mean('1qb', 'QB'), 'superflex lifts quarterbacks');
+  for (const f of ['1qb', 'sf']) assert(mean(`${f}_tep`, 'TE') < mean(f, 'TE'), `${f}: TEP lifts tight ends`);
+  assert.deepEqual([1, 3, 12, 13].map(pmSlotLabel), ['1.01', '1.03', '1.12', '2.01']);
+}
 console.log('prospect-cards.test.js: card face assertions passed');
