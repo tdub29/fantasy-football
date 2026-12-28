@@ -16299,20 +16299,18 @@
     }
     main.appendChild(viewBar);
     if (draft) main.appendChild(h('div', { class:'tip' },
-      'This class uses NFL mock picks. Past slot averages use actual NFL picks.'));
+      'College profiles use college data. Draft scores use mock picks for this class and actual NFL picks for past slots.'));
     main.appendChild(filterBar);
     const slotOf = draft ? pmDraftSlots(upcoming.filter(r => r.cls === Number(cls)), fmt) : null;
     const nMock = (r) => window.CAPITAL_RATINGS.projected.players[r.cid].n;
     const usual = (r) => window.ROOKIE_SLOTS.slots[fmt][slotOf.get(r.cid) - 1];
     const pastPicks = draft ? Object.values(M.nfl).filter(r => r.pk && r.y >= window.ROOKIE_SLOTS.score_classes[0]) : [];
-    const pickComps = (r, pick) => {
-      const examples = pastPicks.filter(p => p.p === r.p)
-        .sort((a, b) => Math.abs(a.pk - pick) - Math.abs(b.pk - pick) || b.y - a.y || a.pk - b.pk)
-        .slice(0, 3);
-      return h('details', { class:'muted', onclick:(e) => e.stopPropagation() },
-        h('summary', { style:{ cursor:'pointer', fontSize:'0.7rem', whiteSpace:'nowrap' } }, 'Pick comps'),
-        ...examples.map(p => h('div', { class:'prm-sub' }, `${p.n} (${p.y}, #${p.pk})`)));
-    };
+    const compDetails = (label, examples) => h('details', { class:'muted', onclick:(e) => e.stopPropagation() },
+      h('summary', { style:{ cursor:'pointer', fontSize:'0.7rem', whiteSpace:'nowrap' } }, label),
+      ...examples.map(text => h('div', { class:'prm-sub' }, text)));
+    const pickComps = (r, pick) => compDetails('NFL pick comps', pastPicks.filter(p => p.p === r.p)
+      .sort((a, b) => Math.abs(a.pk - pick) - Math.abs(b.pk - pick) || b.y - a.y || a.pk - b.pk)
+      .slice(0, 3).map(p => `${p.n} (${p.y}, #${p.pk})`));
 
     const stat = one ? pmInputCols(pos, hist) : [];
     const cols = [
@@ -16320,9 +16318,9 @@
       one ? null : ['p', 'Pos', { asc:true, fit:true, cls:' prm-pos' }],
       hist || cls === 'future' ? ['cls', 'Class', { right:true, asc:true, title:'Draft he went in, or the first one he is eligible for' }] : null,
       hist || cls === 'future' || Number(cls) === next || draft ? ['pk', 'Pick', { right:true, asc:true, title:'Draft pick (italic = mock consensus; UFD = unmocked in next class)' }] : null,
-      ['sc', 'Score', { right:true, title:`0-100 prospect score (draft-pick odds, percentile vs drafted ${pmPoolYears()})` }],
+      ['sc', draft ? 'Draft score' : 'Score', { right:true, title:`0-100 prospect score (draft-pick odds, percentile vs drafted ${pmPoolYears()})` }],
       draft ? ['us', 'Past slot score', { right:true, title:'Mean score at this fantasy slot, using actual NFL picks from 2014 to 2026' }] : null,
-      ['ts', 'Profile %ile', { right:true, title:'Profile percentile from college stats only. Drafted players: vs drafted players in the 8 classes up to his own. College players: vs drafted players in the latest 8 classes, all scored on a model fit on every FBS exit at his position, drafted or not, undrafted counted as a miss. A rank, not a chance' }],
+      ['ts', draft ? 'College profile %ile' : 'Profile %ile', { right:true, title:'Profile percentile from college inputs only. Drafted players: vs drafted players in the 8 classes up to his own. College players: vs drafted players in the latest 8 classes, all scored on a model fit on every FBS exit at his position, drafted or not, undrafted counted as a miss. A rank, not a chance' }],
       ['t1', one ? `${pos}${pmHit(pos)} %` : 'Starter %', { right:true,
         title:`${one ? `Top-${pmHit(pos)} ${pos}` : 'QB/TE top-12, RB/WR top-24'} odds (yrs ${one ? pmWindow(pos) : '1-3; QB/TE 1-4'}); college players from mock pick, pre-draft accuracy unvalidated` }],
       draft ? ['ur', 'Past starter %', { right:true, title:'Share who reached the starter line at this slot or the one either side, 2014-2022' }] : null,
@@ -16350,6 +16348,8 @@
         r.sch || !one || (hist && !r.id) ? h('span', { class:'muted prm-school' },
           one ? null : h('span', { class:'prm-pos-inline', 'aria-hidden':'true' }, `${r.p} `),
           hist && !r.id ? h('span', { class:'prm-future-tag' }, 'Future') : null, r.sch || '') : null));
+      if (draft && k === 'ts' && r.cp?.length) return [String(v ?? '·'),
+        compDetails('Profile comps', r.cp.map(([name, year]) => `${name} (${year})`))];
       if (k === 'ur') return v == null ? '·' : h('span', { title:`${usual(r)[2]} of ${usual(r)[3]} players` }, pmPct(v));
       if (k.startsWith('st.')) return stat.find(s => `st.${s[0]}` === k)[2](v);
       if (k === 'ba') return r.p === 'QB' ? h('span', { class:'muted', title:'N/A for QBs' }, 'n/a') : pmAge(r, v);
@@ -16379,7 +16379,8 @@
           'Slot: the order KeepTradeCut values have put rookies in by June, from position and NFL pick alone (2023-2026 classes), read here at each mock pick. Given real NFL picks, it missed the real top 24 by 4.5 slots on average in 1QB and 4.3 in superflex (3 to 7 by class). Ordering by Score missed by 5.5 and 5.1, by NFL pick 6.9 and 5.3. Mock picks add error nobody has measured. Slots assume 12 teams; #11 and later show the overall pick for smaller leagues.',
           'Past slot score: average score at that fantasy slot from 2014 through 2026, using actual NFL picks. Score percentiles are relative to position. A slot can change because the player at it plays a different position.',
           'Past starter %: share who reached the starter line at that slot or within one pick, 2014 through 2022. Each estimate uses at most 27 players.',
-          'Pick comps: historical prospects at the same position with the nearest actual NFL picks, among players with cards since 2014. The examples match draft capital.',
+          'NFL pick comps: historical prospects at the same position with the nearest actual NFL picks among players with cards since 2014.',
+          'College profile compares a player\'s college inputs to past drafted players at his position. Profile comps match similar college inputs. Use Table to include players without mock picks.',
           'TEP uses KeepTradeCut\'s current half-point tight end premium. It has not been tested on past drafts.',
         ] : []),
         `Percentile of hit-line odds vs drafted peers, ${pmPoolYears()} classes (QB/TE: top-12 yrs 1-4; RB/WR: top-24 yrs 1-3, 8+ G).`,
