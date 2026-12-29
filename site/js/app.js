@@ -4073,7 +4073,7 @@
     if (pos === 'K' || SLOT_TAKES.DEF.includes(pos)) return posOptions.includes(filterPos) && takes.includes(pos);
     if (pos === 'P') return false;
     if (!lg.is_idp && isIdpPos(pos)) return false;
-    if (isIdpPos(pos) && ['weekly', 'ros', 'sleeper-weeks'].includes(view) && filterPos === 'ALL') return false;
+    if (isIdpPos(pos) && ['weekly', 'ros', 'dynasty', 'sleeper-weeks'].includes(view) && filterPos === 'ALL') return false;
     return filterPos === 'ALL' || takes.includes(pos) || takes.includes(gPos);
   }
 
@@ -4164,7 +4164,8 @@
     }
     // Weekly, ROS, Sleeper-weeks and SOS print PPR projections this league's
     // scoring cannot use, so an unsupported league gets the Stats table only.
-    if (lg.projection_unavailable && filter.view !== 'stats') {
+    if ((lg.projection_unavailable && !['stats', 'dynasty'].includes(filter.view))
+        || (!leagueDynasty && filter.view === 'dynasty')) {
       filter.view = 'stats'; filter.sort = 'rank'; filter.dir = 'asc';
     }
     const teamOfP = (p) => (window.PLAYERS[p._sleeperId] || {}).team || p.team || null;
@@ -4200,6 +4201,16 @@
     filterBar.appendChild(h('div', { class:'group' }, h('label', null, 'Search'),
       h('span', { class:'search-box' }, search, searchClear)));
 
+    // Redraw in place and leave the phone filter panel as it was, open or folded.
+    const redraw = () => {
+      const open = document.querySelector('#main .filters-toggle')?.getAttribute('aria-expanded') === 'true';
+      viewLeague(lg.id, 'players');
+      requestAnimationFrame(() => {
+        wrapDataTables(); collapseFiltersOnPhone();
+        const btn = document.querySelector('#main .filters-toggle');
+        if (open && btn?.getAttribute('aria-expanded') === 'false') btn.click();
+      });
+    };
     const viewBtns = h('div', { class:'toggle-group player-table-views', role:'group', 'aria-label':'Player table view' });
     for (const [key, label, sort, dir] of [
       ['stats','Stats','rank','asc'], ['weekly','Weekly','weekly-sleeper','desc'],
@@ -4210,33 +4221,55 @@
       // "it's unclear to me where ROS rankings are in the site" (2026-09-16)
       // was a fair reading of the UI rather than a miss.
       ['ros','ROS','weekly-ros','asc'],
+      ['dynasty','Dynasty','ktc','desc'],
       ['sleeper-weeks','Sleeper weeks',`sw:${currentWeek}`,'desc'], ['sos','SOS',`wk:${currentWeek}`,'desc'],
     ]) {
-      if (lg.projection_unavailable && key !== 'stats') continue;
+      if (key === 'dynasty' ? !leagueDynasty : lg.projection_unavailable && key !== 'stats') continue;
       viewBtns.appendChild(h('button', {
         class:`toggle ${filter.view===key?'active':''}`,
         'aria-pressed':filter.view===key ? 'true' : 'false',
+        'aria-label':label,
         onclick:() => {
-          filter.view = key; filter.sort = sort; filter.dir = dir; persist();
-          viewLeague(lg.id, 'players');
+          filter.view = key; filter.sort = sort; filter.dir = dir;
+          // yuH's own dynasty board is the defender one, so its Dynasty view opens there.
+          if (key === 'dynasty' && dynastyPlayers) { filter.pos = 'IDP'; filter.sort = 'idp-dynasty'; filter.dir = 'asc'; }
+          persist();
+          redraw();
         },
-      }, label));
+      }, key === 'sleeper-weeks' ? [h('span', { class:'view-full' }, label), h('span', { class:'view-short' }, 'By week')] : label));
     }
-    filterBar.appendChild(h('div', { class:'group' }, h('label', null, 'View'), viewBtns));
+    // Outside the filter bar: a phone folds that bar away, and the view should be one tap.
+    main.appendChild(h('div', { class:'player-viewbar' }, viewBtns));
 
     const posBtns = h('div', { class:'toggle-group rankings-pos-toggle' });
     // 'ros' renders the weekly table; keep the two in one predicate so a later
     // column or layout change cannot land on Weekly and skip ROS.
-    const weeklyTable = filter.view === 'weekly' || filter.view === 'ros';
-    const weeklyView = weeklyTable || filter.view === 'sleeper-weeks';
     const posOptions = leaguePlayerPosOptions(lg, filter.view);
     if (!posOptions.includes(filter.pos)) { filter.pos = 'ALL'; persist(); }
     const isIdpPosFilter = (p) => ['IDP', 'LB', 'DB', 'DL'].includes(p);
+    // Dynasty shows defenders in the ROS defender table and everyone else in the Stats table.
+    const dynastyView = filter.view === 'dynasty';
+    const rosTable = filter.view === 'ros' || (dynastyView && isIdpPosFilter(filter.pos));
+    const weeklyTable = filter.view === 'weekly' || rosTable;
+    // The league's own KeepTradeCut board. The site-wide Value column scales the 1QB one for superflex.
+    const ktcBoard = dynastyView ? (window.RANKINGS_SOURCES || []).flatMap(src => src.id === 'keeptradecut' ? src.rankings : [])
+      .find(b => b.format === (lg.is_superflex ? 'dynasty_sf' : 'dynasty_1qb')) : null;
+    const ktcByName = new Map((ktcBoard?.players || []).map(p => [`${norm(p.name)}|${p.pos}`, p]));
+    const ktcOf = (p) => ktcByName.get(`${norm(p.name)}|${p.pos}`) || null;
+    const weeklyView = weeklyTable || filter.view === 'sleeper-weeks';
     for (const p of posOptions) {
       posBtns.appendChild(h('button', {
         class:`toggle ${filter.pos===p?'active':''}`,
         onclick:(e) => {
           filter.pos = p;
+          if (dynastyView) {
+            const idp = isIdpPosFilter(p);
+            filter.sort = !idp ? 'ktc' : dynastyPlayers ? 'idp-dynasty' : 'idp-fp';
+            filter.dir = idp ? 'asc' : 'desc';
+            persist();
+            redraw();   // the two halves use different tables
+            return;
+          }
           if (p === 'K') { filter.sort = 'kicker-exp'; filter.dir = 'desc'; }
           // Sleeper weeks keeps its week sort; the Weekly DST board has no Vegas column.
           else if (p === 'DEF' && filter.view === 'weekly') { filter.sort = 'weekly-sleeper'; filter.dir = 'desc'; }
@@ -4390,7 +4423,7 @@
       const scrollLeft = tableWrap.querySelector('.rankings-table-scroll .tbl-scroll')?.scrollLeft
         || tableWrap.querySelector('.rankings-table-scroll')?.scrollLeft || 0;
       tableWrap.innerHTML = '';
-      const showYuhDynasty = isYuhIdp && filter.view === 'ros' && isIdpPosFilter(filter.pos);
+      const showYuhDynasty = isYuhIdp && rosTable && isIdpPosFilter(filter.pos);
       const showYuhDynastyRanks = showYuhDynasty && !!dynastyRows;
       const playerPool = showYuhDynastyRanks ? Array.from(dynastyRows.values()) : weeklyPlayers;
       if (weeklyView && !playerPool.length) {
@@ -4472,6 +4505,10 @@
       if (showYuhDynastyRanks) idpSorts.push('idp-dynasty');
       if (idpWeeklyOnly && !idpSorts.includes(filter.sort)) {
         filter.sort = showYuhDynastyRanks ? 'idp-dynasty' : 'idp-fp'; filter.dir = 'asc'; persist();
+      } else if (dynastyView) {
+        if (!idpWeeklyOnly && !/^(ktc|age|pos|name|xr:.*)$/.test(filter.sort)) {
+          filter.sort = 'ktc'; filter.dir = 'desc'; persist();
+        }
       } else if (!idpWeeklyOnly && String(filter.sort).startsWith('idp-')) {
         filter.sort = filter.view === 'ros' ? 'weekly-ros' : 'weekly-sleeper';
         filter.dir = filter.view === 'ros' ? 'asc' : 'desc';
@@ -4483,7 +4520,7 @@
       const weekOnlySort = ['weekly-vegas', 'weekly-sleeper', 'weekly-vsdelta', 'weekly-ecr',
         'weekly-gibbs-wk'].includes(filter.sort)
         || /^(weekly-x:|wc:)/.test(filter.sort || '');
-      if (!idpWeeklyOnly && (filter.view === 'ros' ? weekOnlySort : rosOnlySort)) {
+      if (!idpWeeklyOnly && !dynastyView && (filter.view === 'ros' ? weekOnlySort : rosOnlySort)) {
         [filter.sort, filter.dir] = filter.view === 'ros' ? ['weekly-ros', 'asc'] : ['weekly-sleeper', 'desc'];
         persist();
       }
@@ -4500,7 +4537,7 @@
       const dynastyRankOf = (player) => dynastyPlayers?.[String(player._sleeperId)];
       const idpWeeklyValue = (player, key) => {
         const x = xstatOf(player._sleeperId);
-        const isRos = filter.view === 'ros';
+        const isRos = rosTable;
         if (key === 'idp-dynasty' && showYuhDynastyRanks) {
           const row = dynastyRankOf(player);
           const rank = filter.pos === 'IDP' ? row?.rank : row?.positionRank;
@@ -4586,6 +4623,7 @@
         switch (sortKey) {
           // dir is -1 for desc, so (av - bv) * dir puts the highest first on the first
           // click. These used (bv - av) * dir, flipping twice: Value ↓ listed 12.5 first.
+          case 'ktc':   return compareNullableNumbers(ktcOf(a)?.ktcValue, ktcOf(b)?.ktcValue, dir, a.name, b.name);
           case 'value': av = tierValue(a, lg); bv = tierValue(b, lg); return (av - bv) * dir;
           case 'proj':  av = projPointsFor(a._sleeperId, filter.proj) ?? -1; bv = projPointsFor(b._sleeperId, filter.proj) ?? -1; return (av - bv) * dir;
           case 'gap':   av = mispricingIndex().get(String(a._sleeperId))?.gap ?? -999; bv = mispricingIndex().get(String(b._sleeperId))?.gap ?? -999; return (av - bv) * dir;
@@ -4656,12 +4694,12 @@
       };
       const idCells = (p, i) => [
         h('td', { class:'right tnum', style:{ color:'var(--fg-3)' } }, String(i + 1)),
-        h('td', { class:'right tnum', style:{ fontWeight:700 } }, String(p._overallRank || i+1)),
+        dynastyView ? null : h('td', { class:'right tnum', style:{ fontWeight:700 } }, String(p._overallRank || i+1)),
         h('td', null, h('div', { class:'name-cell' }, headshot(p._sleeperId || p.id, 22), tablePlayerName(p.name, p.pos, p._sleeperId || p.id),
           p.rookie ? h('span', { class:'badge rookie', style:{ marginLeft:'4px' } }, 'Rookie') : null,
           markButton(lg.id, p._sleeperId || p.id, p.name))),
         h('td', null, h('div', { style:{ display:'flex', alignItems:'center', gap:'6px' } }, posChip(p.pos),
-          (() => { const pr = posRankFor(p, lg); return pr
+          (() => { const k = ktcOf(p), pr = dynastyView ? k && { rank:k.ktcPosRank, label:'KeepTradeCut position rank' } : posRankFor(p, lg); return pr
             ? h('span', { class:'tip tnum', title: pr.label }, `${p.pos}${pr.rank}`) : null; })())),
         h('td', null, teamChip(teamOfP(p)), ' ', envChip(teamOf(p._sleeperId) || p.team)),
       ];
@@ -4810,7 +4848,7 @@
       // Weekly columns belong on the Weekly view and rest-of-season columns on
       // the ROS view, never both: a weekly rank beside a ROS rank under the
       // same heading is how a WR16 for this week read as his ROS opinion.
-      const isRosView = filter.view === 'ros';
+      const isRosView = rosTable;
       let tbl, appendWeeklyRows = null;
       if (weeklyTable) {
         const renderWeeklyRow = (p, i) => {
@@ -4818,7 +4856,7 @@
             return h('tr', { class:o.isMine ? 'you' : '', onclick:()=>openPlayerDetail(p.name, p._sleeperId) },
               h('td', { class:'right tnum muted' }, i + 1), weeklyNameCell(p),
               h('td', null, posChip(p.pos)), defOnly ? null : h('td', null, teamChip(teamOfP(p))),
-              weeklyOpponentCell(p), weeklyWeatherCell(p), h('td', null, o.cell),
+              ...(dynastyView ? [] : [weeklyOpponentCell(p), weeklyWeatherCell(p), h('td', null, o.cell)]),
               ...(kickerOnly ? (() => {
                 const kicker = kickerProjectionFor(p);
                 const kNum = (v, dp, tip) => h('td', { class:'right tnum', title:tip }, v == null ? emptyValue() : fmt.decimal(v, dp));
@@ -4877,7 +4915,7 @@
                   dynastyRank === null ? emptyValue() : `${filter.pos === 'IDP' ? '#' : filter.pos}${dynastyRank}`)] : []),
                   h('td', { class:'right tnum', title: isRosView ? 'FantasyPros Dynasty IDP ECR' : `FantasyPros W${currentWeek} IDP ECR` },
                     fpVal == null ? emptyValue() : `#${Math.round(fpVal)}`),
-                  pointCell(weekly.sleeper?.[currentWeek - 1], `Sleeper W${currentWeek} in yuH scoring`),
+                  dynastyView ? null : pointCell(weekly.sleeper?.[currentWeek - 1], `Sleeper W${currentWeek} in yuH scoring`),
                   ...(showYuhXstats ? [
                     xCell('idp-xstats', 2, xstatsCurrent ? `xStats v7 W${currentWeek}, yuH scoring${x.inj ? ` (${x.inj})` : ''}` : `xStats v7 data unavailable for W${currentWeek}`),
                     xCell('idp-xsnaps', 1, 'Expected defensive snaps in a neutral matchup'),
@@ -4885,6 +4923,7 @@
                     xCell('idp-matchup', 2, 'Opponent-adjusted points minus neutral-matchup points', true),
                   ] : []),
                   h('td', { class:'right tnum', title: x.gp ? `${x.gp} games played` : 'YTD PPG' }, x.ytd == null ? emptyValue() : fmt.decimal(x.ytd, 1)),
+                  dynastyView ? h('td', null, o.cell) : null,
                 ];
               })() : [
                 isRosView ? null : pointCell(weekly.vegas,
@@ -4947,13 +4986,14 @@
               ]));
         };
         const body = h('tbody', null, ...rows.map(renderWeeklyRow));
-        tbl = h('table', { class:'data weekly-rankings-table' },
+        tbl = h('table', { class:`data weekly-rankings-table${dynastyView ? ' dynasty-idp-table' : ''}` },
           h('thead', null, h('tr', null,
             h('th', { class:'right', style:{ width:'46px' } }, '#'),
             h('th', null, 'Player'), h('th', null, 'Pos'), defOnly ? null : h('th', null, 'Team'),
-            h('th', { class:'center', title:`Week ${currentWeek} opponent and defense-vs-position rank` }, 'Opp'),
-            h('th', { class:'center', title:`Week ${currentWeek} game-day forecast; hover an icon for the numbers` }, 'Wx'),
-            h('th', null, 'Owner'),
+            ...(dynastyView ? [] : [
+              h('th', { class:'center', title:`Week ${currentWeek} opponent and defense-vs-position rank` }, 'Opp'),
+              h('th', { class:'center', title:`Week ${currentWeek} game-day forecast; hover an icon for the numbers` }, 'Wx'),
+              h('th', null, 'Owner')]),
             ...(kickerOnly ? [
               sortHdr('weekly-sleeper', 'Sleeper', { right:true, title:'Sleeper weekly kicker projection.' }),
               sortHdr('kicker-exp', 'K Proj', { right:true, title:`Wk ${currentWeek} kicker projection (<0.5 pts = tie)` }),
@@ -4984,7 +5024,7 @@
             ] : idpWeeklyOnly ? [
               ...(showYuhDynastyRanks ? [sortHdr('idp-dynasty', 'Dynasty Rank', { right:true, title:`yuH ${filter.pos === 'IDP' ? 'overall' : filter.pos} dynasty rank. ${dynastyAsOf}.` })] : []),
               sortHdr('idp-fp', isRosView ? 'FP Dyn' : 'FP ECR', { right:true, title: isRosView ? 'FantasyPros Dynasty IDP ECR' : `FantasyPros W${currentWeek} IDP ECR` }),
-              sortHdr('idp-slp', 'Sleeper', { right:true, title:`Sleeper W${currentWeek} projection scored under yuH rules` }),
+              dynastyView ? null : sortHdr('idp-slp', 'Sleeper', { right:true, title:`Sleeper W${currentWeek} projection scored under yuH rules` }),
               ...(showYuhXstats ? [
                 sortHdr('idp-xstats', 'xStats', { right:true, title:`xStats v7, yuH scoring, Week ${currentWeek}; model estimate with matchup adjustment` }),
                 sortHdr('idp-xsnaps', 'xSnaps', { right:true, title:'Expected defensive snaps in a neutral matchup (xStats v7)' }),
@@ -4992,6 +5032,7 @@
                 sortHdr('idp-matchup', 'Matchup Δ', { right:true, title:'Opponent-adjusted xStats points minus neutral-matchup points; unavailable for inactive players or byes' }),
               ] : []),
               sortHdr('idp-ytd', 'YTD', { right:true, title:'2026 season YTD PPG in yuH scoring' }),
+              dynastyView ? h('th', null, 'Owner') : null,
             ] : [
               isRosView ? null : sortHdr('weekly-vegas', 'Vegas', { right:true, title:'BettingPros (or sportsbook fallback), Polymarket US, PrizePicks, then Sleeper fills' }),
               isRosView ? null : sortHdr('weekly-sleeper', 'Sleeper', { right:true, title:'Sleeper weekly PPR projection' }),
@@ -5064,26 +5105,28 @@
       } else {
         // Stats mode: identity + rankings + our category/tier + projection + projected
         // stat line + offensive SOS rank + owner.
-        const OFFCOLS = [['pass_yd','PaYd'],['pass_td','PaTD'],['pass_int','INT'],['rush_yd','RuYd'],['rush_td','RuTD'],['rec','Rec'],['rec_yd','ReYd'],['rec_td','ReTD']];
+        const seasonCols = hasProj && !dynastyView;
+        const OFFCOLS = dynastyView ? [] : [['pass_yd','PaYd'],['pass_td','PaTD'],['pass_int','INT'],['rush_yd','RuYd'],['rush_td','RuTD'],['rec','Rec'],['rec_yd','ReYd'],['rec_td','ReTD']];
         tbl = h('table', { class:'data data-sticky' },
           h('thead', null, h('tr', null,
             h('th', { class:'right', style:{ width:'38px' }, title:'Position in current sort' }, '#'),
-            sortHdr('rank', 'Rank', { right:true, style:{ width:'52px' } }),
+            dynastyView ? null : sortHdr('rank', 'Rank', { right:true, style:{ width:'52px' } }),
             sortHdr('name', 'Player'),
             sortHdr('pos',  'Pos'),
             h('th', null, 'Team'),
+            dynastyView ? sortHdr('ktc', 'KTC', { right:true, title:`KeepTradeCut ${lg.is_superflex ? 'superflex' : '1QB'} dynasty value` }) : null,
             sortHdr('age',  'Age', { right:true }),
             h('th', null, 'Category'),
             h('th', { class:'center', style:{ width:'40px' } }, 'Tier'),
-            leagueDynasty ? sortHdr('value','Value', { right:true, title:'KTC dynasty value' }) : null,
-            hasProj ? sortHdr('proj', 'Proj', { right:true, title:'Season projection (Proj Src)' }) : null,
-            hasProj ? sortHdr('vor', 'VOR', { right:true, title:'Points above league replacement at position' }) : null,
-            hasProj ? sortHdr('gap', 'Gap', { right:true, title:'Value rank minus projection rank (+ buy, - sell)' }) : null,
-            hasProj ? sortHdr('ppslp', 'PP−Slp', { right:true, title:'PrizePicks minus Sleeper rank (+ = Vegas higher)' }) : null,
+            leagueDynasty && !dynastyView ? sortHdr('value','Value', { right:true, title:'KTC dynasty value' }) : null,
+            seasonCols ? sortHdr('proj', 'Proj', { right:true, title:'Season projection (Proj Src)' }) : null,
+            seasonCols ? sortHdr('vor', 'VOR', { right:true, title:'Points above league replacement at position' }) : null,
+            seasonCols ? sortHdr('gap', 'Gap', { right:true, title:'Value rank minus projection rank (+ buy, - sell)' }) : null,
+            seasonCols ? sortHdr('ppslp', 'PP−Slp', { right:true, title:'PrizePicks minus Sleeper rank (+ = Vegas higher)' }) : null,
             h('th', null, 'Owner'),
             ...activeExpertSources().map(src => sortHdr('xr:' + src.id, expertColLabel(src),
               { right:true, title:`${src.expert || src.label} · ${src.title || 'rankings'}${src.updatedAt ? ', updated ' + src.updatedAt : ''}` })),
-            h('th', { class:'right', title:'Offensive strength of schedule rank (1 = easiest)' }, 'SOS'),
+            dynastyView ? null : h('th', { class:'right', title:'Offensive strength of schedule rank (1 = easiest)' }, 'SOS'),
             ...OFFCOLS.map(([, l]) => h('th', { class:'right' }, l)),
           )),
           h('tbody', null, ...rows.map((p, i) => {
@@ -5093,17 +5136,18 @@
             return h('tr', { class: o.isMine ? 'you' : '', onclick:() => openPlayerDetail(p.name, p._sleeperId),
               title: o.r ? `Owned by ${o.r.team_name}` : 'Free agent' },
               ...idCells(p, i),
+              dynastyView ? h('td', { class:'right tnum', style:{ fontWeight:700 } }, ktcOf(p) ? ktcOf(p).ktcValue.toLocaleString('en-US') : emptyValue()) : null,
               h('td', { class:'right tnum' }, (() => { const a = ageOf(p._sleeperId, p.age); return a != null ? fmt.decimal(a, 1) : h('span', { class:'muted' }, '.'); })()),
               h('td', null, ourCatChip(p._sleeperId) || pillCategory(p.category)),
               h('td', { class:'center' }, ourTierChip(p._sleeperId) || tierChip(p.tier, p.category)),
-              leagueDynasty ? h('td', { class:'right tnum' }, fmt.decimal(tierValue(p, lg), 1)) : null,
-              hasProj ? h('td', { class:'right tnum' }, (() => { const v = projPointsFor(p._sleeperId, filter.proj); return v == null ? h('span', { class:'muted' }, '·') : fmt.decimal(v, 1); })()) : null,
-              hasProj ? h('td', { class:'right' }, vorChip(p._sleeperId, lg, filter.proj) || h('span', { class:'muted' }, '·')) : null,
-              hasProj ? h('td', { class:'right' }, mispriceChip(p._sleeperId) || h('span', { class:'muted' }, '·')) : null,
-              hasProj ? h('td', { class:'right' }, ppEdgeChip(p._sleeperId) || h('span', { class:'muted' }, '·')) : null,
+              leagueDynasty && !dynastyView ? h('td', { class:'right tnum' }, fmt.decimal(tierValue(p, lg), 1)) : null,
+              seasonCols ? h('td', { class:'right tnum' }, (() => { const v = projPointsFor(p._sleeperId, filter.proj); return v == null ? h('span', { class:'muted' }, '·') : fmt.decimal(v, 1); })()) : null,
+              seasonCols ? h('td', { class:'right' }, vorChip(p._sleeperId, lg, filter.proj) || h('span', { class:'muted' }, '·')) : null,
+              seasonCols ? h('td', { class:'right' }, mispriceChip(p._sleeperId) || h('span', { class:'muted' }, '·')) : null,
+              seasonCols ? h('td', { class:'right' }, ppEdgeChip(p._sleeperId) || h('span', { class:'muted' }, '·')) : null,
               h('td', null, o.cell),
               ...expertCells(p.name, p._sleeperId),
-              h('td', { class:'right tnum', style:{ color: sos && sos.off_sos_rank <= 10 ? 'var(--green)' : sos && sos.off_sos_rank >= 23 ? 'var(--red)' : 'var(--fg-2)' } }, sos ? String(sos.off_sos_rank) : h('span', { class:'muted' }, '·')),
+              dynastyView ? null : h('td', { class:'right tnum', style:{ color: sos && sos.off_sos_rank <= 10 ? 'var(--green)' : sos && sos.off_sos_rank >= 23 ? 'var(--red)' : 'var(--fg-2)' } }, sos ? String(sos.off_sos_rank) : h('span', { class:'muted' }, '·')),
               ...OFFCOLS.map(([k]) => h('td', { class:'right tnum', style:{ color:'var(--fg-2)' } }, line[k] != null ? fmt.decimal(line[k], k.endsWith('_yd') ? 0 : 1) : h('span', { class:'muted' }, '·'))),
             );
           }))
@@ -5120,7 +5164,7 @@
       if (appendWeeklyRows && rows.length < sorted.length) {
         let shown = rows.length;
         const status = h('span', { class:'tnum', 'aria-live':'polite' }, `Showing ${shown} of ${sorted.length} players`);
-        const more = h('button', { type:'button', class:'ghost', onclick:loadNext }, 'Show more');
+        const more = h('button', { type:'button', class:'ghost', style:{ whiteSpace:'nowrap', flex:'none' }, onclick:loadNext }, 'Show more');
         const controls = h('div', { class:'tip', style:{ padding:'8px 14px', display:'flex', alignItems:'center', justifyContent:'space-between', gap:'12px' } }, status, more);
         const observeTail = () => {
           weeklyTailObserver?.disconnect();
@@ -5150,7 +5194,9 @@
         const ecrCoverage = coverage.ecr || {}, gibbsCoverage = coverage.gibbs || {};
         const limitNote = ecrCoverage.limited && ecrCoverage.limitPerPosition
           ? ` (FP top ${ecrCoverage.limitPerPosition}/pos)` : '';
-        const sourceNote = kickerOnly
+        const sourceNote = dynastyView
+          ? `Dynasty IDP · ${showYuhDynastyRanks ? `ranks use ${dynastyAsOf} data` : 'yuH ranks unavailable'} · ${sorted.length} players`
+          : kickerOnly
           ? `Week ${currentWeek} kickers · ${sorted.length} players · K Proj uses the 16-input volume-aware ridge (inputs shown right of 15+); Floor/Ceil/15+ use a separate count model.`
           : defOnly
           ? `Week ${currentWeek} D/ST · ${sorted.length} players · Sleeper component projections + Vegas opp implied pts + YTD pressure%.`
@@ -5169,7 +5215,12 @@
           + `${hasGibbsRos ? ` · Gibbs ROS ${coverage.gibbsRosPlayers} (${(coverage.gibbsRos || {}).updated})` : ' · Gibbs ROS unavailable'}`
           + `${gibbsWeekPosted ? '' : ` · Gibbs* W${currentWeek} unavailable${window.GIBBS_WEEK?.week && window.GIBBS_WEEK.week !== currentWeek ? ` (W${window.GIBBS_WEEK.week})` : ''}`}`
           + ` · See Methodology for details.`;
-        tableWrap.appendChild(h('div', { class:'tip rankings-source-note' }, sourceNote));
+        // The dynasty cutoff goes above the rows: the list keeps loading, so a footer is easy to miss.
+        tableWrap[dynastyView ? 'prepend' : 'append'](h('div', { class:'tip rankings-source-note' }, sourceNote));
+      } else if (dynastyView) {
+        tableWrap.prepend(h('div', { class:'tip rankings-source-note' }, ktcBoard
+          ? `KeepTradeCut ${lg.is_superflex ? 'superflex' : '1QB'} values · updated ${ktcBoard.publishedAt} · ${sorted.length} players`
+          : 'KeepTradeCut values unavailable.'));
       } else if (filter.view === 'sleeper-weeks') {
         tableWrap.appendChild(h('div', { class:'tip rankings-source-note' },
           `${rows.length} ${filter.pos === 'DEF' ? 'D/STs' : 'players'} · Click week heading to sort.`));
