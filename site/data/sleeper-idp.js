@@ -13,7 +13,7 @@
       "id": "sleeper-idp-2026",
       "title": "Sleeper IDP Usage Rankings (2026)",
       "url": "https://sleeper.com/research",
-      "publishedAt": "2026-12-27",
+      "publishedAt": "2026-12-28",
       "format": "idp",
       "defaultEnabled": true,
       "players": [
@@ -54,7 +54,7 @@
           "name": "Myles Garrett",
           "pos": "DL",
           "team": "LAR",
-          "age": 30,
+          "age": 31,
           "category": "cornerstone",
           "tier": "S",
           "ktcValue": 6896,

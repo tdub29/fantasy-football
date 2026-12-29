@@ -977,7 +977,12 @@ def main():
     props = bettingpros_props(season, current_week)
     if not props:
         global VEGAS_SOURCE
-        props, VEGAS_SOURCE = odds_api_props(current_week), "Sportsbooks"
+        try:
+            props = odds_api_props(current_week)
+        except (urllib.error.URLError, TimeoutError) as exc:
+            print(f"  The Odds API unavailable ({getattr(exc, 'code', type(exc).__name__)}); continuing with independent markets")
+        if props:
+            VEGAS_SOURCE = "Sportsbooks"
         print(f"  BettingPros empty; The Odds API books: {len(props)} props")
     pm_stats, pm_fantasy, pm_provenance, pm_meta = polymarket_weekly(players, games, current_week)
     pp_stats, pp_fantasy, pp_meta = prizepicks_weekly(players, games, args.prizepicks_file)
