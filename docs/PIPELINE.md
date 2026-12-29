@@ -26,6 +26,21 @@ curated source inputs under `site/data/` are retained because builders read them
 See [historical data setup](../historical/README.md) for source acquisition.
 The account-free preview uses the checked-in demo league and separate browser storage.
 
+### IDP play context
+
+Each data refresh builds `projections/idp-play-context.json` from cached
+[nflverse play-by-play and rosters](https://nflverse.com/dictionary/).
+It keeps erased pass breakups, erased sacks and quarterback hits, and defensive
+pass interference, holding, and illegal contact at play level. A pass target
+and a penalized defender are separate observations. Holding or illegal contact
+can involve a different receiver from the one the quarterback targeted.
+Named sacks and hits cover only documented pressures. Unknown player identities
+and source coverage are retained. This file supplies research evidence.
+Official fantasy scoring and projection inputs use their existing sources.
+
+Rebuild just this file from the local cache with
+`python projections/build_idp_play_context.py --offline`.
+
 ## Optional inputs and integrations
 
 - `site/data/build_jacob_gibbs.py` needs a manually supplied analyst-board CSV.
