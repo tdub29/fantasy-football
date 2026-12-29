@@ -1,0 +1,35 @@
+{
+  "players": {
+    "00-0039911": {
+      "true_rush": {
+        "season": 2026,
+        "through_week": 15,
+        "pressures": 60,
+        "pass_rush_snaps": 331,
+        "provider": "PFF",
+        "source": "https://www.pff.com/nfl/players/chop-robinson/144901",
+        "snapshot_note": "December 24 player page, before Week 16"
+      }
+    },
+    "00-0040722": {
+      "early_exits": [
+        {
+          "season": 2026,
+          "week": 15,
+          "injury": "foot",
+          "source": "https://www.baltimoreravens.com/news/mike-green-injured-reserve-nate-wiggins-jaylinn-hawkins-out-week-16-browns-ravens",
+          "published": "2026-12-26"
+        }
+      ],
+      "true_rush": {
+        "season": 2026,
+        "through_week": 15,
+        "pressures": 32,
+        "pass_rush_snaps": 301,
+        "provider": "PFF",
+        "source": "https://www.pff.com/nfl/players/Mike%20Green/151084",
+        "snapshot_note": "Through his last appearance in Week 15"
+      }
+    }
+  }
+}

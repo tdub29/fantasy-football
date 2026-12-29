@@ -58,6 +58,17 @@ conditional evidence for dynasty analysis.
 Rebuild the evidence from current local sources with
 `python projections/build_idp_role_context.py`.
 
+The next step writes `projections/idp-pass-context.json`. Full player
+participation supports observed passing-down usage and personnel counts
+when available. Otherwise, named late-down play credits document specific
+plays and on-field shares remain unknown. Formation and personnel describe
+team context. Player alignment requires its own evidence.
+
+Pressure totals and defensive snaps are matched by player and game and
+kept distinct from any documented pressure rate per pass rush. The same
+file records known absences and sourced in-game injury limitations
+separately. Rebuild it with `python projections/build_idp_pass_context.py`.
+
 ## Optional inputs and integrations
 
 - `site/data/build_jacob_gibbs.py` needs a manually supplied analyst-board CSV.
