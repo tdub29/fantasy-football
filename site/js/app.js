@@ -16214,7 +16214,7 @@
     const head = (...columns) => h('thead', null, h('tr', null, ...columns));
 
     card.appendChild(h('p', { class:'tip' },
-      `Eligible FBS players with qualifying stats. Each class uses college regular-season data through ${board.checkpoint} before its draft. A grade of 50 is the ${board.reference.join(' to ')} median at the position.`));
+      `Eligible FBS players with qualifying stats. The grade uses regular-season data through ${board.checkpoint}. Position and eligibility come from archived college records. A grade of 50 is the ${board.reference.join(' to ')} median at the position.`));
     appendTable(card, h('table', { class:'data fit-num', 'aria-label':`${year} class strength versus historical medians` },
       head(heading('Position'), heading('Scored', true),
         heading('Top 1%', true, 'Number clearing the fixed top 1% threshold at the position'),

@@ -24,6 +24,7 @@ import prospect_population as population
 VERSION = 1
 REFERENCE = (2015, 2024)
 TRAIN_END = 2025
+NEUTRAL_FIELDS = ("stars",)
 FORMATS = ("1qb", "sf", "1qb_tep", "sf_tep")
 ORDER = bpm.ROOT / "notes" / "prospect-research" / "experiments" / "RD1-rows.csv"
 
@@ -58,6 +59,7 @@ def freeze_models():
         np.testing.assert_allclose(margins(inputs, model), pipe.decision_function(inputs), rtol=1e-12, atol=1e-12)
         models[pos] = model
     return {"version": VERSION, "age": age, "train_end": TRAIN_END, "models": models,
+            "neutral_fields": list(NEUTRAL_FIELDS),
             "source_sha256": sources, "reference": list(REFERENCE)}
 
 
@@ -71,7 +73,12 @@ def score_snapshots(raw, rubric, freeze):
     frames = []
     for pos, model in rubric["models"].items():
         group = raw[raw.pos == pos].copy()
-        group["margin"] = margins(group[model["fields"]].to_numpy(float), model)
+        inputs = group[model["fields"]].to_numpy(float, copy=True)
+        # Recruiting archive coverage varies by year. Keep that input constant across classes.
+        for i, field in enumerate(model["fields"]):
+            if field in NEUTRAL_FIELDS:
+                inputs[:, i] = model["fill"][i]
+        group["margin"] = margins(inputs, model)
         if freeze:
             model["reference_margins"] = sorted(group.loc[group.year.between(*REFERENCE), "margin"])
         ref = np.asarray(model["reference_margins"])
@@ -103,6 +110,10 @@ def slot_reference(grades, ps, con):
     joined = order.merge(picks[["draft_year", "pick", "pos", "grade", "player_id"]],
                          on=["draft_year", "pick", "pos"], how="left", validate="one_to_one")
     joined = joined[joined.draft_year.between(REFERENCE[0], bpm.SEASON)]
+    return summarize_slot_grades(joined), joined
+
+
+def summarize_slot_grades(joined):
     tables = {}
     for fmt in FORMATS:
         groups = joined.groupby(f"slot_{fmt}").grade
@@ -110,7 +121,7 @@ def slot_reference(grades, ps, con):
         for slot in range(1, 49):
             values = groups.get_group(slot).dropna() if slot in groups.groups else pd.Series(dtype=float)
             tables[fmt].append({"mean": float(values.mean()) if len(values) >= 5 else None, "n": len(values)})
-    return tables, joined
+    return tables
 
 
 def payload(grades, slots, rubric, current):
@@ -146,7 +157,8 @@ def main():
         parser.error("the December college snapshot is not complete")
 
     rubric = freeze_models() if args.freeze_rubric else json.loads(args.rubric.read_text(encoding="utf-8"))
-    if rubric["version"] != VERSION or tuple(rubric["reference"]) != REFERENCE:
+    if (rubric["version"] != VERSION or tuple(rubric["reference"]) != REFERENCE
+            or tuple(rubric["neutral_fields"]) != NEUTRAL_FIELDS):
         parser.error("rubric is for a different grade version or reference period")
     uri = pdb.DB_PATH.resolve().as_uri() + "?mode=ro"
     with closing(sqlite3.connect(uri, uri=True)) as con:
