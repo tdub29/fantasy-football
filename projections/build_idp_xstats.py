@@ -809,14 +809,69 @@ def predict_player(acc: PlayerAcc, sub_role: str, opp_factors: dict[str, float],
     }
 
 
-def compute_age_curves(cache_dir: pathlib.Path, hist_dir: pathlib.Path | None, weights: dict[str, float]) -> dict[str, dict[int, float]]:
-    if hist_dir is None or not (hist_dir / "season_2025_derived.csv").exists() or not (cache_dir / "roster_2015.parquet").exists():
+AGE_ARCHIVE_COLUMNS = [
+    "player_id", "season", "season_type", "games",
+    "def_tackles_solo", "def_tackle_assists", "def_tackles_for_loss", "def_qb_hits",
+    "def_sacks", "def_sack_yards", "def_pass_defended", "def_interceptions", "def_interception_yards",
+    "def_fumbles_forced", "fumble_recovery_opp", "fumble_recovery_yards_opp",
+    "def_tds", "fumble_recovery_tds", "def_safeties", "def_fg_blocks", "def_punt_blocks", "def_pat_blocks",
+]
+
+
+def load_age_archive(cache_dir: pathlib.Path, seasons: range) -> dict[int, pd.DataFrame]:
+    """Use the complete official scoring cohort or leave the legacy cohort intact."""
+    paths = {year: cache_dir / f"stats_player_reg_{year}.parquet" for year in seasons}
+    schedule_path = cache_dir / "games.parquet"
+    if not schedule_path.is_file() or not all(path.is_file() for path in paths.values()):
+        return {}
+    try:
+        schedule = pd.read_parquet(schedule_path, columns=["season", "game_type", "home_score", "away_score"])
+        completed = schedule.loc[schedule["game_type"].eq("REG")].dropna(subset=["home_score", "away_score"])
+        played_games = completed.groupby("season").size()
+        archive = {}
+        for year, path in paths.items():
+            frame = pd.read_parquet(path, columns=AGE_ARCHIVE_COLUMNS)
+            if not frame["season"].eq(year).all() or not frame["season_type"].eq("REG").all():
+                return {}
+            is_player = frame["player_id"].notna()
+            # The non-player aggregate counts completed NFL games.
+            league_games = frame.loc[~is_player, "games"]
+            player_rows = frame.loc[is_player].copy()
+            games_in_full_player_season = 16 if year <= 2020 else 17
+            if (len(league_games) != 1 or league_games.iloc[0] != played_games.get(year)
+                    or not player_rows["player_id"].is_unique
+                    or not player_rows["games"].ge(games_in_full_player_season).any()):
+                return {}
+            archive[year] = player_rows
+    except (OSError, ValueError, KeyError):
+        return {}
+    return archive
+
+
+def compute_age_curves(
+    cache_dir: pathlib.Path, hist_dir: pathlib.Path | None, weights: dict[str, float],
+    *, provenance: dict[str, str] | None = None,
+) -> dict[str, dict[int, float]]:
+    seasons = range(2015, 2026)
+    rosters = {year: cache_dir / f"roster_{year}.parquet" for year in seasons}
+    has_rosters = all(path.is_file() for path in rosters.values())
+    archive = load_age_archive(cache_dir, seasons) if has_rosters else {}
+    legacy_paths = {
+        year: hist_dir / (f"season_{year}.csv" if year < 2025 else "season_2025_derived.csv")
+        for year in seasons if hist_dir is not None
+    }
+    has_legacy = bool(legacy_paths) and all(path.is_file() for path in legacy_paths.values())
+    if provenance is not None:
+        provenance["ageCurveSource"] = "embedded_2015_2025"
+    if not has_rosters or not (archive or has_legacy):
         return EMPIRICAL_AGE_MULT_2015_2025
+    if provenance is not None:
+        provenance["ageCurveSource"] = "nflverse_regular_season" if archive else "legacy_idp_csv"
     id_birth: dict[str, int] = {}
     id_pg: dict[str, str] = {}
     dfs: list[pd.DataFrame] = []
-    for yr in range(2015, 2026):
-        r = pd.read_parquet(cache_dir / f"roster_{yr}.parquet")
+    for yr, roster_path in rosters.items():
+        r = pd.read_parquet(roster_path)
         r = r[r["position"].isin(["DL", "LB", "DB"]) & r["gsis_id"].notna()].drop_duplicates("gsis_id")
         for row in r.itertuples(index=False):
             gid = str(row.gsis_id).strip()
@@ -826,28 +881,32 @@ def compute_age_curves(cache_dir: pathlib.Path, hist_dir: pathlib.Path | None, w
                 except ValueError:
                     pass
             id_pg[gid] = POS_GROUP_MAP.get(str(row.position), "LB")
-        if yr < 2025:
-            sdf = pd.read_csv(hist_dir / f"season_{yr}.csv")
+        sdf = archive[yr] if archive else pd.read_csv(legacy_paths[yr])
+        if not archive and yr < 2025:
             sdf = sdf[sdf["season_type"] == "REG"].copy()
-            sk_yd = pd.to_numeric(sdf["def_sack_yards"], errors="coerce").fillna(0.0).abs()
-            int_yd = pd.to_numeric(sdf["def_interception_yards"], errors="coerce").fillna(0.0)
-            fr_yd = pd.to_numeric(sdf["def_fumble_recovery_yards_opp"], errors="coerce").fillna(0.0)
-        else:
-            sdf = pd.read_csv(hist_dir / "season_2025_derived.csv")
-            sk_yd = pd.to_numeric(sdf["def_sacks"], errors="coerce").fillna(0.0) * 6.5
-            int_yd = pd.to_numeric(sdf["def_interceptions"], errors="coerce").fillna(0.0) * 12.0
-            fr_yd = pd.to_numeric(sdf["def_fumble_recovery_opp"], errors="coerce").fillna(0.0) * 4.0
 
         def col(c: str) -> pd.Series:
             return pd.to_numeric(sdf[c], errors="coerce").fillna(0.0) if c in sdf.columns else pd.Series(0.0, index=sdf.index)
+
+        if archive:
+            fr, fr_yd = col("fumble_recovery_opp"), col("fumble_recovery_yards_opp")
+            safeties = col("def_safeties")
+            blocks = col("def_fg_blocks") + col("def_punt_blocks") + col("def_pat_blocks")
+        else:
+            fr, fr_yd = col("def_fumble_recovery_opp"), col("def_fumble_recovery_yards_opp")
+            safeties = col("def_safety")
+            blocks = pd.Series(0.0, index=sdf.index)
+        sk_yd, int_yd = col("def_sack_yards").abs(), col("def_interception_yards")
+        if not archive and yr == 2025:
+            # Keep the original derived-CSV yardage estimates in the fallback cohort only.
+            sk_yd, int_yd, fr_yd = col("def_sacks") * 6.5, col("def_interceptions") * 12.0, fr * 4.0
 
         yuh_tot = score_components(
             col("def_tackles_solo"), col("def_tackle_assists"), col("def_tackles_for_loss"),
             col("def_qb_hits"), col("def_sacks"), sk_yd,
             col("def_pass_defended"), col("def_interceptions"), int_yd,
-            col("def_fumbles_forced"), col("def_fumble_recovery_opp"), fr_yd,
-            # fumble-return TDs; the current historical CSVs lack the column, so this adds 0 until they carry it.
-            col("def_tds") + col("fumble_recovery_tds"), col("def_safety"), pd.Series(0.0, index=sdf.index), weights,
+            col("def_fumbles_forced"), fr, fr_yd,
+            col("def_tds") + col("fumble_recovery_tds"), safeties, blocks, weights,
         )
         part = pd.DataFrame({
             "season": yr,
@@ -992,7 +1051,8 @@ def build(cache_dir: pathlib.Path, players_path: pathlib.Path, hist_dir: pathlib
         team_rem_opps.setdefault(ht, {})[wk] = at
         team_rem_opps.setdefault(at, {})[wk] = ht
 
-    age_table = compute_age_curves(cache_dir, hist_dir, weights)
+    age_curve_provenance: dict[str, str] = {}
+    age_table = compute_age_curves(cache_dir, hist_dir, weights, provenance=age_curve_provenance)
     fp_wk, fp_dyn = load_fp_ranks(raw_dir, cache_dir, target_week, cw)
 
     r_cur_sr = cur_panel.sort_values("week").drop_duplicates("player_id", keep="last").set_index("player_id")["sub_role"].to_dict()
@@ -1143,6 +1203,7 @@ def build(cache_dir: pathlib.Path, players_path: pathlib.Path, hist_dir: pathlib
         "modelId": MODEL_ID,
         "replPpg": round(repl_ppg, 2),
         "scoring": weights,
+        **age_curve_provenance,
         "players": dict(sorted(players_out.items(), key=lambda kv: (kv[1].get("rosRk") or 99999, kv[1].get("dynRk") or 99999))),
     }
 
