@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter, defaultdict
+from datetime import datetime, timezone
 import json
 from pathlib import Path
 import re
@@ -176,10 +177,10 @@ def collect_play(row, roster):
 
 def collect_season(year, cache, offline):
     past = year < season_now()
-    pbp = selected_table(ensure_file(cache, "pbp", f"play_by_play_{year}.parquet", past, offline), PBP_COLUMNS)
-    roster = roster_index(selected_table(
-        ensure_file(cache, "rosters", f"roster_{year}.parquet", past, offline), ROSTER_COLUMNS,
-    ).to_pylist())
+    pbp_path = ensure_file(cache, "pbp", f"play_by_play_{year}.parquet", past, offline)
+    roster_path = ensure_file(cache, "rosters", f"roster_{year}.parquet", past, offline)
+    pbp = selected_table(pbp_path, PBP_COLUMNS)
+    roster = roster_index(selected_table(roster_path, ROSTER_COLUMNS).to_pylist())
     games = defaultdict(set)
     coverage = Counter()
     plays = []
@@ -199,6 +200,10 @@ def collect_season(year, cache, offline):
     kinds = ("nullified_breakup", "nullified_pressure", *COVERAGE_TYPES.values())
     return {
         "season": year,
+        "source_files": {
+            path.name: datetime.fromtimestamp(path.stat().st_mtime, timezone.utc).isoformat()
+            for path in (pbp_path, roster_path)
+        },
         "games_by_week": {int(week): len(ids) for week, ids in sorted(games.items())},
         "coverage_by_type": {
             kind: {metric: coverage[kind, metric] for metric in
@@ -213,17 +218,27 @@ def collect_season(year, cache, offline):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     current = season_now()
-    parser.add_argument("--years", type=int, nargs="+",
-                        default=list(range(max(COLLECTION_START, current - 3), current + 1)))
+    parser.add_argument("--years", type=int, nargs="+")
     parser.add_argument("--cache", type=Path, default=DEFAULT_CACHE)
     parser.add_argument("--offline", action="store_true")
     parser.add_argument("--output", type=Path, default=OUTPUT)
     args = parser.parse_args()
 
-    seasons = [collect_season(year, args.cache, args.offline) for year in sorted(set(args.years))]
+    years = sorted(set(args.years or range(COLLECTION_START, current + 1)))
+    missing = []
+    if args.offline and args.years is None:
+        missing = [
+            year for year in years
+            if not (args.cache / f"play_by_play_{year}.parquet").is_file()
+            or not (args.cache / f"roster_{year}.parquet").is_file()
+        ]
+        if current in missing:
+            raise SystemExit(f"No current-season play-by-play and roster cache for {current}")
+    seasons = [collect_season(year, args.cache, args.offline) for year in years if year not in missing]
     payload = {
         "schema_version": 1,
         "source": "nflverse play_by_play and rosters",
+        "unavailable_seasons": missing,
         "pressure_scope": "Explicitly named erased sacks and QB hits. Hurries are unobserved.",
         "pass_target_scope": "Intended receiver on the play. Holding and illegal contact can involve another receiver.",
         "seasons": seasons,
