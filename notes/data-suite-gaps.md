@@ -95,7 +95,7 @@ Downloaded public data this relies on:
 
 | # | Capability | Status | Evidence on our site | Public source to fill | Downloaded | Status 2026-09-27 |
 |---|---|---|---|---|---|---|
-| 38 | By head coach, playcaller, opposing HC or DC | partial | Staff card on the player card (`contextBlock`, `context.js` `teams.coach` with play caller and tenure); no stat split by coach | `historical/play_callers.csv`, `derived/team_coaches.csv` joined to pbp | yes | Open: playcaller split shipped in On/Off Game splits (2dc09b7, `app.js:13401`); head coach and opposing HC/DC splits not built, a new builder |
+| 38 | By head coach, playcaller, opposing HC or DC | partial | Staff card on the player card (`contextBlock`, `context.js` `teams.coach` with play caller and tenure); no stat split by coach | `historical/play_callers.csv`, `derived/team_coaches.csv` joined to pbp | yes for head coach and offensive play caller; no defensive coordinator source on disk | Open: playcaller split shipped in On/Off Game splits (2dc09b7, `app.js:13401`); head coach and opposing HC/DC splits not built, a new builder |
 | 39 | By practice participation and injury type | missing | Current status only: `injuryChip`, `players.js` `injury_status`/`injury_body_part`, advanced `report_status` | nflverse injuries `practice_status`, `report_primary_injury` | yes, 2009-2026 | Open: history shipped (fb9919a, `app.js:11328`); stat splits by practice status or injury type not built |
 | 40 | Bio filters (age, experience, height, weight, draft class, round, pick, combine) | partial | All on the page already (`players.js` age/exp, `prospect.js` draft, height, weight, drills, `athl_pct`, shown by `prospectBlock`) but Stats Lab cannot filter on any of them | none needed | yes | Fixed, 71100e9: Bio filters `app.js:13723` |
 
@@ -121,7 +121,7 @@ Downloaded public data this relies on:
 | # | Capability | Status | Evidence on our site | Public source to fill | Downloaded | Status 2026-09-27 |
 |---|---|---|---|---|---|---|
 | 48 | Pregame matchup edges between two teams | shipped 2026-09-26 | `#game/:game_id` pregame: both offenses (PROE, early-down pass%, PA%, motion%, under center%, EPA by unit) and defenses (EPA/DB allowed, pressure%, blitz%, PPR allowed by position, funnel) side by side with ranks, the five biggest edges by percentile gap, implied points, weather, each team's skill players with season usage; `#games` lists the week, and the player card matchup line and every `#sos` cell link in | pbp, schedule | yes | Fixed, 2a806d1: pregame `viewGame` `app.js:15106` |
-| 49 | Playcaller tendencies (blitz rate, coverage shells, motion, PA, early-down pass rate, PROE) | partial | Stats Lab Teams tab has PROE, early-down pass%, PA%, motion%, under ctr%, screen%, RPO%, no huddle%; Defense tab has blitz%; coverage shells missing; keyed by team, not playcaller | participation coverage 2023-2025, `play_callers.csv` | yes | Open: shell mix on the Teams tab (`app.js:13132`) is keyed by team, not playcaller |
+| 49 | Playcaller tendencies (blitz rate, coverage shells, motion, PA, early-down pass rate, PROE) | partial | Stats Lab Teams tab has PROE, early-down pass%, PA%, motion%, under ctr%, screen%, RPO%, no huddle%; Defense tab has blitz%; coverage shells missing; keyed by team, not playcaller | participation coverage 2020-2025 on disk (2023-2025 on the site); `play_callers.csv` for offense only, defensive callers not on disk | yes | Open: shell mix on the Teams tab (`app.js:13132`) is keyed by team, not playcaller |
 | 50 | Unit efficiency by situation (down/distance, personnel, script, rush concept) | partial | Team `epa_play`, `epa_pass`, `epa_rush`, `success_rate` as season totals only | pbp plus participation | yes | Open: team situational splits not built (the split cube is player level) |
 | 51 | Postgame: drive chart, full play-by-play with EPA and win probability, key plays, receiver matchups | shipped 2026-09-26 | `#game/:game_id` postgame from `games-YYYY.js` + `games-YYYY-wNN.js` (`build_game_pages.py`): drive chart, every play with down, distance, EPA, WP and WPA, top 10 by absolute WPA, each receiver's targets, catches, yards, air yards and EPA; `--self-check` ties drive yards to nflverse team box scores. Receiver vs defender matchups are not public | pbp `drive`, `epa`, `wp`, `wpa`, `desc` | yes | Fixed, 2a806d1: postgame drive chart, plays, WPA; receiver vs defender matchups are not public |
 
@@ -292,3 +292,18 @@ Open is in the rows above; none of it is a small fix.
 Our flag starts at 15 mph and 32F, so it stays silent on conditions where this study already finds a drop. Rain is the largest QB effect and snow the largest kicker effect. Treat these as hypotheses: the study uses measured weather, while we have only a forecast at decision time. Any use in a projection goes through the predictive-modeling gates, with the betting total as the baseline, since the total may already include the weather.
 
 Article (paywalled, not read): https://www.fantasypoints.com/articles/fantasy-football-weather-how-it-affects-nfl-scoring-study
+
+## Defensive tendencies by play caller (X bookmark, 2026-09-11)
+
+**Rows 38 and 49 need a source we do not have.** `historical/play_callers.csv` and `derived/team_coaches.csv` list the head coach, offensive coordinator and offensive play caller only. Keying coverage shells or blitz rate to a caller needs a season, team, defensive play caller table first, with midseason changes.
+
+Method to test once that table exists (KoalatyStats, 2026 projections for all 32 teams):
+
+1. Weight each defensive caller's past seasons toward the recent ones.
+2. Keep each tendency only as far as it held up out of sample.
+3. Returning caller: keep most of their own history. Caller who changed teams: carry their history to the new team. First-time caller: pull hard toward the league average.
+4. Project man, zone, one-high and two-high safeties, and blitz separately.
+
+Limits: participation files on disk label man/zone and shell for 2020 to 2025 (six seasons), though the site only shows 2023 to 2025. Man share of labelled plays swings by season (about 34% in 2020, 30% in 2021, 29% in 2022, 42% in 2023, 49% in 2024, 32% in 2025), so labels may not be comparable across any of these years, including 2023 to 2025; compare each defense with its own season's league average before weighting seasons together. Blitz comes from FTN n_blitzers, 2022 to 2026. The author reports no error figures here. This is a hypothesis, not a projection input: any use in a matchup or player number goes through the predictive-modeling gates. The 2026 table was a Week 1 snapshot, so do not copy its numbers.
+
+Source: https://x.com/KoalatyStats/status/2098486157751341510
