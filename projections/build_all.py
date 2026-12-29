@@ -77,6 +77,8 @@ STEPS = [
     # play-by-play, snap counts, Next Gen Stats, PFR advanced, QBR, injuries,
     # depth charts. The one builder that owns site/data/advanced.js and refreshes nflverse-cache.
     ("nflverse advanced stats",    PROJ / "build_nflverse_suite.py",      True, ["--all"]),
+    # Research evidence only. Keep this out of the score and xStats inputs.
+    ("IDP play context",           PROJ / "build_idp_play_context.py",    True, ["--offline"]),
     # IDP xStats and D/ST weekly model read weekly-rankings.js (currentWeek) AND nflverse-cache,
     # so they must run AFTER weekly rankings + nflverse advanced stats refresh both.
     ("IDP xStats (yuH)",           PROJ / "build_idp_xstats.py",          True),
