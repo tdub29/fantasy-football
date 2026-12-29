@@ -116,6 +116,7 @@ STEPS = [
     # players-nfl.json from fetch_sleeper; the self-check re-proves join rate and end years.
     ("NFL contracts (OTC)",        PROJ / "build_contracts.py",           True),
     ("contracts self-check",       PROJ / "build_contracts.py",           True, ["--self-check"]),
+    ("IDP role opportunities",     PROJ / "build_idp_role_context.py",    True),
     # College prospect model: ESPN college seasons (sportsdataverse) joined to NFL
     # outcomes, graded leave-one-class-out against draft capital alone, then scored for
     # every draftee since 2014 and the current college classes. Self-check first: it is

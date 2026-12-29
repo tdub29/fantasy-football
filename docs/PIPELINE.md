@@ -41,6 +41,23 @@ Official fantasy scoring and projection inputs use their existing sources.
 Rebuild just this file from the local cache with
 `python projections/build_idp_play_context.py --offline`.
 
+### IDP role opportunities
+
+The refresh builds `projections/idp-role-context.json` from dated depth
+charts, defensive snaps, and the current OverTheCap contract snapshot. It
+records the incumbent and younger players in the same depth-chart role,
+scheduled contract timing, and observed defensive usage when the incumbent
+was absent. Other depth-chart players are possible competitors.
+
+A scheduled expiry creates a scenario worth tracking. A team can extend
+the incumbent, add another defender, or split early-down and passing-down
+duties. Defensive snap totals show playing time. Package-level roles require
+more detailed observations. The collector preserves unknowns and supplies
+conditional evidence for dynasty analysis.
+
+Rebuild the evidence from current local sources with
+`python projections/build_idp_role_context.py`.
+
 ## Optional inputs and integrations
 
 - `site/data/build_jacob_gibbs.py` needs a manually supplied analyst-board CSV.
