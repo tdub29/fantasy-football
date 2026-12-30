@@ -15399,248 +15399,209 @@
   };
   CARD_ADV_COLS.WR = CARD_ADV_COLS.TE = CARD_ADV_COLS.RB.slice(0, 7);
   let CARD_LOG_VIEW = 'box';
-  function cardAdvLog(U, uw, pos, oppOf, schedByWk, throughWeek) {
-    const cols = CARD_ADV_COLS[pos] || CARD_ADV_COLS.RB, ix = (k) => U.fields.indexOf(k);
-    const qBy = new Map((uw.q || []).map(r => [r[0], r]));
-    const advByWk = new Map((uw.w || []).map(r => [r[0], r]));
-    const val = (row, [k, , , need]) => need && !row[ix(need)] ? null
-      : k.startsWith('q.') ? (qBy.get(row[0]) || [])[U.qFields.indexOf(k.slice(2))] : row[ix(k)];
-    const renderOpp = (wk, fallbackOpp) => {
-      const g = schedByWk && schedByWk.get(wk);
-      const raw = fallbackOpp || (g && g.opp) || '';
-      const opp = String(raw).replace(/^@\s*|^vs\.?\s*/i, '').trim();
-      if (!opp) return h('td', null, '');
-      const e = teamEnv(opp);
-      const prefix = g ? (g.home ? 'vs ' : '@ ') : (/^@/.test(String(raw)) ? '@ ' : '');
-      return h('td', { title: e ? `${opp} defense: allows ${e.implied_pa}/g (#${e.pa_rank} of 32)` : '' },
-        prefix ? h('span', { class:'muted', style:{ fontSize:'10px' } }, prefix) : null,
-        h('span', { style:{ fontWeight:700, color: defColor(opp) } }, teamChip(opp, true)));
-    };
-    const renderFuture = (wk, g) => {
-      const ou = (g.implied_pf != null && g.implied_pa != null) ? (g.implied_pf + g.implied_pa).toFixed(1) : null;
-      const diff = (g.implied_pf != null && g.implied_pa != null) ? (g.implied_pf - g.implied_pa) : null;
-      const spr = diff == null ? null : Math.abs(diff) < 0.05 ? 'PK' : `${diff > 0 ? '-' : '+'}${Math.abs(diff).toFixed(1)}`;
-      return h('tr', { class:'gl-future' },
-        h('td', { class:'tnum muted' }, `W${wk}`),
-        renderOpp(wk, g.opp),
-        h('td', { class:'gl-sched-cell tnum', colspan: String(cols.length) },
-          h('span', { class:'gl-sched-imp' }, `Imp ${g.implied_pf ?? '·'}`),
-          ou ? h('span', { class:'gl-sched-meta' }, `O/U ${ou}`) : null,
-          spr ? h('span', { class:'gl-sched-meta' }, spr) : null,
-          h('span', { class:`gl-line-pill ${g.posted ? 'is-veg' : 'is-proj'}` }, g.posted ? 'VEG' : 'proj')));
-    };
-    const rows = [];
-    const hasSched = schedByWk && schedByWk.size > 0;
-    const weeks = hasSched ? Array.from({ length:18 }, (_, i) => i + 1) : [...advByWk.keys()].sort((a, b) => a - b);
-    for (const wk of weeks) {
-      const row = advByWk.get(wk);
-      const g = hasSched ? schedByWk.get(wk) : null;
-      if (row) {
-        rows.push(h('tr', null,
-          h('td', { class:'tnum' }, `W${wk}`),
-          renderOpp(wk, oppOf.get(wk)),
-          ...cols.map(c => h('td', { class:'right tnum' }, statFmt(val(row, c), c[2])))));
-      } else if (hasSched && !g) {
-        rows.push(h('tr', { class:'gl-bye' },
-          h('td', { class:'tnum muted' }, `W${wk}`),
-          h('td', { class:'muted' }, 'BYE'),
-          h('td', { class:'gl-bye-cell', colspan: String(cols.length) }, 'Bye week')));
-      } else if (g && wk > (throughWeek || 0)) {
-        rows.push(renderFuture(wk, g));
-      } else if (g) {
-        rows.push(h('tr', { class:'gl-dnp' },
-          h('td', { class:'tnum muted' }, `W${wk}`),
-          renderOpp(wk, g.opp),
-          h('td', { class:'gl-dnp-cell', colspan: String(cols.length) }, 'DNP / no stats')));
-      }
+  // ---- player game log
+  // One entry per week, 1 to 18. `played` maps a week to his row; schedOf(team) maps a week to that team's game.
+  function buildPlayerLog(played, team, schedOf, through) {
+    // His opponent's schedule names the team he played for that week, so a traded player keeps his old team's games.
+    const teamOn = new Map([...played.keys()].sort((a, b) => a - b)
+      .map(w => [w, schedOf(played.get(w).opp)?.get(w)?.opp]).filter(([, t]) => t));
+    const known = [...teamOn.keys()], log = [];
+    const teamFor = w => teamOn.get(w)
+      || (known.some(k => k > w) ? teamOn.get(known.filter(k => k < w).at(-1) ?? known[0]) : team);
+    for (let week = 1; week <= 18; week++) {
+      const row = played.get(week), sched = schedOf(teamFor(week)), game = sched?.get(week);
+      if (!row && !sched) continue;   // a free agent has no games to list
+      log.push({ week, row, game, opp:row?.opp || game?.opp, kind:row ? 'played' : !game ? 'bye' : week > through ? 'next' : 'out' });
     }
-    return h('table', { class:'data adv-log adv-log-adv' },
-      h('thead', null, h('tr', null, h('th', null, 'Wk'), h('th', null, 'Opp'),
-        ...cols.map(([k, l]) => h('th', { class:'right', title:U.fieldDesc[k.replace('q.', '')] || '' }, l)))),
-      h('tbody', null, ...rows));
+    return log;
   }
+  // ---- end player game log
+  function teamGamesByWeek(team) {
+    const s = teamSos(nflTeam(team).code)?.schedule;
+    return s?.length ? new Map(s.map(g => [Number(g.week), g])) : null;
+  }
+  // The log every position shares. cols: [header, value of a played row, tooltip], points first.
+  // facesDefense colors the opponent by how soft its defense is; oppImplied shows the other team's total.
+  function playerLogTable(log, cols, { facesDefense = true, oppImplied = false, out = 'Did not play' } = {}) {
+    const line = g => {
+      if (g.implied_pf == null || g.implied_pa == null) return 'No line yet';
+      const diff = g.implied_pf - g.implied_pa;
+      return [oppImplied ? `Opp implied ${g.implied_pa}` : `Implied ${g.implied_pf}`, `O/U ${(g.implied_pf + g.implied_pa).toFixed(1)}`,
+        Math.abs(diff) < 0.05 ? 'PK' : `${diff > 0 ? '-' : '+'}${Math.abs(diff).toFixed(1)}`, g.posted ? null : 'proj'].filter(Boolean).join(' · ');
+    };
+    const oppCell = ({ opp, game }) => {
+      const e = facesDefense ? teamEnv(opp) : null;
+      return h('td', { class:'gl-opp', title:[e ? `${opp} defense: allows ${e.implied_pa}/g (#${e.pa_rank} of 32)` : null, game ? line(game) : null].filter(Boolean).join('. ') },
+        h('span', { class:'gl-at' }, !game ? '' : game.home ? 'vs' : '@'),
+        h('span', { style:e ? { color:defColor(opp) } : {} }, teamChip(opp, true)));
+    };
+    const cell = (v, i) => h('td', { class:`right tnum${!i ? ' gl-pts' : v === 0 ? ' gl-zero' : ''}` }, String(v ?? ''));
+    return h('div', { class:'tbl-scroll gl-scroll', tabindex:'0', role:'region', 'aria-label':'Game log' },
+      h('table', { class:`data gl-table${cols.length < 8 ? ' gl-fit' : ''}` },
+        h('thead', null, h('tr', null, h('th', { class:'gl-wk' }, 'Wk'), h('th', { class:'gl-opp' }, 'Opp'),
+          ...cols.map(([label, , tip]) => h('th', { class:'right', title:tip || '' }, label)))),
+        h('tbody', null, ...log.map(w => h('tr', { class:`gl-${w.kind}` },
+          h('td', { class:'gl-wk tnum' }, String(w.week)),
+          w.kind === 'bye' ? h('td', { class:'gl-opp' }, 'Bye') : oppCell(w),
+          ...(w.kind === 'played' ? cols.map(([, get], i) => cell(get(w.row, w.week), i))
+            : [h('td', { class:'gl-note tnum', colspan:String(cols.length) }, w.kind === 'bye' ? '' : w.kind === 'next' ? line(w.game) : out)]))))));
+  }
+  function playerLogLead(pts, scoring) {
+    const n = pts.length;
+    return h('div', { class:'gl-lead' }, n ? h('strong', { class:'tnum' }, fmt.decimal(pts.reduce((a, b) => a + b, 0) / n, 1)) : 'No games yet',
+      n ? ` points a game over ${n} game${n === 1 ? '' : 's'}, ${scoring}` : `, ${scoring}`);
+  }
+  const playerLogKey = (facesDefense) => h('div', { class:'tip' },
+    `${facesDefense ? 'Opponent green = soft defense, red = tough. ' : ''}Implied totals are Vegas lines through week ${window.TEAM_SOS?.lines_through_week ?? '?'}, projected after.`);
+
+  // Defenders and kickers: Sleeper's weekly box score, in the scoring the log names.
+  const FEED_LOG_COLS = {
+    IDP: [['Snap', s => s.tm_def_snp ? `${Math.round(100 * (s.def_snp || 0) / s.tm_def_snp)}%` : null, 'Share of defensive snaps'],
+      ['Tkl', oppStat('idp_tkl'), 'Total tackles'], ['Solo', oppStat('idp_tkl_solo'), 'Solo tackles'], ['Sack', oppStat('idp_sack'), 'Sacks'],
+      ['TFL', oppStat('idp_tkl_loss'), 'Tackles for loss'], ['QBH', oppStat('idp_qb_hit'), 'Quarterback hits'], ['INT', oppStat('idp_int'), 'Interceptions'],
+      ['PD', oppStat('idp_pass_def'), 'Passes defended'], ['FF', oppStat('idp_ff'), 'Forced fumbles']],
+    K: [['FG', s => `${s.fgm || 0}/${s.fga || 0}`, 'Field goals made / attempted'],
+      ['50+', s => `${s.fgm_50p || 0}/${(s.fgm_50p || 0) + (s.fgmiss_50p || 0)}`, 'Field goals of 50 yards or more, made / attempted'],
+      ['XP', s => `${s.xpm || 0}/${s.xpa || 0}`, 'Extra points made / attempted']],
+  };
+  function feedGameLogBlock(sleeper, pos) {
+    const idp = isIdpPos(pos), here = contextLeagueFor(pos), sid = String(sleeper.id);
+    // Same pick as the This week block: a kicker is scored in a league that starts one.
+    const lg = idp ? here : [here, ...(window.LEAGUES || []).filter(l => !isLeagueHidden(l))].find(l => (l?.roster_positions || []).includes('K')) || here;
+    const own = idp ? !!lg?.is_idp : lg?.scoring?.xpm != null;
+    const points = s => Math.round((own ? weightedSleeperStats(s, lg.scoring) : Number(idp ? s.pts_idp : s.pts_ppr) || 0) * 100) / 100;
+    const scoring = own ? `${leagueLabel(lg)} scoring` : 'Sleeper default scoring';
+    const cols = [['Pts', r => r.pts.toFixed(2), `Fantasy points, ${scoring}`],
+      ...FEED_LOG_COLS[idp ? 'IDP' : 'K'].map(([label, get, tip]) => [label, r => get(r.stats), tip])];
+    const box = h('div', { class:'gl-block' });
+    const paint = (head, played = new Map(), through = 0) => {
+      const log = buildPlayerLog(played, sleeper.team, teamGamesByWeek, through);
+      box.replaceChildren(head, ...(log.length ? [playerLogTable(log, cols, { facesDefense:!idp }), playerLogKey(!idp)] : []));
+    };
+    const wait = () => paint(h('div', { class:'gl-lead', role:'status' }, 'Loading game stats…'));
+    const load = () => {
+      wait();
+      opponentStatWeeks(projPosGroup(pos)).then(feed => {
+        const played = new Map();
+        for (const { week, rows } of feed) {
+          const r = rows.find(x => String(x.player_id) === sid && x.stats?.gp);
+          if (r) played.set(week, { opp:nflTeam(r.opponent).code, stats:r.stats, pts:points(r.stats) });
+        }
+        paint(playerLogLead([...played.values()].map(r => r.pts), scoring), played, feed.length);
+      }).catch(err => {
+        console.warn('Player game log unavailable:', err);
+        paint(h('div', { class:'gl-lead', role:'alert' }, 'Sleeper stats did not load. ', h('button', { type:'button', onclick:load }, 'Try again')));
+      });
+    };
+    wait();
+    // Sixteen weekly files: fetch them when the log is on screen, not every time a card opens.
+    const seen = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { seen.disconnect(); load(); } });
+    seen.observe(box);
+    return box;
+  }
+
   function advancedBlock(sleeper) {
-    const A = window.ADVANCED;
-    const me = sleeper && A && A.players[String(sleeper.id)];
-    const sos = sleeper && teamSos(sleeper.team);
-    const schedList = (sos && sos.schedule) || [];
-    const schedByWk = new Map(schedList.map(g => [g.week, g]));
-    if (sleeper && (sleeper.pos === 'DEF' || sleeper.pos === 'DST')) {
-      return dstGameLogBlock(sleeper, schedByWk) || (schedList.length ? scheduleStrip(sleeper) : null);
-    }
-    if (!me) return schedList.length ? scheduleStrip(sleeper) : null;
-    const pos = me.p, keys = CARD_STAT_KEYS[pos] || [];
-    const byKey = Object.fromEntries(A.columns.map(c => [c.key, c]));
-    const pool = Object.values(A.players).filter(v => v.p === pos
+    if (!sleeper) return null;
+    const A = window.ADVANCED || {}, me = A.players?.[String(sleeper.id)];
+    const listed = String(sleeper.pos || '').toUpperCase();
+    if (listed === 'DEF' || listed === 'DST') return dstGameLogBlock(sleeper);
+    if (listed === 'K' || isIdpPos(listed)) return feedGameLogBlock(sleeper, listed);
+    const pos = me?.p || listed, F = A.logFields || [];
+    const U = window.USAGE_WEEKLY, uw = U && U.season === A.season && U.players[String(sleeper.id)];
+    const advBy = new Map((uw?.w || []).map(r => [r[0], r])), qBy = new Map((uw?.q || []).map(r => [r[0], r]));
+    const played = new Map((me?.wk || []).map(r => [r[0], Object.fromEntries(F.map((k, i) => [k, r[i]]))]));
+    // The box score skips a week he played without a touch; the snap file still has it.
+    for (const [wk, r] of advBy) if (!played.has(wk) && r[1] > 0) played.set(wk, { ...Object.fromEntries(F.map(k => [k, 0])), opp:null, snap_pct:r[1] });
+    const log = buildPlayerLog(played, sleeper.team, teamGamesByWeek, A.throughWeek || 0);
+
+    const lead = [['Pts', r => r.ppr == null ? null : Number(r.ppr).toFixed(1), 'Full PPR fantasy points'],
+      ['Snap', r => r.snap_pct == null ? null : `${Math.round(r.snap_pct * 100)}%`, 'Share of offensive snaps']];
+    const rush = [['Car', 'car', 'Carries'], ['Ru yds', 'rush_yds', 'Rushing yards'], ['Ru TD', 'rush_td', 'Rushing touchdowns']];
+    const rec = [['Tgt', 'tgt', 'Targets'], ['Rec', 'rec', 'Receptions'], ['Yds', 'rec_yds', 'Receiving yards'], ['TD', 'rec_td', 'Receiving touchdowns']];
+    const pass = [['Att', 'att', 'Pass attempts'], ['Yds', 'pass_yds', 'Passing yards'], ['TD', 'pass_td', 'Passing touchdowns'], ['INT', 'int', 'Interceptions']];
+    const box = (pos === 'QB' ? [...pass, ...rush] : pos === 'RB' ? [...rush, ...rec] : [...rec, ...rush]).map(([l, k, tip]) => [l, r => r[k], tip]);
+    const advVal = (wk, [k, , , need]) => {
+      const row = advBy.get(wk), ix = f => U.fields.indexOf(f);
+      return !row || (need && !row[ix(need)]) ? null : k.startsWith('q.') ? qBy.get(wk)?.[U.qFields.indexOf(k.slice(2))] : row[ix(k)];
+    };
+    const adv = advBy.size ? (CARD_ADV_COLS[pos] || CARD_ADV_COLS.RB).map(c => [c[1], (_, wk) => statFmt(advVal(wk, c), c[2]), U.fieldDesc[c[0].replace('q.', '')]]) : null;
+    const hold = h('div'), views = { box, adv };
+    const viewBtns = adv ? h('span', { class:'sos-position-tabs adv-log-views', role:'group', 'aria-label':'Game log view' },
+      ...[['box', 'Box score'], ['adv', 'Advanced']].map(([k, l]) => h('button', { type:'button', class:'ghost', dataset:{ view:k },
+        onclick:() => { CARD_LOG_VIEW = k; showLog(); } }, l))) : null;
+    const showLog = () => {
+      const k = views[CARD_LOG_VIEW] ? CARD_LOG_VIEW : 'box';
+      hold.replaceChildren(playerLogTable(log, [...lead, ...views[k]], { out:'No offensive snaps' }));
+      for (const b of viewBtns ? viewBtns.children : []) {
+        b.classList.toggle('active', b.dataset.view === k);
+        b.setAttribute('aria-pressed', String(b.dataset.view === k));
+      }
+    };
+    showLog();
+
+    const byKey = Object.fromEntries((A.columns || []).map(c => [c.key, c]));
+    const pool = Object.values(A.players || {}).filter(v => v.p === pos
       && (pos === 'QB' ? (v.dropbacks || 0) >= 15 : (v.snap_pct || 0) >= 0.2));
     const rankOf = (c) => {
       const v = me[c.key];
       if (v == null || typeof v !== 'number') return null;
       const vals = pool.map(x => x[c.key]).filter(x => typeof x === 'number');
       const better = vals.filter(x => (c.lowerBetter ? x < v : x > v)).length;
-      return { rank: better + 1, of: vals.length };
+      // A column holding one value for the whole position (an unfilled feed) says nothing about him.
+      return { rank: better + 1, of: vals.length, flat: vals.length > 1 && vals.every(x => x === vals[0]) };
     };
-    const cells = keys.map(k => byKey[k]).filter(c => c && me[c.key] != null).map(c => {
-      const r = rankOf(c);
-      const tone = r && r.of >= 10 ? (r.rank <= Math.ceil(r.of * 0.2) ? 'delta-up'
-        : r.rank > Math.floor(r.of * 0.8) ? 'delta-down' : '') : '';
-      return h('div', { class:'adv-stat', title:c.desc },
-        h('div', { class:'adv-stat-label' }, c.label),
-        h('div', { class:`adv-stat-value tnum ${tone}` }, statFmt(me[c.key], c.fmt)),
-        r ? h('div', { class:'adv-stat-rank tnum' }, `${pos}${r.rank} of ${r.of}`) : null);
-    });
-    const F = A.logFields || [];
-    const idx = (k) => F.indexOf(k);
-    const logCols = pos === 'QB'
-      ? [['att', 'Att'], ['pass_yds', 'Yds'], ['pass_td', 'TD'], ['int', 'INT'], ['car', 'Car'], ['rush_yds', 'Ru yds'], ['ppr', 'PPR']]
-      : [['snap_pct', 'Snap%'], ['tgt', 'Tgt'], ['rec', 'Rec'], ['rec_yds', 'Yds'], ['rec_td', 'TD'],
-         ['car', 'Car'], ['rush_yds', 'Ru yds'], ['rush_td', 'Ru TD'], ['ppr', 'PPR']];
-    const boxByWk = new Map((me.wk || []).map(row => [row[idx('week')], row]));
-    const hasSched = schedByWk.size > 0;
-    const renderBoxOpp = (wk, fallbackOpp) => {
-      const g = schedByWk.get(wk);
-      const raw = fallbackOpp || (g && g.opp) || '';
-      const opp = String(raw).replace(/^@\s*|^vs\.?\s*/i, '').trim();
-      if (!opp) return h('td', null, '');
-      const e = teamEnv(opp);
-      const prefix = g ? (g.home ? 'vs ' : '@ ') : (/^@/.test(String(raw)) ? '@ ' : '');
-      return h('td', { title: e ? `${opp} defense: allows ${e.implied_pa}/g (#${e.pa_rank} of 32)` : '' },
-        prefix ? h('span', { class:'muted', style:{ fontSize:'10px' } }, prefix) : null,
-        h('span', { style:{ fontWeight:700, color: defColor(opp) } }, teamChip(opp, true)));
-    };
-    const renderBoxFuture = (wk, g) => {
-      const ou = (g.implied_pf != null && g.implied_pa != null) ? (g.implied_pf + g.implied_pa).toFixed(1) : null;
-      const diff = (g.implied_pf != null && g.implied_pa != null) ? (g.implied_pf - g.implied_pa) : null;
-      const spr = diff == null ? null : Math.abs(diff) < 0.05 ? 'PK' : `${diff > 0 ? '-' : '+'}${Math.abs(diff).toFixed(1)}`;
-      return h('tr', { class:'gl-future' },
-        h('td', { class:'tnum muted' }, `W${wk}`),
-        renderBoxOpp(wk, g.opp),
-        h('td', { class:'gl-sched-cell tnum', colspan: String(logCols.length) },
-          h('span', { class:'gl-sched-imp' }, `Imp ${g.implied_pf ?? '·'}`),
-          ou ? h('span', { class:'gl-sched-meta' }, `O/U ${ou}`) : null,
-          spr ? h('span', { class:'gl-sched-meta' }, spr) : null,
-          h('span', { class:`gl-line-pill ${g.posted ? 'is-veg' : 'is-proj'}` }, g.posted ? 'VEG' : 'proj')));
-    };
-    const boxRows = [];
-    const boxWeeks = hasSched ? Array.from({ length:18 }, (_, i) => i + 1) : [...boxByWk.keys()].sort((a, b) => a - b);
-    for (const wk of boxWeeks) {
-      const row = boxByWk.get(wk);
-      const g = hasSched ? schedByWk.get(wk) : null;
-      if (row) {
-        boxRows.push(h('tr', null,
-          h('td', { class:'tnum' }, `W${wk}`),
-          renderBoxOpp(wk, row[idx('opp')]),
-          ...logCols.map(([k]) => {
-            const v = row[idx(k)];
-            return h('td', { class:'right tnum' }, v == null ? '' : k === 'snap_pct' ? `${Math.round(v * 100)}%` : String(v));
-          })));
-      } else if (hasSched && !g) {
-        boxRows.push(h('tr', { class:'gl-bye' },
-          h('td', { class:'tnum muted' }, `W${wk}`),
-          h('td', { class:'muted' }, 'BYE'),
-          h('td', { class:'gl-bye-cell', colspan: String(logCols.length) }, 'Bye week')));
-      } else if (g && wk > (A.throughWeek || 0)) {
-        boxRows.push(renderBoxFuture(wk, g));
-      } else if (g) {
-        boxRows.push(h('tr', { class:'gl-dnp' },
-          h('td', { class:'tnum muted' }, `W${wk}`),
-          renderBoxOpp(wk, g.opp),
-          h('td', { class:'gl-dnp-cell', colspan: String(logCols.length) }, 'DNP / no stats')));
-      }
-    }
-    const log = boxRows.length ? h('table', { class:'data adv-log' },
-      h('thead', null, h('tr', null, h('th', null, 'Wk'), h('th', null, 'Opp'),
-        ...logCols.map(([, l]) => h('th', { class:'right' }, l)))),
-      h('tbody', null, ...boxRows)) : null;
-    // Box score or Advanced. Played weeks switch columns; bye and upcoming weeks stay inline.
-    const U = window.USAGE_WEEKLY, uw = U && U.season === A.season && U.players[String(sleeper.id)];
-    const oppOf = new Map((me.wk || []).map(row => [row[idx('week')], row[idx('opp')]]));
-    const views = { box:log, adv:uw && uw.w.length ? cardAdvLog(U, uw, pos, oppOf, schedByWk, A.throughWeek) : null };
-    const hold = h('div', { class:'tbl-scroll' });
-    const viewBtns = views.box && views.adv ? h('span', { class:'sos-position-tabs adv-log-views', role:'group', 'aria-label':'Game log view' },
-      ...[['box', 'Box score'], ['adv', 'Advanced']].map(([k, l]) => h('button', { type:'button', class:'ghost', dataset:{ view:k },
-        onclick:() => { CARD_LOG_VIEW = k; showLog(); } }, l))) : null;
-    const showLog = () => {
-      const k = views[CARD_LOG_VIEW] ? CARD_LOG_VIEW : views.box ? 'box' : 'adv';
-      hold.replaceChildren(views[k]);
-      for (const b of viewBtns ? viewBtns.children : []) {
-        b.classList.toggle('active', b.dataset.view === k);
-        b.setAttribute('aria-pressed', String(b.dataset.view === k));
-      }
-    };
-    if (views.box || views.adv) showLog();
-    return h('div', { class:'card adv-card' },
-      h('div', { class:'card-title' }, `Advanced, ${A.season} through week ${A.throughWeek}`),
-      cells.length ? h('div', { class:'adv-grid' }, ...cells) : null,
-      views.box || views.adv ? h('div', { class:'card-title', style:{ marginTop:'10px' } }, hasSched ? '2026 Game log & Schedule' : 'Game log') : null,
-      hasSched && (views.box || views.adv) ? h('div', { class:'tip', style:{ marginBottom:'6px' } },
-        `Weeks 1-18 · Opponent green = soft D, red = tough D · Vegas lines thru W${window.TEAM_SOS?.lines_through_week ?? A.throughWeek} (proj after).`) : null,
-      viewBtns,
-      views.box || views.adv ? hold : null,
-      h('div', { class:'tip', style:{ marginTop:'6px' } },
-        `Ranks are among ${pos}s with a real share of the work. (est) columns are estimates. `,
-        h('a', { href:`#stats/${pos}` }, 'Open Stats Lab'),
-        RT_POS.includes(pos) ? [' · ', h('a', { href:'#stats/Routes', class:'rt-card-link', onclick:() => rtOpenFor(sleeper.id) }, 'Targeted route tree')] : null));
+    const stats = me ? (CARD_STAT_KEYS[pos] || []).map(k => byKey[k]).filter(c => c && me[c.key] != null).map(c => ({ c, r:rankOf(c) }))
+      .filter(s => !s.r?.flat) : [];
+    const ranked = stats.filter(s => s.r && s.r.of >= 10).sort((a, b) => a.r.rank / a.r.of - b.r.rank / b.r.of);
+    const says = s => `${pos}${s.r.rank} ${s.c.label}`;
+    const tiles = pmStats(stats.map(({ c, r }) => ({ label:c.label, value:statFmt(me[c.key], c.fmt), title:c.desc,
+      sub:r ? `${pos}${r.rank} of ${r.of}` : null,
+      tone:!r || r.of < 10 ? '' : r.rank <= Math.ceil(r.of * 0.2) ? 'delta-up' : r.rank > Math.floor(r.of * 0.8) ? 'delta-down' : '' })));
+    const season = tiles && pmFold('Season stats', ranked.length > 1 ? `${says(ranked[0])}, ${says(ranked.at(-1))}` : `Through week ${A.throughWeek}`,
+      h('div', null, tiles, h('div', { class:'tip' },
+        `${A.season} through week ${A.throughWeek}. Ranks are among ${pos}s with a real share of the work. (est) columns are estimates.`),
+        h('div', { class:'gl-links' }, h('a', { href:`#stats/${pos}` }, 'Open Stats Lab'),
+          RT_POS.includes(pos) ? h('a', { href:'#stats/Routes', class:'rt-card-link', onclick:() => rtOpenFor(sleeper.id) }, 'Targeted route tree') : null)));
+    if (!log.length && !season) return null;
+    return h('div', { class:'gl-block' },
+      ...(log.length ? [h('div', { class:'gl-top' }, playerLogLead([...played.values()].map(r => Number(r.ppr) || 0), 'full PPR'), viewBtns), hold, playerLogKey(true)] : []),
+      season);
   }
 
   function fumbleFaultBlock(sleeper) {
     const F = window.FUMBLES;
     if (!F || !sleeper) return null;
-    const sid = String(sleeper.id);
-    const rb = F.rb && F.rb[sid];
+    const sid = String(sleeper.id), rb = F.rb?.[sid], df = F.def?.[sid];
+    const fixed = (v, unit = '') => v == null ? null : `${Number(v).toFixed(2)}${unit}`;
+    const fumbles = (n) => `${n} fumble${n === 1 ? '' : 's'}`;
     if (rb) {
       // fumble-fault-v1 is withdrawn from display (registry): no shrunk rate,
       // expected-lost, tags or tone. Observed counts and rates only.
-      const c = rb.cur || {}, p = rb.pool3 || {};
-      const fmtRate = (v) => v == null ? '-' : `${Number(v).toFixed(2)}%`;
-      const statTile = (label, val, sub) => h('div', { class:'adv-stat' },
-        h('div', { class:'adv-stat-label' }, label),
-        h('div', { class:'adv-stat-value tnum' }, val),
-        sub ? h('div', { class:'adv-stat-rank tnum' }, sub) : null);
-      const cells = [
-        statTile(`${F.season} Fum%`, fmtRate(c.rate100), `${c.f || 0} / ${c.t || 0}t`),
-        statTile('3yr Fum%', fmtRate(p.rate100), `${p.f || 0} / ${p.t || 0}t`),
-        statTile('Lost', String(c.fl || 0), `of ${c.f || 0} fumbles`),
-        statTile('Forced / Unf', `${c.ff || 0} / ${c.uf || 0}`, ''),
-        statTile('Rush / Rec F', `${c.f_rush || 0} / ${c.f_rec || 0}`, ''),
-      ];
-      const logs = rb.log || [];
-      const logBox = logs.length ? h('details', { class:'inj-season', open: logs.length >= 3 },
-        h('summary', null, `${F.season} Fumble log (${logs.length})`),
-        h('div', { class:'tbl-scroll' },
-          h('table', { class:'data adv-log' },
-            h('thead', null, h('tr', null,
-              h('th', null, 'Wk'), h('th', null, 'Opp'), h('th', null, 'Play'),
-              h('th', null, 'Type'), h('th', null, 'Result'), h('th', null, 'Forced By'))),
-            h('tbody', null, ...logs.map(([wk, opp, ctx, ff, fl, fn]) => h('tr', null,
-              h('td', { class:'tnum' }, `W${wk}`),
-              h('td', null, opp || '-'),
-              h('td', null, ctx || '-'),
-              h('td', null, ff ? 'Forced' : 'Unforced'),
-              h('td', { class: fl ? 'delta-down' : '' }, fl ? 'Lost' : 'Kept'),
-              h('td', null, ff ? fn : 'Self / Exchange'))))))) : null;
-      return h('div', { class:'card adv-card' },
-        h('div', { class:'card-title' }, `Ball Security · ${F.season} through week ${F.throughWeek}`),
-        h('div', { class:'adv-grid' }, ...cells),
-        logBox);
+      const c = rb.cur || {}, p = rb.pool3 || {}, logs = rb.log || [];
+      return pmFold('Ball security', c.f ? `${fumbles(c.f)}, ${c.fl || 0} lost` : 'No fumbles this season', h('div', null,
+        pmStats([
+          { label:`${F.season} rate`, value:fixed(c.rate100, '%'), sub:`${c.f || 0} in ${c.t || 0} touches`, title:'Fumbles per 100 touches' },
+          { label:'3-year rate', value:fixed(p.rate100, '%'), sub:`${p.f || 0} in ${p.t || 0} touches`, title:'Fumbles per 100 touches' },
+          { label:'Lost', value:String(c.fl || 0), sub:`of ${fumbles(c.f || 0)}` },
+          { label:'Forced', value:String(c.ff || 0), sub:`${c.uf || 0} unforced` },
+          { label:'On rushes', value:String(c.f_rush || 0), sub:`${c.f_rec || 0} on catches` }]),
+        logs.length ? h('div', { class:'tbl-scroll' }, h('table', { class:'data gl-table gl-fit' },
+          h('thead', null, h('tr', null, ...['Wk', 'Opp', 'Play', 'Result', 'Forced by'].map(t => h('th', null, t)))),
+          h('tbody', null, ...logs.map(([wk, opp, ctx, ff, fl, fn]) => h('tr', null,
+            h('td', { class:'tnum' }, String(wk)), h('td', null, opp || ''), h('td', null, ctx || ''),
+            h('td', { class:fl ? 'delta-down' : '' }, fl ? 'Lost' : 'Kept'),
+            h('td', null, ff ? fn || 'Forced' : 'Unforced')))))) : null,
+        h('div', { class:'tip' }, `${F.season} through week ${F.throughWeek}.`)));
     }
-
-    const df = F.def && F.def[sid];
     if (!df) return null;
     const c = df.cur || {}, p = df.pool3 || {};
-    const statTile = (label, val, sub, cls) => h('div', { class:'adv-stat' },
-      h('div', { class:'adv-stat-label' }, label),
-      h('div', { class:`adv-stat-value tnum ${cls || ''}` }, val),
-      sub ? h('div', { class:'adv-stat-rank tnum' }, sub) : null);
-    return h('div', { class:'card adv-card' },
-      h('div', { class:'card-title' }, `Fumble Disruption · ${F.season} through week ${F.throughWeek}`),
-      h('div', { class:'adv-grid' },
-        statTile('2026 BC FF', String(c.ff_bc || 0), `${c.ff_rb || 0} vs RB (${c.snp || 0} snp)`, ''),
-        statTile('2026 BC/1k', c.bc_1k == null ? '-' : Number(c.bc_1k).toFixed(2), `3yr: ${p.bc_1k == null ? '-' : Number(p.bc_1k).toFixed(2)}/1k`, ''),
-        statTile('Strip-Sk FF', String(c.ff_sk || 0), `3yr: ${p.ff_sk || 0}`, ''),
-        statTile('Total FF', String(c.ff || 0), `3yr: ${p.ff || 0} (${p.ff_st || 0} ST)`, '')),
-      h('div', { class:'tip', style:{ marginTop:'6px' } },
-        'Splits strip-sacks from forced fumbles against ball carriers (LB/DB average ~0.73 per 1,000 snaps).'));
+    return pmFold('Forced fumbles', `${c.ff || 0} this season, ${p.ff || 0} in 3 years`, h('div', null,
+      pmStats([
+        { label:'On ball carriers', value:String(c.ff_bc || 0), sub:`${c.ff_rb || 0} vs RBs` },
+        { label:'Per 1,000 snaps', value:fixed(c.bc_1k), sub:p.bc_1k == null ? null : `3-year ${fixed(p.bc_1k)}`, title:'Forced from ball carriers' },
+        { label:'Strip-sacks', value:String(c.ff_sk || 0), sub:`3-year ${p.ff_sk || 0}` },
+        { label:'All forced', value:String(c.ff || 0), sub:`3-year ${p.ff || 0}, ${p.ff_st || 0} ST` }]),
+      h('div', { class:'tip' }, `${F.season} through week ${F.throughWeek}, ${c.snp || 0} snaps. LBs and DBs force about 0.73 per 1,000 snaps from ball carriers.`)));
   }
 
   // Injury history on the Context tab, under career availability, from
@@ -15694,18 +15655,13 @@
   function idpEcrBlock(sleeper) {
     const X = window.IDP_XSTATS;
     const x = sleeper && X?.players?.[String(sleeper.id)];
-    if (!x || (x.fpWk == null && x.fpDyn == null && x.ytd == null)) return null;
-    const tile = (label, val, sub) => h('div', { class:'adv-stat' },
-      h('div', { class:'adv-stat-label' }, label),
-      h('div', { class:'adv-stat-value tnum' }, val),
-      sub ? h('div', { class:'adv-stat-rank tnum' }, sub) : null);
-    return h('div', { class:'card adv-card' },
-      h('div', { class:'card-title' }, `IDP rankings · W${X.week}`),
-      h('div', { class:'adv-grid' },
-        tile(`FP W${X.week} ECR`, x.fpWk != null ? `#${x.fpWk}` : '-', x.opp ? `vs ${x.opp}` : 'Unranked or BYE'),
-        tile('FP Dynasty ECR', x.fpDyn != null ? `#${x.fpDyn}` : '-', 'IDP'),
-        tile('YTD PPG', x.ytd != null ? Number(x.ytd).toFixed(1) : '-', `${x.gp || 0} GP · yuH scoring`)),
-      h('div', { class:'tip', style:{ marginTop:'6px' } }, `FantasyPros IDP consensus. YTD thru W${X.throughWeek}.`));
+    // Season points a game lead the game log, so with no rank there is nothing left to say here.
+    if (!x || (x.fpWk == null && x.fpDyn == null)) return null;
+    return pmFold('IDP ranks', [x.fpWk != null ? `#${x.fpWk} this week` : null, x.fpDyn != null ? `#${x.fpDyn} dynasty` : null].filter(Boolean).join(', '), h('div', null,
+      pmStats([
+        { label:`Week ${X.week}`, value:x.fpWk != null ? `#${x.fpWk}` : null, sub:x.opp ? `vs ${x.opp}` : null },
+        { label:'Dynasty', value:x.fpDyn != null ? `#${x.fpDyn}` : null, sub:'All IDPs' }]),
+      h('div', { class:'tip' }, 'FantasyPros IDP consensus.')));
   }
 
   // Season fantasy projection for the modal: pts from every source + the
@@ -17693,93 +17649,17 @@
     const r = e.pa_rank;
     return r <= 8 ? 'var(--red)' : r <= 16 ? 'var(--amber)' : r <= 24 ? 'var(--accent)' : 'var(--green)';
   }
-  function dstGameLogBlock(sleeper, schedByWk) {
-    const DW = window.DEFENSE_WEEKLY;
-    const rawTeam = String(sleeper?.team || sleeper?.id || '').toUpperCase();
-    const team = rawTeam === 'LA' ? 'LAR' : rawTeam;
-    const logs = DW?.gameLogs?.[team] || DW?.gameLogs?.[rawTeam];
-    if (!logs || !logs.length) return null;
-    const byWk = new Map(logs.map(r => [r.wk, r]));
-    const throughWk = DW.throughWeek || Math.max(...logs.map(r => r.wk));
-    const hasSched = schedByWk && schedByWk.size > 0;
-    const weeks = hasSched ? Array.from({ length: 18 }, (_, i) => i + 1) : [...byWk.keys()].sort((a, b) => a - b);
-    const rows = [];
-    for (const wk of weeks) {
-      const r = byWk.get(wk);
-      const g = hasSched ? schedByWk.get(wk) : null;
-      if (r) {
-        rows.push(h('tr', null,
-          h('td', { class: 'tnum' }, `W${wk}`),
-          h('td', null,
-            h('span', { class: 'muted', style: { fontSize: '10px' } }, r.home ? 'vs ' : '@ '),
-            teamChip(r.opp, true)),
-          h('td', { class: 'right tnum' }, String(r.pa)),
-          h('td', { class: 'right tnum' }, String(r.sacks)),
-          h('td', { class: 'right tnum' }, String(r.int)),
-          h('td', { class: 'right tnum' }, String(r.fr)),
-          h('td', { class: 'right tnum' }, String(r.td)),
-          h('td', { class: 'right tnum', style: { fontWeight: 700 } }, fmt.decimal(r.pts, 1))));
-      } else if (hasSched && !g) {
-        rows.push(h('tr', { class: 'gl-bye' },
-          h('td', { class: 'tnum muted' }, `W${wk}`),
-          h('td', { class: 'muted' }, 'BYE'),
-          h('td', { class: 'gl-bye-cell', colspan: '6' }, 'Bye week')));
-      } else if (g && wk > throughWk) {
-        const ou = (g.implied_pf != null && g.implied_pa != null) ? (g.implied_pf + g.implied_pa).toFixed(1) : null;
-        rows.push(h('tr', { class: 'gl-future' },
-          h('td', { class: 'tnum muted' }, `W${wk}`),
-          h('td', null,
-            h('span', { class: 'muted', style: { fontSize: '10px' } }, g.home ? 'vs ' : '@ '),
-            teamChip(g.opp, true)),
-          h('td', { class: 'gl-sched-cell tnum', colspan: '6' },
-            h('span', { class: 'gl-sched-imp' }, `Opp imp ${g.implied_pa ?? '·'}`),
-            ou ? h('span', { class: 'gl-sched-meta' }, `O/U ${ou}`) : null,
-            h('span', { class: `gl-line-pill ${g.posted ? 'is-veg' : 'is-proj'}` }, g.posted ? 'VEG' : 'proj'))));
-      }
-    }
-    return h('div', { class: 'card adv-card' },
-      h('div', { class: 'card-title' }, `${DW.season} DST Game log & Schedule`),
-      h('div', { class: 'tip', style: { marginBottom: '6px' } },
-        `Weeks 1-18 · Sleeper default DST scoring through W${throughWk} · Vegas opp implied points after.`),
-      h('div', { class: 'tbl-scroll' },
-        h('table', { class: 'data adv-log' },
-          h('thead', null, h('tr', null,
-            h('th', null, 'Wk'), h('th', null, 'Opp'),
-            h('th', { class: 'right', title: 'Points allowed' }, 'PA'),
-            h('th', { class: 'right' }, 'Sack'), h('th', { class: 'right' }, 'INT'),
-            h('th', { class: 'right', title: 'Fumble recoveries' }, 'FR'),
-            h('th', { class: 'right', title: 'Defensive + special teams TDs' }, 'TD'),
-            h('th', { class: 'right', title: 'Sleeper default DST fantasy points' }, 'Pts'))),
-          h('tbody', null, ...rows))));
-  }
-  // Game log: week-by-week schedule, opponent acronym colored by the strength of the
-  // defense faced, with Vegas (or projected) implied points for/against.
-  function scheduleStrip(sleeper) {
-    const s = sleeper && teamSos(sleeper.team); if (!s || !s.schedule?.length) return null;
-    const isDef = sleeper && (sleeper.pos === 'DEF' || sleeper.pos === 'DST');
-    const row = (g) => {
-      const e = teamEnv(g.opp);
-      return h('tr', { title: e ? `${g.opp} defense: allows ${e.implied_pa}/g (#${e.pa_rank} of 32)` : '' },
-        h('td', { class: 'tnum', style: { color: 'var(--fg-3)' } }, `W${g.week}`),
-        h('td', null,
-          h('span', { class: 'muted', style: { fontSize: '10px' } }, g.home ? 'vs ' : '@ '),
-          h('span', { style: { fontWeight: 700, color: defColor(g.opp) } }, teamChip(g.opp, true))),
-        h('td', { class: 'tnum', style: { textAlign: 'right' } }, (isDef ? g.implied_pa : g.implied_pf) ?? '·'),
-        h('td', { class: 'tnum', style: { textAlign: 'right', color: 'var(--fg-3)' } }, (isDef ? g.implied_pf : g.implied_pa) ?? '·'),
-        h('td', null, h('span', { class: 'muted', style: { fontSize: '9px' } }, g.posted ? 'VEG' : 'proj')));
-    };
-    return h('div', { class: 'card', style: { background: 'var(--bg-2)', marginBottom: '12px' } },
-      h('div', { class: 'card-title' }, '2026 Schedule & Vegas'),
-      h('div', { class: 'tip', style: { marginBottom: '6px' } },
-        `Opponent green = soft D, red = tough D · Vegas lines thru W${window.TEAM_SOS.lines_through_week} (proj after).`),
-      h('div', { class: 'tbl-scroll' },
-        h('table', { class: 'data snug', style: { fontSize: '12px' } },
-          h('thead', null, h('tr', null,
-            h('th', null, 'Wk'), h('th', null, 'Opp'),
-            h('th', { style: { textAlign: 'right' } }, isDef ? 'Opp Imp' : 'Pts'),
-            h('th', { style: { textAlign: 'right' } }, isDef ? 'Team Imp' : 'vs'),
-            h('th', null, 'Line'))),
-          h('tbody', null, ...s.schedule.map(row)))));
+  function dstGameLogBlock(sleeper) {
+    const DW = window.DEFENSE_WEEKLY, team = nflTeam(sleeper?.team || sleeper?.id).code;
+    const played = new Map((DW?.gameLogs?.[team] || []).map(r => [r.wk, r]));
+    const log = buildPlayerLog(played, team, teamGamesByWeek, DW?.throughWeek || 0);
+    if (!log.length) return null;
+    return h('div', { class:'gl-block' },
+      playerLogLead([...played.values()].map(r => r.pts), 'Sleeper default scoring'),
+      playerLogTable(log, [['Pts', r => fmt.decimal(r.pts, 1), 'Sleeper default defense fantasy points'], ['PA', r => r.pa, 'Points allowed'],
+        ['Sack', r => r.sacks, 'Sacks'], ['INT', r => r.int, 'Interceptions'], ['FR', r => r.fr, 'Fumble recoveries'],
+        ['TD', r => r.td, 'Defensive and special teams touchdowns']], { facesDefense:false, oppImplied:true }),
+      playerLogKey(false));
   }
 
   function projUnitData() { return (window.OFFENSE_PROJ || {})[PROJ_STATE.unit] || { sources: [], players: [], stat_keys: [] }; }
@@ -20973,17 +20853,19 @@
     const U = window.USAGE_WEEKLY;
     const me = sleeper && U && U.players[String(sleeper.id)];
     if (!me || !(me.w || []).length) return null;
-    const F = U.fields, ix = (k) => F.indexOf(k);
-    const cols = [['snap_pct', 'Snap%'], ['route_rate_est', 'Route% (est)'], ['target_share', 'Tgt%'],
-                  ['first_read_share', '1st-read%'], ['rush_share', 'Rush%'], ['rz_opp_share', 'RZ opp%']];
-    return h('div', { class:'card adv-card' },
-      h('div', { class:'card-title' }, 'Usage by week'),
-      h('table', { class:'data adv-log' },
+    const ix = (k) => U.fields.indexOf(k), flags = me.flags || [];
+    const cols = [['snap_pct', 'Snap'], ['route_rate_est', 'Route (est)'], ['target_share', 'Target'],
+      ['first_read_share', '1st read'], ['rush_share', 'Rush'], ['rz_opp_share', 'Red zone']].filter(([k]) => me.w.some(r => r[ix(k)]));
+    if (!cols.length) return null;
+    const pct = v => v == null ? '' : `${Math.round(v * 100)}%`;
+    const last = me.w.slice(-3).map(r => pct(r[ix('snap_pct')])).filter(Boolean).join(', ');
+    const trend = flags.length ? (flags.includes('role_up') ? 'Role growing' : 'Role shrinking') : null;
+    return pmFold('Usage by week', trend || `Snaps ${last}`, h('div', null,
+      h('div', { class:'tbl-scroll' }, h('table', { class:'data gl-table gl-fit' },
         h('thead', null, h('tr', null, h('th', null, 'Wk'), ...cols.map(([k, l]) => h('th', { class:'right', title:U.fieldDesc[k] || '' }, l)))),
         h('tbody', null, ...me.w.map(row => h('tr', null, h('td', { class:'tnum' }, String(row[ix('week')])),
-          ...cols.map(([k]) => h('td', { class:'right tnum' }, row[ix(k)] == null ? '' : statFmt(row[ix(k)], 'pct'))))))),
-      (me.flags || []).length ? h('div', { class:`tip ${me.flags.includes('role_up') ? 'delta-up' : 'delta-down'}` },
-        me.flags.includes('role_up') ? 'Role growing week over week.' : 'Role shrinking week over week.') : null);
+          ...cols.map(([k]) => h('td', { class:'right tnum' }, pct(row[ix(k)])))))))),
+      h('div', { class:'tip' }, `${trend ? `${trend} week over week. ` : ''}Share of the team total. (est) is an estimate.`)));
   }
 
   // The research tools for one Stats Lab tab, behind one disclosure so a phone
@@ -21822,19 +21704,27 @@
     const A = window.ADVANCED, role = sleeper && LOC_ROLE[sleeper.pos];
     if (!A || !role) return null;
     const sid = String(sleeper.id), SEASONS = [A.season, A.season - 1, A.season - 2];
-    const card = h('div', { class:'card adv-card loc-card', dataset:{ sid, role } }, h('div', { class:'card-title' }, LOC_TITLE[role]), h('div', { class:'muted' }, 'Loading...'));
+    const body = h('div', { class:'loc-card', dataset:{ sid, role } }, h('div', { class:'muted' }, 'Loading...'));
+    const fold = pmFold(LOC_TITLE[role], 'Loading', body), meta = fold.querySelector('.pm-fold-meta');
     const got = (y) => { const v = ((window.LOCATION_BY_SEASON || {})[y] || { players:{} }).players[sid]; return v && v[role] ? v : null; };
+    // The closed row names the spot he uses most and what he does there.
+    const busiest = (L) => {
+      const a = locSum([L], sid, role), spots = role === 'U' ? L.gaps : L.depths.flatMap(d => L.cols.map(c => `${c} ${d === 'Behind LOS' ? 'behind LOS' : `${d} yds`}`));
+      const cells = spots.map((name, i) => ({ name, c:locCell(a, role, [i]) })), all = cells.reduce((n, x) => n + x.c.n, 0);
+      const top = cells.sort((p, q) => q.c.n - p.c.n)[0];
+      return all ? `${Math.round(100 * top.c.n / all)}% ${top.name.toLowerCase().replace('los', 'LOS')}, ${locFmt(locValue(top.c, 'ypa'), 'ypa')} avg` : '';
+    };
     let season = null;
     const draw = () => {
       const L = window.LOCATION_BY_SEASON[season], v = got(season);
-      card.dataset.season = String(season);
-      card.replaceChildren(
-        h('div', { class:'card-title' }, `${LOC_TITLE[role]}, ${season}`),
+      body.dataset.season = String(season);
+      meta.textContent = v ? busiest(L) : `None in ${season}`;
+      body.replaceChildren(
         h('div', { class:'stats-lab-row loc-card-ctl' },
           h('span', { class:'sos-position-tabs loc-seasons', role:'group', 'aria-label':'Map season' },
             ...SEASONS.map(y => h('button', { type:'button', class:`ghost${y === season ? ' active' : ''}`, 'aria-pressed':String(y === season),
               onclick:() => loadLocationSeason(y).then(() => { season = y; draw(); }).catch(() => {}) }, String(y)))),
-          v ? locMetricButtons(role, draw) : null),
+          ...(v ? [locMetricButtons(role, draw)] : [])),
         v ? locGraphic([L], sid, role, v.p) : h('div', { class:'muted' }, `No ${LOC_UNIT[role] === 'car' ? 'carries' : LOC_UNIT[role] === 'tgt' ? 'targets' : 'dropbacks'} in ${season}.`));
     };
     (async () => {
@@ -21842,9 +21732,9 @@
         try { await loadLocationSeason(y); } catch (_) { continue; }
         if (got(y)) { season = y; draw(); return; }
       }
-      card.remove();
+      fold.remove();
     })();
-    return card;
+    return fold;
   }
 
   // The chart builder: scatter, bar, weekly line, field maps and compare over
