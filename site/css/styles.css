@@ -7604,7 +7604,7 @@ table.data.history-table tr.roster-row.picked td { box-shadow: inset 0 2px 0 var
 .modal table.data.gl-table tbody tr:is(.gl-bye, .gl-out, .gl-next):not(:hover) { background: var(--bg-2); }
 .modal table.data.gl-table tr:is(.gl-bye, .gl-out, .gl-next) td { color: var(--fg-2); font-weight: 600; }
 .modal table.data.gl-table .gl-note { text-align: left; }
-/* Fold tables hold few columns, so they fit the card and never scroll. */
+/* Tables with few columns fit the card, so they need no room for the scroll fade. */
 .modal table.data.gl-fit :is(th, td) { padding-inline: 4px; }
 .modal table.data.gl-fit thead th { white-space: normal; vertical-align: bottom; }
 .modal .tbl-scroll > table.data.gl-fit > * > tr > :last-child { padding-inline-end: 4px; }

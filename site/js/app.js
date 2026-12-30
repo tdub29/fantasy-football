@@ -15602,7 +15602,7 @@
     };
     const cell = (v, i) => h('td', { class:`right tnum${!i ? ' gl-pts' : v === 0 ? ' gl-zero' : ''}` }, String(v ?? ''));
     return h('div', { class:'tbl-scroll gl-scroll', tabindex:'0', role:'region', 'aria-label':'Game log' },
-      h('table', { class:'data gl-table' },
+      h('table', { class:`data gl-table${cols.length < 8 ? ' gl-fit' : ''}` },
         h('thead', null, h('tr', null, h('th', { class:'gl-wk' }, 'Wk'), h('th', { class:'gl-opp' }, 'Opp'),
           ...cols.map(([label, , tip]) => h('th', { class:'right', title:tip || '' }, label)))),
         h('tbody', null, ...log.map(w => h('tr', { class:`gl-${w.kind}` },
@@ -15808,14 +15808,13 @@
   function idpEcrBlock(sleeper) {
     const X = window.IDP_XSTATS;
     const x = sleeper && X?.players?.[String(sleeper.id)];
-    if (!x || (x.fpWk == null && x.fpDyn == null && x.ytd == null)) return null;
-    const says = [x.fpWk != null ? `#${x.fpWk} this week` : null, x.fpDyn != null ? `#${x.fpDyn} dynasty` : null].filter(Boolean).join(', ');
-    return pmFold('IDP ranks', says || 'Not ranked by FantasyPros', h('div', null,
+    // Season points a game lead the game log, so with no rank there is nothing left to say here.
+    if (!x || (x.fpWk == null && x.fpDyn == null)) return null;
+    return pmFold('IDP ranks', [x.fpWk != null ? `#${x.fpWk} this week` : null, x.fpDyn != null ? `#${x.fpDyn} dynasty` : null].filter(Boolean).join(', '), h('div', null,
       pmStats([
         { label:`Week ${X.week}`, value:x.fpWk != null ? `#${x.fpWk}` : null, sub:x.opp ? `vs ${x.opp}` : null },
-        { label:'Dynasty', value:x.fpDyn != null ? `#${x.fpDyn}` : null, sub:'All IDPs' },
-        { label:'Points a game', value:x.ytd != null ? Number(x.ytd).toFixed(1) : null, sub:`${x.gp || 0} games, yuH` }]),
-      h('div', { class:'tip' }, `FantasyPros IDP consensus. Points use yuH scoring through week ${X.throughWeek}.`)));
+        { label:'Dynasty', value:x.fpDyn != null ? `#${x.fpDyn}` : null, sub:'All IDPs' }]),
+      h('div', { class:'tip' }, 'FantasyPros IDP consensus.')));
   }
 
   // Season fantasy projection for the modal: pts from every source + the
