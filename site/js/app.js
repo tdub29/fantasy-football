@@ -14672,8 +14672,8 @@
             ...effCols.map(([, k, f]) => h('td', null, e[k] ? f(e[k]) : ''))))))));
     }
 
-    const av = playerCtx?.availability;
-    if (av) folds.push(pmFold('Availability', `${av.games} of ${av.potential} games`, pmStats([
+    const av = playerCtx?.availability, thru = window.HISTORY?.[sleeper.id]?.last;
+    if (av) folds.push(pmFold('Availability', `${av.games} of ${av.potential} games${thru ? ` thru ${thru}` : ''}`, pmStats([
       { label:'Games played', value:fmtPct(av.pct), tone:av.pct >= 0.9 ? 'delta-up' : av.pct >= 0.75 ? '' : 'delta-down' },
       { label:'Games missed', value:av.potential - av.games }, { label:'Seasons', value:av.seasons }])));
 
@@ -16242,7 +16242,7 @@
       pmGrades(me.p, pmGradeRows(me.p, me, pmYpc('nfl', String(sleeper.id)),
         'Breakout age (Sept 1 of first dominator season)')),
       pmComps(me.cp),
-      pmFold('How the score is built', null, h('div', null, ...notes))));
+      pmFold('How the score is built', 'inputs and model check', h('div', null, ...notes))));
   }
 
   // Projected rookie draft (data/rookie-slots.js; RD1 in notes/prospect-research/experiments/ledger-rd.md): log of the June

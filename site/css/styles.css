@@ -7593,7 +7593,8 @@ table.data.history-table tr.roster-row.picked td { box-shadow: inset 0 2px 0 var
 .pmc .pm-fold-meta, .pmc-folds .pm-fold-meta { white-space: normal; overflow: visible; text-wrap: balance; }
 .pmc > .pm-fold:first-of-type { margin-top: 4px; }
 .pmc-folds { margin-bottom: 0; }
-.pmc-older .pm-fold { border-top-width: 1px; }
+.pmc .inj-season { margin-top: 0; border-top: 1px solid var(--bg-3); }
+.pmc .inj-season > summary { padding: 0; margin: 0; }
 .pm-stat dd.delta-up { color: var(--green); }
 .pm-stat dd.delta-down { color: var(--red); }
 .pmc-row4 .pm-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 6px; }
@@ -7618,6 +7619,9 @@ table.data.history-table tr.roster-row.picked td { box-shadow: inset 0 2px 0 var
 .pmc-tbl .inj-name { white-space: normal; }
 /* Up to twelve columns fit a phone at 11px by giving up side padding, not columns. */
 @media (max-width: 480px) { .pmc-career { font-size: 11px; } .pmc-career :is(th, td) { padding-inline: 1.5px; } }
+.pmc-career thead th { white-space: normal; vertical-align: bottom; }
+/* 320px: the team column goes so the numbers keep a gap. */
+@media (max-width: 350px) { .pmc-career tr > .pmc-l:nth-child(2) { display: none; } }
 
 .pmc-people { margin: 0 0 8px; }
 .pmc-people > div { display: grid; grid-template-columns: 6.4rem minmax(0, 1fr); gap: 8px; padding: 5px 0; border-top: 1px solid var(--bg-3); font-size: 0.88rem; }
@@ -7640,3 +7644,4 @@ summary.pmc-tx > b::after { content: ''; display: inline-block; width: 6px; heig
 .modal .prm-card .prm-bio-label { color: var(--fg-2); }
 .modal .prm-card .prm-grade-scale { font-size: 11px; letter-spacing: 0; text-transform: none; }
 .modal .prm-card .prm-radar-label { font-size: 11px; }
+.modal .prm-card > .pm-fold { margin-top: 12px; }
