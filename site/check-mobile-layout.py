@@ -81,7 +81,7 @@ PAGES.update(_game_pages())
 
 # The player card is a modal on <body>, outside #main, so it gets its own probe:
 # (page it opens from, player, tab to show).
-CARD = ("#league/1314860638501076992/players", "Jahmyr Gibbs", "Context")
+CARD = ("#league/1314860638501076992/players", "Jahmyr Gibbs", "History")
 
 # Deliberate truncation. A name column that ellipsises is doing its job; a
 # caption that overruns its cell is not.
@@ -228,14 +228,14 @@ def check(widths: list[int]) -> int:
                 # Injury history loads its own file when the card opens.
                 page.wait_for_selector(".modal .inj-card[data-seasons]", timeout=8000)
                 bad += measure(f"card {player} {tab}", ".modal")
-                # The Production tab carries his field map (run gaps for an RB),
+                # The Game log tab carries his field map (run gaps for an RB),
                 # which loads after the card opens.
-                page.click(".modal .pm-tab-bar button:has-text('Production')")
+                page.click(".modal .pm-tab-bar button:has-text('Game log')")
                 page.wait_for_selector(".modal .loc-card .loc-gap", timeout=8000)
-                bad += measure(f"card {player} Production map", ".modal")
+                bad += measure(f"card {player} Game log map", ".modal")
                 page.click(".modal .adv-log-views button[data-view=adv]")
                 page.wait_for_selector(".modal .adv-log-adv", timeout=4000)
-                bad += measure(f"card {player} Production advanced log", ".modal")
+                bad += measure(f"card {player} Game log advanced log", ".modal")
                 page.click(".modal .adv-log-views button[data-view=box]")
                 ctx.close()
             browser.close()

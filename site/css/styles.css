@@ -7599,7 +7599,8 @@ table.data.history-table tr.roster-row.picked td { box-shadow: inset 0 2px 0 var
   display: flex; align-items: center; gap: 8px; padding: 0 52px 0 var(--pm-gutter); background: var(--bg-1); }
 .pm-slim-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1rem; font-weight: 800; color: var(--fg-0); }
 .pm-slim .badge.injury { flex: none; margin-left: 0; }
-.pm-modal .pm-tab-bar { top: var(--pm-slim); margin: 0; padding: 0 var(--pm-gutter); border-bottom: 2px solid var(--ink); }
+.pm-modal .pm-tab-bar { top: var(--pm-slim); margin: 0; padding: 0 var(--pm-gutter); border-bottom: 2px solid var(--ink);
+  mask-image: none; }
 .pm-modal .pm-tab-bar .tab { min-height: 40px; padding: 0 2px; font-size: clamp(0.7rem, 3.1vw, 0.8rem); letter-spacing: 0.02em; }
 .pm-modal .pm-tab-bar .tab.active { margin-bottom: -2px; padding-bottom: 2px; }
 .pm-modal .pm-panel { padding: 12px var(--pm-gutter) 0; }
@@ -7621,6 +7622,8 @@ table.data.history-table tr.roster-row.picked td { box-shadow: inset 0 2px 0 var
 .pm-stat :is(.badge, .pill, .tier-chip) { display: inline; width: auto; height: auto; padding: 0; border: 0; background: none !important;
   box-shadow: none; font: inherit; letter-spacing: normal; text-transform: none; }
 .pm-stat :is(.pill, .tier-chip) { color: var(--fg-0); }
+/* A defender has four key numbers: one full row instead of three and a stray. */
+@media (min-width: 360px) and (max-width: 559px) { .pm-verdict + .pm-stats:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .pm-week { padding-top: 10px; border-top: 2px solid var(--ink); }
 .pm-week h3 { margin: 0 0 6px; font-size: 0.88rem; font-weight: 800; color: var(--fg-0); }
 .pm-stat :is(.dvp-smash, .dvp-soft) { color: var(--green); }
@@ -7630,3 +7633,8 @@ table.data.history-table tr.roster-row.picked td { box-shadow: inset 0 2px 0 var
 .pm-matchup p { margin: 0 0 4px; font-size: 0.88rem; }
 .pm-matchup .mu-game-link { display: inline-flex; align-items: center; min-height: 44px; }
 .pm-source-note { margin: 12px 0 0; font-size: 0.88rem; line-height: 1.4; }
+/* The league table fits the sheet: slot sits under the team name, and long team names wrap. */
+.pm-modal table.owned-table tbody td { white-space: normal; }
+.pm-modal .owned-slot { font-size: 0.72rem; font-weight: 600; opacity: .85; }
+.pm-modal :is(.wx-thumb-tag, .wx-thumb-expand), .pm-matchup .mu-bar-track b { font-size: 0.7rem; }
+.pm-modal .pm-fold-body .tip a { padding-block: 14px; }

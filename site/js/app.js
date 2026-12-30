@@ -15374,30 +15374,29 @@
     }
     const myOwned = ownerRows.filter(o => o.roster.is_me).map(o => leagueLabel(o.league));
     const leagueCount = (window.LEAGUES || []).length;
-    const ownedSummary = !ownerRows.length ? 'Free agent in every league'
+    const ownedSummary = !ownerRows.length ? 'Not on any roster'
       : myOwned.length ? `Yours in ${myOwned.length === 1 && myOwned[0].length <= 8 ? myOwned[0] : myOwned.length}, owned in ${ownerRows.length} of ${leagueCount}`
       : `Owned in ${ownerRows.length} of ${leagueCount}`;
     const ownedDrop = tableLeagueRows.length ? pmFold('Leagues', ownedSummary,
       h('div', { class: 'tbl-scroll' },
         h('table', { class: 'data owned-table' },
           h('thead', null, h('tr', null,
-            h('th', null, 'League'), h('th', null, 'Team'), h('th', { class: 'owned-owner' }, 'Owner'), h('th', null, 'Slot'), h('th', null, 'Mark'), h('th', null, 'Trade'))),
+            h('th', null, 'League'), h('th', null, 'Team'), h('th', { class: 'owned-owner' }, 'Owner'), h('th', null, 'Mark'), h('th', null, 'Trade'))),
           h('tbody', null, ...tableLeagueRows.map(o => {
             const mk = sleeper?.id ? markButton(o.league.id, sleeper.id, sleeper.name) : null;
             if (o.isFa) {
               return h('tr', { class: 'fa-row', onclick: () => { closeAll(); navigate(`#league/${o.league.id}`); } },
                 h('td', null, leagueLabel(o.league)),
                 h('td', { class: 'tip' }, 'Free Agent'),
-                h('td', { class: 'owned-owner tip' }, '-'),
-                h('td', null, h('span', { class: 'badge' }, 'FA')),
+                h('td', { class: 'owned-owner' }),
                 h('td', null, mk),
-                h('td', { class: 'tip' }, '-'));
+                h('td', null));
             }
             return h('tr', { class: o.roster.is_me ? 'you' : '', onclick: () => { closeAll(); navigate(`#roster/${o.league.id}/${o.roster.roster_id}`); } },
               h('td', null, leagueLabel(o.league)),
-              h('td', null, o.roster.team_name, o.roster.is_me ? h('span', { class: 'badge you', style: { marginLeft: '6px' } }, 'YOU') : null),
+              h('td', null, o.roster.team_name, o.roster.is_me ? h('span', { class: 'badge you', style: { marginLeft: '6px' } }, 'YOU') : null,
+                h('div', { class: 'owned-slot' }, o.isStarter ? 'Starter' : o.isTaxi ? 'Taxi' : o.isReserve ? 'IR' : 'Bench')),
               h('td', { class: 'owned-owner' }, o.roster.owner_name),
-              h('td', null, o.isStarter ? h('span', { class: 'badge' }, 'STARTER') : o.isTaxi ? h('span', { class: 'badge' }, 'TAXI') : o.isReserve ? h('span', { class: 'badge' }, 'IR') : h('span', { class: 'badge' }, 'BENCH')),
               h('td', null, mk),
               h('td', null, sleeper?.id ? h('button', {
                 class: 'ghost owned-trade', 'aria-label': 'Trade',
