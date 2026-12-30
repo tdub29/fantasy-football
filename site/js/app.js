@@ -15712,9 +15712,11 @@
       if (v == null || typeof v !== 'number') return null;
       const vals = pool.map(x => x[c.key]).filter(x => typeof x === 'number');
       const better = vals.filter(x => (c.lowerBetter ? x < v : x > v)).length;
-      return { rank: better + 1, of: vals.length };
+      // A column holding one value for the whole position (an unfilled feed) says nothing about him.
+      return { rank: better + 1, of: vals.length, flat: vals.length > 1 && vals.every(x => x === vals[0]) };
     };
-    const stats = me ? (CARD_STAT_KEYS[pos] || []).map(k => byKey[k]).filter(c => c && me[c.key] != null).map(c => ({ c, r:rankOf(c) })) : [];
+    const stats = me ? (CARD_STAT_KEYS[pos] || []).map(k => byKey[k]).filter(c => c && me[c.key] != null).map(c => ({ c, r:rankOf(c) }))
+      .filter(s => !s.r?.flat) : [];
     const ranked = stats.filter(s => s.r && s.r.of >= 10).sort((a, b) => a.r.rank / a.r.of - b.r.rank / b.r.of);
     const says = s => `${pos}${s.r.rank} ${s.c.label}`;
     const tiles = pmStats(stats.map(({ c, r }) => ({ label:c.label, value:statFmt(me[c.key], c.fmt), title:c.desc,
@@ -15722,9 +15724,9 @@
       tone:!r || r.of < 10 ? '' : r.rank <= Math.ceil(r.of * 0.2) ? 'delta-up' : r.rank > Math.floor(r.of * 0.8) ? 'delta-down' : '' })));
     const season = tiles && pmFold('Season stats', ranked.length > 1 ? `${says(ranked[0])}, ${says(ranked.at(-1))}` : `Through week ${A.throughWeek}`,
       h('div', null, tiles, h('div', { class:'tip' },
-        `${A.season} through week ${A.throughWeek}. Ranks are among ${pos}s with a real share of the work. (est) columns are estimates. `,
-        h('a', { href:`#stats/${pos}` }, 'Open Stats Lab'),
-        RT_POS.includes(pos) ? [' · ', h('a', { href:'#stats/Routes', class:'rt-card-link', onclick:() => rtOpenFor(sleeper.id) }, 'Targeted route tree')] : null)));
+        `${A.season} through week ${A.throughWeek}. Ranks are among ${pos}s with a real share of the work. (est) columns are estimates.`),
+        h('div', { class:'gl-links' }, h('a', { href:`#stats/${pos}` }, 'Open Stats Lab'),
+          RT_POS.includes(pos) ? h('a', { href:'#stats/Routes', class:'rt-card-link', onclick:() => rtOpenFor(sleeper.id) }, 'Targeted route tree') : null)));
     if (!log.length && !season) return null;
     return h('div', { class:'gl-block' },
       ...(log.length ? [h('div', { class:'gl-top' }, playerLogLead([...played.values()].map(r => Number(r.ppr) || 0), 'full PPR'), viewBtns), hold, playerLogKey(true)] : []),
@@ -21050,12 +21052,12 @@
     const pct = v => v == null ? '' : `${Math.round(v * 100)}%`;
     const last = me.w.slice(-3).map(r => pct(r[ix('snap_pct')])).filter(Boolean).join(', ');
     const trend = flags.length ? (flags.includes('role_up') ? 'Role growing' : 'Role shrinking') : null;
-    return pmFold('Usage by week', trend ? `${trend}, last snaps ${last}` : `Last snaps ${last}`, h('div', null,
+    return pmFold('Usage by week', trend || `Snaps ${last}`, h('div', null,
       h('div', { class:'tbl-scroll' }, h('table', { class:'data gl-table gl-fit' },
         h('thead', null, h('tr', null, h('th', null, 'Wk'), ...cols.map(([k, l]) => h('th', { class:'right', title:U.fieldDesc[k] || '' }, l)))),
         h('tbody', null, ...me.w.map(row => h('tr', null, h('td', { class:'tnum' }, String(row[ix('week')])),
           ...cols.map(([k]) => h('td', { class:'right tnum' }, pct(row[ix(k)])))))))),
-      h('div', { class:'tip' }, 'Share of the team total. (est) is an estimate.')));
+      h('div', { class:'tip' }, `${trend ? `${trend} week over week. ` : ''}Share of the team total. (est) is an estimate.`)));
   }
 
   // The research tools for one Stats Lab tab, behind one disclosure so a phone
@@ -21899,9 +21901,10 @@
     const got = (y) => { const v = ((window.LOCATION_BY_SEASON || {})[y] || { players:{} }).players[sid]; return v && v[role] ? v : null; };
     // The closed row names the spot he uses most and what he does there.
     const busiest = (L) => {
-      const a = locSum([L], sid, role), spots = role === 'U' ? L.gaps : L.depths.flatMap(d => L.cols.map(c => `${c} ${d}`));
-      const top = spots.map((name, i) => ({ name, c:locCell(a, role, [i]) })).sort((p, q) => q.c.n - p.c.n)[0];
-      return top.c.n ? `${top.name}, ${top.c.n} ${LOC_UNIT[role]}, ${locFmt(locValue(top.c, 'ypa'), 'ypa')} yds each` : '';
+      const a = locSum([L], sid, role), spots = role === 'U' ? L.gaps : L.depths.flatMap(d => L.cols.map(c => `${c} ${d === 'Behind LOS' ? 'behind LOS' : `${d} yds`}`));
+      const cells = spots.map((name, i) => ({ name, c:locCell(a, role, [i]) })), all = cells.reduce((n, x) => n + x.c.n, 0);
+      const top = cells.sort((p, q) => q.c.n - p.c.n)[0];
+      return all ? `${Math.round(100 * top.c.n / all)}% ${top.name.toLowerCase().replace('los', 'LOS')}, ${locFmt(locValue(top.c, 'ypa'), 'ypa')} avg` : '';
     };
     let season = null;
     const draw = () => {

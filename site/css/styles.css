@@ -7582,12 +7582,11 @@ table.data.history-table tr.roster-row.picked td { box-shadow: inset 0 2px 0 var
 .pm-fold-body { padding: 2px 0 14px; }
 
 /* ---- Player card, Game log tab: one dense log, then folds ---- */
-.modal .gl-block { margin: 0 0 14px; }
 .modal .gl-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-bottom: 8px; }
 .modal .gl-lead { font-size: 0.82rem; font-weight: 600; color: var(--fg-1); }
 .modal .gl-lead strong { font-size: 1.05rem; font-weight: 800; color: var(--fg-0); }
 .modal .gl-block > .gl-lead { margin-bottom: 8px; }
-.modal .gl-block .tip { margin: 6px 0 12px; }
+.modal .gl-block > .tip { margin: 6px 0 12px; }
 .modal .gl-top .adv-log-views { margin: 0; padding: 0; gap: 4px; flex-wrap: nowrap; background: none; border: 0; box-shadow: none; }
 .modal .gl-top .adv-log-views button { padding: 4px 10px; font-size: 0.78rem; white-space: nowrap; }
 .modal table.data.gl-table :is(th, td) { height: 24px; padding: 0 6px; font-size: 0.76rem; line-height: 1.2; letter-spacing: 0; white-space: nowrap; }
@@ -7613,3 +7612,12 @@ table.data.history-table tr.roster-row.picked td { box-shadow: inset 0 2px 0 var
 .modal .loc-card :is(.loc-head, .loc-depth, .loc-sub, .loc-los) { font-size: 0.72rem; letter-spacing: 0; }
 .modal .loc-map { grid-template-columns: 48px repeat(4, minmax(0, 1fr)); }
 .modal .loc-gap-svg :is(.loc-ol-t, .loc-gap-n, .loc-gap-code) { font-size: 13px; }
+.modal .gl-links { display: flex; flex-wrap: wrap; gap: 0 18px; font-size: 0.82rem; font-weight: 700; }
+.modal .gl-links a { display: inline-flex; align-items: center; min-height: 44px; }
+/* The smallest phones wrap a long finding instead of cutting it. */
+@media (max-width: 360px) {
+  .modal .pm-fold-meta { white-space: normal; }
+  .modal .loc-sub { white-space: normal; text-align: center; line-height: 1.1; }
+}
+.modal .pm-fold .pm-stat dd.delta-up { color: var(--green); }
+.modal .pm-fold .pm-stat dd.delta-down { color: var(--red); }
