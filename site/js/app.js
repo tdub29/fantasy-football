@@ -4084,7 +4084,8 @@
     const currentWeek = weeklyData.currentWeek || 1;
     const isYuhIdp = lg.is_idp && String(lg.id) === '1312276370583220224';
     const idpDynasty = window.IDP_DYNASTY;
-    const dynastyPlayers = isYuhIdp && idpDynasty?.modelId === 'yuh-idp-dynasty-ridge-rank-v1'
+    const dynastyPlayers = isYuhIdp
+      && ['yuh-idp-dynasty-ridge-rank-v1', 'yuh-idp-dynasty-role-rank-v2'].includes(idpDynasty?.modelId)
       && idpDynasty.league === 'yuH' && idpDynasty.season === Number(lg.season)
       && Number.isInteger(idpDynasty.throughWeek) && idpDynasty.throughWeek >= 1 && idpDynasty.throughWeek <= 18
       ? idpDynasty.players : null;
