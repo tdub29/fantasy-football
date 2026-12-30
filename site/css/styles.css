@@ -7640,3 +7640,4 @@ table.data.history-table tr.roster-row.picked td { box-shadow: inset 0 2px 0 var
 .pm-modal .pm-fold-body .tip a { padding-block: 14px; }
 .modal .pm-fold table.data.owned-table > * > tr > :last-child { padding-inline-end: 6px; }
 @media (max-width: 359px) { .modal .pm-fold table.data.owned-table > * > tr > * { padding-inline: 4px; } }
+@media (min-width: 560px) { .pm-stats:has(+ .pm-week) { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); } }
