@@ -7580,3 +7580,36 @@ table.data.history-table tr.roster-row.picked td { box-shadow: inset 0 2px 0 var
 .pm-fold-meta { flex: 1; min-width: 0; text-align: right; font-size: 0.78rem; font-weight: 600; color: var(--fg-2);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pm-fold-body { padding: 2px 0 14px; }
+
+/* ---- Player card, Game log tab: one dense log, then folds ---- */
+.modal .gl-block { margin: 0 0 14px; }
+.modal .gl-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-bottom: 8px; }
+.modal .gl-lead { font-size: 0.82rem; font-weight: 600; color: var(--fg-1); }
+.modal .gl-lead strong { font-size: 1.05rem; font-weight: 800; color: var(--fg-0); }
+.modal .gl-block > .gl-lead { margin-bottom: 8px; }
+.modal .gl-block .tip { margin: 6px 0 12px; }
+.modal .gl-top .adv-log-views { margin: 0; padding: 0; gap: 4px; flex-wrap: nowrap; background: none; border: 0; box-shadow: none; }
+.modal .gl-top .adv-log-views button { padding: 4px 10px; font-size: 0.78rem; white-space: nowrap; }
+.modal table.data.gl-table :is(th, td) { height: 24px; padding: 0 6px; font-size: 0.76rem; line-height: 1.2; letter-spacing: 0; white-space: nowrap; }
+.modal table.data.gl-table thead th { font-size: 0.72rem; text-transform: none; }
+.modal table.data.gl-table tbody td { border-bottom-width: 1px; }
+.modal table.data.gl-table tbody tr:nth-child(odd):not(:hover) { background: var(--bg-1); }
+/* Week and opponent stay put while the stats slide under them. */
+.modal table.data.gl-table .gl-wk { position: sticky; left: 0; z-index: 1; box-sizing: border-box; width: 28px; min-width: 28px; padding: 0 4px; text-align: center; }
+.modal table.data.gl-table .gl-opp { position: sticky; left: 28px; z-index: 1; box-sizing: border-box; min-width: 68px; border-right: 2px solid var(--ink); }
+.modal table.data.gl-table tbody :is(.gl-wk, .gl-opp) { background: inherit; }
+.modal table.data.gl-table thead :is(.gl-wk, .gl-opp) { z-index: 3; }
+.modal .gl-table .gl-at { display: inline-block; width: 15px; font-size: 0.72rem; color: var(--fg-2); }
+.modal table.data.gl-table .gl-pts { font-weight: 800; }
+.modal table.data.gl-table .gl-zero { color: var(--fg-3); font-weight: 500; }
+.modal table.data.gl-table tbody tr:is(.gl-bye, .gl-out, .gl-next):not(:hover) { background: var(--bg-2); }
+.modal table.data.gl-table tr:is(.gl-bye, .gl-out, .gl-next) td { color: var(--fg-2); font-weight: 600; }
+.modal table.data.gl-table .gl-note { text-align: left; }
+/* Fold tables hold few columns, so they fit the card and never scroll. */
+.modal table.data.gl-fit :is(th, td) { padding-inline: 4px; }
+.modal table.data.gl-fit thead th { white-space: normal; vertical-align: bottom; }
+.modal .tbl-scroll > table.data.gl-fit > * > tr > :last-child { padding-inline-end: 4px; }
+/* Field map and run gaps: nothing under 11px on a phone. */
+.modal .loc-card :is(.loc-head, .loc-depth, .loc-sub, .loc-los) { font-size: 0.72rem; letter-spacing: 0; }
+.modal .loc-map { grid-template-columns: 48px repeat(4, minmax(0, 1fr)); }
+.modal .loc-gap-svg :is(.loc-ol-t, .loc-gap-n, .loc-gap-code) { font-size: 13px; }
