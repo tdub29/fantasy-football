@@ -7580,3 +7580,63 @@ table.data.history-table tr.roster-row.picked td { box-shadow: inset 0 2px 0 var
 .pm-fold-meta { flex: 1; min-width: 0; text-align: right; font-size: 0.78rem; font-weight: 600; color: var(--fg-2);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pm-fold-body { padding: 2px 0 14px; }
+
+/* ---- Player card: Value and History tabs ---- */
+.pmc { margin: 0 0 16px; min-width: 0; }
+.pmc-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 6px; }
+.pmc-head h3 { margin: 0; font-family: var(--font-display); font-size: 1.05rem; font-weight: 800; line-height: 1.2; color: var(--fg-0); }
+.pmc-note { font-size: 0.78rem; font-weight: 600; color: var(--fg-2); }
+.pmc-head > .pmc-note { text-align: right; }
+.pmc-head > select { min-width: 0; max-width: 60%; }
+.pmc-line { margin: 4px 0 8px; max-width: 75ch; font-size: 0.82rem; line-height: 1.4; color: var(--fg-2); }
+/* A finding wraps to a second line on a narrow phone rather than losing its end. */
+.pmc .pm-fold-meta, .pmc-folds .pm-fold-meta { white-space: normal; overflow: visible; text-wrap: balance; }
+.pmc > .pm-fold:first-of-type { margin-top: 4px; }
+.pmc-folds { margin-bottom: 0; }
+.pmc-older .pm-fold { border-top-width: 1px; }
+.pm-stat dd.delta-up { color: var(--green); }
+.pm-stat dd.delta-down { color: var(--red); }
+.pmc-row4 .pm-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 6px; }
+
+.pmc-ktc-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pmc-ktc-bar > strong { font-size: 1.05rem; font-weight: 800; white-space: nowrap; }
+.pmc .ktcv-tabs .cchart-tab { min-width: 44px; padding-inline: 8px; font-size: 0.78rem; letter-spacing: 0; text-transform: none; }
+.pmc .cchart { margin: 6px 0 0; padding: 0; border: 0; background: none; box-shadow: none; }
+.pmc .cchart-unit { font-size: 0.78rem; letter-spacing: 0; text-transform: none; }
+.pmc .cchart-head:has(+ .cchart-body) .cchart-deltalabel, .pmc .cchart-hi, .pmc .cchart-lo, .pmc .cchart-years { font-size: 0.76rem; color: var(--fg-2); }
+.pmc.ktcv-block .cchart-deltalabel.is-scrub { display: inline; color: var(--fg-0); }
+
+.pmc-tbl { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+.pmc-tbl :is(th, td) { padding: 5px 3px; text-align: right; white-space: nowrap; color: var(--fg-1); font-weight: 600; }
+.pmc-tbl :is(th, td):first-child { padding-left: 0; text-align: left; }
+.pmc-tbl :is(th, td):last-child { padding-right: 0; }
+.pmc-tbl .pmc-l { text-align: left; }
+.pmc-tbl thead th { padding-top: 0; font-weight: 700; color: var(--fg-2); border-bottom: 2px solid var(--ink); }
+.pmc-tbl tbody tr + tr > * { border-top: 1px solid var(--bg-3); }
+.pmc-tbl tfoot > tr > * { border-top: 2px solid var(--ink); font-weight: 800; }
+.pmc-tbl .pmc-key, .pmc-tbl tbody th { font-weight: 800; color: var(--fg-0); }
+.pmc-tbl .inj-name { white-space: normal; }
+/* Up to twelve columns fit a phone at 11px by giving up side padding, not columns. */
+@media (max-width: 480px) { .pmc-career { font-size: 11px; } .pmc-career :is(th, td) { padding-inline: 1.5px; } }
+
+.pmc-people { margin: 0 0 8px; }
+.pmc-people > div { display: grid; grid-template-columns: 6.4rem minmax(0, 1fr); gap: 8px; padding: 5px 0; border-top: 1px solid var(--bg-3); font-size: 0.88rem; }
+.pmc-people > div:first-child { border-top: 0; }
+.pmc-people dt { font-size: 0.82rem; color: var(--fg-2); }
+.pmc-people dd { margin: 0; font-weight: 700; color: var(--fg-0); }
+
+.pmc-tx { display: grid; grid-template-columns: 5.4rem minmax(0, 1fr) auto; gap: 8px; align-items: baseline; padding: 7px 0;
+  border-top: 1px solid var(--bg-3); font-size: 0.85rem; color: var(--fg-1); overflow-wrap: anywhere; }
+.pmc-tx > .pmc-note { white-space: nowrap; }
+summary.pmc-tx { min-height: 44px; align-content: center; list-style: none; cursor: pointer; }
+summary.pmc-tx::-webkit-details-marker { display: none; }
+summary.pmc-tx > b::after { content: ''; display: inline-block; width: 6px; height: 6px; margin: 0 0 3px 8px;
+  border: solid var(--ink); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+
+/* Prospect profile inside the card: the same numbers without a box around each. */
+.modal .prm-card .prm-bio { flex-wrap: wrap; overflow: visible; gap: 8px 16px; }
+.modal .prm-card .prm-bio-cell { flex: 0 1 auto; padding: 0; border: 0; background: none; }
+.modal .prm-card :is(.prm-bio-label, .prm-hero-label, .prm-hero-sub, .prm-id-sub, .prm-sec-title) { font-size: 0.76rem; letter-spacing: 0; text-transform: none; }
+.modal .prm-card .prm-bio-label { color: var(--fg-2); }
+.modal .prm-card .prm-grade-scale { font-size: 11px; letter-spacing: 0; text-transform: none; }
+.modal .prm-card .prm-radar-label { font-size: 11px; }

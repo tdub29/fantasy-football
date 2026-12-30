@@ -22,9 +22,9 @@ const find = (n, pred, out = []) => {
   return out;
 };
 const svgNode = (tag) => ({ tag, attrs: {}, kids: [], setAttribute(k, v) { this.attrs[k] = v; }, append(...k) { this.kids.push(...k); } });
-const { pmPctile, pmGrade, collegeProspectBlock, prospectModelBlock } = new Function('h', 'window', 'gradeColor', 'document',
+const { pmPctile, pmGrade, collegeProspectBlock, prospectModelBlock } = new Function('h', 'window', 'gradeColor', 'document', 'pmFold',
   `${app.slice(start, end)}; return { pmPctile, pmGrade, collegeProspectBlock, prospectModelBlock };`)(
-  h, window, () => 'c', { createElementNS: (_, tag) => svgNode(tag) });
+  h, window, () => 'c', { createElementNS: (_, tag) => svgNode(tag) }, (title, meta, node) => h('details', null, title, meta, node));
 
 // One percentile function: mid-rank ties, and direction flips for lower-is-better metrics.
 assert.equal(pmPctile([1, 2, 2, 3], 2), 50);
