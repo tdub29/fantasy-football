@@ -489,6 +489,20 @@ table.data .expert-rank-col { width: 76px; white-space: nowrap; }
 .weekly-rankings-table .weekly-opp { min-width: 54px; line-height: 1.05; }
 .weekly-rankings-table .weekly-opp-team { font-weight: 800; }
 .weekly-rankings-table .weekly-opp-rank { margin-top: 2px; font-size: 0.65rem; opacity: 0.85; }
+/* The whole cell is the tap target; the underline says it opens something. */
+.weekly-opp .weekly-opp-btn {
+  display: grid; justify-items: center; align-content: center; width: 100%; padding: 4px 2px;
+  background: none; border: 0; box-shadow: none; color: inherit; font: inherit; letter-spacing: 0; line-height: 1.05;
+}
+.weekly-opp-btn .weekly-opp-rank { text-decoration: underline; text-underline-offset: 2px; }
+.weekly-opp-btn:hover .weekly-opp-team { text-decoration: underline; }
+.opp-log-sum { margin: 12px 0; }
+.opp-log-sum strong { font-size: 1.25rem; }
+table.data.opp-log-table th, table.data.opp-log-table td { padding: 5px 6px; }
+table.data.opp-log-table tbody tr.gm-drive-row td { background: var(--bg-3); font-weight: 800; white-space: nowrap; }
+/* The whole row opens the card, so the name needs no 44px box of its own. */
+.opp-log-table .player-name-button { min-height: 30px; }
+.opp-log-table tr.clickable { cursor: pointer; }
 .sleeper-weeks-table tbody td { padding-top: 8px; padding-bottom: 8px; }
 .rankings-source-note {
   padding: 10px 14px;
@@ -925,15 +939,18 @@ table.data.leagues-table .name-cell .name { font-size: 1.1rem; }
 .avail-num {
   font-size: 1.1rem; font-weight: 700;
 }
+/* A square plate like every other button. The X is drawn, not typed: the font's
+   glyph sat small inside a round plate whose bevel read as a second ring. */
 .modal .close-btn {
   position: absolute; top: 12px; right: 12px;
-  width: 32px; height: 32px;
-  display: grid; place-items: center;
-  border-radius: 999px;
-  background: transparent; border: 1px solid var(--border);
-  color: var(--fg-2);
+  width: 36px; height: 36px; min-height: 0; padding: 0;
+  border-radius: var(--radius);
+  color: var(--ink); font-size: 0;
 }
-.modal .close-btn:hover { color: var(--fg-0); border-color: var(--border-hot); }
+.modal .close-btn::before {
+  content: ''; position: absolute; inset: 0; margin: auto; width: 14px; height: 14px; background: currentColor;
+  clip-path: polygon(18% 0, 50% 32%, 82% 0, 100% 18%, 68% 50%, 100% 82%, 82% 100%, 50% 68%, 18% 100%, 0 82%, 32% 50%, 0 18%);
+}
 
 @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
 @keyframes slideUp { from { transform: translateY(8px); opacity:0; } to { transform:none; opacity:1; } }
@@ -7293,7 +7310,16 @@ table.data.history-table td > div { overflow: hidden; text-overflow: ellipsis; w
   margin: -24px -24px 0; padding: 18px 56px 10px 24px;
   background: var(--bg-1); border-bottom: 2px solid var(--ink);
 }
-.modal > .close-btn { position: sticky; top: 0; z-index: 6; margin: -12px -12px -32px auto; }
+.modal > .pm-head { min-height: 60px; }
+/* 12px from the card's top and right edges, still or scrolled. Sticky offsets count from
+   inside the 24px padding, so `right` must be off or it pushes the plate back in. The bottom
+   margin cancels the plate's height plus that padding, so the header starts at the top edge. */
+.modal > .close-btn { --close: 36px; position: sticky; top: -12px; right: auto; z-index: 6;
+  width: var(--close); height: var(--close); margin: -12px -12px calc(-12px - var(--close)) auto; display: block; }
+@media (max-width: 720px) {
+  .modal > .close-btn { --close: 44px; }
+  .modal > .pm-head { padding-right: 64px; min-height: 68px; }
+}
 /* Season picker: one row that always fits the card, never wrapping or scrolling.
    Buttons share the width; All-time gets a little more for its longer label. */
 .toggle-group.history-seasons { flex-wrap: nowrap; gap: 4px; width: 100%; overflow: hidden; }
@@ -7536,3 +7562,187 @@ table.data.history-table tr.roster-row.picked td { box-shadow: inset 0 2px 0 var
 .league-platform-header-link { min-height: 34px; padding-inline: 5px; border-radius: var(--radius-sm); text-decoration: none; }
 .standings-tab-bar .league-platform-tab { display: flex; flex: 0 0 auto; justify-content: center; padding-inline: 5px; }
 .standings-tab-bar.platform-link-fits .league-platform-tab { display: none; }
+
+/* ---- Player card layers: number row, then one-line folds ---- */
+.pm-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 12px; margin: 0 0 12px; }
+.pm-stat { min-width: 0; }
+.pm-stat dt { font-size: 0.72rem; font-weight: 700; color: var(--fg-2); }
+.pm-stat dd { margin: 0; font-size: 1.15rem; font-weight: 800; line-height: 1.2; color: var(--fg-0); }
+.pm-stat .pm-stat-sub { font-size: 0.72rem; font-weight: 600; color: var(--fg-2); }
+@media (min-width: 560px) { .pm-stats { grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); } }
+.pm-fold { border-top: 2px solid var(--ink); }
+.pm-fold > summary { display: flex; align-items: center; gap: 10px; min-height: 44px; list-style: none; cursor: pointer; }
+.pm-fold > summary::-webkit-details-marker { display: none; }
+.pm-fold > summary::after { content: ''; flex: none; width: 9px; height: 9px; margin: -4px 4px 0 0;
+  border: solid var(--ink); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.pm-fold[open] > summary::after { margin-top: 4px; transform: rotate(-135deg); }
+.pm-fold-title { flex: none; font-size: 0.88rem; font-weight: 800; color: var(--fg-0); }
+.pm-fold-meta { flex: 1; min-width: 0; text-align: right; font-size: 0.78rem; font-weight: 600; color: var(--fg-2);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pm-fold-body { padding: 2px 0 14px; }
+
+/* ---- Player card: Value and History tabs ---- */
+.pmc { margin: 0 0 16px; min-width: 0; }
+.pmc-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 6px; }
+.pmc-head h3 { margin: 0; font-family: var(--font-display); font-size: 1.05rem; font-weight: 800; line-height: 1.2; color: var(--fg-0); }
+.pmc-note { font-size: 0.78rem; font-weight: 600; color: var(--fg-2); }
+.pmc-head > .pmc-note { text-align: right; }
+.pmc-head > select { min-width: 0; max-width: 60%; }
+.pmc-line { margin: 4px 0 8px; max-width: 75ch; font-size: 0.82rem; line-height: 1.4; color: var(--fg-2); }
+/* A finding wraps to a second line on a narrow phone rather than losing its end. */
+.pmc .pm-fold-meta, .pmc-folds .pm-fold-meta { white-space: normal; overflow: visible; text-wrap: balance; }
+.pmc > .pm-fold:first-of-type { margin-top: 4px; }
+.pmc-folds { margin-bottom: 0; }
+.pmc .inj-season { margin-top: 0; border-top: 1px solid var(--bg-3); }
+.pmc .inj-season > summary { padding: 0; margin: 0; }
+.pm-stat dd.delta-up { color: var(--green); }
+.pm-stat dd.delta-down { color: var(--red); }
+.pmc-row4 .pm-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 6px; }
+
+.pmc-ktc-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pmc-ktc-bar > strong { font-size: 1.05rem; font-weight: 800; white-space: nowrap; }
+.pmc .ktcv-tabs .cchart-tab { min-width: 44px; padding-inline: 8px; font-size: 0.78rem; letter-spacing: 0; text-transform: none; }
+.pmc .cchart { margin: 6px 0 0; padding: 0; border: 0; background: none; box-shadow: none; }
+.pmc .cchart-unit { font-size: 0.78rem; letter-spacing: 0; text-transform: none; }
+.pmc .cchart-head:has(+ .cchart-body) .cchart-deltalabel, .pmc .cchart-hi, .pmc .cchart-lo, .pmc .cchart-years { font-size: 0.76rem; color: var(--fg-2); }
+.pmc.ktcv-block .cchart-deltalabel.is-scrub { display: inline; color: var(--fg-0); }
+
+.pmc-tbl { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+.pmc-tbl :is(th, td) { padding: 5px 3px; text-align: right; white-space: nowrap; color: var(--fg-1); font-weight: 600; }
+.pmc-tbl :is(th, td):first-child { padding-left: 0; text-align: left; }
+.pmc-tbl :is(th, td):last-child { padding-right: 0; }
+.pmc-tbl .pmc-l { text-align: left; }
+.pmc-tbl thead th { padding-top: 0; font-weight: 700; color: var(--fg-2); border-bottom: 2px solid var(--ink); }
+.pmc-tbl tbody tr + tr > * { border-top: 1px solid var(--bg-3); }
+.pmc-tbl tfoot > tr > * { border-top: 2px solid var(--ink); font-weight: 800; }
+.pmc-tbl .pmc-key, .pmc-tbl tbody th { font-weight: 800; color: var(--fg-0); }
+.pmc-tbl .inj-name { white-space: normal; }
+/* Up to twelve columns fit a phone at 11px by giving up side padding, not columns. */
+@media (max-width: 480px) { .pmc-career { font-size: 11px; } .pmc-career :is(th, td) { padding-inline: 1.5px; } }
+.pmc-career thead th { white-space: normal; vertical-align: bottom; }
+/* 320px: the team column goes so the numbers keep a gap. */
+@media (max-width: 350px) { .pmc-career tr > .pmc-l:nth-child(2) { display: none; } }
+
+.pmc-people { margin: 0 0 8px; }
+.pmc-people > div { display: grid; grid-template-columns: 6.4rem minmax(0, 1fr); gap: 8px; padding: 5px 0; border-top: 1px solid var(--bg-3); font-size: 0.88rem; }
+.pmc-people > div:first-child { border-top: 0; }
+.pmc-people dt { font-size: 0.82rem; color: var(--fg-2); }
+.pmc-people dd { margin: 0; font-weight: 700; color: var(--fg-0); }
+
+.pmc-tx { display: grid; grid-template-columns: 5.4rem minmax(0, 1fr) auto; gap: 8px; align-items: baseline; padding: 7px 0;
+  border-top: 1px solid var(--bg-3); font-size: 0.85rem; color: var(--fg-1); overflow-wrap: anywhere; }
+.pmc-tx > .pmc-note { white-space: nowrap; }
+summary.pmc-tx { min-height: 44px; align-content: center; list-style: none; cursor: pointer; }
+summary.pmc-tx::-webkit-details-marker { display: none; }
+summary.pmc-tx > b::after { content: ''; display: inline-block; width: 6px; height: 6px; margin: 0 0 3px 8px;
+  border: solid var(--ink); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+
+/* Prospect profile inside the card: the same numbers without a box around each. */
+.modal .prm-card .prm-bio { flex-wrap: wrap; overflow: visible; gap: 8px 16px; }
+.modal .prm-card .prm-bio-cell { flex: 0 1 auto; padding: 0; border: 0; background: none; }
+.modal .prm-card :is(.prm-bio-label, .prm-hero-label, .prm-hero-sub, .prm-id-sub, .prm-sec-title) { font-size: 0.76rem; letter-spacing: 0; text-transform: none; }
+.modal .prm-card .prm-bio-label { color: var(--fg-2); }
+.modal .prm-card .prm-grade-scale { font-size: 11px; letter-spacing: 0; text-transform: none; }
+.modal .prm-card .prm-radar-label { font-size: 11px; }
+.modal .prm-card > .pm-fold { margin-top: 12px; }
+/* ---- Player card, Game log tab: one dense log, then folds ---- */
+.modal .gl-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-bottom: 8px; }
+.modal .gl-lead { font-size: 0.82rem; font-weight: 600; color: var(--fg-1); }
+.modal .gl-lead strong { font-size: 1.05rem; font-weight: 800; color: var(--fg-0); }
+.modal .gl-block > .gl-lead { margin-bottom: 8px; }
+.modal .gl-block > .tip { margin: 6px 0 12px; }
+.modal .gl-top .adv-log-views { margin: 0; padding: 0; gap: 4px; flex-wrap: nowrap; background: none; border: 0; box-shadow: none; }
+.modal .gl-top .adv-log-views button { padding: 4px 10px; font-size: 0.78rem; white-space: nowrap; }
+.modal table.data.gl-table :is(th, td) { height: 24px; padding: 0 6px; font-size: 0.76rem; line-height: 1.2; letter-spacing: 0; white-space: nowrap; }
+.modal table.data.gl-table thead th { font-size: 0.72rem; text-transform: none; }
+.modal table.data.gl-table tbody td { border-bottom-width: 1px; }
+.modal table.data.gl-table tbody tr:nth-child(odd):not(:hover) { background: var(--bg-1); }
+/* Week and opponent stay put while the stats slide under them. */
+.modal table.data.gl-table .gl-wk { position: sticky; left: 0; z-index: 1; box-sizing: border-box; width: 28px; min-width: 28px; padding: 0 4px; text-align: center; }
+.modal table.data.gl-table .gl-opp { position: sticky; left: 28px; z-index: 1; box-sizing: border-box; width: 84px; min-width: 84px; border-right: 2px solid var(--ink); }
+.modal table.data.gl-table tbody :is(.gl-wk, .gl-opp) { background: inherit; }
+.modal table.data.gl-table thead :is(.gl-wk, .gl-opp) { z-index: 3; }
+.modal .gl-table .team-chip { box-shadow: none; }
+.modal .gl-table .gl-at { display: inline-block; width: 15px; font-size: 0.72rem; color: var(--fg-2); }
+.modal table.data.gl-table .gl-pts { font-weight: 800; }
+.modal table.data.gl-table .gl-zero { color: var(--fg-3); font-weight: 500; }
+.modal table.data.gl-table tbody tr:is(.gl-bye, .gl-out, .gl-next):not(:hover) { background: var(--bg-2); }
+.modal table.data.gl-table tr:is(.gl-bye, .gl-out, .gl-next) td { color: var(--fg-2); font-weight: 600; }
+.modal table.data.gl-table .gl-note { text-align: left; }
+/* Tables with few columns fit the card, so they need no room for the scroll fade. */
+.modal table.data.gl-fit :is(th, td) { padding-inline: 4px; }
+.modal table.data.gl-fit thead th { white-space: normal; vertical-align: bottom; }
+.modal .tbl-scroll > table.data.gl-fit > * > tr > :last-child { padding-inline-end: 4px; }
+/* Field map and run gaps: nothing under 11px on a phone. */
+.modal .loc-card :is(.loc-head, .loc-depth, .loc-sub, .loc-los) { font-size: 0.72rem; letter-spacing: 0; }
+.modal .loc-map { grid-template-columns: 48px repeat(4, minmax(0, 1fr)); }
+.modal .loc-gap-svg :is(.loc-ol-t, .loc-gap-n, .loc-gap-code) { font-size: 13px; }
+.modal .gl-links { display: flex; flex-wrap: wrap; gap: 0 18px; font-size: 0.82rem; font-weight: 700; }
+.modal .gl-links a { display: inline-flex; align-items: center; min-height: 44px; }
+/* The smallest phones wrap a long finding instead of cutting it. */
+@media (max-width: 360px) {
+  .modal .pm-fold-meta { white-space: normal; }
+  .modal .loc-sub { white-space: normal; text-align: center; line-height: 1.1; }
+}
+.modal .pm-fold .pm-stat dd.delta-up { color: var(--green); }
+.modal .pm-fold .pm-stat dd.delta-down { color: var(--red); }
+/* ---- Player card shell and Summary tab ----
+   The card has no padding of its own: header, tabs and panels carry the gutter, so sticky
+   offsets count from the card's real edge. The slim bar sits behind the header's last 44px
+   and is uncovered as the header scrolls away, so nothing resizes mid-scroll. */
+.modal.pm-modal { --pm-gutter: 24px; --pm-slim: 44px; padding: 0; overscroll-behavior: contain; }
+.pm-modal > .close-btn { --close: 36px; top: 4px; margin: 4px 6px calc(-4px - var(--close)) auto; }
+.pm-modal > .close-btn::after { content: ''; position: absolute; inset: -6px; }
+.pm-modal > .pm-head { position: relative; top: auto; z-index: 5; align-items: flex-start; gap: 12px;
+  min-height: 0; margin: 0; padding: 10px var(--pm-gutter); border-bottom: 0; }
+.pm-modal .pm-head-text { flex: 1; }
+.pm-modal .pm-head h2 { margin: 0 0 3px; padding-right: 36px; font-size: 1.2rem; line-height: 1.2; }
+.pm-modal h2 .badge.injury, .pm-slim .badge.injury { margin-left: 6px; font-size: 0.7rem; vertical-align: 2px; }
+.pm-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding-right: 36px; }
+.pm-bio { margin-top: 4px; font-size: 0.78rem; font-weight: 600; line-height: 1.35; color: var(--fg-2); }
+.pm-slim { position: sticky; top: 0; z-index: 4; box-sizing: border-box; height: var(--pm-slim); margin-top: calc(-1 * var(--pm-slim));
+  display: flex; align-items: center; gap: 8px; padding: 0 52px 0 var(--pm-gutter); background: var(--bg-1); }
+.pm-slim-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1rem; font-weight: 800; color: var(--fg-0); }
+.pm-slim .badge.injury { flex: none; margin-left: 0; }
+.pm-modal .pm-tab-bar { top: var(--pm-slim); margin: 0; padding: 0 var(--pm-gutter); border-bottom: 2px solid var(--ink);
+  mask-image: none; }
+.pm-modal .pm-tab-bar .tab { min-height: 40px; padding: 0 2px; font-size: clamp(0.7rem, 3.1vw, 0.8rem); letter-spacing: 0.02em; }
+.pm-modal .pm-tab-bar .tab.active { margin-bottom: -2px; padding-bottom: 2px; }
+.pm-modal .pm-panel { padding: 12px var(--pm-gutter) 0; }
+.pm-modal > .pm-foot { margin: 0; padding: 12px var(--pm-gutter) calc(12px + env(safe-area-inset-bottom)); }
+@media (min-width: 560px) { .pm-modal .pm-tab-bar .tab { padding-inline: 16px; } }
+@media (max-width: 720px) {
+  .pm-backdrop { place-items: end stretch; }
+  .modal.pm-modal { --pm-gutter: 12px; box-sizing: border-box; width: 100%; max-width: none; height: calc(100dvh - 20px); max-height: none;
+    border-width: 3px 0 0; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+  .pm-modal .pm-tab-bar .tab { min-height: 44px; }
+}
+
+.pm-verdict { margin: 0 0 12px; font-size: 0.88rem; line-height: 1.35; color: var(--fg-1); }
+.pm-verdict strong { font-weight: 800; color: var(--fg-0); }
+.pm-verdict .delta-up, .pm-stat .delta-up { color: var(--green); }
+.pm-verdict .delta-down, .pm-stat .delta-down { color: var(--red); }
+.pm-stat .pm-amber { color: var(--amber); }
+/* Tier letter and category keep their color and title, without a box inside a number row. */
+.pm-stat :is(.badge, .pill, .tier-chip) { display: inline; width: auto; height: auto; padding: 0; border: 0; background: none !important;
+  box-shadow: none; font: inherit; letter-spacing: normal; text-transform: none; }
+.pm-stat :is(.pill, .tier-chip) { color: var(--fg-0); }
+/* Four key numbers (a defender, an unranked player): one full row instead of three and a stray. */
+@media (min-width: 360px) and (max-width: 559px) { .pm-stats:has(+ .pm-week):has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.pm-week { padding-top: 10px; border-top: 2px solid var(--ink); }
+.pm-week h3 { margin: 0 0 6px; font-size: 0.88rem; font-weight: 800; color: var(--fg-0); }
+.pm-stat :is(.dvp-smash, .dvp-soft) { color: var(--green); }
+.pm-stat .dvp-tough { color: var(--red); }
+.pm-matchup h4 { margin: 0 0 6px; font-size: 0.78rem; font-weight: 700; color: var(--fg-2); }
+.pm-matchup .mu-bar-track { margin-bottom: 12px; }
+.pm-matchup p { margin: 0 0 4px; font-size: 0.88rem; }
+.pm-matchup .mu-game-link { display: inline-flex; align-items: center; min-height: 44px; }
+.pm-source-note { margin: 12px 0 0; font-size: 0.88rem; line-height: 1.4; }
+/* The league table fits the sheet: slot sits under the team name, and long team names wrap. */
+.pm-modal table.owned-table tbody td { white-space: normal; }
+.pm-modal .owned-slot { font-size: 0.72rem; font-weight: 600; opacity: .85; }
+.pm-modal :is(.wx-thumb-tag, .wx-thumb-expand), .pm-matchup .mu-bar-track b { font-size: 0.7rem; }
+.pm-modal .pm-fold-body .tip a { padding-block: 14px; }
+.modal .pm-fold table.data.owned-table > * > tr > :last-child { padding-inline-end: 6px; }
+@media (max-width: 359px) { .modal .pm-fold table.data.owned-table > * > tr > * { padding-inline: 4px; } }
+@media (min-width: 560px) { .pm-stats:has(+ .pm-week) { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); } }

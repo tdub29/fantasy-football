@@ -28,7 +28,7 @@ let league = null;
 const svgNode = (tag) => ({ tag, attrs: {}, kids: [], setAttribute(k, v) { this.attrs[k] = v; }, append(...k) { this.kids.push(...k); } });
 const env = {
   h, window, routeLeague: () => league, isLeagueHidden: () => false, $: () => main, gradeColor: (v) => `g${Math.floor(v)}`, navigate: () => {}, appendTable: (host, tbl) => host.kids.push(tbl),
-  breadcrumbs: () => null, pageHeader: () => null, tabBar: () => null,
+  pmFold: (title, meta, node) => h('details', null, title, meta, node), breadcrumbs: () => null, pageHeader: () => null, tabBar: () => null,
   openPlayerDetail: (...a) => calls.push(['nfl', ...a]),
   playerModal: (...a) => { calls.push(['modal', ...a]); return null; },
   document: { body: { appendChild: () => {} }, createElementNS: (_, tag) => svgNode(tag) },

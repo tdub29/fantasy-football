@@ -30,7 +30,7 @@ assert.match(app, /weeklyOpponentCell\(p\), weeklyWeatherCell\(p\), h\('td', nul
 assert.match(app, /class:'center weekly-opp'.*weekly-opp-team/s);
 assert.match(app, /if \(!team \|\| team === 'FA'\).*'·'/);
 assert.match(app, /const onBye = !game && !!teamSos\(sleeper\.team\)/);
-assert.match(app, /noProjection \? cell\('projected', '·'\)/);
+assert.match(app, /noProjection \? null : \{ label:'Projected'/);
 
 const standingsMobile = css.slice(
   css.indexOf('@media (max-width: 480px)', css.indexOf('/* --- Standings row type scale')),

@@ -4031,6 +4031,153 @@
     return gridGame || scheduleGame ? { ...(scheduleGame || {}), ...(gridGame || {}) } : null;
   }
 
+  // The phone's Back button closes the top card instead of changing the page behind it.
+  // Returns the cleanup a card runs when it closes any other way.
+  let _cardSeq = 0;
+  function backCloses(close) {
+    const id = ++_cardSeq;
+    history.pushState({ card:id }, '');
+    const leave = () => { if (!(history.state?.card >= id)) close(); };
+    window.addEventListener('popstate', leave);
+    window.addEventListener('hashchange', leave);
+    return () => {
+      window.removeEventListener('popstate', leave);
+      window.removeEventListener('hashchange', leave);
+      // Drop our own entry, unless the close was Back itself or came with a page change.
+      setTimeout(() => { if (history.state?.card === id) history.back(); });
+    };
+  }
+
+  // ---- opponent game log
+  // [header, value, tooltip] per position group, from Sleeper's weekly box score.
+  const oppStat = k => s => Number(s[k]) || 0;
+  const oppSum = (...ks) => s => ks.reduce((n, k) => n + (Number(s[k]) || 0), 0);
+  const OPP_LOG_COLS = {
+    QB: [['C/A', s => `${s.pass_cmp || 0}/${s.pass_att || 0}`, 'Completions / attempts'], ['Yds', oppStat('pass_yd'), 'Passing yards'],
+      ['TD', oppStat('pass_td'), 'Passing touchdowns'], ['INT', oppStat('pass_int'), 'Interceptions'],
+      ['Ru Yd', oppStat('rush_yd'), 'Rushing yards'], ['Ru TD', oppStat('rush_td'), 'Rushing touchdowns']],
+    RB: [['Car', oppStat('rush_att'), 'Carries'], ['Yds', oppStat('rush_yd'), 'Rushing yards'], ['Tgt', oppStat('rec_tgt'), 'Targets'],
+      ['Rec', oppStat('rec'), 'Receptions'], ['Rec Yd', oppStat('rec_yd'), 'Receiving yards'], ['TD', oppSum('rush_td', 'rec_td'), 'Rushing and receiving touchdowns']],
+    WR: [['Tgt', oppStat('rec_tgt'), 'Targets'], ['Rec', oppStat('rec'), 'Receptions'], ['Yds', oppStat('rec_yd'), 'Receiving yards'],
+      ['TD', oppSum('rush_td', 'rec_td'), 'Receiving and rushing touchdowns']],
+    K: [['FG', s => `${s.fgm || 0}/${s.fga || 0}`, 'Field goals made / attempted'], ['XP', s => `${s.xpm || 0}/${s.xpa || 0}`, 'Extra points made / attempted'],
+      ['Long', oppStat('fgm_lng'), 'Longest field goal made']],
+    DEF: [['PA', oppStat('pts_allow'), 'Points allowed'], ['Sack', oppStat('sack'), 'Sacks'], ['INT', oppStat('int'), 'Interceptions'],
+      ['FR', oppStat('fum_rec'), 'Fumble recoveries'], ['TD', oppSum('def_td', 'def_st_td'), 'Defensive and special teams touchdowns']],
+    IDP: [['Solo', oppStat('idp_tkl_solo'), 'Solo tackles'], ['Ast', oppStat('idp_tkl_ast'), 'Assisted tackles'], ['Sack', oppStat('idp_sack'), 'Sacks'],
+      ['TFL', oppStat('idp_tkl_loss'), 'Tackles for loss'], ['INT', oppStat('idp_int'), 'Interceptions'], ['PD', oppStat('idp_pass_def'), 'Passes defended']],
+  };
+  OPP_LOG_COLS.TE = OPP_LOG_COLS.WR;
+  // A player is in the log when he touched the ball, was thrown to, kicked, or played
+  // defense and scored. Dressing without a touch is not a game against this opponent.
+  const OPP_LOG_PLAYED = {
+    QB: oppSum('pass_att', 'rush_att'), RB: oppSum('rush_att', 'rec_tgt'), WR: oppSum('rush_att', 'rec_tgt'), TE: oppSum('rush_att', 'rec_tgt'),
+    K: oppSum('fga', 'xpa'), DEF: oppStat('gp'), IDP: oppStat('gp'),
+  };
+  const isIdpGroup = grp => ['DL', 'LB', 'DB'].includes(grp);
+  // Newest week first, best score first. `feed` is one array of Sleeper stat rows per week.
+  function buildOpponentLog(feed, opp, grp, points) {
+    const idp = isIdpGroup(grp), played = OPP_LOG_PLAYED[idp ? 'IDP' : grp];
+    return feed.map(({ week, rows }) => {
+      const seen = new Set();
+      const players = rows.filter(r => {
+        // Sleeper lists a DL/LB under both; count him once, at his main position.
+        const pos = r.player?.position;
+        if (nflTeam(r.opponent).code !== opp || !r.stats || seen.has(r.player_id)) return false;
+        if (idp && LIVE_IDP_POS.has(pos) && projPosGroup(pos) !== grp) return false;
+        if (!(played(r.stats) > 0)) return false;
+        seen.add(r.player_id);
+        return true;
+      }).map(r => ({ id: String(r.player_id), team: r.team, stats: r.stats, pts: Math.round(points(r.stats) * 100) / 100,
+        name: [r.player?.first_name, r.player?.last_name].filter(Boolean).join(' ') }))
+        .filter(r => !idp || r.pts !== 0)
+        .sort((a, b) => b.pts - a.pts || a.name.localeCompare(b.name));
+      return { week, players, team: players[0]?.team, pts: players.reduce((n, r) => n + r.pts, 0) };
+    }).filter(w => w.players.length).sort((a, b) => b.week - a.week);
+  }
+  // ---- end opponent game log
+  const _oppStatWeeks = new Map(); // season:week:group -> promise of every finished week, so the next opponent is instant
+  function opponentStatWeeks(grp) {
+    const season = window.WEEKLY_RANKINGS?.season, last = (window.WEEKLY_RANKINGS?.currentWeek || 1) - 1, key = `${season}:${last}:${grp}`;
+    if (!_oppStatWeeks.has(key)) {
+      const p = Promise.all(Array.from({ length: last }, async (_, i) => {
+        const r = await fetch(`https://api.sleeper.com/stats/nfl/${season}/${i + 1}?season_type=regular&position%5B%5D=${grp}`);
+        if (!r.ok) throw new Error(`Sleeper stats week ${i + 1}: ${r.status}`);
+        return { week: i + 1, rows: await r.json() || [] };
+      }));
+      p.catch(() => _oppStatWeeks.delete(key));
+      _oppStatWeeks.set(key, p);
+    }
+    return _oppStatWeeks.get(key);
+  }
+  // Every player at this position the opponent has faced this season, week by week, in the league's own scoring.
+  function openOpponentLog(oppTeam, pos, lg, rankText) {
+    const opp = nflTeam(oppTeam).code || oppTeam, grp = projPosGroup(String(pos || '').toUpperCase()), idp = isIdpGroup(grp);
+    const cols = OPP_LOG_COLS[idp ? 'IDP' : grp], sc = lg?.scoring || {};
+    // ESPN's saved rules carry no team-defense scoring, so that log falls back to Sleeper's own total.
+    const own = grp === 'DEF' ? sc.pts_allow_0 != null || sc.def_td != null : Object.keys(sc).length > 0;
+    const points = own ? s => weightedSleeperStats(s, sc) : s => Number(s.pts_ppr) || 0;
+    const many = grp === 'DEF' ? 'defenses' : `${grp}s`;
+    const restoreFocus = document.activeElement, body = h('div', { class:'opp-log-body' });
+    const close = () => {
+      if (!backdrop.isConnected) return;
+      backdrop.remove();
+      document.removeEventListener('keydown', onKey);
+      dropBack();
+      if (restoreFocus?.isConnected) restoreFocus.focus({ preventScroll:true });
+    };
+    const onKey = e => {
+      if ($$('.modal-backdrop').at(-1) !== backdrop) return; // a player card is open on top
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key !== 'Tab') return;
+      const f = [...modal.querySelectorAll('button')], at = f.indexOf(document.activeElement);
+      if (e.shiftKey ? at <= 0 : at === f.length - 1) { e.preventDefault(); f.at(e.shiftKey ? -1 : 0).focus(); }
+    };
+    const modal = h('div', { class:'modal opp-log', role:'dialog', 'aria-modal':'true', 'aria-labelledby':'opp-log-title', style:{ position:'relative' } },
+      h('button', { class:'close-btn', type:'button', onclick:close, 'aria-label':'Close' }, '×'),
+      h('div', { class:'pm-head' }, h('div', { class:'pm-head-text' },
+        h('h2', { id:'opp-log-title', style:{ marginTop:0, marginBottom:'4px' } }, teamChip(opp), ` vs ${many}`),
+        h('div', { class:'tip' }, `${window.WEEKLY_RANKINGS?.season} game log · ${own ? `${leagueLabel(lg)} scoring` : 'Sleeper default scoring'}`))),
+      body);
+    const backdrop = h('div', { class:'modal-backdrop', onclick:e => { if (e.target === e.currentTarget) close(); } }, modal);
+    const playerRow = r => h('tr', { class:'clickable', onclick:() => openPlayerDetail(r.name, r.id) },
+      h('td', null, h('span', { class:'hs-cell' }, headshot(r.id, 20),
+        tablePlayerName(r.name, grp, r.id, { tag:'button', class:'player-name-button', type:'button' }))),
+      h('td', { class:'right tnum' }, h('strong', null, fmt.decimal(r.pts, 1))),
+      ...cols.map(([, get]) => h('td', { class:'right tnum' }, String(get(r.stats)))));
+    const paint = feed => {
+      const weeks = buildOpponentLog(feed, opp, grp, points);
+      if (!weeks.length) { body.replaceChildren(h('div', { class:'empty' }, `No finished games against ${many} yet.`)); return; }
+      const sched = new Map((teamSos(opp)?.schedule || []).map(g => [Number(g.week), g]));
+      const avg = weeks.reduce((n, w) => n + w.pts, 0) / weeks.length;
+      body.replaceChildren(
+        h('div', { class:'opp-log-sum' }, h('strong', { class:'tnum' }, fmt.decimal(avg, 1)),
+          ` points a game to ${many} over ${weeks.length} game${weeks.length === 1 ? '' : 's'}`,
+          rankText ? h('div', { class:'tip' }, rankText) : null),
+        h('div', { class:'tbl-scroll' }, h('table', { class:'data adv-log opp-log-table' },
+          h('thead', null, h('tr', null, h('th', null, 'Player'), h('th', { class:'right' }, 'Pts'),
+            ...cols.map(([l, , tip]) => h('th', { class:'right', title:tip }, l)))),
+          ...weeks.map(w => h('tbody', null,
+            h('tr', { class:'gm-drive-row' },
+              h('td', null, `W${w.week} ${sched.get(w.week)?.home === false ? '@' : 'vs'} `, teamChip(w.team, true)),
+              h('td', { class:'right tnum' }, fmt.decimal(w.pts, 1)), h('td', { colspan:String(cols.length) })),
+            ...w.players.map(playerRow))))));
+    };
+    const load = () => {
+      body.replaceChildren(h('div', { class:'empty', role:'status' }, 'Loading games…'));
+      opponentStatWeeks(grp).then(paint).catch(err => {
+        console.warn('Opponent game log unavailable:', err);
+        body.replaceChildren(h('div', { class:'empty', role:'alert' }, 'Sleeper stats did not load. ',
+          h('button', { type:'button', onclick:load }, 'Try again')));
+      });
+    };
+    const dropBack = backCloses(close);
+    document.addEventListener('keydown', onKey);
+    document.body.appendChild(backdrop);
+    modal.querySelector('.close-btn').focus();
+    load();
+  }
+
   // Numeric table blanks always stay at the bottom. Multiplying a sentinel by
   // the requested direction used to pull missing expert ranks to the top when
   // the same column was sorted the other way.
@@ -4811,9 +4958,14 @@
           : rank != null
           ? `W${currentWeek} ${game.home ? 'vs ' : '@ '}${game.opp}: D vs ${pos} #${rank}/${n} (${game.fpa ?? '?'} PPR/g${paoeText})`
           : `W${currentWeek} ${game.home ? 'vs ' : '@ '}${game.opp} (no D vs ${pos || 'pos'} rank)`;
+        const rankText = rank == null ? null : dvp
+          ? `The table's #${rank} of ${n} (1 = easiest) also counts last season.`
+          : `The table's #${rank} of ${n} (${n} = easiest) adjusts for opponents and also counts last season.`;
         return h('td', { class:'center weekly-opp', title, style:{ color:defRankColor(colorRank, n) } },
-          h('div', { class:'weekly-opp-team' }, teamChip(game.opp, true)),
-          h('div', { class:'weekly-opp-rank' }, rank != null ? `#${rank}` : '·'));
+          h('button', { type:'button', class:'weekly-opp-btn', 'aria-label':`${game.opp} game log vs ${pos}`,
+            onclick:(e) => { e.stopPropagation(); openOpponentLog(game.opp, pos, lg, rankText); } },
+            h('span', { class:'weekly-opp-team' }, teamChip(game.opp, true)),
+            h('span', { class:'weekly-opp-rank' }, rank != null ? `#${rank}` : '·')));
       };
       // One pixel glyph per game, only for the week the forecast is for; the numbers sit
       // in the tooltip. A retractable roof shows its outdoor forecast but says it may close.
@@ -9014,7 +9166,7 @@
     }
     const backdrop = h('div', { class:'modal-backdrop', onclick:(e)=>{ if (e.target===e.currentTarget) close(); } });
     const modal = h('div', { class:'modal', style:{ position:'relative', maxWidth:'700px' } },
-      h('button', { class:'close-btn', onclick: close }, '×'),
+      h('button', { class:'close-btn', type:'button', onclick: close, 'aria-label':'Close' }, '×'),
       h('h2', { style:{ marginTop:0 } }, `Import Rankings → ${src.name}`),
       h('p', { class:'tip' }, 'Paste a list of players, one per line. Supports comma or tab separators. Header row optional.'),
       h('div', { class:'form-grid', style:{ marginBottom:'12px' } },
@@ -14092,16 +14244,20 @@
     // Dots are only honest at season resolution. A 185-point weekly series gets the
     // peak marked and nothing else, which is what KTC's own chart does.
     const dense = pts.length > 24;
+    // A capped KTC value ties its high for months, so only the latest tie is the peak. Zero-length
+    // round-capped strokes stay circles when the svg stretches.
+    const peakAt = vals.lastIndexOf(hi);
     const dots = pts.map((p, i) => {
-      if (dense && p.v !== hi) return '';
-      return `<circle cx="${x(i).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="${p.v === hi ? 4 : 2.6}" `
-        + `fill="${p.v === hi ? 'var(--gold)' : 'var(--band-deep)'}" stroke="var(--ink)" stroke-width="1.5"/>`;
+      if (dense && i !== peakAt) return '';
+      const d = `d="M${x(i).toFixed(1)} ${y(p.v).toFixed(1)}h0" stroke-linecap="round" vector-effect="non-scaling-stroke"`;
+      return `<path ${d} stroke="var(--ink)" stroke-width="${i === peakAt ? 11 : 8}"/>`
+        + `<path ${d} stroke="${i === peakAt ? 'var(--gold)' : 'var(--band-deep)'}" stroke-width="${i === peakAt ? 8 : 5}"/>`;
     }).join('');
     const svg = `
       <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" class="cchart-svg" aria-hidden="true">
         <polygon points="${area}" fill="var(--band)" opacity="0.28"/>
         <polyline points="${line}" fill="none" stroke="var(--band-deep)" stroke-width="2.5"
-                  stroke-linecap="round" stroke-linejoin="round"/>
+                  stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
         ${dots}
       </svg>`;
     const deltaLabelEl = h('span', { class:'cchart-deltalabel' }, `since ${first.y}`);
@@ -14170,9 +14326,9 @@
       h('div', { class:'cchart-body' },
         plotEl,
         h('div', { class:'cchart-axis' },
-          h('span', { class:'cchart-hi tnum' }, fmtStat(hi)),
+          h('span', { class:'cchart-hi tnum' }, hi === last.v ? '' : fmtStat(hi)),
           nowEl,
-          h('span', { class:'cchart-lo tnum' }, fmtStat(lo)),
+          h('span', { class:'cchart-lo tnum' }, lo === last.v ? '' : fmtStat(lo)),
         ),
       ),
       // Season labels when there are few, first/middle/last when the series is weekly.
@@ -14202,7 +14358,6 @@
     if (!sleeper || !wr) return null;
     const week = wr.currentWeek || 1;
     const row = (wr.players || []).find(p => String(p.id) === String(sleeper.id));
-    const sos = window.SOS_GRID;
     const pos = String(row?.pos || sleeper.pos || '').toUpperCase();
     const isK = pos === 'K';
     const kLg = isK ? ([contextLeagueFor('K'), ...(window.LEAGUES || []).filter(l => !isLeagueHidden(l) && (l.roster_positions || []).includes('K'))]
@@ -14232,34 +14387,21 @@
     const dvpLabel = dvpRank == null ? null
       : dvpRank >= 25 ? 'smash spot' : dvpRank >= 17 ? 'soft' : dvpRank >= 9 ? 'average' : 'tough';
 
-    const cell = (label, value, extra) => h('div', { class:'tw-cell' },
-      h('div', { class:'tw-val tnum' }, value), h('div', { class:'tw-lab' }, label), extra || null);
-
-    return h('div', { class:'card tw-card' },
-      h('div', { class:'card-title' }, `Week ${week}`,
-        onBye ? h('span', { class:'ctx-stale', title:'No game this week.' }, 'bye') : null),
-      h('div', { class:'tw-row' },
-        noProjection ? cell('projected', '·') : cell('projected',
-          fmt.decimal(market != null ? market : model, 1),
-          h('div', { class:'tw-sub' }, market != null ? 'market'
-            : isK && kForecast ? 'K Proj'
-            : idpLg ? `${leagueLabel(idpLg)} per game` : 'model')),
-        isK && kForecast && kForecast.floor != null && kForecast.ceil != null
-          ? cell('range', `${fmt.decimal(kForecast.floor, 0)}-${fmt.decimal(kForecast.ceil, 0)}`,
-              h('div', { class:'tw-sub' }, 'P20-P90 exp'))
-          : null,
-        (market != null && model != null)
-          ? cell('vs model', (market - model >= 0 ? '+' : '') + fmt.decimal(market - model, 1),
-              h('div', { class:'tw-sub' }, market - model >= 0 ? 'market higher' : 'market lower'))
-          : null,
-        game ? cell('opponent', `${game.home ? '' : '@'}${game.opp}`,
-          dvpRank != null
-            ? h('div', { class:`tw-sub dvp-${dvpLabel.split(' ')[0]}` }, `${pos} D #${dvpRank} of 32, ${dvpLabel}`)
-            : h('div', { class:'tw-sub' }, sos ? 'no grid for this position' : '')) : null,
-        game && game.implied_pf != null
-          ? cell('team total', fmt.decimal(game.implied_pf, 1),
-              h('div', { class:'tw-sub' }, game.posted ? 'Vegas' : 'projected')) : null,
-      ));
+    const numbers = pmStats([
+      noProjection ? null : { label:'Projected', value:fmt.decimal(market != null ? market : model, 1),
+        sub: market != null ? (model != null ? `market, model ${fmt.decimal(model, 1)}` : 'market')
+          : isK ? (kForecast.floor != null && kForecast.ceil != null
+              ? `range ${fmt.decimal(kForecast.floor, 0)} to ${fmt.decimal(kForecast.ceil, 0)}` : 'kicker model')
+          : idpLg ? `${leagueLabel(idpLg)} per game` : 'model',
+        title: isK ? 'Kicker model. The range is P20 to P90.' : '' },
+      game ? { label:'Opponent', value:`${game.home ? 'vs ' : '@ '}${game.opp}`,
+        sub: dvpRank != null ? h('span', { class:`dvp-${dvpLabel.split(' ')[0]}` }, `#${dvpRank} vs ${pos}, ${dvpLabel}`) : null,
+        title: dvpRank != null ? `${game.opp} defense vs ${pos}: #${dvpRank} of 32 (1 = toughest, 32 = softest)` : '' } : null,
+      game && game.implied_pf != null ? { label:'Team total', value:fmt.decimal(game.implied_pf, 1),
+        sub: game.posted ? 'Vegas' : 'projected' } : null,
+    ]);
+    if (!numbers && !onBye) return null;
+    return h('section', { class:'pm-week' }, h('h3', null, onBye ? `Week ${week}: bye` : `Week ${week}`), numbers);
   }
 
   // Six outside weekly boards on one man (window.ALEXANDRIA, build_alexandria.py).
@@ -14282,90 +14424,117 @@
   function alexandriaBlock(sleeper) {
     const A = window.ALEXANDRIA;
     const v = sleeper && alexandriaView(A, sleeper.id);
-    if (!v) return null;
+    if (!v || v.lo == null) return null;
     const account = window.FF_ACCOUNT?.S?.snap;
     const cur = account?.week || window.WEEKLY_RANKINGS?.liveWeek || window.WEEKLY_RANKINGS?.currentWeek;
     const season = account?.season || window.WEEKLY_RANKINGS?.season;
     const fetched = Date.parse(A.fetched), age = Date.now() - fetched;
     const stale = (cur && Number(cur) !== Number(v.week)) || (season && Number(season) !== Number(A.season))
       || !Number.isFinite(age) || age > 7 * 24 * 60 * 60 * 1000;
-    const cell = (label, value, sub, title) => h('div', { class:'tw-cell', title: title || '' },
-      h('div', { class:'tw-val tnum' }, value), h('div', { class:'tw-lab' }, label),
-      h('div', { class:'tw-sub' }, sub));
-    return h('div', { class:'card tw-card alex-card' },
-      h('div', { class:'card-title' }, `Week ${v.week} source ranks`,
-        stale ? h('span', { class:'ctx-stale', title:`From ${A.season} Week ${v.week} (current week is ${season || '?'} W${cur || '?'}).` }, 'stale') : null),
-      h('div', { class:'tw-row' },
-        cell('spread', v.spread == null ? '·' : v.spread,
-          v.spread == null ? 'one source' : `${v.pos}${v.lo} to ${v.pos}${v.hi}`,
-          'Worst minus best rank across sources.'),
-        ...v.cells.map(c => cell(c.name, c.rank == null ? '·' : `${v.pos}${c.rank}`,
-          c.rank == null ? 'not ranked' : c.pts == null ? '' : `${fmt.decimal(c.pts, 1)} pts`, c.label))),
-      h('p', { class:'tip tw-note' }, `Full PPR, ${A.season}. Updated ${A.fetched ? new Date(A.fetched).toLocaleDateString() : 'date unavailable'}. `,
-        h('a', { href:A.url, target:'_blank', rel:'noopener noreferrer' }, 'Source boards')));
+    const ranked = v.cells.filter(c => c.rank != null);
+    const range = `${v.pos}${v.lo}${v.hi > v.lo ? ` to ${v.pos}${v.hi}` : ''}`;
+    return pmFold('Source ranks', `${range}, ${ranked.length} source${ranked.length === 1 ? '' : 's'}${stale ? ', stale' : ''}`, h('div', null,
+      pmStats([
+        ...ranked.map(c => ({ label:c.name, value:`${v.pos}${c.rank}`, sub:c.pts == null ? null : `${fmt.decimal(c.pts, 1)} pts`, title:c.label })),
+        v.spread == null ? null : { label:'Spread', value:v.spread, sub:'worst minus best', title:'Worst minus best rank across sources.' },
+      ]),
+      h('p', { class:'tip' }, `Week ${v.week}, full PPR, ${A.season}. Updated ${A.fetched ? new Date(A.fetched).toLocaleDateString() : 'date unavailable'}. `,
+        stale ? `The current week is ${season || '?'} Week ${cur || '?'}. ` : null,
+        h('a', { href:A.url, target:'_blank', rel:'noopener noreferrer' }, 'Source boards'))));
+  }
+
+  // Value and History tab section: a plain heading with a short note, then the content.
+  const pmcSec = (title, note, ...kids) => h('section', { class:'pmc' },
+    h('div', { class:'pmc-head' }, h('h3', null, title), note ? h('span', { class:'pmc-note' }, note) : null), ...kids);
+
+  const careerPos = (p) => /^(CB|DB|S|SS|FS)$/.test(p) ? 'DB' : /^(DL|DE|DT|NT)$/.test(p) ? 'DL' : /^(LB|ILB|OLB)$/.test(p) ? 'LB' : p;
+  const careerIdp = (p) => ['LB', 'DB', 'DL'].includes(p);
+  const careerPtsKey = (p) => careerIdp(p) ? 'fp_idp_yuh' : p === 'QB' ? 'fp_4pt_ppr' : 'fp_ppr';
+  // history.js stops at last season, so the season in progress comes from the weekly log (offense)
+  // or the yuH year-to-date average (defense), in the same column names.
+  const LOG_TO_HISTORY = { tgt:'targets', rec:'receptions', rec_yds:'receiving_yards', rec_td:'receiving_tds', car:'carries',
+    rush_yds:'rushing_yards', rush_td:'rushing_tds', pass_yds:'passing_yards', pass_td:'passing_tds', int:'interceptions' };
+  function currentSeasonRow(id, pos) {
+    const key = careerPtsKey(pos);
+    if (careerIdp(pos)) {
+      const X = window.IDP_XSTATS, x = X?.players?.[id];
+      return x && x.ytd != null && x.gp ? { year:String(X.season), team:x.t, games:x.gp, [key]:x.ytd * x.gp } : null;
+    }
+    const A = window.ADVANCED, a = A?.players?.[id];
+    if (!a?.wk?.length) return null;
+    const row = { year:String(A.season), team:a.t, games:a.games || a.wk.length };
+    A.logFields.forEach((f, i) => {
+      const k = f === 'ppr' ? key : LOG_TO_HISTORY[f];
+      if (k) row[k] = a.wk.reduce((sum, w) => sum + (Number(w[i]) || 0), 0);
+    });
+    return row;
+  }
+  // Every player's season total at the position, for his finish. history.js keeps each player's last
+  // five seasons, so only the newest five league years hold everyone; older ones are not ranked.
+  const _careerTotals = {};
+  function careerFinish(pos, year, pts) {
+    if (!_careerTotals[pos]) {
+      const all = Object.values(window.HISTORY || {}), key = careerPtsKey(pos), by = _careerTotals[pos] = {};
+      const newest = Math.max(...all.map(x => Number(x.last) || 0));
+      const put = (r) => (by[r.year] = by[r.year] || []).push(r[key] || 0);
+      for (const x of all) if (careerPos(x.pos) === pos) (x.recent || []).filter(r => Number(r.year) > newest - 5).forEach(put);
+      const now = careerIdp(pos) ? window.IDP_XSTATS?.players : window.ADVANCED?.players;
+      for (const [id, x] of Object.entries(now || {})) if (careerPos(x.p) === pos) {
+        const r = currentSeasonRow(id, pos);
+        if (r && Number(r.year) > newest) put(r);
+      }
+    }
+    const pool = _careerTotals[pos][year];
+    return pool && pts > 0 ? pool.filter(v => v > pts).length + 1 : null;
   }
 
   function historyBlock(sleeper) {
     if (!sleeper || !window.HISTORY) return null;
-    const histLeague = routeLeague();
-    const hist = window.HISTORY[sleeper.id];
-    if (!hist) return null;
-    const pos = (hist.pos || sleeper.pos || '').toUpperCase();
-    const cols = POS_STAT_COLS[pos] || POS_STAT_COLS.WR;
-    const isIDP = ['LB','DB','DL','S','CB','DEF'].includes(pos);
-    const isQB  = pos === 'QB';
+    const id = String(sleeper.id), hist = window.HISTORY[id];
+    const pos = careerPos((hist?.pos || sleeper.pos || '').toUpperCase());
+    if (!POS_STAT_COLS[pos]) return null;
+    const key = careerPtsKey(pos), rows = [...(hist?.recent || [])].reverse();
+    const now = currentSeasonRow(id, pos);
+    if (now && !rows.some(r => r.year >= now.year)) rows.unshift(now);
+    if (!rows.length) return null;
 
-    // Top KPI row
-    const headlinePeak = isIDP ? hist.peak_idp : (isQB ? hist.peak_4pt : hist.peak_ppr);
-    const fpLabel      = isIDP ? 'IDP' : (isQB ? '4pt PPR' : 'PPR');
-    const careerKey    = isIDP ? 'fp_idp_yuh' : (isQB ? 'fp_4pt_ppr' : 'fp_ppr');
-    const careerTotal  = hist.career[careerKey] || 0;
+    // A season's team: his efficiency row that year, else the last team change on file before it.
+    const ctx = window.CONTEXT?.players?.[id] || {};
+    const teamOf = (r) => r.team || (ctx.efficiency || []).find(e => String(e.season) === r.year)?.team
+      || (ctx.transitions || []).filter(t => t.season <= Number(r.year)).sort((a, b) => b.season - a.season)[0]?.team;
+    const teams = rows.map(teamOf), showTeam = teams.filter(Boolean).length * 2 >= rows.length;
+    const finishes = rows.map(r => careerFinish(pos, r.year, r[key])), showRank = finishes.some(Boolean);
+    const cols = POS_STAT_COLS[pos].filter(([, k]) => k !== 'games' && !/_per_g$/.test(k) && rows.some(r => r[k]));
+    const num = (v) => v == null ? '' : Number.isInteger(Number(v)) ? String(v) : Number(v).toFixed(1);
+    const line = (year, team, r, finish) => h('tr', null, h('th', { scope:'row' }, year),
+      showTeam ? h('td', { class:'pmc-l' }, team || '') : null,
+      h('td', null, num(r.games)),
+      h('td', { class:'pmc-key' }, r[key] == null ? '' : Math.round(r[key])),
+      h('td', { class:'pmc-key' }, r.games && r[key] != null ? (r[key] / r.games).toFixed(1) : ''),
+      showRank ? h('td', null, finish || '') : null,
+      ...cols.map(([, k]) => h('td', null, num(r[k]))));
+    // Career totals on file stop at last season. The defensive row in progress has no box score to add,
+    // so a defender's stat totals would be short: his total row is left off until the season is on file.
+    const live = rows[0] === now, idp = careerIdp(pos);
+    const total = hist && rows.length > 1 && !(live && idp) ? { ...hist.career } : null;
+    if (total && live) for (const k of ['games', key, ...cols.map(c => c[1])]) total[k] = (total[k] || 0) + (now[k] || 0);
+    const th = (label, title, cls) => h('th', { scope:'col', title, class:cls }, label);
+    const table = h('table', { class:'pmc-tbl pmc-career tnum' },
+      h('thead', null, h('tr', null, th('Year', null, 'pmc-l'), showTeam ? th('Team', null, 'pmc-l') : null,
+        th('G', 'Games'), th('Pts', 'Fantasy points'), th('PPG', 'Points per game'),
+        showRank ? th('Rank', `Finish among ${pos}s by total points`) : null, ...cols.map(([label]) => th(label)))),
+      h('tbody', null, ...rows.map((r, i) => line(r.year, teams[i], r, finishes[i]))),
+      total ? h('tfoot', null, line('All', '', total)) : null);
 
-    const kpis = h('div', { class:'hist-kpis' },
-      h('div', { class:'hist-kpi' },
-        h('div', { class:'hist-kpi-num tnum' }, fmtStat(careerTotal)),
-        h('div', { class:'hist-kpi-label' }, `Career ${fpLabel}`),
-      ),
-      h('div', { class:'hist-kpi' },
-        h('div', { class:'hist-kpi-num tnum' }, fmtStat(headlinePeak)),
-        h('div', { class:'hist-kpi-label' }, 'Peak season'),
-      ),
-      h('div', { class:'hist-kpi' },
-        h('div', { class:'hist-kpi-num tnum' }, hist.seasons),
-        h('div', { class:'hist-kpi-label' }, hist.seasons === 1 ? 'Season' : 'Seasons'),
-      ),
-    );
-
-    // Recent seasons table (last 5)
-    const head = h('thead', null,
-      h('tr', null,
-        h('th', null, 'Year'),
-        ...cols.map(([label]) => h('th', { class:'right' }, label)),
-      ),
-    );
-    const body = h('tbody', null,
-      ...hist.recent.map(r => h('tr', null,
-        h('td', { class:'tnum' }, r.year),
-        ...cols.map(([, key]) => h('td', { class:'right tnum' }, fmtStat(r[key]))),
-      )),
-    );
-    const table = h('table', { class:'data snug-center hist-table' }, head, body);
-
-    return h('section', { class:'hist-block' },
-      h('div', { class:'hist-head' },
-        h('div', { class:'card-title' }, 'Historical'),
-        h('span', { class:'tip' }, hist.first === hist.last ? String(hist.first) : `${hist.first} to ${hist.last}`),
-      ),
-      kpis,
-      // KTC value was the second tab here. It is now ktcValueChart() opening the
-      // Value tab with its own range control, so this chart is production only
-      // and careerChart renders it with no tab strip at all.
-      careerChart([
-        { key:'ppg', label:'PPG', unit:`${fpLabel} per game`,
-          pts:(hist.spark || []).map(d => ({ y:String(d.y), v:d.v })) },
-      ]),
-      table,
-    );
+    const unit = idp ? 'yuH IDP points' : pos === 'QB' ? 'PPR, 4 per pass TD' : 'PPR points';
+    const spark = (hist?.spark || []).map(d => ({ y:String(d.y), v:d.v }));
+    if (live && spark.length) spark.push({ y:now.year, v:now[key] / now.games });
+    const best = spark.reduce((m, d) => !m || d.v > m.v ? d : m, null);
+    const peak = hist && (idp ? hist.peak_idp : pos === 'QB' ? hist.peak_4pt : hist.peak_ppr);
+    const chart = careerChart([{ key:'ppg', label:'PPG', unit:'Points per game', pts:spark }]);
+    return pmcSec('Career', live ? `${unit}, thru W${(idp ? window.IDP_XSTATS : window.ADVANCED).throughWeek}` : unit, table,
+      chart ? pmFold('Points per game', `best ${best.v.toFixed(1)} in ${best.y}`, h('div', null, chart,
+        peak ? h('p', { class:'pmc-line' }, `Most points in a season through ${hist.last}: ${Math.round(peak)}.`) : null)) : null);
   }
 
   // ============================================================
@@ -14422,260 +14591,95 @@
     const curWk = Number((window.WEEKLY_RANKINGS && (window.WEEKLY_RANKINGS.liveWeek || window.WEEKLY_RANKINGS.currentWeek))
       || teamCtx?.turnover?.weeks_played || 0);
     const midSeason = curWk >= 5;
+    const folds = [];
 
-    const blocks = [];
-
-    // -- Team market + QB context (hide prior-season tendencies once Week 5+ is underway) --
-    if (teamCtx && (teamCtx.market || teamCtx.qb)) {
-      const m = teamCtx.market;
+    // -- Team market, staff and quarterback (prior-season tendencies go once Week 5+ is underway) --
+    if (teamCtx && (teamCtx.coach || teamCtx.market || teamCtx.qb)) {
+      const { coach: c, coach_prev: prev, market: m, qb: q } = teamCtx;
       const showMarket = m && (!midSeason || Number(m.season) >= Number(curSeason));
-      const q = teamCtx.qb;
-      const proeColor = showMarket
-        ? (m.proe >= 0.02 ? 'var(--blue)' : m.proe <= -0.02 ? 'var(--amber)' : 'var(--fg-2)')
-        : 'var(--fg-2)';
-      if (showMarket || q) blocks.push(h('div', { class:'ctx-block market-block' },
-        showMarket ? h('div', { class:'card-title' }, `${teamAbbr} ${m.season} Tendencies`) : null,
-        showMarket ? h('div', { class:'kpi-row' },
-          h('div', { class:'mini-kpi' },
-            h('div', { class:'mini-kpi-num tnum' }, m.avg_implied.toFixed(1)),
-            h('div', { class:'mini-kpi-label' }, 'Avg implied'),
-          ),
-          h('div', { class:'mini-kpi' },
-            h('div', { class:'mini-kpi-num tnum', style:{ color: proeColor } },
-              `${m.proe >= 0 ? '+' : ''}${(m.proe*100).toFixed(1)}%`),
-            h('div', { class:'mini-kpi-label' }, 'PROE'),
-          ),
-          h('div', { class:'mini-kpi' },
-            h('div', { class:'mini-kpi-num tnum' }, m.plays_per_game.toFixed(1)),
-            h('div', { class:'mini-kpi-label' }, 'Plays/G'),
-          ),
-          h('div', { class:'mini-kpi' },
-            h('div', { class:'mini-kpi-num tnum' }, `${m.wins}-${m.losses}`),
-            h('div', { class:'mini-kpi-label' }, 'Record'),
-          ),
-        ) : null,
-        q ? h('div', { class:'qb-line' },
-          h('span', { class:'coach-role' }, 'QB'),
-          h('span', { class:'coach-name' }, q.qb_name || '·'),
-          q.is_new_starting_qb && q.prev_qb_name
-            ? h('span', { class:'flag-pill new', style:{ marginLeft:'8px' } },
-                `NEW QB · was ${q.prev_qb_name}`)
-            : q.continuity_streak > 1
-              ? h('span', { class:'tip', style:{ marginLeft:'8px' } }, `yr ${q.continuity_streak}`)
-              : null,
-          q.primary_pct < 0.7
-            ? h('span', { class:'flag-pill firstime', style:{ marginLeft:'8px' } },
-                `${(q.primary_pct*100).toFixed(0)}% snaps · committee`)
-            : null,
-        ) : null,
-      ));
-    }
-
-    // -- Coaching context --
-    if (teamCtx && teamCtx.coach) {
-      const c = teamCtx.coach;
-      const prev = teamCtx.coach_prev;
-      const flags = [];
-      if (c.new_hc) flags.push(h('span', { class:'flag-pill new' }, 'NEW HC'));
-      if (c.new_oc) flags.push(h('span', {
-        class:'flag-pill new',
-        title: c.oc_first_season
-          ? 'New OC for this team'
-          : '1st season as OC with this team (prior NFL OC experience)',
-      }, c.oc_first_season ? 'NEW OC' : 'NEW TEAM OC'));
-      if (c.new_play_caller) flags.push(h('span', { class:'flag-pill new' }, 'NEW PLAY CALLER'));
-      if (c.play_caller_first_season) flags.push(h('span', { class:'flag-pill firstime', title:'First career season calling NFL plays' }, 'FIRST-TIME PLAY CALLER'));
-      if (c.oc_first_season) flags.push(h('span', { class:'flag-pill firstime', title:'First career season as an NFL offensive coordinator' }, 'FIRST-TIME NFL OC'));
-
-      const lineHC = h('div', { class:'coach-line' },
-        h('span', { class:'coach-role' }, 'HC'),
-        h('span', { class:'coach-name' }, c.hc || '·'),
-      );
-      const lineOC = (c.oc && c.oc !== c.hc) ? h('div', { class:'coach-line' },
-        h('span', { class:'coach-role' }, 'OC'),
-        h('span', { class:'coach-name' }, c.oc),
-      ) : null;
-      const pcIsHc = c.play_caller && c.play_caller === c.hc;
-      const pcIsOc = c.play_caller && c.play_caller === c.oc;
-      const linePC = h('div', { class:'coach-line' },
-        h('span', { class:'coach-role' }, 'PC'),
-        h('span', { class:'coach-name' + (pcIsHc || pcIsOc || !c.play_caller ? ' is-dup' : '') },
-          pcIsHc ? 'the head coach'
-            : pcIsOc ? 'the OC'
-            : c.play_caller ? c.play_caller
-            : c.new_hc ? 'not yet known, new staff'
-            : '·'),
-        h('span', { class:'tip' },
-          c.scheme ? `${c.scheme}` : '',
-          c.pc_tenure_yr > 1 ? ` · yr ${c.pc_tenure_yr}` : ''),
-      );
-      const prevLine = prev && prev.play_caller && prev.play_caller !== c.play_caller
-        ? h('div', { class:'coach-prev tip' }, `prev: ${prev.play_caller} (${prev.scheme || ''})`)
-        : null;
-
-      blocks.push(h('div', { class:'ctx-row' },
-        h('div', { class:'ctx-col' },
-          h('div', { class:'card-title' }, `${teamAbbr} ${window.CONTEXT.current_season} Staff`,
-            /projected/i.test(c.notes || '')
-              ? h('span', { class:'ctx-stale', title:'Carried-forward projection; unconfirmed staff.' }, 'projected')
-              : null),
-          lineHC, lineOC, linePC, prevLine,
-        ),
-        flags.length ? h('div', { class:'ctx-flags' }, ...flags) : null,
-      ));
+      const people = [];
+      const add = (role, name, ...notes) => name && people.push(h('div', null, h('dt', null, role),
+        h('dd', null, name, notes.some(Boolean) ? h('span', { class:'pmc-note' }, ` ${notes.filter(Boolean).join(', ')}`) : null)));
+      if (c) {
+        add('Head coach', c.hc, c.new_hc && 'new');
+        if (c.oc !== c.hc) add('Coordinator', c.oc, c.oc_first_season ? 'first-time NFL OC' : c.new_oc && 'new to this team');
+        add('Play caller', c.play_caller ? (c.play_caller === c.hc ? 'Head coach' : c.play_caller === c.oc ? 'Coordinator' : c.play_caller)
+          : c.new_hc ? 'Not yet known' : null,
+          c.scheme, c.play_caller_first_season ? 'first time calling plays' : c.new_play_caller && 'new', c.pc_tenure_yr > 1 && `year ${c.pc_tenure_yr}`);
+        if (prev && prev.play_caller !== c.play_caller) add('Last caller', prev.play_caller, prev.scheme);
+      }
+      // The quarterback row is a season's most-used passer, so an older season has to say so.
+      if (q) add(Number(q.season) < Number(curSeason) ? `${q.season} QB` : 'Quarterback', q.qb_name,
+        q.primary_pct < 0.7 && `${(q.primary_pct * 100).toFixed(0)}% of snaps`,
+        q.is_new_starting_qb && q.prev_qb_name ? `took over from ${q.prev_qb_name}` : q.continuity_streak > 1 && `year ${q.continuity_streak}`);
+      const fresh = c ? [c.new_hc && 'HC', c.new_oc && 'OC', c.new_play_caller && 'play caller'].filter(Boolean) : [];
+      folds.push(pmFold('Team and staff', fresh.length ? `new ${fresh.join(', ')}` : c?.hc || q?.qb_name || teamAbbr, h('div', null,
+        showMarket ? h('p', { class:'pmc-line' }, `${teamAbbr} in ${m.season}`) : null,
+        showMarket ? pmStats([
+          { label:'Implied points', value:m.avg_implied.toFixed(1) },
+          { label:'Pass rate vs exp.', value:`${m.proe >= 0 ? '+' : ''}${(m.proe * 100).toFixed(1)}%`, title:'Pass rate over expected' },
+          { label:'Plays per game', value:m.plays_per_game.toFixed(1) },
+          { label:'Record', value:`${m.wins}-${m.losses}` }]) : null,
+        people.length ? h('dl', { class:'pmc-people' }, ...people) : null,
+        /projected/i.test(c?.notes || '') ? h('p', { class:'pmc-line' }, 'Staff carried forward from last season, not confirmed.') : null,
+        playerCtx?.tenure_team && playerCtx.apy ? h('p', { class:'pmc-line' }, `With ${playerCtx.team} on ${fmtMoney(playerCtx.apy)} a year.`) : null)));
     }
 
     // -- Team turnover (offseason / Weeks 1-4 only; irrelevant by mid-season) --
     if (!midSeason && teamCtx && teamCtx.turnover) {
-      const t = teamCtx.turnover;
-      const turnoverEl = h('div', { class:'ctx-block' },
-        h('div', { class:'card-title' }, `${teamAbbr} ${t.season} Turnover`,
-          // Two different ways this panel can mislead, so it labels itself.
-          // Stale: the newest turnover season on disk is behind the season the
-          // rest of the page projects, so every name here is an offseason old.
-          // Roster-based: the season IS current but too few weeks have been
-          // played for "games >= 1" to tell gone from inactive, so membership
-          // came from the nflverse roster file and joiners have no share yet.
-          (window.CONTEXT.current_season - t.season) >= 1
-            ? h('span', { class:'ctx-stale', title:`${t.season} roster turnover (${window.CONTEXT.current_season} data not posted yet).` }, 'a year behind')
-            : t.basis === 'roster'
-              ? h('span', { class:'ctx-basis', title:`Based on ${t.season} rosters through week ${t.weeks_played} using prior-year target shares.` }, 'roster-based')
-              : null),
-        h('div', { class:'kpi-row' },
-          h('div', { class:'mini-kpi' },
-            h('div', { class:'mini-kpi-num tnum' }, fmtPct(t.vacated_tgt)),
-            h('div', { class:'mini-kpi-label' }, 'Vacated TGT'),
-          ),
-          showRushShareFor(playerPos) ? h('div', { class:'mini-kpi' },
-            h('div', { class:'mini-kpi-num tnum' }, fmtPct(t.vacated_rush)),
-            h('div', { class:'mini-kpi-label' }, 'Vacated RUSH'),
-          ) : null,
-          h('div', { class:'mini-kpi' },
-            h('div', { class:'mini-kpi-num tnum' }, fmtPct(t.vacated_ay)),
-            h('div', { class:'mini-kpi-label' }, 'Vacated AY'),
-          ),
-        ),
-        t.top_leavers && t.top_leavers.length ? h('div', { class:'turn-list' },
-          h('div', { class:'turn-list-label' }, 'Leavers'),
-          ...t.top_leavers.slice(0, 3).map(l => h('div', { class:'turn-item' },
-            h('span', { class:'turn-name' }, l.name),
-            h('span', { class:'turn-pos tip' }, l.pos),
-            shareCell(l.tgt, l.rush, l.pos, `Share he held on ${teamAbbr}`),
-          )),
-        ) : null,
-        t.top_joiners && t.top_joiners.length ? h('div', { class:'turn-list' },
-          h('div', { class:'turn-list-label' }, t.basis === 'roster' ? 'Joiners (prior share)' : 'Joiners'),
-          ...t.top_joiners.slice(0, 3).map(j => {
-            // A joiner one week into the season has no share worth printing.
-            // Show what he held on his old team, and say that is what it is.
-            const roster = t.basis === 'roster';
-            const tgt = roster ? (j.ptgt || 0) : (j.tgt || 0);
-            const rush = roster ? (j.prush || 0) : (j.rush || 0);
-            return h('div', { class:'turn-item' },
-              h('span', { class:'turn-name' }, j.name),
-              h('span', { class:'turn-pos tip' }, j.pos, j.rookie ? ' · R' : ''),
-              shareCell(tgt, rush, j.pos, roster
-                ? (j.rookie ? 'Rookie, no prior NFL share' : `Share held elsewhere in ${t.season - 1}`)
-                : `${t.season} share on ${teamAbbr}`),
-            );
-          }),
-        ) : null,
-      );
-      blocks.push(turnoverEl);
+      const t = teamCtx.turnover, roster = t.basis === 'roster';
+      const list = (label, people) => people.length ? h('div', { class:'turn-list' },
+        h('div', { class:'turn-list-label' }, label), ...people) : null;
+      // Stale: the newest turnover season is behind the one the page projects. Roster-based: too few
+      // weeks played to tell gone from inactive, so joiners show the share they held elsewhere.
+      const basis = curSeason - t.season >= 1 ? `${t.season} turnover. ${curSeason} is not posted yet.`
+        : roster ? `From ${t.season} rosters through week ${t.weeks_played}, with last season's shares.` : null;
+      const left = (label, v) => v == null ? null : { label, value:fmtPct(v) };
+      folds.push(pmFold('Roster turnover', t.vacated_tgt == null ? null : `${fmtPct(t.vacated_tgt)} of targets left`, h('div', null,
+        pmStats([left('Targets left', t.vacated_tgt), showRushShareFor(playerPos) ? left('Rushes left', t.vacated_rush) : null, left('Air yards left', t.vacated_ay)]),
+        list('Left', (t.top_leavers || []).slice(0, 3).map(l => h('div', { class:'turn-item' },
+          h('span', { class:'turn-name' }, l.name), h('span', { class:'turn-pos tip' }, l.pos),
+          shareCell(l.tgt, l.rush, l.pos, `Share he held on ${teamAbbr}`)))),
+        list(roster ? 'Joined (share elsewhere last season)' : 'Joined', (t.top_joiners || []).slice(0, 3).map(j => h('div', { class:'turn-item' },
+          h('span', { class:'turn-name' }, j.name), h('span', { class:'turn-pos tip' }, j.pos, j.rookie ? ', rookie' : ''),
+          shareCell((roster ? j.ptgt : j.tgt) || 0, (roster ? j.prush : j.rush) || 0, j.pos, roster
+            ? (j.rookie ? 'Rookie, no prior NFL share' : `Share held elsewhere in ${t.season - 1}`)
+            : `${t.season} share on ${teamAbbr}`)))),
+        basis ? h('p', { class:'pmc-line' }, basis) : null)));
     }
 
-    // -- Per-player new-team transitions / contract (only this season's move; a 2023 rookie entry is history, not news) --
-    const curTx = playerCtx && (playerCtx.transitions || []).find(t => Number(t.season) >= Number(curSeason));
-    if (curTx) {
-      const tx = curTx;
-      const delta = (tx.cur_tgt || 0) - (tx.expected_tgt || 0);
-      const rdelta = (tx.cur_rush || 0) - (tx.expected_rush || 0);
-      blocks.push(h('div', { class:'ctx-block' },
-        h('div', { class:'card-title' },
-          `New team · ${tx.season} ${tx.prev_team || (tx.is_rookie ? 'rookie' : '')} → ${tx.team}`),
-        h('div', { class:'kpi-row' },
-          h('div', { class:'mini-kpi' },
-            h('div', { class:'mini-kpi-num tnum' }, fmtMoney(tx.apy)),
-            h('div', { class:'mini-kpi-label' }, `APY · ${tx.apy_bucket || ''}`),
-          ),
-          tx.cur_tgt > 0 ? h('div', { class:'mini-kpi' },
-            h('div', { class:'mini-kpi-num tnum' },
-              fmtPct(tx.cur_tgt), ' ', deltaChip(delta),
-            ),
-            h('div', { class:'mini-kpi-label' }, `TGT (vs ${fmtPct(tx.expected_tgt)} exp)`),
-          ) : null,
-          tx.cur_rush > 0 ? h('div', { class:'mini-kpi' },
-            h('div', { class:'mini-kpi-num tnum' },
-              fmtPct(tx.cur_rush), ' ', deltaChip(rdelta),
-            ),
-            h('div', { class:'mini-kpi-label' }, `RUSH (vs ${fmtPct(tx.expected_rush)} exp)`),
-          ) : null,
-        ),
-        playerCtx.transitions.length > 1 ? h('div', { class:'tip' },
-          `${playerCtx.transitions.length} career team changes`) : null,
-      ));
-    } else if (playerCtx && playerCtx.tenure_team) {
-      // Stayed put, show APY if known
-      if (playerCtx.apy) {
-        blocks.push(h('div', { class:'ctx-block tenure' },
-          h('div', { class:'card-title' }, `Tenured · ${playerCtx.team}`),
-          h('div', { class:'kpi-row' },
-            h('div', { class:'mini-kpi' },
-              h('div', { class:'mini-kpi-num tnum' }, fmtMoney(playerCtx.apy)),
-              h('div', { class:'mini-kpi-label' }, 'APY'),
-            ),
-          ),
-        ));
-      }
+    // -- This season's team change only; a 2023 rookie entry is history, not news --
+    const tx = playerCtx && (playerCtx.transitions || []).find(t => Number(t.season) >= Number(curSeason));
+    if (tx) {
+      const share = (label, cur, exp) => cur > 0 ? { label, value:fmtPct(cur), sub:`expected ${fmtPct(exp || 0)}`,
+        tone:cur >= (exp || 0) ? 'delta-up' : 'delta-down' } : null;
+      folds.push(pmFold('New team', tx.prev_team ? `${tx.prev_team} to ${tx.team}, ${tx.season}` : `${tx.team}, ${tx.is_rookie ? 'rookie ' : ''}${tx.season}`, h('div', null,
+        pmStats([tx.apy ? { label:'Per year', value:fmtMoney(tx.apy) } : null,
+          share('Target share', tx.cur_tgt, tx.expected_tgt), share('Rush share', tx.cur_rush, tx.expected_rush)]),
+        playerCtx.transitions.length > 1 ? h('p', { class:'pmc-line' }, `${playerCtx.transitions.length} career team changes.`) : null)));
     }
 
-    // -- Per-player efficiency (recent 3 seasons) --
-    if (playerCtx && playerCtx.efficiency && playerCtx.efficiency.length) {
-      const eff = playerCtx.efficiency;
-      const showAdot = eff.some(e => e.adot > 0);
-      const showYac = eff.some(e => e.yac_per_rec > 0);
-      const showDrop = eff.some(e => e.drop_pct > 0);
-      const showBrk = eff.some(e => e.brk_tkl > 0);
-      blocks.push(h('div', { class:'ctx-block' },
-        h('div', { class:'card-title' }, 'Efficiency'),
-        h('table', { class:'data snug-center eff-table' },
-          h('thead', null, h('tr', null,
-            h('th', null, 'Year'),
-            h('th', { class:'right' }, 'Snap%'),
-            h('th', { class:'right' }, 'Tgt/G'),
-            showAdot ? h('th', { class:'right' }, 'aDOT') : null,
-            showYac ? h('th', { class:'right' }, 'YAC/R') : null,
-            showDrop ? h('th', { class:'right' }, 'Drop%') : null,
-            showBrk ? h('th', { class:'right' }, 'BrkTkl') : null,
-          )),
-          h('tbody', null, ...eff.map(e => h('tr', null,
-            h('td', { class:'tnum' }, e.season),
-            h('td', { class:'right tnum' }, e.snap_share > 0 ? fmtPct(e.snap_share) : '·'),
-            h('td', { class:'right tnum' }, e.tgt_per_g > 0 ? e.tgt_per_g.toFixed(1) : '·'),
-            showAdot ? h('td', { class:'right tnum' }, e.adot > 0 ? e.adot.toFixed(1) : '·') : null,
-            showYac ? h('td', { class:'right tnum' }, e.yac_per_rec > 0 ? e.yac_per_rec.toFixed(1) : '·') : null,
-            showDrop ? h('td', { class:'right tnum' }, e.drop_pct > 0 ? `${(e.drop_pct*100).toFixed(1)}%` : '·') : null,
-            showBrk ? h('td', { class:'right tnum' }, e.brk_tkl || '·') : null,
-          ))),
-        ),
-      ));
+    // -- Per-player efficiency (recent 3 seasons). A zero is a stat the source did not have. --
+    const pct = (v) => `${(v * 100).toFixed(1)}%`, one = (v) => v.toFixed(1);
+    const eff = playerCtx?.efficiency || [];
+    const effCols = [['Snaps', 'snap_share', pct], ['Tgt/G', 'tgt_per_g', one], ['aDOT', 'adot', one], ['YAC/R', 'yac_per_rec', one],
+      ['Drops', 'drop_pct', pct], ['Broken', 'brk_tkl', String, 'Broken tackles']].filter(([, k]) => eff.some(e => e[k]));
+    if (effCols.length) {
+      const top = eff.find(e => effCols.some(([, k]) => e[k]));
+      folds.push(pmFold('Efficiency', `${top.season}: ` + effCols.slice(0, 2).filter(([, k]) => top[k])
+        .map(([label, k, f]) => `${f(top[k])} ${label === 'Snaps' ? 'snaps' : label}`).join(', '),
+        h('table', { class:'pmc-tbl tnum' },
+          h('thead', null, h('tr', null, h('th', { scope:'col', class:'pmc-l' }, 'Year'), ...effCols.map(([label, , , title]) => h('th', { scope:'col', title }, label)))),
+          h('tbody', null, ...eff.filter(e => effCols.some(([, k]) => e[k])).map(e => h('tr', null, h('th', { scope:'row' }, e.season),
+            ...effCols.map(([, k, f]) => h('td', null, e[k] ? f(e[k]) : ''))))))));
     }
 
-    // -- Availability --
-    if (playerCtx && playerCtx.availability) {
-      const av = playerCtx.availability;
-      const color = av.pct >= 0.9 ? 'var(--green)' : av.pct >= 0.75 ? 'var(--fg-1)' : 'var(--red)';
-      blocks.push(h('div', { class:'ctx-block availability' },
-        h('div', { class:'avail-row' },
-          h('div', { class:'mini-kpi-label' }, 'Availability'),
-          h('div', { class:'avail-num tnum', style:{ color } }, fmtPct(av.pct)),
-          h('div', { class:'tip' }, `${av.games}/${av.potential} potential games · ${av.seasons} seasons`),
-        ),
-      ));
-    }
+    const av = playerCtx?.availability, thru = window.HISTORY?.[sleeper.id]?.last;
+    if (av) folds.push(pmFold('Availability', `${av.games} of ${av.potential} games${thru ? ` thru ${thru}` : ''}`, pmStats([
+      { label:'Games played', value:fmtPct(av.pct), tone:av.pct >= 0.9 ? 'delta-up' : av.pct >= 0.75 ? '' : 'delta-down' },
+      { label:'Games missed', value:av.potential - av.games }, { label:'Seasons', value:av.seasons }])));
 
-    if (!blocks.length) return null;
-    return h('section', { class:'ctx-section' }, ...blocks);
+    return folds.length ? h('section', { class:'pmc pmc-folds' }, ...folds) : null;
   }
 
   // Player-level transaction & multi-year trade history, scoped to the league the player was opened within.
@@ -14710,17 +14714,15 @@
             const k = `tr:${lg.id}:${tr.season}:${tr.week}:${at}`;
             if (seen.has(k)) continue;
             seen.add(k);
-            const dir = got.includes(pid) ? 'Acquired from' : 'Traded to';
+            const dir = got.includes(pid) ? 'from' : 'to';
             const gotList = [...got.map(pName), ...(tr.gotPicks || []).map(pickTxt)].join(', ') || 'nothing';
             const sentList = [...sent.map(pName), ...(tr.sentPicks || []).map(pickTxt)].join(', ') || 'nothing';
             evs.push({
               at,
-              badge: 'TRADE',
-              badgeCls: 'badge',
-              league: leagueLabel(lg),
-              when: `${tr.season} W${tr.week}${at ? ` · ${fmtDate(at)}` : ''}`,
-              summary: `${dir} ${p.name || 'partner'}`,
-              detail: `Got: ${gotList} · Sent: ${sentList}`,
+              what: 'Trade',
+              who: `${dir} ${p.name || 'partner'}`,
+              when: at ? fmtDate(at) : `${tr.season} W${tr.week}`,
+              detail: `Got ${gotList}. Sent ${sentList}.`,
             });
           }
         }
@@ -14742,12 +14744,9 @@
           const pickLabel = pk.round && pk.slot ? `${pk.round}.${String(pk.slot).padStart(2, '0')}` : `#${pk.pickNo || '?'}`;
           evs.push({
             at: Number(pk.at) || Date.UTC(Number(pk.season) || 2023, 7, 15),
-            badge: 'DRAFTED',
-            badgeCls: pk.isMe ? 'badge you' : 'badge',
-            league: leagueLabel(lg),
-            when: `${pk.season} Draft · Pick ${pickLabel}`,
-            summary: `Drafted by ${pk.teamName || 'manager'}${pk.isMe ? ' (YOU)' : ''}`,
-            detail: null,
+            what: 'Drafted',
+            who: `${pickLabel} by ${pk.teamName || 'a manager'}${pk.isMe ? ' (you)' : ''}`,
+            when: pk.at ? fmtDate(Number(pk.at)) : String(pk.season),
           });
         }
       }
@@ -14773,19 +14772,12 @@
           seen.add(k);
           const isWaiver = t.type === 'waiver';
           const bid = t.settings?.waiver_bid;
-          const act = adds[pid] ? (isWaiver ? `WAIVER${bid != null ? ` $${bid}` : ''}` : 'ADD') : 'DROP';
-          const who = adds[pid] ? rName(adds[pid]) : rName(drops[pid]);
-          const sum = t.type === 'trade'
-            ? `Traded to ${rName(adds[pid])}${drops[pid] ? ` (from ${rName(drops[pid])})` : ''}`
-            : `${adds[pid] ? 'Added' : 'Dropped'} by ${who}`;
+          const act = adds[pid] ? (isWaiver ? `Claimed${bid != null ? ` $${bid}` : ''}` : 'Added') : 'Dropped';
           evs.push({
             at,
-            badge: t.type === 'trade' ? 'TRADE' : act,
-            badgeCls: 'badge',
-            league: leagueLabel(lg),
-            when: `W${t.week || '?'}${at ? ` · ${fmtDate(at)}` : ''}`,
-            summary: sum,
-            detail: null,
+            what: t.type === 'trade' ? 'Trade' : act,
+            who: t.type === 'trade' ? `to ${rName(adds[pid])}${drops[pid] ? ` from ${rName(drops[pid])}` : ''}` : `by ${rName(adds[pid] || drops[pid])}`,
+            when: at ? fmtDate(at) : `W${t.week || '?'}`,
           });
         }
       }
@@ -14804,16 +14796,12 @@
             seen.add(k);
             const to = team.get(Number(t.adds[pid])), from = team.get(Number(t.drops[pid]));
             const type = t.type || 'trade';
-            const badge = type === 'trade' ? 'TRADE' : type === 'commissioner' ? 'COMMISH'
-              : !t.adds[pid] ? 'DROP' : type === 'waiver' ? `WAIVER${t.bid != null ? ` $${t.bid}` : ''}` : 'ADD';
-            const summary = type === 'trade' ? (to ? `Traded to ${to}${from ? ` (from ${from})` : ''}` : `Traded away by ${from || 'a manager'}`)
-              : type === 'commissioner' ? (to ? `Commissioner moved him to ${to}` : `Commissioner took him off ${from || 'a roster'}`)
-              : t.adds[pid] ? `Added by ${to || 'a manager'}` : `Dropped by ${from || 'a manager'}`;
-            evs.push({
-              at: t.at, badge, badgeCls: 'badge', league: leagueLabel(lg),
-              when: `${s.season}${t.wk ? ` W${t.wk}` : ''}${t.at ? ` · ${fmtDate(t.at)}` : ''}`,
-              summary, detail: null,
-            });
+            const what = type === 'trade' ? 'Trade' : type === 'commissioner' ? (to ? 'Moved' : 'Removed')
+              : !t.adds[pid] ? 'Dropped' : type === 'waiver' ? `Claimed${t.bid != null ? ` $${t.bid}` : ''}` : 'Added';
+            const who = type === 'trade' ? (to ? `to ${to}${from ? ` from ${from}` : ''}` : `from ${from || 'a manager'}`)
+              : type === 'commissioner' ? (to ? `to ${to} by commissioner` : `from ${from || 'a roster'} by commissioner`)
+              : `by ${(t.adds[pid] ? to : from) || 'a manager'}`;
+            evs.push({ at: t.at, what, who, when: t.at ? fmtDate(t.at) : `${s.season}${t.wk ? ` W${t.wk}` : ''}` });
           }
         }
       }
@@ -14822,41 +14810,29 @@
     const histByLg = new Map();
 
     const body = h('div', { class:'tx-hist-body' });
-    const titleEl = h('div', { class:'card-title', style:{ margin:0 } }, `Transactions & Trade History · ${leagueLabel(activeLg)}`);
     const lgSel = allLeagues.length > 1 ? h('select', {
       'aria-label':'Transaction history league',
-      style:{ fontSize:'0.72rem', padding:'2px 6px', maxWidth:'160px' },
       onchange: (e) => {
         const picked = allLeagues.find(l => String(l.id) === e.target.value);
         if (!picked) return;
         activeLg = picked;
-        titleEl.textContent = `Transactions & Trade History · ${leagueLabel(activeLg)}`;
         syncLeague(activeLg);
       },
     }, ...allLeagues.map(l => h('option', { value:String(l.id), selected:String(l.id) === String(activeLg.id) ? '' : null }, leagueLabel(l)))) : null;
-    const card = h('div', { class:'card' },
-      h('div', { style:{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:'8px', flexWrap:'wrap', marginBottom:'8px' } }, titleEl, lgSel),
-      body
-    );
+    const card = pmcSec('Transactions', lgSel || leagueLabel(activeLg), body);
 
     const renderList = (loading) => {
       const evs = collectEvents();
       body.innerHTML = '';
       if (!evs.length) {
-        body.appendChild(h('div', { class:'tip' },
+        body.appendChild(h('p', { class:'pmc-line' },
           loading ? `Checking ${leagueLabel(activeLg)} history…` : `No trades or transactions recorded in ${leagueLabel(activeLg)}.`));
         return;
       }
       for (const ev of evs.slice(0, 20)) {
-        body.appendChild(h('div', { style:{ padding:'7px 0', borderTop:'1px solid var(--border)', display:'flex', flexDirection:'column', gap:'2px' } },
-          h('div', { style:{ display:'flex', alignItems:'center', gap:'6px', flexWrap:'wrap' } },
-            h('span', { class: ev.badgeCls, style:{ fontSize:'0.64rem' } }, ev.badge),
-            h('strong', { style:{ fontSize:'0.82rem' } }, ev.league),
-            h('span', { class:'tip', style:{ marginLeft:'auto', fontSize:'0.72rem' } }, ev.when)
-          ),
-          h('div', { style:{ fontSize:'0.8rem', fontWeight:600 } }, ev.summary),
-          ev.detail ? h('div', { class:'tip', style:{ fontSize:'0.74rem' } }, ev.detail) : null
-        ));
+        const cells = [h('b', null, ev.what), h('span', null, ev.who), h('span', { class:'pmc-note tnum' }, ev.when)];
+        body.appendChild(ev.detail ? h('details', { class:'pmc-tx-trade' }, h('summary', { class:'pmc-tx' }, ...cells), h('p', { class:'pmc-line' }, ev.detail))
+          : h('div', { class:'pmc-tx' }, ...cells));
       }
     };
 
@@ -14966,8 +14942,7 @@
   // Every figure here was already computed and already on the card. It was
   // printed as two stacked rows of loose chips, so answering "is he worth more
   // than he scores" meant hunting two rows for two numbers that were never
-  // adjacent. Six cells, one scroll rail, same order on every player. The old
-  // rows are gone, so nothing is printed twice.
+  // adjacent. Six cells, same order on every player.
   function numberBand(ranked, sleeper) {
     const pid = String(sleeper?.id || ranked?._sleeperId || '');
     const lg = contextLeagueFor(ranked?.pos || sleeper?.pos) || {};
@@ -14975,41 +14950,28 @@
     const pos = String(ranked?.pos || sleeper?.pos || '').toUpperCase();
     const cells = [];
 
-    const cell = (label, value, sub, opts = {}) => h('div', {
-      class: 'num-cell', title: opts.title || '',
-    },
-      h('div', { class: 'num-cell-label' }, label),
-      h('div', { class: 'num-cell-value tnum', style: opts.color ? { color: opts.color } : null }, value),
-      h('div', { class: 'num-cell-sub' }, sub == null ? '·' : sub),
-    );
-
     // 1. Dynasty value on the site's 0-110 scale, with the raw KTC market
     //    number under it so the scale is never mistaken for the market.
     if (ranked) {
       const val = tierValue(ranked, lg);
       const mkt = ranked.ktcValue != null ? ranked.ktcValue : Math.round(val * 100);
-      cells.push(cell('Value', fmt.decimal(val, 0),
-        ranked.ktcValue != null ? 'KTC ' + ranked.ktcValue : 'derived',
-        { title: 'Dynasty value on the 0-110 scale (KTC market ' + mkt + ' / 100). '
-          + 'Same scale as every Value column, PV/FV and the trade calculator.' }));
+      cells.push({ label:'Value', value:fmt.decimal(val, 0),
+        sub: ranked.ktcValue != null ? 'KTC ' + ranked.ktcValue : 'derived',
+        title: 'Dynasty value on the 0-110 scale (KTC market ' + mkt + ' / 100). '
+          + 'Same scale as every Value column, PV/FV and the trade calculator.' });
     }
 
     // 2. Where that value sits inside his own position.
     if (mp && mp.valRank) {
-      cells.push(cell('Value rank', mp.pos + mp.valRank, 'by dynasty value',
-        { title: mp.pos + ' rank by dynasty value, across every projected ' + mp.pos + '.' }));
+      cells.push({ label:'Value rank', value:mp.pos + mp.valRank, sub:'by dynasty value',
+        title: mp.pos + ' rank by dynasty value, across every projected ' + mp.pos + '.' });
     }
 
-    // 3. Tier and category. Chips rather than a number, because these two
-    //    labels are what the whole framework branches on.
+    // 3. Tier and category, the two labels the whole framework branches on.
     if (ranked) {
-      cells.push(h('div', { class: 'num-cell num-cell-chips' },
-        h('div', { class: 'num-cell-label' }, 'Tier'),
-        h('div', { class: 'num-cell-chiprow' },
-          (ourTierChip(sleeper && sleeper.id) || tierChip(ranked.tier, ranked.category))),
-        h('div', { class: 'num-cell-chiprow num-cell-sub' },
-          (ourCatChip(sleeper && sleeper.id) || pillCategory(ranked.category))),
-      ));
+      cells.push({ label:'Tier',
+        value: ourTierChip(sleeper && sleeper.id) || tierChip(ranked.tier, ranked.category),
+        sub: ourCatChip(sleeper && sleeper.id) || pillCategory(ranked.category) });
     }
 
     // 4. Projected points and their positional rank. This is the SEASON blended
@@ -15018,18 +14980,18 @@
     //    anywhere in this file, and a wrong label on a right number is still
     //    wrong.
     if (mp && mp.pts != null) {
-      cells.push(cell('Proj pts', fmt.decimal(mp.pts, 0),
-        mp.projRank ? mp.pos + mp.projRank + ' by points' : null,
-        { title: 'Blended season pts & ' + mp.pos + ' rank (compare with Value rank).' }));
+      cells.push({ label:'Season proj', value:fmt.decimal(mp.pts, 0),
+        sub: mp.projRank ? mp.pos + mp.projRank + ' by points' : null,
+        title: 'Blended season pts & ' + mp.pos + ' rank (compare with Value rank).' });
     }
 
     // 5. VOR, the only cell that answers "above what".
     const vor = vorForSleeper(sleeper);
     if (vor) {
       const lbl = leagueLabel(vor.league);
-      const color = vor.v >= 30 ? 'var(--green)' : vor.v >= 0 ? 'var(--fg-1)' : 'var(--red)';
-      cells.push(cell('VOR', (vor.v > 0 ? '+' : '') + fmt.decimal(vor.v, 0), lbl,
-        { color, title: 'Points over replacement starter in ' + lbl + '.' }));
+      cells.push({ label:'VOR', value:(vor.v > 0 ? '+' : '') + fmt.decimal(vor.v, 0), sub:lbl,
+        tone: vor.v >= 30 ? 'delta-up' : vor.v >= 0 ? '' : 'delta-down',
+        title: 'Points over replacement starter in ' + lbl + '.' });
     }
 
     // 6. Age against this position's sell age, the one cell that turns a number
@@ -15039,16 +15001,14 @@
     if (age != null) {
       const sell = curve && curve.sell_age;
       const hard = curve && curve.hard_sell_age;
-      const color = sell == null ? null
-        : age >= hard ? 'var(--red)' : age >= sell ? 'var(--amber)' : 'var(--green)';
-      cells.push(cell('Age', fmt.decimal(age, 1),
-        sell != null ? pos + ' sell ' + sell : 'no curve',
-        { color, title: sell == null ? 'No age curve'
-          : `${pos} peak ${curve.peak_avg} · sell ${sell} · hard sell ${hard}` }));
+      cells.push({ label:'Age', value:fmt.decimal(age, 1),
+        sub: sell != null ? `${pos} sell age ${sell}` : null,
+        tone: sell == null ? '' : age >= hard ? 'delta-down' : age >= sell ? 'pm-amber' : 'delta-up',
+        title: sell == null ? 'No age curve'
+          : `${pos} peak ${curve.peak_avg} · sell ${sell} · hard sell ${hard}` });
     }
 
-    if (!cells.length) return null;
-    return h('div', { class: 'num-band', role: 'group', 'aria-label': 'Key numbers' }, ...cells);
+    return pmStats(cells);
   }
 
   // Slice a KTC series to the last N months. The series carries its own raw
@@ -15087,7 +15047,7 @@
     // the full history is often several years that flatten the last six months.
     let active = '1yr';
     const host = h('div', { class: 'ktcv-host' });
-    const callout = h('div', { class: 'ktcv-callout' });
+    const callout = h('strong', { class: 'tnum' });
     const tabs = h('div', { class: 'cchart-tabs ktcv-tabs', role: 'tablist',
                             'aria-label': 'Value chart range' });
 
@@ -15095,7 +15055,7 @@
       const r = RANGES.find(x => x.key === active) || RANGES[1];
       const pts = ktcRangeSlice(all, r.months);
       host.innerHTML = '';
-      const plot = careerChartOne(pts, 'KTC ' + (lg && lg.is_superflex ? 'superflex' : '1QB') + ' value');
+      const plot = careerChartOne(pts, 'KTC value');
       if (plot) host.appendChild(plot);
 
       // Signed change across the VISIBLE window, which is the number the range
@@ -15105,12 +15065,9 @@
       const d = Math.round(b - a);
       const sign = d > 0 ? '+' : d < 0 ? '−' : '';
       const pctTxt = a ? ' (' + sign + Math.abs(Math.round((d / a) * 1000) / 10) + '%)' : '';
-      callout.innerHTML = '';
-      callout.className = 'ktcv-callout ' + (d > 0 ? 'up' : d < 0 ? 'down' : 'flat');
-      callout.appendChild(h('strong', { class: 'tnum' }, sign + Math.abs(d) + pctTxt));
-      callout.appendChild(h('span', { class: 'tip' },
-        'over ' + (r.months ? r.label : pts.length + ' readings') + ', '
-        + pts[0].y + ' to ' + pts[pts.length - 1].y));
+      callout.className = 'tnum ' + (d > 0 ? 'delta-up' : d < 0 ? 'delta-down' : '');
+      callout.textContent = sign + Math.abs(d) + pctTxt;
+      callout.title = `Change from ${pts[0].y} to ${pts[pts.length - 1].y}`;
 
       for (const btn of tabs.children) {
         const on = btn.dataset.key === active;
@@ -15128,38 +15085,33 @@
     }
 
     draw();
-    return h('section', { class: 'ktcv-block', 'aria-label': 'KTC dynasty value history' },
-      h('div', { class: 'hist-head' },
-        h('div', { class: 'card-title' }, 'Dynasty value'),
-        tabs,
-      ),
-      callout,
-      host,
-    );
+    const sec = pmcSec('Dynasty value', `KTC, ${lg && lg.is_superflex ? 'superflex' : '1QB'}`,
+      h('div', { class: 'pmc-ktc-bar' }, callout, tabs), host);
+    sec.classList.add('ktcv-block');
+    return sec;
   }
 
   // Reference blocks behind three tabs. Reuses .tab-bar / .tab so the card gets
   // the 44px touch target and the mobile gutter handling the views already have,
   // instead of a second tab component that drifts from the first.
   let _pmTabSeq = 0;
-  function modalTabs(sections, scroller) {
-    const live = (sections || [])
-      .map(sec => {
-        const items = (sec.items || (sec.nodes || []).map(n => ({ node: n })))
-          .filter(it => it && it.node);
-        if (!items.length) return null;
-        const jumpable = items.filter(it => it.jump);
-        const jumpBar = jumpable.length > 1
-          ? h('div', { class: 'pm-jump-row', role: 'navigation', 'aria-label': `${sec.label} sections` },
-              ...jumpable.map(it => h('button', {
-                type: 'button', class: 'pm-jump-chip',
-                onclick: () => it.node.scrollIntoView({ behavior: 'smooth', block: 'start' }),
-              }, it.jump)))
-          : null;
-        items.forEach(it => { if (it.jump && it.node.classList) it.node.classList.add('pm-sec-anchor'); });
-        return { key: sec.key, label: sec.label, nodes: [jumpBar, ...items.map(it => it.node)].filter(Boolean) };
-      })
-      .filter(Boolean);
+  // Player card layers: pmStats is the always-visible row of numbers, pmFold the
+  // one-line row that opens the detail behind it. Every card section uses these two.
+  function pmStats(cells) {
+    const live = (cells || []).filter(c => c && c.value != null && c.value !== '');
+    return live.length ? h('dl', { class: 'pm-stats' }, ...live.map(c => h('div', { class: 'pm-stat', title: c.title || '' },
+      h('dt', null, c.label),
+      h('dd', { class: `tnum ${c.tone || ''}` }, c.value),
+      c.sub ? h('dd', { class: 'pm-stat-sub' }, c.sub) : null))) : null;
+  }
+  function pmFold(title, meta, node, open = false) {
+    return node ? h('details', { class: 'pm-fold', open: open ? '' : null },
+      h('summary', null, h('span', { class: 'pm-fold-title' }, title), meta ? h('span', { class: 'pm-fold-meta' }, meta) : null),
+      h('div', { class: 'pm-fold-body' }, node)) : null;
+  }
+
+  function modalTabs(sections) {
+    const live = sections.map(sec => ({ ...sec, nodes: sec.nodes.filter(Boolean) })).filter(sec => sec.nodes.length);
     if (!live.length) return null;
     if (live.length === 1) return h('div', { class: 'pm-panel' }, ...live[0].nodes);
 
@@ -15178,7 +15130,10 @@
         btn.setAttribute('aria-selected', String(i === n));
         btn.tabIndex = i === n ? 0 : -1;
       });
-      if (scroller) scroller.scrollTop = 0;
+      // Back to the top of the panel, but a collapsed header stays collapsed.
+      const card = bar.closest('.modal');
+      if (card) card.scrollTop = Math.min(card.scrollTop,
+        card.querySelector('.pm-head').offsetHeight - card.querySelector('.pm-slim').offsetHeight);
       // A table inside a hidden panel measures zero wide, so the width classes
       // only resolve once the panel is shown. Re-wrap on every switch.
       wrapDataTables();
@@ -15206,35 +15161,36 @@
     const restoreFocus = document.activeElement;
     const titleId = `player-dialog-${norm(name).replace(/\s+/g, '-')}`;
     // A college prospect has no id, and a name match would borrow an NFL namesake's ranks.
-    const expertBadges = (college ? [] : activeExpertSources()).map(src => {
+    const experts = (college ? [] : activeExpertSources()).map(src => {
       const e = expertEntry(src, name, sleeper?.id || ranked?._sleeperId);
-      if (!e) return null;
-      const val = e.rank != null ? `#${e.rank} · ${e.pos}${e.posRank != null ? e.posRank : ''}` : `${e.pos}${e.posRank != null ? e.posRank : ''}`;
-      const label = (src.label || src.expert || src.id) + (src.dateSuffix && src.updatedAt ? ' ' + ymd(src.updatedAt) : '');
-      return h('span', {
-        class:'badge',
-        title:`${src.expert || src.label} · ${src.title || 'rankings'}${src.updatedAt ? ', updated ' + src.updatedAt : ''}${e.tier ? ', tier ' + e.tier : ''}${e.note ? ' · ' + e.note : ''}`,
-      }, `${label}: ${val}`);
+      return e && { e, label:expertColLabel(src),
+        value: `${e.pos}${e.posRank != null ? e.posRank : ''}`, sub: e.rank != null ? `#${e.rank} overall` : null,
+        title:`${src.expert || src.label} · ${src.title || 'rankings'}${src.updatedAt ? ', updated ' + src.updatedAt : ''}${e.tier ? ', tier ' + e.tier : ''}${e.note ? ' · ' + e.note : ''}` };
     }).filter(Boolean);
     let backdrop;
     let modal;
     const close = () => {
       if (!backdrop?.isConnected) return;
       backdrop.remove();
+      dropBack();
       document.removeEventListener('keydown', onKeydown);
       if (restoreFocus instanceof HTMLElement && restoreFocus.isConnected) restoreFocus.focus();
     };
+    // Every card in the stack, for a control that changes the page behind them.
+    const closeAll = () => $$('.modal-backdrop .close-btn').forEach(b => b.click());
     const onBackdrop = (e) => { if (e.target === e.currentTarget) close(); };
     const onKeydown = (ev) => {
+      if ($$('.modal-backdrop, .wx-popover-backdrop').at(-1) !== backdrop) return; // another card is open on top
       if (ev.key === 'Escape') {
         ev.preventDefault();
         close();
         return;
       }
       if (ev.key !== 'Tab' || !modal) return;
+      // checkVisibility also drops what sits inside a closed fold, which can still have client rects.
       const focusable = [...modal.querySelectorAll(
-        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-      )].filter(el => !el.hidden && el.getClientRects().length);
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])'
+      )].filter(el => el.tabIndex >= 0 && (el.checkVisibility ? el.checkVisibility() : el.getClientRects().length));
       if (!focusable.length) {
         ev.preventDefault();
         modal.focus();
@@ -15273,120 +15229,108 @@
       }
     }
     const myOwned = ownerRows.filter(o => o.roster.is_me).map(o => leagueLabel(o.league));
-    const ownedSummary = myOwned.length
-      ? `You own in ${myOwned.join(', ')}`
-      : `Owned in ${ownerRows.length}/${(window.LEAGUES || []).length} leagues`;
-    const ownedDrop = tableLeagueRows.length ? h('details', { class: 'pm-owned-drop' },
-      h('summary', { class: 'pm-owned-summary' },
-        h('span', { class: 'pm-owned-title' }, `Owned in your leagues (${ownerRows.length})`),
-        h('span', { class: 'pm-owned-meta' }, ownedSummary)),
-      h('div', { class: 'pm-owned-body tbl-scroll' },
+    const leagueCount = (window.LEAGUES || []).length;
+    const ownedSummary = !ownerRows.length ? 'Not on any roster'
+      : myOwned.length ? `Yours in ${myOwned.length === 1 && myOwned[0].length <= 8 ? myOwned[0] : myOwned.length}, owned in ${ownerRows.length} of ${leagueCount}`
+      : `Owned in ${ownerRows.length} of ${leagueCount}`;
+    const ownedDrop = tableLeagueRows.length ? pmFold('Leagues', ownedSummary,
+      h('div', { class: 'tbl-scroll' },
         h('table', { class: 'data owned-table' },
           h('thead', null, h('tr', null,
-            h('th', null, 'League'), h('th', null, 'Team'), h('th', { class: 'owned-owner' }, 'Owner'), h('th', null, 'Slot'), h('th', null, 'Mark'), h('th', null, 'Trade'))),
+            h('th', null, 'League'), h('th', null, 'Team'), h('th', { class: 'owned-owner' }, 'Owner'), h('th', null, 'Mark'), h('th', null, 'Trade'))),
           h('tbody', null, ...tableLeagueRows.map(o => {
             const mk = sleeper?.id ? markButton(o.league.id, sleeper.id, sleeper.name) : null;
             if (o.isFa) {
-              return h('tr', { class: 'fa-row', onclick: () => { close(); navigate(`#league/${o.league.id}`); } },
+              return h('tr', { class: 'fa-row', onclick: () => { closeAll(); navigate(`#league/${o.league.id}`); } },
                 h('td', null, leagueLabel(o.league)),
                 h('td', { class: 'tip' }, 'Free Agent'),
-                h('td', { class: 'owned-owner tip' }, '-'),
-                h('td', null, h('span', { class: 'badge' }, 'FA')),
+                h('td', { class: 'owned-owner' }),
                 h('td', null, mk),
-                h('td', { class: 'tip' }, '-'));
+                h('td', null));
             }
-            return h('tr', { class: o.roster.is_me ? 'you' : '', onclick: () => { close(); navigate(`#roster/${o.league.id}/${o.roster.roster_id}`); } },
+            return h('tr', { class: o.roster.is_me ? 'you' : '', onclick: () => { closeAll(); navigate(`#roster/${o.league.id}/${o.roster.roster_id}`); } },
               h('td', null, leagueLabel(o.league)),
-              h('td', null, o.roster.team_name, o.roster.is_me ? h('span', { class: 'badge you', style: { marginLeft: '6px' } }, 'YOU') : null),
+              h('td', null, o.roster.team_name, ' ', o.roster.is_me ? h('span', { class: 'badge you' }, 'YOU') : null,
+                h('div', { class: 'owned-slot' }, o.isStarter ? 'Starter' : o.isTaxi ? 'Taxi' : o.isReserve ? 'IR' : 'Bench')),
               h('td', { class: 'owned-owner' }, o.roster.owner_name),
-              h('td', null, o.isStarter ? h('span', { class: 'badge' }, 'STARTER') : o.isTaxi ? h('span', { class: 'badge' }, 'TAXI') : o.isReserve ? h('span', { class: 'badge' }, 'IR') : h('span', { class: 'badge' }, 'BENCH')),
               h('td', null, mk),
               h('td', null, sleeper?.id ? h('button', {
                 class: 'ghost owned-trade', 'aria-label': 'Trade',
                 title: o.roster.is_me ? 'Add to YOU SEND in the Trade Lab' : 'Add to YOU RECEIVE in the Trade Lab',
-                onclick: (e) => { e.stopPropagation(); close(); openTradeFor(sleeper.id, o.league.id, o.roster.roster_id); },
+                onclick: (e) => { e.stopPropagation(); closeAll(); openTradeFor(sleeper.id, o.league.id, o.roster.roster_id); },
               }, h('span', { class: 'owned-trade-word' }, 'Trade '), '⇄') : null));
           }))))) : null;
 
-    const expertsDrop = expertBadges.length ? h('details', { class: 'pm-owned-drop' },
-      h('summary', { class: 'pm-owned-summary' },
-        h('span', { class: 'pm-owned-title' }, `Expert ranks (${expertBadges.length})`),
-        h('span', { class: 'pm-owned-meta' }, expertBadges[0].textContent)),
-      h('div', { class: 'pm-experts-body row gap-4 wrap' }, ...expertBadges)) : null;
+    const posRanks = experts.map(x => x.e.posRank).filter(n => n != null);
+    const best = Math.min(...posRanks), worst = Math.max(...posRanks);
+    const expertsDrop = experts.length ? pmFold('Expert ranks', [
+      posRanks.length ? `${experts[0].e.pos}${best}${worst > best ? ` to ${experts[0].e.pos}${worst}` : ''}` : null,
+      `${experts.length} board${experts.length === 1 ? '' : 's'}`].filter(Boolean).join(', '), pmStats(experts)) : null;
 
-    const verdictBanner = (() => {
-      const v = playerVerdict(ranked, sleeper);
-      if (!v) return null;
-      const c = v.tone === 'buy' ? 'var(--green)' : v.tone === 'sell' ? 'var(--red)' : 'var(--fg-2)';
-      return h('div', { class: 'verdict-banner', style: { borderColor: `color-mix(in oklab, ${c} 45%, var(--border))` } },
-        h('span', { class: 'verdict-label', style: { color: c } }, v.label),
-        h('span', { class: 'verdict-why' }, v.why));
-    })();
+    const v = playerVerdict(ranked, sleeper);
+    // The ranks and age it brackets are the key numbers right below, so the line drops them.
+    const verdictLine = v ? h('p', { class:'pm-verdict', title:v.why },
+      h('strong', { class: v.tone === 'buy' ? 'delta-up' : v.tone === 'sell' ? 'delta-down' : '' }, v.label), ' ',
+      v.why.replace(/ \([^)]*\)/g, '')) : null;
 
-    backdrop = h('div', { class:'modal-backdrop', onclick: onBackdrop },
+    const size = college ? window.COLLEGE_BIO?.players?.[college.cid] : window.PROSPECT?.players?.[String(sleeper?.id)];
+    const tall = Math.round(size?.ht ?? size?.height_in ?? 0), lb = size?.wt ?? size?.weight_lb;
+    const age = sleeper ? ageOf(sleeper.id, ranked?.age ?? sleeper.age) : null;
+    const bio = [
+      age != null ? `${fmt.decimal(age, 1)} yrs` : college?.age != null ? `${fmt.decimal(college.age, 1)} at the draft` : null,
+      tall ? `${Math.floor(tall / 12)}'${tall % 12}"` : null,
+      lb ? `${lb} lb` : null,
+      college ? `${college.cls} draft class` : sleeper?.exp ? `${sleeper.exp} yr exp` : sleeper?.exp === 0 ? 'rookie' : null,
+      sleeper?.college,
+    ].filter(Boolean).join(' · ');
+    const pos = ranked?.pos || sleeper?.pos || college?.p;
+
+    backdrop = h('div', { class:'modal-backdrop pm-backdrop', onclick: onBackdrop },
       modal = h('div', {
-        class:'modal', style:{ position:'relative' }, role:'dialog', 'aria-modal':'true', 'aria-labelledby':titleId, tabindex:'-1'
+        class:'modal pm-modal', role:'dialog', 'aria-modal':'true', 'aria-labelledby':titleId, tabindex:'-1'
       },
         h('button', { class:'close-btn', onclick: close, 'aria-label':'Close' }, '×'),
         h('div', { class:'pm-head' },
           sleeper ? headshot(sleeper.id, 54) : playerShot(college, 54),
           h('div', { class:'pm-head-text' },
-            h('h2', { id:titleId, style:{ marginTop:0, marginBottom:'4px' } }, name,
-              sleeper ? injuryChip(sleeper.id) : null),
-            h('div', { class:'row gap-4 wrap', style:{ marginBottom:'4px' } },
-              ranked ? posChip(ranked.pos) : sleeper ? posChip(sleeper.pos) : college ? posChip(college.p) : null,
+            h('h2', { id:titleId }, name, sleeper ? injuryChip(sleeper.id) : null),
+            h('div', { class:'pm-chips' },
+              pos ? posChip(pos) : null,
               ranked ? teamChip(ranked.team) : sleeper ? teamChip(sleeper.team) : college ? h('span', { class:'badge' }, college.sch) : null,
               isOutOfLeague(sleeper) ? h('span', { class:'badge', title:'Sleeper lists him Inactive: retired or long unsigned' }, 'INACTIVE') : null,
               rookieBadge(ranked || {}),
               uncertainBadge(ranked || {}),
-              depBadge(ranked || {}),
-            ))),
-        // Sticky tab bar sits directly under the header so every view is 1 tap away.
+              depBadge(ranked || {})),
+            bio ? h('div', { class:'pm-bio tnum' }, bio) : null)),
+        // Sits behind the header until the header scrolls off, so nothing resizes mid-scroll.
+        h('div', { class:'pm-slim', 'aria-hidden':'true' },
+          pos ? posChip(pos) : null, h('span', { class:'pm-slim-name' }, name), sleeper ? injuryChip(sleeper.id) : null),
         modalTabs([
-          { key:'overview', label:'Overview', items: [
-            { node: verdictBanner },
-            { node: numberBand(ranked, sleeper) },
-            { node: ownedDrop },
-            { node: thisWeekBlock(sleeper) },
-            { node: alexandriaBlock(sleeper) },
-            { node: matchupLine(sleeper) },
-            { node: weatherLine(sleeper) },
-            { node: expertsDrop },
+          { key:'summary', label:'Summary', nodes: [
+            verdictLine, numberBand(ranked, sleeper), thisWeekBlock(sleeper), alexandriaBlock(sleeper),
+            matchupLine(sleeper), weatherLine(sleeper, true), ownedDrop, expertsDrop,
           ] },
-          { key:'production', label:'Production', items: [
-            { jump:'Game Log',    node: advancedBlock(sleeper) },
-            { jump:'IDP ECR',     node: idpEcrBlock(sleeper) },
-            { jump:'Ball Sec.',   node: fumbleFaultBlock(sleeper) },
-            { jump:'Usage',       node: usageWeeksBlock(sleeper) },
-            { jump:'Field Map',   node: locationBlock(sleeper) },
-            { jump:'Projections', node: projectionBlock(sleeper) },
-            { jump:'Career',      node: historyBlock(sleeper) },
+          { key:'log', label:'Game log', nodes: [
+            advancedBlock(sleeper), usageWeeksBlock(sleeper), locationBlock(sleeper),
+            fumbleFaultBlock(sleeper), idpEcrBlock(sleeper),
           ] },
-          { key:'value', label:'Value', items: [
-            { jump:'KTC Curve',   node: ktcValueChart(sleeper) },
-            { jump:'Contract',    node: contractBlock(sleeper) },
-            { node: ranked?.note ? h('div', { class:'card', style:{ background:'var(--bg-2)', marginBottom:'12px' } },
-              h('div', { class:'card-title' }, 'Source notes'),
-              h('div', null, ranked.note),
-              h('div', { class:'tip', style:{ marginTop:'6px' } }, `from ${ranked._src} / ${ranked._ranking}`)
-            ) : null },
+          { key:'value', label:'Value', nodes: [
+            ktcValueChart(sleeper), projectionBlock(sleeper), contractBlock(sleeper),
+            ranked?.note ? h('p', { class:'pm-source-note' }, ranked.note,
+              h('span', { class:'tip' }, ` From ${ranked._src} / ${ranked._ranking}`)) : null,
           ] },
-          { key:'context', label:'Context', items: [
-            { jump:'Injuries',    node: injuryHistoryBlock(sleeper) },
-            { jump:'History',     node: playerTxHistoryBlock(sleeper) },
-            { jump:'Team',        node: contextBlock(sleeper) },
-            { node: envInfoLine(sleeper) },
-            { jump:'Draft & Bio', node: prospectBlock(sleeper) },
-            { node: college ? collegeProspectBlock(college) : prospectModelBlock(sleeper) },
-            { node: college ? null : playerInfoBlock(name, sleeper) },
+          { key:'history', label:'History', nodes: [
+            historyBlock(sleeper), injuryHistoryBlock(sleeper), playerTxHistoryBlock(sleeper),
+            contextBlock(sleeper), envInfoLine(sleeper), prospectBlock(sleeper),
+            college ? collegeProspectBlock(college) : prospectModelBlock(sleeper),
+            college ? null : playerInfoBlock(name, sleeper),
           ] },
-        ], modal),
-        sleeper ? h('div', { class:'tip', style:{ marginTop:'8px' } },
-          [sleeper.college, (sleeper.exp != null ? `${sleeper.exp} yr exp` : null), `Sleeper #${sleeper.id}`].filter(Boolean).join('  ·  ')
-        ) : h('div', { class:'tip', style:{ marginTop:'8px' } },
-          college ? `College prospect at ${college.sch}, not in the NFL yet.` : 'Not matched to a Sleeper player.')
+        ]),
+        h('p', { class:'tip pm-foot' }, sleeper ? `Sleeper #${sleeper.id}`
+          : college ? `College prospect at ${college.sch}, not in the NFL yet.` : 'Not matched to a Sleeper player.')
       )
     );
+    const dropBack = backCloses(close);
     document.addEventListener('keydown', onKeydown);
     requestAnimationFrame(() => { modal.querySelector('.close-btn')?.focus(); wrapDataTables(); });
     return backdrop;
@@ -15417,248 +15361,209 @@
   };
   CARD_ADV_COLS.WR = CARD_ADV_COLS.TE = CARD_ADV_COLS.RB.slice(0, 7);
   let CARD_LOG_VIEW = 'box';
-  function cardAdvLog(U, uw, pos, oppOf, schedByWk, throughWeek) {
-    const cols = CARD_ADV_COLS[pos] || CARD_ADV_COLS.RB, ix = (k) => U.fields.indexOf(k);
-    const qBy = new Map((uw.q || []).map(r => [r[0], r]));
-    const advByWk = new Map((uw.w || []).map(r => [r[0], r]));
-    const val = (row, [k, , , need]) => need && !row[ix(need)] ? null
-      : k.startsWith('q.') ? (qBy.get(row[0]) || [])[U.qFields.indexOf(k.slice(2))] : row[ix(k)];
-    const renderOpp = (wk, fallbackOpp) => {
-      const g = schedByWk && schedByWk.get(wk);
-      const raw = fallbackOpp || (g && g.opp) || '';
-      const opp = String(raw).replace(/^@\s*|^vs\.?\s*/i, '').trim();
-      if (!opp) return h('td', null, '');
-      const e = teamEnv(opp);
-      const prefix = g ? (g.home ? 'vs ' : '@ ') : (/^@/.test(String(raw)) ? '@ ' : '');
-      return h('td', { title: e ? `${opp} defense: allows ${e.implied_pa}/g (#${e.pa_rank} of 32)` : '' },
-        prefix ? h('span', { class:'muted', style:{ fontSize:'10px' } }, prefix) : null,
-        h('span', { style:{ fontWeight:700, color: defColor(opp) } }, teamChip(opp, true)));
-    };
-    const renderFuture = (wk, g) => {
-      const ou = (g.implied_pf != null && g.implied_pa != null) ? (g.implied_pf + g.implied_pa).toFixed(1) : null;
-      const diff = (g.implied_pf != null && g.implied_pa != null) ? (g.implied_pf - g.implied_pa) : null;
-      const spr = diff == null ? null : Math.abs(diff) < 0.05 ? 'PK' : `${diff > 0 ? '-' : '+'}${Math.abs(diff).toFixed(1)}`;
-      return h('tr', { class:'gl-future' },
-        h('td', { class:'tnum muted' }, `W${wk}`),
-        renderOpp(wk, g.opp),
-        h('td', { class:'gl-sched-cell tnum', colspan: String(cols.length) },
-          h('span', { class:'gl-sched-imp' }, `Imp ${g.implied_pf ?? '·'}`),
-          ou ? h('span', { class:'gl-sched-meta' }, `O/U ${ou}`) : null,
-          spr ? h('span', { class:'gl-sched-meta' }, spr) : null,
-          h('span', { class:`gl-line-pill ${g.posted ? 'is-veg' : 'is-proj'}` }, g.posted ? 'VEG' : 'proj')));
-    };
-    const rows = [];
-    const hasSched = schedByWk && schedByWk.size > 0;
-    const weeks = hasSched ? Array.from({ length:18 }, (_, i) => i + 1) : [...advByWk.keys()].sort((a, b) => a - b);
-    for (const wk of weeks) {
-      const row = advByWk.get(wk);
-      const g = hasSched ? schedByWk.get(wk) : null;
-      if (row) {
-        rows.push(h('tr', null,
-          h('td', { class:'tnum' }, `W${wk}`),
-          renderOpp(wk, oppOf.get(wk)),
-          ...cols.map(c => h('td', { class:'right tnum' }, statFmt(val(row, c), c[2])))));
-      } else if (hasSched && !g) {
-        rows.push(h('tr', { class:'gl-bye' },
-          h('td', { class:'tnum muted' }, `W${wk}`),
-          h('td', { class:'muted' }, 'BYE'),
-          h('td', { class:'gl-bye-cell', colspan: String(cols.length) }, 'Bye week')));
-      } else if (g && wk > (throughWeek || 0)) {
-        rows.push(renderFuture(wk, g));
-      } else if (g) {
-        rows.push(h('tr', { class:'gl-dnp' },
-          h('td', { class:'tnum muted' }, `W${wk}`),
-          renderOpp(wk, g.opp),
-          h('td', { class:'gl-dnp-cell', colspan: String(cols.length) }, 'DNP / no stats')));
-      }
+  // ---- player game log
+  // One entry per week, 1 to 18. `played` maps a week to his row; schedOf(team) maps a week to that team's game.
+  function buildPlayerLog(played, team, schedOf, through) {
+    // His opponent's schedule names the team he played for that week, so a traded player keeps his old team's games.
+    const teamOn = new Map([...played.keys()].sort((a, b) => a - b)
+      .map(w => [w, schedOf(played.get(w).opp)?.get(w)?.opp]).filter(([, t]) => t));
+    const known = [...teamOn.keys()], log = [];
+    const teamFor = w => teamOn.get(w)
+      || (known.some(k => k > w) ? teamOn.get(known.filter(k => k < w).at(-1) ?? known[0]) : team);
+    for (let week = 1; week <= 18; week++) {
+      const row = played.get(week), sched = schedOf(teamFor(week)), game = sched?.get(week);
+      if (!row && !sched) continue;   // a free agent has no games to list
+      log.push({ week, row, game, opp:row?.opp || game?.opp, kind:row ? 'played' : !game ? 'bye' : week > through ? 'next' : 'out' });
     }
-    return h('table', { class:'data adv-log adv-log-adv' },
-      h('thead', null, h('tr', null, h('th', null, 'Wk'), h('th', null, 'Opp'),
-        ...cols.map(([k, l]) => h('th', { class:'right', title:U.fieldDesc[k.replace('q.', '')] || '' }, l)))),
-      h('tbody', null, ...rows));
+    return log;
   }
+  // ---- end player game log
+  function teamGamesByWeek(team) {
+    const s = teamSos(nflTeam(team).code)?.schedule;
+    return s?.length ? new Map(s.map(g => [Number(g.week), g])) : null;
+  }
+  // The log every position shares. cols: [header, value of a played row, tooltip], points first.
+  // facesDefense colors the opponent by how soft its defense is; oppImplied shows the other team's total.
+  function playerLogTable(log, cols, { facesDefense = true, oppImplied = false, out = 'Did not play' } = {}) {
+    const line = g => {
+      if (g.implied_pf == null || g.implied_pa == null) return 'No line yet';
+      const diff = g.implied_pf - g.implied_pa;
+      return [oppImplied ? `Opp implied ${g.implied_pa}` : `Implied ${g.implied_pf}`, `O/U ${(g.implied_pf + g.implied_pa).toFixed(1)}`,
+        Math.abs(diff) < 0.05 ? 'PK' : `${diff > 0 ? '-' : '+'}${Math.abs(diff).toFixed(1)}`, g.posted ? null : 'proj'].filter(Boolean).join(' · ');
+    };
+    const oppCell = ({ opp, game }) => {
+      const e = facesDefense ? teamEnv(opp) : null;
+      return h('td', { class:'gl-opp', title:[e ? `${opp} defense: allows ${e.implied_pa}/g (#${e.pa_rank} of 32)` : null, game ? line(game) : null].filter(Boolean).join('. ') },
+        h('span', { class:'gl-at' }, !game ? '' : game.home ? 'vs' : '@'),
+        h('span', { style:e ? { color:defColor(opp) } : {} }, teamChip(opp, true)));
+    };
+    const cell = (v, i) => h('td', { class:`right tnum${!i ? ' gl-pts' : v === 0 ? ' gl-zero' : ''}` }, String(v ?? ''));
+    return h('div', { class:'tbl-scroll gl-scroll', tabindex:'0', role:'region', 'aria-label':'Game log' },
+      h('table', { class:`data gl-table${cols.length < 8 ? ' gl-fit' : ''}` },
+        h('thead', null, h('tr', null, h('th', { class:'gl-wk' }, 'Wk'), h('th', { class:'gl-opp' }, 'Opp'),
+          ...cols.map(([label, , tip]) => h('th', { class:'right', title:tip || '' }, label)))),
+        h('tbody', null, ...log.map(w => h('tr', { class:`gl-${w.kind}` },
+          h('td', { class:'gl-wk tnum' }, String(w.week)),
+          w.kind === 'bye' ? h('td', { class:'gl-opp' }, 'Bye') : oppCell(w),
+          ...(w.kind === 'played' ? cols.map(([, get], i) => cell(get(w.row, w.week), i))
+            : [h('td', { class:'gl-note tnum', colspan:String(cols.length) }, w.kind === 'bye' ? '' : w.kind === 'next' ? line(w.game) : out)]))))));
+  }
+  function playerLogLead(pts, scoring) {
+    const n = pts.length;
+    return h('div', { class:'gl-lead' }, n ? h('strong', { class:'tnum' }, fmt.decimal(pts.reduce((a, b) => a + b, 0) / n, 1)) : 'No games yet',
+      n ? ` points a game over ${n} game${n === 1 ? '' : 's'}, ${scoring}` : `, ${scoring}`);
+  }
+  const playerLogKey = (facesDefense) => h('div', { class:'tip' },
+    `${facesDefense ? 'Opponent green = soft defense, red = tough. ' : ''}Implied totals are Vegas lines through week ${window.TEAM_SOS?.lines_through_week ?? '?'}, projected after.`);
+
+  // Defenders and kickers: Sleeper's weekly box score, in the scoring the log names.
+  const FEED_LOG_COLS = {
+    IDP: [['Snap', s => s.tm_def_snp ? `${Math.round(100 * (s.def_snp || 0) / s.tm_def_snp)}%` : null, 'Share of defensive snaps'],
+      ['Tkl', oppStat('idp_tkl'), 'Total tackles'], ['Solo', oppStat('idp_tkl_solo'), 'Solo tackles'], ['Sack', oppStat('idp_sack'), 'Sacks'],
+      ['TFL', oppStat('idp_tkl_loss'), 'Tackles for loss'], ['QBH', oppStat('idp_qb_hit'), 'Quarterback hits'], ['INT', oppStat('idp_int'), 'Interceptions'],
+      ['PD', oppStat('idp_pass_def'), 'Passes defended'], ['FF', oppStat('idp_ff'), 'Forced fumbles']],
+    K: [['FG', s => `${s.fgm || 0}/${s.fga || 0}`, 'Field goals made / attempted'],
+      ['50+', s => `${s.fgm_50p || 0}/${(s.fgm_50p || 0) + (s.fgmiss_50p || 0)}`, 'Field goals of 50 yards or more, made / attempted'],
+      ['XP', s => `${s.xpm || 0}/${s.xpa || 0}`, 'Extra points made / attempted']],
+  };
+  function feedGameLogBlock(sleeper, pos) {
+    const idp = isIdpPos(pos), here = contextLeagueFor(pos), sid = String(sleeper.id);
+    // Same pick as the This week block: a kicker is scored in a league that starts one.
+    const lg = idp ? here : [here, ...(window.LEAGUES || []).filter(l => !isLeagueHidden(l))].find(l => (l?.roster_positions || []).includes('K')) || here;
+    const own = idp ? !!lg?.is_idp : lg?.scoring?.xpm != null;
+    const points = s => Math.round((own ? weightedSleeperStats(s, lg.scoring) : Number(idp ? s.pts_idp : s.pts_ppr) || 0) * 100) / 100;
+    const scoring = own ? `${leagueLabel(lg)} scoring` : 'Sleeper default scoring';
+    const cols = [['Pts', r => r.pts.toFixed(2), `Fantasy points, ${scoring}`],
+      ...FEED_LOG_COLS[idp ? 'IDP' : 'K'].map(([label, get, tip]) => [label, r => get(r.stats), tip])];
+    const box = h('div', { class:'gl-block' });
+    const paint = (head, played = new Map(), through = 0) => {
+      const log = buildPlayerLog(played, sleeper.team, teamGamesByWeek, through);
+      box.replaceChildren(head, ...(log.length ? [playerLogTable(log, cols, { facesDefense:!idp }), playerLogKey(!idp)] : []));
+    };
+    const wait = () => paint(h('div', { class:'gl-lead', role:'status' }, 'Loading game stats…'));
+    const load = () => {
+      wait();
+      opponentStatWeeks(projPosGroup(pos)).then(feed => {
+        const played = new Map();
+        for (const { week, rows } of feed) {
+          const r = rows.find(x => String(x.player_id) === sid && x.stats?.gp);
+          if (r) played.set(week, { opp:nflTeam(r.opponent).code, stats:r.stats, pts:points(r.stats) });
+        }
+        paint(playerLogLead([...played.values()].map(r => r.pts), scoring), played, feed.length);
+      }).catch(err => {
+        console.warn('Player game log unavailable:', err);
+        paint(h('div', { class:'gl-lead', role:'alert' }, 'Sleeper stats did not load. ', h('button', { type:'button', onclick:load }, 'Try again')));
+      });
+    };
+    wait();
+    // Sixteen weekly files: fetch them when the log is on screen, not every time a card opens.
+    const seen = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { seen.disconnect(); load(); } });
+    seen.observe(box);
+    return box;
+  }
+
   function advancedBlock(sleeper) {
-    const A = window.ADVANCED;
-    const me = sleeper && A && A.players[String(sleeper.id)];
-    const sos = sleeper && teamSos(sleeper.team);
-    const schedList = (sos && sos.schedule) || [];
-    const schedByWk = new Map(schedList.map(g => [g.week, g]));
-    if (sleeper && (sleeper.pos === 'DEF' || sleeper.pos === 'DST')) {
-      return dstGameLogBlock(sleeper, schedByWk) || (schedList.length ? scheduleStrip(sleeper) : null);
-    }
-    if (!me) return schedList.length ? scheduleStrip(sleeper) : null;
-    const pos = me.p, keys = CARD_STAT_KEYS[pos] || [];
-    const byKey = Object.fromEntries(A.columns.map(c => [c.key, c]));
-    const pool = Object.values(A.players).filter(v => v.p === pos
+    if (!sleeper) return null;
+    const A = window.ADVANCED || {}, me = A.players?.[String(sleeper.id)];
+    const listed = String(sleeper.pos || '').toUpperCase();
+    if (listed === 'DEF' || listed === 'DST') return dstGameLogBlock(sleeper);
+    if (listed === 'K' || isIdpPos(listed)) return feedGameLogBlock(sleeper, listed);
+    const pos = me?.p || listed, F = A.logFields || [];
+    const U = window.USAGE_WEEKLY, uw = U && U.season === A.season && U.players[String(sleeper.id)];
+    const advBy = new Map((uw?.w || []).map(r => [r[0], r])), qBy = new Map((uw?.q || []).map(r => [r[0], r]));
+    const played = new Map((me?.wk || []).map(r => [r[0], Object.fromEntries(F.map((k, i) => [k, r[i]]))]));
+    // The box score skips a week he played without a touch; the snap file still has it.
+    for (const [wk, r] of advBy) if (!played.has(wk) && r[1] > 0) played.set(wk, { ...Object.fromEntries(F.map(k => [k, 0])), opp:null, snap_pct:r[1] });
+    const log = buildPlayerLog(played, sleeper.team, teamGamesByWeek, A.throughWeek || 0);
+
+    const lead = [['Pts', r => r.ppr == null ? null : Number(r.ppr).toFixed(1), 'Full PPR fantasy points'],
+      ['Snap', r => r.snap_pct == null ? null : `${Math.round(r.snap_pct * 100)}%`, 'Share of offensive snaps']];
+    const rush = [['Car', 'car', 'Carries'], ['Ru yds', 'rush_yds', 'Rushing yards'], ['Ru TD', 'rush_td', 'Rushing touchdowns']];
+    const rec = [['Tgt', 'tgt', 'Targets'], ['Rec', 'rec', 'Receptions'], ['Yds', 'rec_yds', 'Receiving yards'], ['TD', 'rec_td', 'Receiving touchdowns']];
+    const pass = [['Att', 'att', 'Pass attempts'], ['Yds', 'pass_yds', 'Passing yards'], ['TD', 'pass_td', 'Passing touchdowns'], ['INT', 'int', 'Interceptions']];
+    const box = (pos === 'QB' ? [...pass, ...rush] : pos === 'RB' ? [...rush, ...rec] : [...rec, ...rush]).map(([l, k, tip]) => [l, r => r[k], tip]);
+    const advVal = (wk, [k, , , need]) => {
+      const row = advBy.get(wk), ix = f => U.fields.indexOf(f);
+      return !row || (need && !row[ix(need)]) ? null : k.startsWith('q.') ? qBy.get(wk)?.[U.qFields.indexOf(k.slice(2))] : row[ix(k)];
+    };
+    const adv = advBy.size ? (CARD_ADV_COLS[pos] || CARD_ADV_COLS.RB).map(c => [c[1], (_, wk) => statFmt(advVal(wk, c), c[2]), U.fieldDesc[c[0].replace('q.', '')]]) : null;
+    const hold = h('div'), views = { box, adv };
+    const viewBtns = adv ? h('span', { class:'sos-position-tabs adv-log-views', role:'group', 'aria-label':'Game log view' },
+      ...[['box', 'Box score'], ['adv', 'Advanced']].map(([k, l]) => h('button', { type:'button', class:'ghost', dataset:{ view:k },
+        onclick:() => { CARD_LOG_VIEW = k; showLog(); } }, l))) : null;
+    const showLog = () => {
+      const k = views[CARD_LOG_VIEW] ? CARD_LOG_VIEW : 'box';
+      hold.replaceChildren(playerLogTable(log, [...lead, ...views[k]], { out:'No offensive snaps' }));
+      for (const b of viewBtns ? viewBtns.children : []) {
+        b.classList.toggle('active', b.dataset.view === k);
+        b.setAttribute('aria-pressed', String(b.dataset.view === k));
+      }
+    };
+    showLog();
+
+    const byKey = Object.fromEntries((A.columns || []).map(c => [c.key, c]));
+    const pool = Object.values(A.players || {}).filter(v => v.p === pos
       && (pos === 'QB' ? (v.dropbacks || 0) >= 15 : (v.snap_pct || 0) >= 0.2));
     const rankOf = (c) => {
       const v = me[c.key];
       if (v == null || typeof v !== 'number') return null;
       const vals = pool.map(x => x[c.key]).filter(x => typeof x === 'number');
       const better = vals.filter(x => (c.lowerBetter ? x < v : x > v)).length;
-      return { rank: better + 1, of: vals.length };
+      // A column holding one value for the whole position (an unfilled feed) says nothing about him.
+      return { rank: better + 1, of: vals.length, flat: vals.length > 1 && vals.every(x => x === vals[0]) };
     };
-    const cells = keys.map(k => byKey[k]).filter(c => c && me[c.key] != null).map(c => {
-      const r = rankOf(c);
-      const tone = r && r.of >= 10 ? (r.rank <= Math.ceil(r.of * 0.2) ? 'delta-up'
-        : r.rank > Math.floor(r.of * 0.8) ? 'delta-down' : '') : '';
-      return h('div', { class:'adv-stat', title:c.desc },
-        h('div', { class:'adv-stat-label' }, c.label),
-        h('div', { class:`adv-stat-value tnum ${tone}` }, statFmt(me[c.key], c.fmt)),
-        r ? h('div', { class:'adv-stat-rank tnum' }, `${pos}${r.rank} of ${r.of}`) : null);
-    });
-    const F = A.logFields || [];
-    const idx = (k) => F.indexOf(k);
-    const logCols = pos === 'QB'
-      ? [['att', 'Att'], ['pass_yds', 'Yds'], ['pass_td', 'TD'], ['int', 'INT'], ['car', 'Car'], ['rush_yds', 'Ru yds'], ['ppr', 'PPR']]
-      : [['snap_pct', 'Snap%'], ['tgt', 'Tgt'], ['rec', 'Rec'], ['rec_yds', 'Yds'], ['rec_td', 'TD'],
-         ['car', 'Car'], ['rush_yds', 'Ru yds'], ['rush_td', 'Ru TD'], ['ppr', 'PPR']];
-    const boxByWk = new Map((me.wk || []).map(row => [row[idx('week')], row]));
-    const hasSched = schedByWk.size > 0;
-    const renderBoxOpp = (wk, fallbackOpp) => {
-      const g = schedByWk.get(wk);
-      const raw = fallbackOpp || (g && g.opp) || '';
-      const opp = String(raw).replace(/^@\s*|^vs\.?\s*/i, '').trim();
-      if (!opp) return h('td', null, '');
-      const e = teamEnv(opp);
-      const prefix = g ? (g.home ? 'vs ' : '@ ') : (/^@/.test(String(raw)) ? '@ ' : '');
-      return h('td', { title: e ? `${opp} defense: allows ${e.implied_pa}/g (#${e.pa_rank} of 32)` : '' },
-        prefix ? h('span', { class:'muted', style:{ fontSize:'10px' } }, prefix) : null,
-        h('span', { style:{ fontWeight:700, color: defColor(opp) } }, teamChip(opp, true)));
-    };
-    const renderBoxFuture = (wk, g) => {
-      const ou = (g.implied_pf != null && g.implied_pa != null) ? (g.implied_pf + g.implied_pa).toFixed(1) : null;
-      const diff = (g.implied_pf != null && g.implied_pa != null) ? (g.implied_pf - g.implied_pa) : null;
-      const spr = diff == null ? null : Math.abs(diff) < 0.05 ? 'PK' : `${diff > 0 ? '-' : '+'}${Math.abs(diff).toFixed(1)}`;
-      return h('tr', { class:'gl-future' },
-        h('td', { class:'tnum muted' }, `W${wk}`),
-        renderBoxOpp(wk, g.opp),
-        h('td', { class:'gl-sched-cell tnum', colspan: String(logCols.length) },
-          h('span', { class:'gl-sched-imp' }, `Imp ${g.implied_pf ?? '·'}`),
-          ou ? h('span', { class:'gl-sched-meta' }, `O/U ${ou}`) : null,
-          spr ? h('span', { class:'gl-sched-meta' }, spr) : null,
-          h('span', { class:`gl-line-pill ${g.posted ? 'is-veg' : 'is-proj'}` }, g.posted ? 'VEG' : 'proj')));
-    };
-    const boxRows = [];
-    const boxWeeks = hasSched ? Array.from({ length:18 }, (_, i) => i + 1) : [...boxByWk.keys()].sort((a, b) => a - b);
-    for (const wk of boxWeeks) {
-      const row = boxByWk.get(wk);
-      const g = hasSched ? schedByWk.get(wk) : null;
-      if (row) {
-        boxRows.push(h('tr', null,
-          h('td', { class:'tnum' }, `W${wk}`),
-          renderBoxOpp(wk, row[idx('opp')]),
-          ...logCols.map(([k]) => {
-            const v = row[idx(k)];
-            return h('td', { class:'right tnum' }, v == null ? '' : k === 'snap_pct' ? `${Math.round(v * 100)}%` : String(v));
-          })));
-      } else if (hasSched && !g) {
-        boxRows.push(h('tr', { class:'gl-bye' },
-          h('td', { class:'tnum muted' }, `W${wk}`),
-          h('td', { class:'muted' }, 'BYE'),
-          h('td', { class:'gl-bye-cell', colspan: String(logCols.length) }, 'Bye week')));
-      } else if (g && wk > (A.throughWeek || 0)) {
-        boxRows.push(renderBoxFuture(wk, g));
-      } else if (g) {
-        boxRows.push(h('tr', { class:'gl-dnp' },
-          h('td', { class:'tnum muted' }, `W${wk}`),
-          renderBoxOpp(wk, g.opp),
-          h('td', { class:'gl-dnp-cell', colspan: String(logCols.length) }, 'DNP / no stats')));
-      }
-    }
-    const log = boxRows.length ? h('table', { class:'data adv-log' },
-      h('thead', null, h('tr', null, h('th', null, 'Wk'), h('th', null, 'Opp'),
-        ...logCols.map(([, l]) => h('th', { class:'right' }, l)))),
-      h('tbody', null, ...boxRows)) : null;
-    // Box score or Advanced. Played weeks switch columns; bye and upcoming weeks stay inline.
-    const U = window.USAGE_WEEKLY, uw = U && U.season === A.season && U.players[String(sleeper.id)];
-    const oppOf = new Map((me.wk || []).map(row => [row[idx('week')], row[idx('opp')]]));
-    const views = { box:log, adv:uw && uw.w.length ? cardAdvLog(U, uw, pos, oppOf, schedByWk, A.throughWeek) : null };
-    const hold = h('div', { class:'tbl-scroll' });
-    const viewBtns = views.box && views.adv ? h('span', { class:'sos-position-tabs adv-log-views', role:'group', 'aria-label':'Game log view' },
-      ...[['box', 'Box score'], ['adv', 'Advanced']].map(([k, l]) => h('button', { type:'button', class:'ghost', dataset:{ view:k },
-        onclick:() => { CARD_LOG_VIEW = k; showLog(); } }, l))) : null;
-    const showLog = () => {
-      const k = views[CARD_LOG_VIEW] ? CARD_LOG_VIEW : views.box ? 'box' : 'adv';
-      hold.replaceChildren(views[k]);
-      for (const b of viewBtns ? viewBtns.children : []) {
-        b.classList.toggle('active', b.dataset.view === k);
-        b.setAttribute('aria-pressed', String(b.dataset.view === k));
-      }
-    };
-    if (views.box || views.adv) showLog();
-    return h('div', { class:'card adv-card' },
-      h('div', { class:'card-title' }, `Advanced, ${A.season} through week ${A.throughWeek}`),
-      cells.length ? h('div', { class:'adv-grid' }, ...cells) : null,
-      views.box || views.adv ? h('div', { class:'card-title', style:{ marginTop:'10px' } }, hasSched ? '2026 Game log & Schedule' : 'Game log') : null,
-      hasSched && (views.box || views.adv) ? h('div', { class:'tip', style:{ marginBottom:'6px' } },
-        `Weeks 1-18 · Opponent green = soft D, red = tough D · Vegas lines thru W${window.TEAM_SOS?.lines_through_week ?? A.throughWeek} (proj after).`) : null,
-      viewBtns,
-      views.box || views.adv ? hold : null,
-      h('div', { class:'tip', style:{ marginTop:'6px' } },
-        `Ranks are among ${pos}s with a real share of the work. (est) columns are estimates. `,
-        h('a', { href:`#stats/${pos}` }, 'Open Stats Lab'),
-        RT_POS.includes(pos) ? [' · ', h('a', { href:'#stats/Routes', class:'rt-card-link', onclick:() => rtOpenFor(sleeper.id) }, 'Targeted route tree')] : null));
+    const stats = me ? (CARD_STAT_KEYS[pos] || []).map(k => byKey[k]).filter(c => c && me[c.key] != null).map(c => ({ c, r:rankOf(c) }))
+      .filter(s => !s.r?.flat) : [];
+    const ranked = stats.filter(s => s.r && s.r.of >= 10).sort((a, b) => a.r.rank / a.r.of - b.r.rank / b.r.of);
+    const says = s => `${pos}${s.r.rank} ${s.c.label}`;
+    const tiles = pmStats(stats.map(({ c, r }) => ({ label:c.label, value:statFmt(me[c.key], c.fmt), title:c.desc,
+      sub:r ? `${pos}${r.rank} of ${r.of}` : null,
+      tone:!r || r.of < 10 ? '' : r.rank <= Math.ceil(r.of * 0.2) ? 'delta-up' : r.rank > Math.floor(r.of * 0.8) ? 'delta-down' : '' })));
+    const season = tiles && pmFold('Season stats', ranked.length > 1 ? `${says(ranked[0])}, ${says(ranked.at(-1))}` : `Through week ${A.throughWeek}`,
+      h('div', null, tiles, h('div', { class:'tip' },
+        `${A.season} through week ${A.throughWeek}. Ranks are among ${pos}s with a real share of the work. (est) columns are estimates.`),
+        h('div', { class:'gl-links' }, h('a', { href:`#stats/${pos}` }, 'Open Stats Lab'),
+          RT_POS.includes(pos) ? h('a', { href:'#stats/Routes', class:'rt-card-link', onclick:() => rtOpenFor(sleeper.id) }, 'Targeted route tree') : null)));
+    if (!log.length && !season) return null;
+    return h('div', { class:'gl-block' },
+      ...(log.length ? [h('div', { class:'gl-top' }, playerLogLead([...played.values()].map(r => Number(r.ppr) || 0), 'full PPR'), viewBtns), hold, playerLogKey(true)] : []),
+      season);
   }
 
   function fumbleFaultBlock(sleeper) {
     const F = window.FUMBLES;
     if (!F || !sleeper) return null;
-    const sid = String(sleeper.id);
-    const rb = F.rb && F.rb[sid];
+    const sid = String(sleeper.id), rb = F.rb?.[sid], df = F.def?.[sid];
+    const fixed = (v, unit = '') => v == null ? null : `${Number(v).toFixed(2)}${unit}`;
+    const fumbles = (n) => `${n} fumble${n === 1 ? '' : 's'}`;
     if (rb) {
       // fumble-fault-v1 is withdrawn from display (registry): no shrunk rate,
       // expected-lost, tags or tone. Observed counts and rates only.
-      const c = rb.cur || {}, p = rb.pool3 || {};
-      const fmtRate = (v) => v == null ? '-' : `${Number(v).toFixed(2)}%`;
-      const statTile = (label, val, sub) => h('div', { class:'adv-stat' },
-        h('div', { class:'adv-stat-label' }, label),
-        h('div', { class:'adv-stat-value tnum' }, val),
-        sub ? h('div', { class:'adv-stat-rank tnum' }, sub) : null);
-      const cells = [
-        statTile(`${F.season} Fum%`, fmtRate(c.rate100), `${c.f || 0} / ${c.t || 0}t`),
-        statTile('3yr Fum%', fmtRate(p.rate100), `${p.f || 0} / ${p.t || 0}t`),
-        statTile('Lost', String(c.fl || 0), `of ${c.f || 0} fumbles`),
-        statTile('Forced / Unf', `${c.ff || 0} / ${c.uf || 0}`, ''),
-        statTile('Rush / Rec F', `${c.f_rush || 0} / ${c.f_rec || 0}`, ''),
-      ];
-      const logs = rb.log || [];
-      const logBox = logs.length ? h('details', { class:'inj-season', open: logs.length >= 3 },
-        h('summary', null, `${F.season} Fumble log (${logs.length})`),
-        h('div', { class:'tbl-scroll' },
-          h('table', { class:'data adv-log' },
-            h('thead', null, h('tr', null,
-              h('th', null, 'Wk'), h('th', null, 'Opp'), h('th', null, 'Play'),
-              h('th', null, 'Type'), h('th', null, 'Result'), h('th', null, 'Forced By'))),
-            h('tbody', null, ...logs.map(([wk, opp, ctx, ff, fl, fn]) => h('tr', null,
-              h('td', { class:'tnum' }, `W${wk}`),
-              h('td', null, opp || '-'),
-              h('td', null, ctx || '-'),
-              h('td', null, ff ? 'Forced' : 'Unforced'),
-              h('td', { class: fl ? 'delta-down' : '' }, fl ? 'Lost' : 'Kept'),
-              h('td', null, ff ? fn : 'Self / Exchange'))))))) : null;
-      return h('div', { class:'card adv-card' },
-        h('div', { class:'card-title' }, `Ball Security · ${F.season} through week ${F.throughWeek}`),
-        h('div', { class:'adv-grid' }, ...cells),
-        logBox);
+      const c = rb.cur || {}, p = rb.pool3 || {}, logs = rb.log || [];
+      return pmFold('Ball security', c.f ? `${fumbles(c.f)}, ${c.fl || 0} lost` : 'No fumbles this season', h('div', null,
+        pmStats([
+          { label:`${F.season} rate`, value:fixed(c.rate100, '%'), sub:`${c.f || 0} in ${c.t || 0} touches`, title:'Fumbles per 100 touches' },
+          { label:'3-year rate', value:fixed(p.rate100, '%'), sub:`${p.f || 0} in ${p.t || 0} touches`, title:'Fumbles per 100 touches' },
+          { label:'Lost', value:String(c.fl || 0), sub:`of ${fumbles(c.f || 0)}` },
+          { label:'Forced', value:String(c.ff || 0), sub:`${c.uf || 0} unforced` },
+          { label:'On rushes', value:String(c.f_rush || 0), sub:`${c.f_rec || 0} on catches` }]),
+        logs.length ? h('div', { class:'tbl-scroll' }, h('table', { class:'data gl-table gl-fit' },
+          h('thead', null, h('tr', null, ...['Wk', 'Opp', 'Play', 'Result', 'Forced by'].map(t => h('th', null, t)))),
+          h('tbody', null, ...logs.map(([wk, opp, ctx, ff, fl, fn]) => h('tr', null,
+            h('td', { class:'tnum' }, String(wk)), h('td', null, opp || ''), h('td', null, ctx || ''),
+            h('td', { class:fl ? 'delta-down' : '' }, fl ? 'Lost' : 'Kept'),
+            h('td', null, ff ? fn || 'Forced' : 'Unforced')))))) : null,
+        h('div', { class:'tip' }, `${F.season} through week ${F.throughWeek}.`)));
     }
-
-    const df = F.def && F.def[sid];
     if (!df) return null;
     const c = df.cur || {}, p = df.pool3 || {};
-    const statTile = (label, val, sub, cls) => h('div', { class:'adv-stat' },
-      h('div', { class:'adv-stat-label' }, label),
-      h('div', { class:`adv-stat-value tnum ${cls || ''}` }, val),
-      sub ? h('div', { class:'adv-stat-rank tnum' }, sub) : null);
-    return h('div', { class:'card adv-card' },
-      h('div', { class:'card-title' }, `Fumble Disruption · ${F.season} through week ${F.throughWeek}`),
-      h('div', { class:'adv-grid' },
-        statTile('2026 BC FF', String(c.ff_bc || 0), `${c.ff_rb || 0} vs RB (${c.snp || 0} snp)`, ''),
-        statTile('2026 BC/1k', c.bc_1k == null ? '-' : Number(c.bc_1k).toFixed(2), `3yr: ${p.bc_1k == null ? '-' : Number(p.bc_1k).toFixed(2)}/1k`, ''),
-        statTile('Strip-Sk FF', String(c.ff_sk || 0), `3yr: ${p.ff_sk || 0}`, ''),
-        statTile('Total FF', String(c.ff || 0), `3yr: ${p.ff || 0} (${p.ff_st || 0} ST)`, '')),
-      h('div', { class:'tip', style:{ marginTop:'6px' } },
-        'Splits strip-sacks from forced fumbles against ball carriers (LB/DB average ~0.73 per 1,000 snaps).'));
+    return pmFold('Forced fumbles', `${c.ff || 0} this season, ${p.ff || 0} in 3 years`, h('div', null,
+      pmStats([
+        { label:'On ball carriers', value:String(c.ff_bc || 0), sub:`${c.ff_rb || 0} vs RBs` },
+        { label:'Per 1,000 snaps', value:fixed(c.bc_1k), sub:p.bc_1k == null ? null : `3-year ${fixed(p.bc_1k)}`, title:'Forced from ball carriers' },
+        { label:'Strip-sacks', value:String(c.ff_sk || 0), sub:`3-year ${p.ff_sk || 0}` },
+        { label:'All forced', value:String(c.ff || 0), sub:`3-year ${p.ff || 0}, ${p.ff_st || 0} ST` }]),
+      h('div', { class:'tip' }, `${F.season} through week ${F.throughWeek}, ${c.snp || 0} snaps. LBs and DBs force about 0.73 per 1,000 snaps from ball carriers.`)));
   }
 
   // Injury history on the Context tab, under career availability, from
@@ -15668,30 +15573,42 @@
     'Did Not Participate In Practice':'DNP', 'Out (Definitely Will Not Play)':'Out' };
   function injuryHistoryBlock(sleeper) {
     if (!sleeper) return null;
-    const title = () => h('div', { class:'card-title' }, 'Injury history');
-    const card = h('div', { class:'card adv-card inj-card', dataset:{ sid:String(sleeper.id) } }, title(), h('div', { class:'muted' }, 'Loading...'));
+    const card = pmcSec('Injuries', null, h('p', { class:'pmc-line' }, 'Loading...'));
+    card.classList.add('inj-card');
+    card.dataset.sid = String(sleeper.id);
+    const head = card.firstChild;
     loadSeasonScript('injury-history.js', () => window.INJURY_HISTORY).then(() => {
       const H = window.INJURY_HISTORY, seasons = H.players[String(sleeper.id)] || [];
       // Q, D and P as on the injury chip, so the injury column keeps the width on a phone.
       const status = (s) => s ? h('span', { class:`badge injury${OUT_INJURY.has(s) ? ' injury-out' : ''}`, title:s },
         { Questionable:'Q', Doubtful:'D', Probable:'P' }[s] || s) : '';
       const quads = (a) => Array.from({ length:a.length / 4 }, (_, j) => a.slice(j * 4, j * 4 + 4));
-      card.dataset.seasons = String(seasons.length);
-      card.replaceChildren(title(),   // replaceChildren prints a null, so the empty state is spread in
-        ...(seasons.length ? [] : [h('div', { class:'muted inj-empty' }, sleeper.exp === 0 ? 'No NFL injury report listings yet.'
-          : `No NFL injury report listings on record, ${H.seasons[0]} to ${H.seasons[1]}.`)]),
-        ...seasons.map(([yr, listed, out, part, rows], i) => h('details', { class:'inj-season', open:i < 2 ? '' : null, dataset:{ season:String(yr) } },
-          h('summary', null, h('strong', null, String(yr)), `  ${listed} week${listed === 1 ? '' : 's'} listed · ${out} Out`,
-            part ? ` · mostly ${H.injury[part]}` : ''),
-          h('div', { class:'tbl-scroll' }, h('table', { class:'data adv-log' },
-            h('thead', null, h('tr', null, h('th', null, 'Wk'), h('th', null, 'Status'), h('th', null, 'Practice'), h('th', null, 'Injury'))),
+      const plain = (t) => t.replace(/^Not injury related\s*-+\s*/i, 'Not injury: ');
+      const season = ([yr, listed, out, part, rows]) => {
+        const row = pmFold(String(yr), [`${listed} week${listed === 1 ? '' : 's'} listed`, out ? `${out} Out` : null,
+          part ? `${listed > 1 ? 'mostly ' : ''}${plain(H.injury[part]).toLowerCase()}` : null].filter(Boolean).join(', '),
+          h('table', { class:'pmc-tbl' },
+            h('thead', null, h('tr', null, ...['Week', 'Status', 'Practice', 'Injury'].map(t => h('th', { scope:'col', class:'pmc-l' }, t)))),
             h('tbody', null, ...quads(rows).map(([w, s, p, inj]) => h('tr', null,
-              h('td', { class:'tnum' }, H.post[w] || String(w)),
-              h('td', null, status(H.status[s])),
-              h('td', { title:H.practice[p] }, INJ_PRACTICE[H.practice[p]] || H.practice[p]),
-              h('td', { class:'inj-name', title:H.injury[inj] }, H.injury[inj].replace(/^Not injury related\s*-+\s*/i, 'Not injury: '))))))))),
-        h('div', { class:'tip' }, 'Weekly NFL injury reports. A player on injured reserve is off the report, so IR weeks are not listed.'));
-    }).catch(() => card.replaceChildren(title(), noData('Injury history', 'projections/build_injury_history.py', 'muted')));
+              h('td', { class:'tnum pmc-l' }, H.post[w] || String(w)),
+              h('td', { class:'pmc-l' }, status(H.status[s])),
+              h('td', { class:'pmc-l', title:H.practice[p] }, INJ_PRACTICE[H.practice[p]] || H.practice[p]),
+              h('td', { class:'pmc-l inj-name' }, plain(H.injury[inj])))))));
+        row.classList.add('inj-season');
+        row.dataset.season = String(yr);
+        return row;
+      };
+      // Three seasons stay on the card; a long career folds the rest into one row.
+      const old = seasons.length > 4 ? seasons.slice(3) : [], outs = old.reduce((n, s) => n + s[2], 0);
+      card.dataset.seasons = String(seasons.length);
+      card.replaceChildren(head,   // replaceChildren prints a null, so the optional parts are spread in
+        ...(seasons.length ? [] : [h('p', { class:'pmc-line inj-empty' }, sleeper.exp === 0 ? 'No NFL injury report listings yet.'
+          : `No NFL injury report listings on record, ${H.seasons[0]} to ${H.seasons[1]}.`)]),
+        ...seasons.slice(0, seasons.length - old.length).map(season),
+        ...(old.length ? [pmFold(`${old[old.length - 1][0]} to ${old[0][0]}`, `${old.length} seasons listed, ${outs} Out`,
+          h('div', { class:'pmc-older' }, ...old.map(season)))] : []),
+        ...(seasons.length ? [h('p', { class:'pmc-line' }, 'Weekly NFL injury reports. Weeks on injured reserve are not listed.')] : []));
+    }).catch(() => card.replaceChildren(head, noData('Injury history', 'projections/build_injury_history.py', 'muted')));
     return card;
   }
 
@@ -15700,18 +15617,13 @@
   function idpEcrBlock(sleeper) {
     const X = window.IDP_XSTATS;
     const x = sleeper && X?.players?.[String(sleeper.id)];
-    if (!x || (x.fpWk == null && x.fpDyn == null && x.ytd == null)) return null;
-    const tile = (label, val, sub) => h('div', { class:'adv-stat' },
-      h('div', { class:'adv-stat-label' }, label),
-      h('div', { class:'adv-stat-value tnum' }, val),
-      sub ? h('div', { class:'adv-stat-rank tnum' }, sub) : null);
-    return h('div', { class:'card adv-card' },
-      h('div', { class:'card-title' }, `IDP rankings · W${X.week}`),
-      h('div', { class:'adv-grid' },
-        tile(`FP W${X.week} ECR`, x.fpWk != null ? `#${x.fpWk}` : '-', x.opp ? `vs ${x.opp}` : 'Unranked or BYE'),
-        tile('FP Dynasty ECR', x.fpDyn != null ? `#${x.fpDyn}` : '-', 'IDP'),
-        tile('YTD PPG', x.ytd != null ? Number(x.ytd).toFixed(1) : '-', `${x.gp || 0} GP · yuH scoring`)),
-      h('div', { class:'tip', style:{ marginTop:'6px' } }, `FantasyPros IDP consensus. YTD thru W${X.throughWeek}.`));
+    // Season points a game lead the game log, so with no rank there is nothing left to say here.
+    if (!x || (x.fpWk == null && x.fpDyn == null)) return null;
+    return pmFold('IDP ranks', [x.fpWk != null ? `#${x.fpWk} this week` : null, x.fpDyn != null ? `#${x.fpDyn} dynasty` : null].filter(Boolean).join(', '), h('div', null,
+      pmStats([
+        { label:`Week ${X.week}`, value:x.fpWk != null ? `#${x.fpWk}` : null, sub:x.opp ? `vs ${x.opp}` : null },
+        { label:'Dynasty', value:x.fpDyn != null ? `#${x.fpDyn}` : null, sub:'All IDPs' }]),
+      h('div', { class:'tip' }, 'FantasyPros IDP consensus.')));
   }
 
   // Season fantasy projection for the modal: pts from every source + the
@@ -15729,25 +15641,19 @@
     const line = (rec.stats && rec.stats[lineSrc]) || {};
     const yd = (k) => k === 'pass_yd' || k === 'rush_yd' || k === 'rec_yd';
     const statStr = (cfg.stat_keys || []).filter(k => line[k] != null)
-      .map(k => `${STAT_LABEL[k] || k} ${fmt.decimal(line[k], yd(k) ? 0 : 1)}`).join('  ·  ');
-    return h('div', { class: 'card', style: { background: 'var(--bg-2)', marginBottom: '12px' } },
-      h('div', { class: 'row', style: { justifyContent: 'space-between', alignItems: 'baseline' } },
-        h('div', { class: 'card-title' }, `Season projection · ${unit === 'defense' ? 'IDP' : 'Offense'}`)),
-      h('div', { class: 'row gap-4 wrap', style: { margin: '6px 0' } },
-        ...(cfg.sources || []).map(s => h('span', {
-          class: 'badge' + (s === cfg.default ? ' you' : ''),
-          title: s === cfg.default ? 'default source' : '',
-        }, `${PROJ_SRC_LABEL[s] || s} ${rec[s] == null ? '·' : fmt.decimal(rec[s], 1)}`)),
-        (() => { const e = ppEdge(rec); if (e == null) return null;
-          const c = e >= 4 ? 'var(--green)' : e <= -4 ? 'var(--red)' : 'var(--fg-2)';
-          return h('span', { class: 'badge', style: { color: c, borderColor: 'currentColor', background: 'transparent' }, title: 'PrizePicks minus Sleeper rank (+ = Vegas higher)' }, `PP−Slp ${e > 0 ? '+' : ''}${e}`); })()),
-      // The positional rank and VOR that used to sit here are now band cells 2,
-      // 4 and 5. The band is pinned above the tab bar, so this card and the band
-      // were on screen together printing "RB1" and "VOR +138" twice each. The
-      // band keeps them; this card keeps what the band does not carry, which is
-      // the per-source spread and the projected stat line.
-      statStr ? h('div', { class: 'tip' }, `${PROJ_SRC_LABEL[lineSrc] || lineSrc}: ${statStr}`) : null,
-    );
+      .map(k => `${STAT_LABEL[k] || k} ${fmt.decimal(line[k], yd(k) ? 0 : 1)}`).join(', ');
+    const edge = ppEdge(rec);
+    const stats = pmStats([
+      ...(cfg.sources || []).map(s => rec[s] == null ? null : { label:PROJ_SRC_LABEL[s] || s, value:fmt.decimal(rec[s], 1) }),
+      edge == null ? null : { label:'Rank gap', value:`${edge > 0 ? '+' : ''}${edge}`, tone:edge >= 4 ? 'delta-up' : edge <= -4 ? 'delta-down' : '',
+        title:'PrizePicks minus Sleeper rank (+ = Vegas higher)' }]);
+    if (!stats && !statStr) return null;
+    // The number band on Summary owns his projected rank and VOR; this keeps the spread by source.
+    const sec = pmcSec('Season projection', unit === 'defense' ? 'IDP points' : 'fantasy points', stats,
+      statStr ? h('p', { class:'pmc-line' }, h('b', null, `${PROJ_SRC_LABEL[lineSrc] || lineSrc}: `), `${statStr}.`,
+        edge == null ? null : ' Rank gap is PrizePicks against Sleeper; plus means PrizePicks is higher.') : null);
+    sec.classList.add('pmc-row4');
+    return sec;
   }
 
   // Draft capital and athletic profile (window.PROSPECT) plus this week's
@@ -15758,35 +15664,23 @@
     const me = sleeper && P && P.players[String(sleeper.id)];
     if (!me) return null;
     const inches = (n) => n ? `${Math.floor(n / 12)}'${Math.round(n % 12)}"` : null;
-    const drills = [['forty', '40', 2], ['vertical', 'Vert', 1], ['broad_jump', 'Broad', 0],
+    const tone = (p) => p >= 80 ? 'delta-up' : p != null && p <= 20 ? 'delta-down' : '';
+    const drills = [['forty', '40 yards', 2], ['vertical', 'Vertical', 1], ['broad_jump', 'Broad jump', 0],
                     ['cone', '3-cone', 2], ['shuttle', 'Shuttle', 2], ['bench', 'Bench', 0]]
       .filter(([k]) => me[k] != null)
-      .map(([k, label, dp]) => {
-        const pct = me[`${k}_pct`];
-        return h('div', { class:'adv-stat', title:`${label}: ${me[k]}, ${pct != null ? Math.round(pct) + 'th pct (' + me.pos + ')' : 'unranked'}` },
-          h('div', { class:'adv-stat-label' }, label),
-          h('div', { class:`adv-stat-value tnum${pct >= 80 ? ' delta-up' : pct != null && pct <= 20 ? ' delta-down' : ''}` },
-            Number(me[k]).toFixed(dp)),
-          pct != null ? h('div', { class:'adv-stat-rank tnum' }, `${Math.round(pct)}th pct`) : null);
-      });
-    const draft = me.draft_capital === 'UDFA' || !me.draft_pick
-      ? `Undrafted${me.draft_year ? `, ${me.draft_year}` : ''}`
-      : `${me.draft_capital}, pick ${me.draft_pick} (round ${me.draft_round}), ${me.draft_year} ${me.drafted_by || ''}`.trim();
-    const facts = [draft, me.college, [inches(me.height_in), me.weight_lb ? `${me.weight_lb} lb` : null].filter(Boolean).join(', '),
-      me.age_at_draft ? `${Number(me.age_at_draft).toFixed(1)} at the draft` : null].filter(Boolean);
-    const scores = [
-      me.speed_score != null ? h('div', { class:'adv-stat', title:'weight x 200 / 40^4 (100 = avg RB)' },
-        h('div', { class:'adv-stat-label' }, 'Speed score'),
-        h('div', { class:'adv-stat-value tnum' }, Number(me.speed_score).toFixed(1))) : null,
-      me.athl_pct != null ? h('div', { class:'adv-stat', title:'Mean combine drill %ile (3+ drills; not RAS)' },
-        h('div', { class:'adv-stat-label' }, 'Athletic %ile'),
-        h('div', { class:`adv-stat-value tnum${me.athl_pct >= 80 ? ' delta-up' : me.athl_pct <= 20 ? ' delta-down' : ''}` }, String(Math.round(me.athl_pct)))) : null,
-    ].filter(Boolean);
-    return h('div', { class:'card adv-card' },
-      h('div', { class:'card-title' }, 'Draft & Combine'),
-      h('div', { class:'tip', style:{ marginBottom:'8px' } }, facts.join('  \u00b7  ')),
-      (scores.length || drills.length) ? h('div', { class:'adv-grid' }, ...scores, ...drills)
-        : h('div', { class:'tip' }, 'No combine results on file.'));
+      .map(([k, label, dp]) => { const p = me[`${k}_pct`];
+        return { label, value:Number(me[k]).toFixed(dp), sub:p != null ? `${pmOrd(Math.round(p))} pct` : null, tone:tone(p) }; });
+    const udfa = me.draft_capital === 'UDFA' || !me.draft_pick;
+    const where = udfa ? `Undrafted${me.draft_year ? `, ${me.draft_year}` : ''}` : `Round ${me.draft_round}, pick ${me.draft_pick}, ${me.draft_year}`;
+    const facts = [udfa || !me.drafted_by ? where : `${where} by ${me.drafted_by}`, me.college,
+      [inches(me.height_in), me.weight_lb ? `${me.weight_lb} lb` : null].filter(Boolean).join(', '),
+      me.age_at_draft ? `Age ${Number(me.age_at_draft).toFixed(1)} at the draft` : null].filter(Boolean);
+    const cells = [
+      me.speed_score != null ? { label:'Speed score', value:Number(me.speed_score).toFixed(1), sub:'100 = avg RB', title:'weight x 200 / 40^4 (100 = avg RB)' } : null,
+      me.athl_pct != null ? { label:'Athletic', value:pmOrd(Math.round(me.athl_pct)), sub:'percentile', tone:tone(me.athl_pct), title:'Mean combine drill percentile (3+ drills; not RAS)' } : null,
+      ...drills];
+    return pmFold('Draft and combine', where, h('div', null, h('p', { class:'pmc-line' }, `${facts.join('. ')}.`),
+      pmStats(cells) || h('p', { class:'pmc-line' }, 'No combine results on file.')));
   }
 
   // Current NFL contract (window.CONTRACTS, projections/build_contracts.py). Money is
@@ -15799,37 +15693,24 @@
     const C = window.CONTRACTS;
     if (!sleeper || !C) return null;
     const c = C.players[String(sleeper.id)];
-    const title = h('div', { class:'card-title' }, 'Contract');
-    const credit = h('div', { class:'tip ctr-credit', style:{ marginTop:'6px', opacity:.8 } }, 'OverTheCap');
-    if (!c) return h('div', { class:'card adv-card ctr-card' }, title,
-      h('div', { class:'tip ctr-empty' }, 'No active contract on file.'), credit);
-    const m = (v) => v == null ? '·' : `$${Number(v) >= 100 ? Math.round(v) : Number(v).toFixed(1)}M`;
-    const s = C.season, rookie = c.type === 'Drafted' || c.type === 'UDFA';
-    const left = c.gtd_after || 0;
-    const flag = c.thru === s
-      ? ['Contract year', `Deal ends after ${s}; FA ${c.fa}${c.option ? ' (or 5th-yr option)' : ''}.`]
-      : !rookie && c.apy >= 2 && left < Math.max(1, c.apy * 0.25)
-        ? [left ? `Only ${m(left)} gtd after ${s}` : `No guarantees after ${s}`, 'Minimal guarantees left; cuttable.']
-        : null;
-    const tile = (label, value, sub, tip) => h('div', { class:'adv-stat', title:tip },
-      h('div', { class:'adv-stat-label' }, label),
-      h('div', { class:'adv-stat-value tnum' }, value),
-      sub ? h('div', { class:'adv-stat-rank tnum' }, sub) : null);
-    const p = c.prior;
-    return h('div', { class:'card adv-card ctr-card' },
-      h('div', { class:'row gap-4 wrap', style:{ justifyContent:'space-between', alignItems:'baseline' } }, title,
-        flag ? h('span', { class:'badge ctr-flag', title:flag[1],
-          style:{ color:'var(--red)', borderColor:'currentColor', background:'transparent' } }, flag[0]) : null),
-      h('div', { class:'tip ctr-term', style:{ marginBottom:'8px' } },
-        `Thru ${c.thru} (FA ${c.fa}${c.option ? ', 5th-yr opt' : ''}) · ${c.signed} ${c.team} ${CTR_TYPE[c.type] || (c.type || 'deal').toLowerCase()}`),
-      h('div', { class:'adv-grid' },
-        tile('APY', m(c.apy), null, 'Average per year'),
-        tile('Total', m(c.value), `${c.years} yr${c.years === 1 ? '' : 's'}`, c.type === 'Extension' ? 'New-money value' : 'Total value'),
-        tile('Guaranteed', m(c.gtd), `${m(left)} after ${s}`, `At signing (${m(left)} owed after ${s})`),
-        tile('Cap %', c.cap_pct == null ? '·' : `${Number(c.cap_pct).toFixed(1)}%`, `in ${c.signed}`, 'APY % of cap when signed')),
-      p ? h('div', { class:'tip ctr-prior', style:{ marginTop:'6px' } },
-        `Prior: ${p[2]} ${p[0]} ${CTR_TYPE[p[1]] || (p[1] || 'deal').toLowerCase()} (${p[3]} yr${p[3] === 1 ? '' : 's'}, ${m(p[4])}/yr)`) : null,
-      credit);
+    const section = (...kids) => { const s = pmcSec('Contract', 'OverTheCap', ...kids); s.classList.add('pmc-row4', 'ctr-card'); return s; };
+    if (!c) return section(h('p', { class:'pmc-line ctr-empty' }, 'No active contract on file.'));
+    const m = (v) => v == null ? null : `$${Number(v) >= 100 ? Math.round(v) : Number(v).toFixed(1)}M`;
+    const s = C.season, rookie = c.type === 'Drafted' || c.type === 'UDFA', p = c.prior, left = c.gtd_after || 0;
+    const kind = (t) => CTR_TYPE[t] || (t || 'deal').toLowerCase(), yrs = (n) => `${n} yr${n === 1 ? '' : 's'}`;
+    const last = c.thru === s, thin = !last && !rookie && c.apy >= 2 && left < Math.max(1, c.apy * 0.25);
+    const flag = last ? 'Contract year. ' : thin ? (left ? `Only ${m(left)} guaranteed after ${s}. ` : `No guarantees after ${s}. `) : null;
+    return section(
+      pmStats([
+        { label:'Per year', value:m(c.apy) },
+        { label:'Total', value:m(c.value), sub:yrs(c.years), title:c.type === 'Extension' ? 'New-money value' : 'Total value' },
+        { label:'Guaranteed', value:m(c.gtd), sub:'at signing' },
+        { label:'Cap share', value:c.cap_pct == null ? null : `${Number(c.cap_pct).toFixed(1)}%`, sub:`in ${c.signed}` }]),
+      h('p', { class:'pmc-line ctr-term' },
+        flag ? h('b', { class:'delta-down ctr-flag' }, flag) : null,
+        `${c.signed} ${c.team} ${kind(c.type)} through ${c.thru}, free agent ${c.fa}${c.option ? ' (or 5th-year option)' : ''}.`,
+        left && !thin ? ` ${m(left)} guaranteed after ${s}.` : null,
+        p ? h('span', { class:'ctr-prior' }, ` Before: ${p[2]} ${p[0]} ${kind(p[1])}, ${yrs(p[3])} at ${m(p[4])}.`) : null));
   }
 
   // ============================================================
@@ -16229,8 +16110,8 @@
     const b = sz && pmBuild(r.p, sz.ht, sz.wt);
     const sizeTitle = `ESPN roster listing${b ? ` (H ${b.hp}th / W ${b.wp}th %ile vs drafted ${r.p}s)` : ''}`;
     const mock = pmMock(r);
-    return h('div', { class:'card adv-card prm-card' },
-      h('div', { class:'card-title' }, 'Prospect profile'),
+    return h('section', { class:'pmc prm-card' },
+      h('div', { class:'pmc-head' }, h('h3', null, 'Prospect profile')),
       pmCardHead(r, r.cls, peers, `${r.p} · ${r.cls} draft class`,
         [mock ? pmHeroBox('Proj. round', mock.round, mock.sub, mock.title) : null]),
       pmBio([
@@ -16260,9 +16141,14 @@
     const meta = M.pos[me.p] || {};
     const years = pmWindow(me.p);
     const peers = Object.entries(M.nfl).filter(([, x]) => x.p === me.p && x.y === me.y).map(([id, x]) => ({ ...x, id }));
-    return h('div', { class:'card adv-card prm-card' },
-      h('div', { class:'card-title' }, 'Prospect profile'),
-      pmCardHead(me, me.y, peers, `${me.p} · drafted ${me.y}, pick ${me.pk}`, []),
+    const score = pmScore(me), chance = pmChance(me);
+    const found = me.out && me.out[2] ? `best finish ${me.p}${me.out[2]}` : chance != null ? `${me.p}${pmHit(me.p)} ${pmPct(chance)}` : null;
+    // No linked college record: the chance is the draft-only curve at his pick, and that slice was
+    // not validated (d2_* experiments: 6 hits against 9.2 expected, n 80, QB/RB/WR pooled).
+    const notes = [pmWhy(me), PM_EVIDENCE[me.p], pmTargetLine(me.p) + (me.out ? ' (historical class)' : ''), me.ln]
+      .filter(Boolean).map(t => h('p', { class:'pmc-line' }, t));
+    return pmFold('Prospect profile', [score != null ? `score ${score}` : null, found].filter(Boolean).join(', '), h('div', { class:'prm-card' },
+      pmCardHead(me, me.y, peers, `${me.p}, drafted ${me.y}, pick ${me.pk}`, []),
       pmSfQb(me) ? h('div', { class:'tip prm-line' }, h('b', null, `Superflex: ${pmSfQb(me)} chance of a top-24 QB season `),
         `(PPR/G, 8+ G, yrs ${years}). Draft slot only. Tested on 105 past QBs, 29 of whom did it.`) : null,
       pmBio([
@@ -16270,17 +16156,11 @@
         me.st && me.st.stars != null ? pmBioCell('Recruit', `${me.st.stars}-star`, 'HS recruiting stars') : null,
       ]),
       pmTwoWay(me),
-      pmWhy(me) ? h('div', { class:'tip prm-line' }, pmWhy(me)) : null,
-      PM_EVIDENCE[me.p] ? h('div', { class:'tip prm-line' }, PM_EVIDENCE[me.p]) : null,
-      // No linked college record: the chance is the draft-only curve at his pick, and that slice was
-      // not validated (d2_* experiments: 6 hits against 9.2 expected, n 80, QB/RB/WR pooled).
       pmOutcome(me, meta, years),
       pmGrades(me.p, pmGradeRows(me.p, me, pmYpc('nfl', String(sleeper.id)),
         'Breakout age (Sept 1 of first dominator season)')),
-      h('div', { class:'tip prm-line' }, pmTargetLine(me.p)
-        + (me.out ? ' (historical class)' : '')),
-      me.ln ? h('div', { class:'tip prm-line' }, me.ln) : null,
-      pmComps(me.cp));
+      pmComps(me.cp),
+      pmFold('How the score is built', 'inputs and model check', h('div', null, ...notes))));
   }
 
   // Projected rookie draft (data/rookie-slots.js; RD1 in notes/prospect-research/experiments/ledger-rd.md): log of the June
@@ -17500,7 +17380,8 @@
     const gid = W && code && W.byTeam && W.byTeam[code];
     return (gid && W.games.find(x => x.game_id === gid)) || null;
   }
-  function weatherLine(sleeper) {
+  // A card on the game page, a fold on the player card.
+  function weatherLine(sleeper, fold = false) {
     const W = window.WEATHER;
     const g = sleeper ? gameWeatherFor(sleeper.team) : null;
     if (!g) return null;
@@ -17511,16 +17392,17 @@
       'aria-label': `Open stadium diorama and weather card for ${sc.code}`,
       onclick: (e) => { e.stopPropagation(); openWeatherDetailCard(g, sleeper.team, previewBtn); },
     }, renderStadiumDiorama(g, sleeper.team, { compact: true }));
+    const body = h('div', { class: 'wx-inline-layout' },
+      previewBtn,
+      h('div', { class: 'wx-inline-copy' },
+        h('div', null, `${sc.opp}, ${sc.when}, ${g.stadium}. ${sc.body}.`,
+          sc.flag ? h('strong', { style: { marginLeft: '6px' } }, `Watch: ${sc.flag}.`) : null,
+          g.note ? h('span', { class: 'tip', style: { marginLeft: '6px' } }, g.note) : null),
+        (sc.vegasText || sc.impliedText) ? h('div', { class: 'tip' },
+          [sc.vegasText, sc.impliedText ? `Implied ${sc.impliedText}` : null].filter(Boolean).join(' · ') + '.') : null));
+    if (fold) return pmFold('Weather', sc.verdict, body);
     return h('div', { class: `card weather-line${sc.flag ? ' weather-flag' : ''}` },
-      h('div', { class: 'card-title' }, `Week ${W.week} stadium & weather`),
-      h('div', { class: 'wx-inline-layout' },
-        previewBtn,
-        h('div', { class: 'wx-inline-copy' },
-          h('div', null, `${sc.opp}, ${sc.when}, ${g.stadium}. ${sc.body}.`,
-            sc.flag ? h('strong', { style: { marginLeft: '6px' } }, `Watch: ${sc.flag}.`) : null,
-            g.note ? h('span', { class: 'tip', style: { marginLeft: '6px' } }, g.note) : null),
-          (sc.vegasText || sc.impliedText) ? h('div', { class: 'tip' },
-            [sc.vegasText, sc.impliedText ? `Implied ${sc.impliedText}` : null].filter(Boolean).join(' · ') + '.') : null)));
+      h('div', { class: 'card-title' }, `Week ${W.week} stadium & weather`), body);
   }
 
   function playerInfoBlock(name, sleeper) {
@@ -17529,15 +17411,9 @@
       ? database?.by_id?.[sleeper.id]
       : database?.by_name?.[norm(name)];
     if (!info?.takeaways?.length) return null;
+    const n = info.takeaways.length, newest = info.takeaways.map(t => database.videos[t.video_id].published_at).sort()[n - 1];
 
-    return h('section', { class:'player-intel', 'aria-label':'Timestamped video takeaways' },
-      h('div', { class:'hist-head' },
-        h('div', null,
-          h('div', { class:'card-title' }, 'Video intel'),
-          h('div', { class:'intel-provenance' }, `${database.source} · captured ${database.captured_at}`)
-        ),
-        h('div', { class:'tip tnum' }, `${info.takeaways.length} takeaway${info.takeaways.length === 1 ? '' : 's'}`)
-      ),
+    return pmFold('Video takeaways', `${n} note${n === 1 ? '' : 's'}, ${newest}`, h('div', { class:'player-intel' },
       h('div', { class:'intel-list' }, ...info.takeaways.map(item => {
         const video = database.videos[item.video_id];
         const href = `https://www.youtube.com/watch?v=${item.video_id}&t=${item.at}s`;
@@ -17552,8 +17428,8 @@
           ),
           h('div', { class:'intel-takeaway' }, item.takeaway)
         );
-      }))
-    );
+      })),
+      h('p', { class:'pmc-line' }, `${database.source}, captured ${database.captured_at}.`)));
   }
 
   // ============================================================
@@ -17724,11 +17600,11 @@
   function envInfoLine(sleeper) {
     const e = sleeper && teamEnv(sleeper.team); if (!e) return null;
     const s = teamSos(sleeper.team);
-    const sosTxt = s && s.off_sos_rank
-      ? ` · SOS: offense #${s.off_sos_rank}/32, defense/IDP #${s.def_sos_rank}/32`
-      : '';
-    return h('div', { class: 'tip', style: { marginBottom: '12px' } },
-      `Team env #${e.env_rank}/${e.total} (${e.tier}) · ${e.implied_pf} implied pts/g (off #${e.pf_rank}, def allows #${e.pa_rank})${sosTxt}`);
+    return pmFold('Team environment', `#${e.env_rank} of ${e.total}, ${e.tier === 'below' ? 'below average' : e.tier}`, h('div', { class:'pmc-row4' }, pmStats([
+      { label:'Implied pts', value:e.implied_pf, sub:`offense #${e.pf_rank}` },
+      { label:'Defense', value:`#${e.pa_rank}`, sub:'pts allowed' },
+      s && s.off_sos_rank ? { label:'Schedule', value:`#${s.off_sos_rank}`, sub:'offense' } : null,
+      s && s.off_sos_rank ? { label:'Schedule', value:`#${s.def_sos_rank}`, sub:'defense, IDP' } : null])));
   }
   // Opponent defense strength -> color for the game log (rank 1 = toughest D = red,
   // rank 32 = weakest D = green; easy matchups read green).
@@ -17737,93 +17613,17 @@
     const r = e.pa_rank;
     return r <= 8 ? 'var(--red)' : r <= 16 ? 'var(--amber)' : r <= 24 ? 'var(--accent)' : 'var(--green)';
   }
-  function dstGameLogBlock(sleeper, schedByWk) {
-    const DW = window.DEFENSE_WEEKLY;
-    const rawTeam = String(sleeper?.team || sleeper?.id || '').toUpperCase();
-    const team = rawTeam === 'LA' ? 'LAR' : rawTeam;
-    const logs = DW?.gameLogs?.[team] || DW?.gameLogs?.[rawTeam];
-    if (!logs || !logs.length) return null;
-    const byWk = new Map(logs.map(r => [r.wk, r]));
-    const throughWk = DW.throughWeek || Math.max(...logs.map(r => r.wk));
-    const hasSched = schedByWk && schedByWk.size > 0;
-    const weeks = hasSched ? Array.from({ length: 18 }, (_, i) => i + 1) : [...byWk.keys()].sort((a, b) => a - b);
-    const rows = [];
-    for (const wk of weeks) {
-      const r = byWk.get(wk);
-      const g = hasSched ? schedByWk.get(wk) : null;
-      if (r) {
-        rows.push(h('tr', null,
-          h('td', { class: 'tnum' }, `W${wk}`),
-          h('td', null,
-            h('span', { class: 'muted', style: { fontSize: '10px' } }, r.home ? 'vs ' : '@ '),
-            teamChip(r.opp, true)),
-          h('td', { class: 'right tnum' }, String(r.pa)),
-          h('td', { class: 'right tnum' }, String(r.sacks)),
-          h('td', { class: 'right tnum' }, String(r.int)),
-          h('td', { class: 'right tnum' }, String(r.fr)),
-          h('td', { class: 'right tnum' }, String(r.td)),
-          h('td', { class: 'right tnum', style: { fontWeight: 700 } }, fmt.decimal(r.pts, 1))));
-      } else if (hasSched && !g) {
-        rows.push(h('tr', { class: 'gl-bye' },
-          h('td', { class: 'tnum muted' }, `W${wk}`),
-          h('td', { class: 'muted' }, 'BYE'),
-          h('td', { class: 'gl-bye-cell', colspan: '6' }, 'Bye week')));
-      } else if (g && wk > throughWk) {
-        const ou = (g.implied_pf != null && g.implied_pa != null) ? (g.implied_pf + g.implied_pa).toFixed(1) : null;
-        rows.push(h('tr', { class: 'gl-future' },
-          h('td', { class: 'tnum muted' }, `W${wk}`),
-          h('td', null,
-            h('span', { class: 'muted', style: { fontSize: '10px' } }, g.home ? 'vs ' : '@ '),
-            teamChip(g.opp, true)),
-          h('td', { class: 'gl-sched-cell tnum', colspan: '6' },
-            h('span', { class: 'gl-sched-imp' }, `Opp imp ${g.implied_pa ?? '·'}`),
-            ou ? h('span', { class: 'gl-sched-meta' }, `O/U ${ou}`) : null,
-            h('span', { class: `gl-line-pill ${g.posted ? 'is-veg' : 'is-proj'}` }, g.posted ? 'VEG' : 'proj'))));
-      }
-    }
-    return h('div', { class: 'card adv-card' },
-      h('div', { class: 'card-title' }, `${DW.season} DST Game log & Schedule`),
-      h('div', { class: 'tip', style: { marginBottom: '6px' } },
-        `Weeks 1-18 · Sleeper default DST scoring through W${throughWk} · Vegas opp implied points after.`),
-      h('div', { class: 'tbl-scroll' },
-        h('table', { class: 'data adv-log' },
-          h('thead', null, h('tr', null,
-            h('th', null, 'Wk'), h('th', null, 'Opp'),
-            h('th', { class: 'right', title: 'Points allowed' }, 'PA'),
-            h('th', { class: 'right' }, 'Sack'), h('th', { class: 'right' }, 'INT'),
-            h('th', { class: 'right', title: 'Fumble recoveries' }, 'FR'),
-            h('th', { class: 'right', title: 'Defensive + special teams TDs' }, 'TD'),
-            h('th', { class: 'right', title: 'Sleeper default DST fantasy points' }, 'Pts'))),
-          h('tbody', null, ...rows))));
-  }
-  // Game log: week-by-week schedule, opponent acronym colored by the strength of the
-  // defense faced, with Vegas (or projected) implied points for/against.
-  function scheduleStrip(sleeper) {
-    const s = sleeper && teamSos(sleeper.team); if (!s || !s.schedule?.length) return null;
-    const isDef = sleeper && (sleeper.pos === 'DEF' || sleeper.pos === 'DST');
-    const row = (g) => {
-      const e = teamEnv(g.opp);
-      return h('tr', { title: e ? `${g.opp} defense: allows ${e.implied_pa}/g (#${e.pa_rank} of 32)` : '' },
-        h('td', { class: 'tnum', style: { color: 'var(--fg-3)' } }, `W${g.week}`),
-        h('td', null,
-          h('span', { class: 'muted', style: { fontSize: '10px' } }, g.home ? 'vs ' : '@ '),
-          h('span', { style: { fontWeight: 700, color: defColor(g.opp) } }, teamChip(g.opp, true))),
-        h('td', { class: 'tnum', style: { textAlign: 'right' } }, (isDef ? g.implied_pa : g.implied_pf) ?? '·'),
-        h('td', { class: 'tnum', style: { textAlign: 'right', color: 'var(--fg-3)' } }, (isDef ? g.implied_pf : g.implied_pa) ?? '·'),
-        h('td', null, h('span', { class: 'muted', style: { fontSize: '9px' } }, g.posted ? 'VEG' : 'proj')));
-    };
-    return h('div', { class: 'card', style: { background: 'var(--bg-2)', marginBottom: '12px' } },
-      h('div', { class: 'card-title' }, '2026 Schedule & Vegas'),
-      h('div', { class: 'tip', style: { marginBottom: '6px' } },
-        `Opponent green = soft D, red = tough D · Vegas lines thru W${window.TEAM_SOS.lines_through_week} (proj after).`),
-      h('div', { class: 'tbl-scroll' },
-        h('table', { class: 'data snug', style: { fontSize: '12px' } },
-          h('thead', null, h('tr', null,
-            h('th', null, 'Wk'), h('th', null, 'Opp'),
-            h('th', { style: { textAlign: 'right' } }, isDef ? 'Opp Imp' : 'Pts'),
-            h('th', { style: { textAlign: 'right' } }, isDef ? 'Team Imp' : 'vs'),
-            h('th', null, 'Line'))),
-          h('tbody', null, ...s.schedule.map(row)))));
+  function dstGameLogBlock(sleeper) {
+    const DW = window.DEFENSE_WEEKLY, team = nflTeam(sleeper?.team || sleeper?.id).code;
+    const played = new Map((DW?.gameLogs?.[team] || []).map(r => [r.wk, r]));
+    const log = buildPlayerLog(played, team, teamGamesByWeek, DW?.throughWeek || 0);
+    if (!log.length) return null;
+    return h('div', { class:'gl-block' },
+      playerLogLead([...played.values()].map(r => r.pts), 'Sleeper default scoring'),
+      playerLogTable(log, [['Pts', r => fmt.decimal(r.pts, 1), 'Sleeper default defense fantasy points'], ['PA', r => r.pa, 'Points allowed'],
+        ['Sack', r => r.sacks, 'Sacks'], ['INT', r => r.int, 'Interceptions'], ['FR', r => r.fr, 'Fumble recoveries'],
+        ['TD', r => r.td, 'Defensive and special teams touchdowns']], { facesDefense:false, oppImplied:true }),
+      playerLogKey(false));
   }
 
   function projUnitData() { return (window.OFFENSE_PROJ || {})[PROJ_STATE.unit] || { sources: [], players: [], stat_keys: [] }; }
@@ -20946,70 +20746,41 @@
     if (opp === 'LA') opp = 'LAR';
     const t = D.teams[opp];
     if (!t) return null;
-    const tierForRank = (rk) => {
-      if (!Number.isFinite(rk)) return { cls:'neutral', label:'Neutral' };
-      if (rk <= 10) return { cls:'smash', label:'Soft' };
-      if (rk >= 23) return { cls:'tough', label:'Tough' };
-      return { cls:'neutral', label:'Mid' };
-    };
-    const tiles = [];
-    let curTier = null;
+    const tierForRank = (rk) => !Number.isFinite(rk) ? ['Neutral', ''] : rk <= 10 ? ['Soft', 'delta-up']
+      : rk >= 23 ? ['Tough', 'delta-down'] : ['Mid', ''];
+    const rows = [];
+    let meta = null;
     // Last season only stands in while this season's sample is thin (first three weeks).
     const slices = t.cur && Number(D.throughWeek) >= 4 ? ['cur'] : ['cur', 'prior'];
     for (const slice of slices) {
       const v = t[slice];
-      if (!v) continue;
-      const tag = slice === 'cur' ? `${D.season} W1-${D.throughWeek}` : `${D.prior} Season`;
+      const b = v && v.byPos && v.byPos[sleeper.pos];
+      if (!v || (sleeper.pos !== 'QB' && !b)) continue;
+      rows.push(h('h4', null, slice === 'cur' ? `${D.season} Weeks 1 to ${D.throughWeek}` : `${D.prior} season`));
       if (sleeper.pos === 'QB') {
-        const epa = v.pass?.epa_per_dropback;
-        const press = v.pass?.pressure_rate;
-        tiles.push(h('div', { class:'mu-tile' },
-          h('div', { class:'mu-tile-top' }, h('span', { class:'mu-season' }, tag)),
-          h('div', { class:'mu-stat' }, `${statFmt(epa, 'dec2')} EPA/db`),
-          h('div', { class:'mu-sub' }, `${statFmt(press, 'pct')} pressure allowed`),
-        ));
-      } else {
-        const b = v.byPos && v.byPos[sleeper.pos];
-        if (!b) continue;
-        const rk = Number(b.rank);
-        const tr = tierForRank(rk);
-        if (slice === 'cur') curTier = tr;
-        const pct = Math.max(4, Math.min(100, Math.round(((33 - rk) / 32) * 100)));
-        tiles.push(h('div', { class:`mu-tile is-${tr.cls}` },
-          h('div', { class:'mu-tile-top' },
-            h('span', { class:'mu-season' }, tag),
-            h('span', { class:`mu-rank-pill is-${tr.cls}` }, `#${rk}/32 ${tr.label}`)
-          ),
-          h('div', { class:'mu-stat-row' },
-            h('span', { class:'mu-stat' }, `${Number(b.ppr_pg).toFixed(1)}`),
-            h('span', { class:'mu-unit' }, `PPR/G to ${sleeper.pos}s`)
-          ),
-          sleeper.pos === 'RB' && v.rushRB
-            ? h('div', { class:'mu-sub' }, `${Number(v.rushRB.ppr_pg).toFixed(1)} rushing PPR/G`)
-            : null,
-          (() => {
-            const muPct = Math.round(Math.max(0, Math.min(100, pct)));
-            const muColor = gradeColor(muPct / 10);
-            return h('div', { class:'prm-grade-bar mu-bar-track savant-bar', title:`#${rk} of 32 softest (#1 = softest, #32 = toughest)` },
-              h('i', { class:`mu-bar-fill is-${tr.cls}`, style:{ width:`${Math.max(3, muPct)}%`, background: muColor } }),
-              h('b', { class:'tnum', style:{ left:`clamp(10px, ${muPct}%, calc(100% - 10px))`, background: muColor } }, String(muPct)));
-          })()
-        ));
+        const epa = statFmt(v.pass?.epa_per_dropback, 'dec2');
+        rows.push(pmStats([{ label:'EPA per dropback', value:epa }, { label:'Pressure rate', value:statFmt(v.pass?.pressure_rate, 'pct') }]));
+        meta = meta || `${epa} EPA per dropback`;
+        continue;
       }
+      const rk = Number(b.rank), [tier, tone] = tierForRank(rk), rb = sleeper.pos === 'RB';
+      meta = meta || `#${rk} softest vs ${rb ? 'RB catches' : `${sleeper.pos}s`}`;
+      const pct = Math.max(4, Math.min(100, Math.round(((33 - rk) / 32) * 100))), color = gradeColor(pct / 10);
+      rows.push(pmStats([
+        // byPos is built from targets, so an RB's number here is his receiving work only.
+        { label:rb ? 'Receiving PPR/G' : `PPR/G to ${sleeper.pos}s`, value:Number(b.ppr_pg).toFixed(1) },
+        rb && v.rushRB ? { label:'Rushing PPR/G', value:Number(v.rushRB.ppr_pg).toFixed(1) } : null,
+        { label:'Softness rank', value:`#${rk}`, sub:`${tier}, of 32`, tone, title:'#1 = softest, #32 = toughest' },
+      ]), h('div', { class:'prm-grade-bar mu-bar-track savant-bar', title:`#${rk} of 32 softest (#1 = softest, #32 = toughest)` },
+        h('i', { class:'mu-bar-fill', style:{ width:`${pct}%`, background: color } }),
+        h('b', { class:'tnum', style:{ left:`clamp(10px, ${pct}%, calc(100% - 10px))`, background: color } }, String(pct))));
     }
-    if (!tiles.length) return null;
-    return h('div', { class:'card matchup-card' },
-      h('div', { class:'mu-head' },
-        h('div', { class:'card-title', style:{ margin:0 } }, `Matchup vs ${opp} D`),
-        h('div', { class:'mu-badges' },
-          curTier ? h('span', { class:`mu-tier-badge is-${curTier.cls}` }, curTier.label) : null,
-          t.cur && t.cur.funnel ? h('span', { class:'mu-funnel-pill' }, t.cur.funnel) : null
-        )
-      ),
-      h('div', { class:'mu-grid' }, ...tiles),
-      // The card's own close button, so its key handlers go before the page changes.
-      h('a', { href:`#game/${g.game_id}`, class:'gm-card-link mu-game-link', onclick:() => document.querySelector('.modal-backdrop .close-btn')?.click() },
-        `${gameTeam(g.away)} @ ${gameTeam(g.home)} game page →`));
+    if (!rows.length) return null;
+    return pmFold(`Matchup vs ${opp}`, meta, h('div', { class:'pm-matchup' }, ...rows,
+      t.cur && t.cur.funnel ? h('p', null, `${opp} is a ${t.cur.funnel}.`) : null,
+      // The cards' own close buttons, so their key handlers go before the page changes.
+      h('a', { href:`#game/${g.game_id}`, class:'gm-card-link mu-game-link', onclick:() => $$('.modal-backdrop .close-btn').forEach(b => b.click()) },
+        `${gameTeam(g.away)} @ ${gameTeam(g.home)} game page →`)));
   }
 
   // Usage by week on the player card, from window.USAGE_WEEKLY.
@@ -21017,17 +20788,19 @@
     const U = window.USAGE_WEEKLY;
     const me = sleeper && U && U.players[String(sleeper.id)];
     if (!me || !(me.w || []).length) return null;
-    const F = U.fields, ix = (k) => F.indexOf(k);
-    const cols = [['snap_pct', 'Snap%'], ['route_rate_est', 'Route% (est)'], ['target_share', 'Tgt%'],
-                  ['first_read_share', '1st-read%'], ['rush_share', 'Rush%'], ['rz_opp_share', 'RZ opp%']];
-    return h('div', { class:'card adv-card' },
-      h('div', { class:'card-title' }, 'Usage by week'),
-      h('table', { class:'data adv-log' },
+    const ix = (k) => U.fields.indexOf(k), flags = me.flags || [];
+    const cols = [['snap_pct', 'Snap'], ['route_rate_est', 'Route (est)'], ['target_share', 'Target'],
+      ['first_read_share', '1st read'], ['rush_share', 'Rush'], ['rz_opp_share', 'Red zone']].filter(([k]) => me.w.some(r => r[ix(k)]));
+    if (!cols.length) return null;
+    const pct = v => v == null ? '' : `${Math.round(v * 100)}%`;
+    const last = me.w.slice(-3).map(r => pct(r[ix('snap_pct')])).filter(Boolean).join(', ');
+    const trend = flags.length ? (flags.includes('role_up') ? 'Role growing' : 'Role shrinking') : null;
+    return pmFold('Usage by week', trend || `Snaps ${last}`, h('div', null,
+      h('div', { class:'tbl-scroll' }, h('table', { class:'data gl-table gl-fit' },
         h('thead', null, h('tr', null, h('th', null, 'Wk'), ...cols.map(([k, l]) => h('th', { class:'right', title:U.fieldDesc[k] || '' }, l)))),
         h('tbody', null, ...me.w.map(row => h('tr', null, h('td', { class:'tnum' }, String(row[ix('week')])),
-          ...cols.map(([k]) => h('td', { class:'right tnum' }, row[ix(k)] == null ? '' : statFmt(row[ix(k)], 'pct'))))))),
-      (me.flags || []).length ? h('div', { class:`tip ${me.flags.includes('role_up') ? 'delta-up' : 'delta-down'}` },
-        me.flags.includes('role_up') ? 'Role growing week over week.' : 'Role shrinking week over week.') : null);
+          ...cols.map(([k]) => h('td', { class:'right tnum' }, pct(row[ix(k)])))))))),
+      h('div', { class:'tip' }, `${trend ? `${trend} week over week. ` : ''}Share of the team total. (est) is an estimate.`)));
   }
 
   // The research tools for one Stats Lab tab, behind one disclosure so a phone
@@ -21866,19 +21639,27 @@
     const A = window.ADVANCED, role = sleeper && LOC_ROLE[sleeper.pos];
     if (!A || !role) return null;
     const sid = String(sleeper.id), SEASONS = [A.season, A.season - 1, A.season - 2];
-    const card = h('div', { class:'card adv-card loc-card', dataset:{ sid, role } }, h('div', { class:'card-title' }, LOC_TITLE[role]), h('div', { class:'muted' }, 'Loading...'));
+    const body = h('div', { class:'loc-card', dataset:{ sid, role } }, h('div', { class:'muted' }, 'Loading...'));
+    const fold = pmFold(LOC_TITLE[role], 'Loading', body), meta = fold.querySelector('.pm-fold-meta');
     const got = (y) => { const v = ((window.LOCATION_BY_SEASON || {})[y] || { players:{} }).players[sid]; return v && v[role] ? v : null; };
+    // The closed row names the spot he uses most and what he does there.
+    const busiest = (L) => {
+      const a = locSum([L], sid, role), spots = role === 'U' ? L.gaps : L.depths.flatMap(d => L.cols.map(c => `${c} ${d === 'Behind LOS' ? 'behind LOS' : `${d} yds`}`));
+      const cells = spots.map((name, i) => ({ name, c:locCell(a, role, [i]) })), all = cells.reduce((n, x) => n + x.c.n, 0);
+      const top = cells.sort((p, q) => q.c.n - p.c.n)[0];
+      return all ? `${Math.round(100 * top.c.n / all)}% ${top.name.toLowerCase().replace('los', 'LOS')}, ${locFmt(locValue(top.c, 'ypa'), 'ypa')} avg` : '';
+    };
     let season = null;
     const draw = () => {
       const L = window.LOCATION_BY_SEASON[season], v = got(season);
-      card.dataset.season = String(season);
-      card.replaceChildren(
-        h('div', { class:'card-title' }, `${LOC_TITLE[role]}, ${season}`),
+      body.dataset.season = String(season);
+      meta.textContent = v ? busiest(L) : `None in ${season}`;
+      body.replaceChildren(
         h('div', { class:'stats-lab-row loc-card-ctl' },
           h('span', { class:'sos-position-tabs loc-seasons', role:'group', 'aria-label':'Map season' },
             ...SEASONS.map(y => h('button', { type:'button', class:`ghost${y === season ? ' active' : ''}`, 'aria-pressed':String(y === season),
               onclick:() => loadLocationSeason(y).then(() => { season = y; draw(); }).catch(() => {}) }, String(y)))),
-          v ? locMetricButtons(role, draw) : null),
+          ...(v ? [locMetricButtons(role, draw)] : [])),
         v ? locGraphic([L], sid, role, v.p) : h('div', { class:'muted' }, `No ${LOC_UNIT[role] === 'car' ? 'carries' : LOC_UNIT[role] === 'tgt' ? 'targets' : 'dropbacks'} in ${season}.`));
     };
     (async () => {
@@ -21886,9 +21667,9 @@
         try { await loadLocationSeason(y); } catch (_) { continue; }
         if (got(y)) { season = y; draw(); return; }
       }
-      card.remove();
+      fold.remove();
     })();
-    return card;
+    return fold;
   }
 
   // The chart builder: scatter, bar, weekly line, field maps and compare over
