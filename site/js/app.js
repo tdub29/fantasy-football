@@ -4031,6 +4031,133 @@
     return gridGame || scheduleGame ? { ...(scheduleGame || {}), ...(gridGame || {}) } : null;
   }
 
+  // ---- opponent game log
+  // [header, value, tooltip] per position group, from Sleeper's weekly box score.
+  const oppStat = k => s => Number(s[k]) || 0;
+  const oppSum = (...ks) => s => ks.reduce((n, k) => n + (Number(s[k]) || 0), 0);
+  const OPP_LOG_COLS = {
+    QB: [['C/A', s => `${s.pass_cmp || 0}/${s.pass_att || 0}`, 'Completions / attempts'], ['Yds', oppStat('pass_yd'), 'Passing yards'],
+      ['TD', oppStat('pass_td'), 'Passing touchdowns'], ['INT', oppStat('pass_int'), 'Interceptions'],
+      ['Ru Yd', oppStat('rush_yd'), 'Rushing yards'], ['Ru TD', oppStat('rush_td'), 'Rushing touchdowns']],
+    RB: [['Car', oppStat('rush_att'), 'Carries'], ['Yds', oppStat('rush_yd'), 'Rushing yards'], ['Tgt', oppStat('rec_tgt'), 'Targets'],
+      ['Rec', oppStat('rec'), 'Receptions'], ['Rec Yd', oppStat('rec_yd'), 'Receiving yards'], ['TD', oppSum('rush_td', 'rec_td'), 'Rushing and receiving touchdowns']],
+    WR: [['Tgt', oppStat('rec_tgt'), 'Targets'], ['Rec', oppStat('rec'), 'Receptions'], ['Yds', oppStat('rec_yd'), 'Receiving yards'],
+      ['TD', oppSum('rush_td', 'rec_td'), 'Receiving and rushing touchdowns']],
+    K: [['FG', s => `${s.fgm || 0}/${s.fga || 0}`, 'Field goals made / attempted'], ['XP', s => `${s.xpm || 0}/${s.xpa || 0}`, 'Extra points made / attempted'],
+      ['Long', oppStat('fgm_lng'), 'Longest field goal made']],
+    DEF: [['PA', oppStat('pts_allow'), 'Points allowed'], ['Sack', oppStat('sack'), 'Sacks'], ['INT', oppStat('int'), 'Interceptions'],
+      ['FR', oppStat('fum_rec'), 'Fumble recoveries'], ['TD', oppSum('def_td', 'def_st_td'), 'Defensive and special teams touchdowns']],
+    IDP: [['Solo', oppStat('idp_tkl_solo'), 'Solo tackles'], ['Ast', oppStat('idp_tkl_ast'), 'Assisted tackles'], ['Sack', oppStat('idp_sack'), 'Sacks'],
+      ['TFL', oppStat('idp_tkl_loss'), 'Tackles for loss'], ['INT', oppStat('idp_int'), 'Interceptions'], ['PD', oppStat('idp_pass_def'), 'Passes defended']],
+  };
+  OPP_LOG_COLS.TE = OPP_LOG_COLS.WR;
+  // A player is in the log when he touched the ball, was thrown to, kicked, or played
+  // defense and scored. Dressing without a touch is not a game against this opponent.
+  const OPP_LOG_PLAYED = {
+    QB: oppSum('pass_att', 'rush_att'), RB: oppSum('rush_att', 'rec_tgt'), WR: oppSum('rush_att', 'rec_tgt'), TE: oppSum('rush_att', 'rec_tgt'),
+    K: oppSum('fga', 'xpa'), DEF: oppStat('gp'), IDP: oppStat('gp'),
+  };
+  const isIdpGroup = grp => ['DL', 'LB', 'DB'].includes(grp);
+  // Newest week first, best score first. `feed` is one array of Sleeper stat rows per week.
+  function buildOpponentLog(feed, opp, grp, points) {
+    const idp = isIdpGroup(grp), played = OPP_LOG_PLAYED[idp ? 'IDP' : grp];
+    return feed.map(({ week, rows }) => {
+      const seen = new Set();
+      const players = rows.filter(r => {
+        // Sleeper lists a DL/LB under both; count him once, at his main position.
+        const pos = r.player?.position;
+        if (nflTeam(r.opponent).code !== opp || !r.stats || seen.has(r.player_id)) return false;
+        if (idp && LIVE_IDP_POS.has(pos) && projPosGroup(pos) !== grp) return false;
+        if (!(played(r.stats) > 0)) return false;
+        seen.add(r.player_id);
+        return true;
+      }).map(r => ({ id: String(r.player_id), team: r.team, stats: r.stats, pts: Math.round(points(r.stats) * 100) / 100,
+        name: [r.player?.first_name, r.player?.last_name].filter(Boolean).join(' ') }))
+        .filter(r => !idp || r.pts !== 0)
+        .sort((a, b) => b.pts - a.pts || a.name.localeCompare(b.name));
+      return { week, players, team: players[0]?.team, pts: players.reduce((n, r) => n + r.pts, 0) };
+    }).filter(w => w.players.length).sort((a, b) => b.week - a.week);
+  }
+  // ---- end opponent game log
+  const _oppStatWeeks = new Map(); // season:week:group -> promise of every finished week, so the next opponent is instant
+  function opponentStatWeeks(grp) {
+    const season = window.WEEKLY_RANKINGS?.season, last = (window.WEEKLY_RANKINGS?.currentWeek || 1) - 1, key = `${season}:${last}:${grp}`;
+    if (!_oppStatWeeks.has(key)) {
+      const p = Promise.all(Array.from({ length: last }, async (_, i) => {
+        const r = await fetch(`https://api.sleeper.com/stats/nfl/${season}/${i + 1}?season_type=regular&position%5B%5D=${grp}`);
+        if (!r.ok) throw new Error(`Sleeper stats week ${i + 1}: ${r.status}`);
+        return { week: i + 1, rows: await r.json() || [] };
+      }));
+      p.catch(() => _oppStatWeeks.delete(key));
+      _oppStatWeeks.set(key, p);
+    }
+    return _oppStatWeeks.get(key);
+  }
+  // Every player at this position the opponent has faced this season, week by week, in the league's own scoring.
+  function openOpponentLog(oppTeam, pos, lg, rankText) {
+    const opp = nflTeam(oppTeam).code || oppTeam, grp = projPosGroup(String(pos || '').toUpperCase()), idp = isIdpGroup(grp);
+    const cols = OPP_LOG_COLS[idp ? 'IDP' : grp], sc = lg?.scoring || {};
+    // ESPN's saved rules carry no team-defense scoring, so that log falls back to Sleeper's own total.
+    const own = grp === 'DEF' ? sc.pts_allow_0 != null || sc.def_td != null : Object.keys(sc).length > 0;
+    const points = own ? s => weightedSleeperStats(s, sc) : s => Number(s.pts_ppr) || 0;
+    const many = grp === 'DEF' ? 'defenses' : `${grp}s`;
+    const restoreFocus = document.activeElement, body = h('div', { class:'opp-log-body' });
+    const close = () => {
+      backdrop.remove();
+      document.removeEventListener('keydown', onKey);
+      if (restoreFocus?.isConnected) restoreFocus.focus({ preventScroll:true });
+    };
+    const onKey = e => {
+      if ($$('.modal-backdrop').at(-1) !== backdrop) return; // a player card is open on top
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key !== 'Tab') return;
+      const f = [...modal.querySelectorAll('button')], at = f.indexOf(document.activeElement);
+      if (e.shiftKey ? at <= 0 : at === f.length - 1) { e.preventDefault(); f.at(e.shiftKey ? -1 : 0).focus(); }
+    };
+    const modal = h('div', { class:'modal opp-log', role:'dialog', 'aria-modal':'true', 'aria-labelledby':'opp-log-title', style:{ position:'relative' } },
+      h('button', { class:'close-btn', type:'button', onclick:close, 'aria-label':'Close' }, '×'),
+      h('div', { class:'pm-head' }, h('div', { class:'pm-head-text' },
+        h('h2', { id:'opp-log-title', style:{ marginTop:0, marginBottom:'4px' } }, teamChip(opp), ` vs ${many}`),
+        h('div', { class:'tip' }, `${window.WEEKLY_RANKINGS?.season} game log · ${own ? `${leagueLabel(lg)} scoring` : 'Sleeper default scoring'}`))),
+      body);
+    const backdrop = h('div', { class:'modal-backdrop', onclick:e => { if (e.target === e.currentTarget) close(); } }, modal);
+    const playerRow = r => h('tr', { class:'clickable', onclick:() => openPlayerDetail(r.name, r.id) },
+      h('td', null, h('span', { class:'hs-cell' }, headshot(r.id, 20),
+        tablePlayerName(r.name, grp, r.id, { tag:'button', class:'player-name-button', type:'button' }))),
+      h('td', { class:'right tnum' }, h('strong', null, fmt.decimal(r.pts, 1))),
+      ...cols.map(([, get]) => h('td', { class:'right tnum' }, String(get(r.stats)))));
+    const paint = feed => {
+      const weeks = buildOpponentLog(feed, opp, grp, points);
+      if (!weeks.length) { body.replaceChildren(h('div', { class:'empty' }, `No finished games against ${many} yet.`)); return; }
+      const sched = new Map((teamSos(opp)?.schedule || []).map(g => [Number(g.week), g]));
+      const avg = weeks.reduce((n, w) => n + w.pts, 0) / weeks.length;
+      body.replaceChildren(
+        h('div', { class:'opp-log-sum' }, h('strong', { class:'tnum' }, fmt.decimal(avg, 1)),
+          ` points a game to ${many} over ${weeks.length} game${weeks.length === 1 ? '' : 's'}`,
+          rankText ? h('div', { class:'tip' }, rankText) : null),
+        h('div', { class:'tbl-scroll' }, h('table', { class:'data adv-log opp-log-table' },
+          h('thead', null, h('tr', null, h('th', null, 'Player'), h('th', { class:'right' }, 'Pts'),
+            ...cols.map(([l, , tip]) => h('th', { class:'right', title:tip }, l)))),
+          ...weeks.map(w => h('tbody', null,
+            h('tr', { class:'gm-drive-row' },
+              h('td', null, `W${w.week} ${sched.get(w.week)?.home === false ? '@' : 'vs'} `, teamChip(w.team, true)),
+              h('td', { class:'right tnum' }, fmt.decimal(w.pts, 1)), h('td', { colspan:String(cols.length) })),
+            ...w.players.map(playerRow))))));
+    };
+    const load = () => {
+      body.replaceChildren(h('div', { class:'empty', role:'status' }, 'Loading games…'));
+      opponentStatWeeks(grp).then(paint).catch(err => {
+        console.warn('Opponent game log unavailable:', err);
+        body.replaceChildren(h('div', { class:'empty', role:'alert' }, 'Sleeper stats did not load. ',
+          h('button', { type:'button', onclick:load }, 'Try again')));
+      });
+    };
+    document.addEventListener('keydown', onKey);
+    document.body.appendChild(backdrop);
+    modal.querySelector('.close-btn').focus();
+    load();
+  }
+
   // Numeric table blanks always stay at the bottom. Multiplying a sentinel by
   // the requested direction used to pull missing expert ranks to the top when
   // the same column was sorted the other way.
@@ -4811,9 +4938,14 @@
           : rank != null
           ? `W${currentWeek} ${game.home ? 'vs ' : '@ '}${game.opp}: D vs ${pos} #${rank}/${n} (${game.fpa ?? '?'} PPR/g${paoeText})`
           : `W${currentWeek} ${game.home ? 'vs ' : '@ '}${game.opp} (no D vs ${pos || 'pos'} rank)`;
+        const rankText = rank == null ? null : dvp
+          ? `The table's #${rank} of ${n} (1 = easiest) also counts last season.`
+          : `The table's #${rank} of ${n} (${n} = easiest) adjusts for opponents and also counts last season.`;
         return h('td', { class:'center weekly-opp', title, style:{ color:defRankColor(colorRank, n) } },
-          h('div', { class:'weekly-opp-team' }, teamChip(game.opp, true)),
-          h('div', { class:'weekly-opp-rank' }, rank != null ? `#${rank}` : '·'));
+          h('button', { type:'button', class:'weekly-opp-btn', 'aria-label':`${game.opp} game log vs ${pos}`,
+            onclick:(e) => { e.stopPropagation(); openOpponentLog(game.opp, pos, lg, rankText); } },
+            h('span', { class:'weekly-opp-team' }, teamChip(game.opp, true)),
+            h('span', { class:'weekly-opp-rank' }, rank != null ? `#${rank}` : '·')));
       };
       // One pixel glyph per game, only for the week the forecast is for; the numbers sit
       // in the tooltip. A retractable roof shows its outdoor forecast but says it may close.
@@ -9014,7 +9146,7 @@
     }
     const backdrop = h('div', { class:'modal-backdrop', onclick:(e)=>{ if (e.target===e.currentTarget) close(); } });
     const modal = h('div', { class:'modal', style:{ position:'relative', maxWidth:'700px' } },
-      h('button', { class:'close-btn', onclick: close }, '×'),
+      h('button', { class:'close-btn', type:'button', onclick: close, 'aria-label':'Close' }, '×'),
       h('h2', { style:{ marginTop:0 } }, `Import Rankings → ${src.name}`),
       h('p', { class:'tip' }, 'Paste a list of players, one per line. Supports comma or tab separators. Header row optional.'),
       h('div', { class:'form-grid', style:{ marginBottom:'12px' } },
@@ -15142,6 +15274,21 @@
   // the 44px touch target and the mobile gutter handling the views already have,
   // instead of a second tab component that drifts from the first.
   let _pmTabSeq = 0;
+  // Player card layers: pmStats is the always-visible row of numbers, pmFold the
+  // one-line row that opens the detail behind it. Every card section uses these two.
+  function pmStats(cells) {
+    const live = (cells || []).filter(c => c && c.value != null && c.value !== '');
+    return live.length ? h('dl', { class: 'pm-stats' }, ...live.map(c => h('div', { class: 'pm-stat', title: c.title || '' },
+      h('dt', null, c.label),
+      h('dd', { class: `tnum ${c.tone || ''}` }, c.value),
+      c.sub ? h('dd', { class: 'pm-stat-sub' }, c.sub) : null))) : null;
+  }
+  function pmFold(title, meta, node, open = false) {
+    return node ? h('details', { class: 'pm-fold', open: open ? '' : null },
+      h('summary', null, h('span', { class: 'pm-fold-title' }, title), meta ? h('span', { class: 'pm-fold-meta' }, meta) : null),
+      h('div', { class: 'pm-fold-body' }, node)) : null;
+  }
+
   function modalTabs(sections, scroller) {
     const live = (sections || [])
       .map(sec => {
