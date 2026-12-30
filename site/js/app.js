@@ -4031,6 +4031,23 @@
     return gridGame || scheduleGame ? { ...(scheduleGame || {}), ...(gridGame || {}) } : null;
   }
 
+  // The phone's Back button closes the top card instead of changing the page behind it.
+  // Returns the cleanup a card runs when it closes any other way.
+  let _cardSeq = 0;
+  function backCloses(close) {
+    const id = ++_cardSeq;
+    history.pushState({ card:id }, '');
+    const leave = () => { if (!(history.state?.card >= id)) close(); };
+    window.addEventListener('popstate', leave);
+    window.addEventListener('hashchange', leave);
+    return () => {
+      window.removeEventListener('popstate', leave);
+      window.removeEventListener('hashchange', leave);
+      // Drop our own entry, unless the close was Back itself or came with a page change.
+      setTimeout(() => { if (history.state?.card === id) history.back(); });
+    };
+  }
+
   // ---- opponent game log
   // [header, value, tooltip] per position group, from Sleeper's weekly box score.
   const oppStat = k => s => Number(s[k]) || 0;
@@ -4103,8 +4120,10 @@
     const many = grp === 'DEF' ? 'defenses' : `${grp}s`;
     const restoreFocus = document.activeElement, body = h('div', { class:'opp-log-body' });
     const close = () => {
+      if (!backdrop.isConnected) return;
       backdrop.remove();
       document.removeEventListener('keydown', onKey);
+      dropBack();
       if (restoreFocus?.isConnected) restoreFocus.focus({ preventScroll:true });
     };
     const onKey = e => {
@@ -4152,6 +4171,7 @@
           h('button', { type:'button', onclick:load }, 'Try again')));
       });
     };
+    const dropBack = backCloses(close);
     document.addEventListener('keydown', onKey);
     document.body.appendChild(backdrop);
     modal.querySelector('.close-btn').focus();
@@ -15152,6 +15172,7 @@
     const close = () => {
       if (!backdrop?.isConnected) return;
       backdrop.remove();
+      dropBack();
       document.removeEventListener('keydown', onKeydown);
       if (restoreFocus instanceof HTMLElement && restoreFocus.isConnected) restoreFocus.focus();
     };
@@ -15309,6 +15330,7 @@
           : college ? `College prospect at ${college.sch}, not in the NFL yet.` : 'Not matched to a Sleeper player.')
       )
     );
+    const dropBack = backCloses(close);
     document.addEventListener('keydown', onKeydown);
     requestAnimationFrame(() => { modal.querySelector('.close-btn')?.focus(); wrapDataTables(); });
     return backdrop;

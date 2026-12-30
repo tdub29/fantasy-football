@@ -14,6 +14,6 @@ assert.equal(showRushShareFor('TE'), false);
 assert.equal(showRushShareFor('RB'), true);
 assert.equal(showRushShareFor('QB'), true);
 assert.match(app, /if \(rush && showRushShareFor\(pos\)\)/);
-assert.match(app, /showRushShareFor\(playerPos\) \? h\('div', \{ class:'mini-kpi' \}/);
+assert.match(app, /showRushShareFor\(playerPos\) \? left\('Rushes left'/);
 
 console.log('context-share.test.js: all assertions passed');
