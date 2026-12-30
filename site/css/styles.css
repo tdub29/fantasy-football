@@ -7595,9 +7595,10 @@ table.data.history-table tr.roster-row.picked td { box-shadow: inset 0 2px 0 var
 .modal table.data.gl-table tbody tr:nth-child(odd):not(:hover) { background: var(--bg-1); }
 /* Week and opponent stay put while the stats slide under them. */
 .modal table.data.gl-table .gl-wk { position: sticky; left: 0; z-index: 1; box-sizing: border-box; width: 28px; min-width: 28px; padding: 0 4px; text-align: center; }
-.modal table.data.gl-table .gl-opp { position: sticky; left: 28px; z-index: 1; box-sizing: border-box; min-width: 68px; border-right: 2px solid var(--ink); }
+.modal table.data.gl-table .gl-opp { position: sticky; left: 28px; z-index: 1; box-sizing: border-box; width: 84px; min-width: 84px; border-right: 2px solid var(--ink); }
 .modal table.data.gl-table tbody :is(.gl-wk, .gl-opp) { background: inherit; }
 .modal table.data.gl-table thead :is(.gl-wk, .gl-opp) { z-index: 3; }
+.modal .gl-table .team-chip { box-shadow: none; }
 .modal .gl-table .gl-at { display: inline-block; width: 15px; font-size: 0.72rem; color: var(--fg-2); }
 .modal table.data.gl-table .gl-pts { font-weight: 800; }
 .modal table.data.gl-table .gl-zero { color: var(--fg-3); font-weight: 500; }
