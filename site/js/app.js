@@ -14334,7 +14334,6 @@
     if (!sleeper || !wr) return null;
     const week = wr.currentWeek || 1;
     const row = (wr.players || []).find(p => String(p.id) === String(sleeper.id));
-    const sos = window.SOS_GRID;
     const pos = String(row?.pos || sleeper.pos || '').toUpperCase();
     const isK = pos === 'K';
     const kLg = isK ? ([contextLeagueFor('K'), ...(window.LEAGUES || []).filter(l => !isLeagueHidden(l) && (l.roster_positions || []).includes('K'))]
@@ -14364,34 +14363,21 @@
     const dvpLabel = dvpRank == null ? null
       : dvpRank >= 25 ? 'smash spot' : dvpRank >= 17 ? 'soft' : dvpRank >= 9 ? 'average' : 'tough';
 
-    const cell = (label, value, extra) => h('div', { class:'tw-cell' },
-      h('div', { class:'tw-val tnum' }, value), h('div', { class:'tw-lab' }, label), extra || null);
-
-    return h('div', { class:'card tw-card' },
-      h('div', { class:'card-title' }, `Week ${week}`,
-        onBye ? h('span', { class:'ctx-stale', title:'No game this week.' }, 'bye') : null),
-      h('div', { class:'tw-row' },
-        noProjection ? cell('projected', '·') : cell('projected',
-          fmt.decimal(market != null ? market : model, 1),
-          h('div', { class:'tw-sub' }, market != null ? 'market'
-            : isK && kForecast ? 'K Proj'
-            : idpLg ? `${leagueLabel(idpLg)} per game` : 'model')),
-        isK && kForecast && kForecast.floor != null && kForecast.ceil != null
-          ? cell('range', `${fmt.decimal(kForecast.floor, 0)}-${fmt.decimal(kForecast.ceil, 0)}`,
-              h('div', { class:'tw-sub' }, 'P20-P90 exp'))
-          : null,
-        (market != null && model != null)
-          ? cell('vs model', (market - model >= 0 ? '+' : '') + fmt.decimal(market - model, 1),
-              h('div', { class:'tw-sub' }, market - model >= 0 ? 'market higher' : 'market lower'))
-          : null,
-        game ? cell('opponent', `${game.home ? '' : '@'}${game.opp}`,
-          dvpRank != null
-            ? h('div', { class:`tw-sub dvp-${dvpLabel.split(' ')[0]}` }, `${pos} D #${dvpRank} of 32, ${dvpLabel}`)
-            : h('div', { class:'tw-sub' }, sos ? 'no grid for this position' : '')) : null,
-        game && game.implied_pf != null
-          ? cell('team total', fmt.decimal(game.implied_pf, 1),
-              h('div', { class:'tw-sub' }, game.posted ? 'Vegas' : 'projected')) : null,
-      ));
+    const numbers = pmStats([
+      noProjection ? null : { label:'Projected', value:fmt.decimal(market != null ? market : model, 1),
+        sub: market != null ? (model != null ? `market, model ${fmt.decimal(model, 1)}` : 'market')
+          : isK ? (kForecast.floor != null && kForecast.ceil != null
+              ? `range ${fmt.decimal(kForecast.floor, 0)} to ${fmt.decimal(kForecast.ceil, 0)}` : 'kicker model')
+          : idpLg ? `${leagueLabel(idpLg)} per game` : 'model',
+        title: isK ? 'Kicker model. The range is P20 to P90.' : '' },
+      game ? { label:'Opponent', value:`${game.home ? 'vs ' : '@ '}${game.opp}`,
+        sub: dvpRank != null ? h('span', { class:`dvp-${dvpLabel.split(' ')[0]}` }, `#${dvpRank} vs ${pos}, ${dvpLabel}`) : null,
+        title: dvpRank != null ? `${game.opp} defense vs ${pos}: #${dvpRank} of 32 (1 = toughest, 32 = softest)` : '' } : null,
+      game && game.implied_pf != null ? { label:'Team total', value:fmt.decimal(game.implied_pf, 1),
+        sub: game.posted ? 'Vegas' : 'projected' } : null,
+    ]);
+    if (!numbers && !onBye) return null;
+    return h('section', { class:'pm-week' }, h('h3', null, onBye ? `Week ${week}: bye` : `Week ${week}`), numbers);
   }
 
   // Six outside weekly boards on one man (window.ALEXANDRIA, build_alexandria.py).
@@ -14414,27 +14400,23 @@
   function alexandriaBlock(sleeper) {
     const A = window.ALEXANDRIA;
     const v = sleeper && alexandriaView(A, sleeper.id);
-    if (!v) return null;
+    if (!v || v.lo == null) return null;
     const account = window.FF_ACCOUNT?.S?.snap;
     const cur = account?.week || window.WEEKLY_RANKINGS?.liveWeek || window.WEEKLY_RANKINGS?.currentWeek;
     const season = account?.season || window.WEEKLY_RANKINGS?.season;
     const fetched = Date.parse(A.fetched), age = Date.now() - fetched;
     const stale = (cur && Number(cur) !== Number(v.week)) || (season && Number(season) !== Number(A.season))
       || !Number.isFinite(age) || age > 7 * 24 * 60 * 60 * 1000;
-    const cell = (label, value, sub, title) => h('div', { class:'tw-cell', title: title || '' },
-      h('div', { class:'tw-val tnum' }, value), h('div', { class:'tw-lab' }, label),
-      h('div', { class:'tw-sub' }, sub));
-    return h('div', { class:'card tw-card alex-card' },
-      h('div', { class:'card-title' }, `Week ${v.week} source ranks`,
-        stale ? h('span', { class:'ctx-stale', title:`From ${A.season} Week ${v.week} (current week is ${season || '?'} W${cur || '?'}).` }, 'stale') : null),
-      h('div', { class:'tw-row' },
-        cell('spread', v.spread == null ? '·' : v.spread,
-          v.spread == null ? 'one source' : `${v.pos}${v.lo} to ${v.pos}${v.hi}`,
-          'Worst minus best rank across sources.'),
-        ...v.cells.map(c => cell(c.name, c.rank == null ? '·' : `${v.pos}${c.rank}`,
-          c.rank == null ? 'not ranked' : c.pts == null ? '' : `${fmt.decimal(c.pts, 1)} pts`, c.label))),
-      h('p', { class:'tip tw-note' }, `Full PPR, ${A.season}. Updated ${A.fetched ? new Date(A.fetched).toLocaleDateString() : 'date unavailable'}. `,
-        h('a', { href:A.url, target:'_blank', rel:'noopener noreferrer' }, 'Source boards')));
+    const ranked = v.cells.filter(c => c.rank != null);
+    const range = `${v.pos}${v.lo}${v.hi > v.lo ? ` to ${v.pos}${v.hi}` : ''}`;
+    return pmFold('Source ranks', `${range}, ${ranked.length} source${ranked.length === 1 ? '' : 's'}${stale ? ', stale' : ''}`, h('div', null,
+      pmStats([
+        ...ranked.map(c => ({ label:c.name, value:`${v.pos}${c.rank}`, sub:c.pts == null ? null : `${fmt.decimal(c.pts, 1)} pts`, title:c.label })),
+        v.spread == null ? null : { label:'Spread', value:v.spread, sub:'worst minus best', title:'Worst minus best rank across sources.' },
+      ]),
+      h('p', { class:'tip' }, `Week ${v.week}, full PPR, ${A.season}. Updated ${A.fetched ? new Date(A.fetched).toLocaleDateString() : 'date unavailable'}. `,
+        stale ? `The current week is ${season || '?'} Week ${cur || '?'}. ` : null,
+        h('a', { href:A.url, target:'_blank', rel:'noopener noreferrer' }, 'Source boards'))));
   }
 
   function historyBlock(sleeper) {
@@ -15098,8 +15080,7 @@
   // Every figure here was already computed and already on the card. It was
   // printed as two stacked rows of loose chips, so answering "is he worth more
   // than he scores" meant hunting two rows for two numbers that were never
-  // adjacent. Six cells, one scroll rail, same order on every player. The old
-  // rows are gone, so nothing is printed twice.
+  // adjacent. Six cells, same order on every player.
   function numberBand(ranked, sleeper) {
     const pid = String(sleeper?.id || ranked?._sleeperId || '');
     const lg = contextLeagueFor(ranked?.pos || sleeper?.pos) || {};
@@ -15107,41 +15088,28 @@
     const pos = String(ranked?.pos || sleeper?.pos || '').toUpperCase();
     const cells = [];
 
-    const cell = (label, value, sub, opts = {}) => h('div', {
-      class: 'num-cell', title: opts.title || '',
-    },
-      h('div', { class: 'num-cell-label' }, label),
-      h('div', { class: 'num-cell-value tnum', style: opts.color ? { color: opts.color } : null }, value),
-      h('div', { class: 'num-cell-sub' }, sub == null ? '·' : sub),
-    );
-
     // 1. Dynasty value on the site's 0-110 scale, with the raw KTC market
     //    number under it so the scale is never mistaken for the market.
     if (ranked) {
       const val = tierValue(ranked, lg);
       const mkt = ranked.ktcValue != null ? ranked.ktcValue : Math.round(val * 100);
-      cells.push(cell('Value', fmt.decimal(val, 0),
-        ranked.ktcValue != null ? 'KTC ' + ranked.ktcValue : 'derived',
-        { title: 'Dynasty value on the 0-110 scale (KTC market ' + mkt + ' / 100). '
-          + 'Same scale as every Value column, PV/FV and the trade calculator.' }));
+      cells.push({ label:'Value', value:fmt.decimal(val, 0),
+        sub: ranked.ktcValue != null ? 'KTC ' + ranked.ktcValue : 'derived',
+        title: 'Dynasty value on the 0-110 scale (KTC market ' + mkt + ' / 100). '
+          + 'Same scale as every Value column, PV/FV and the trade calculator.' });
     }
 
     // 2. Where that value sits inside his own position.
     if (mp && mp.valRank) {
-      cells.push(cell('Value rank', mp.pos + mp.valRank, 'by dynasty value',
-        { title: mp.pos + ' rank by dynasty value, across every projected ' + mp.pos + '.' }));
+      cells.push({ label:'Value rank', value:mp.pos + mp.valRank, sub:'by dynasty value',
+        title: mp.pos + ' rank by dynasty value, across every projected ' + mp.pos + '.' });
     }
 
-    // 3. Tier and category. Chips rather than a number, because these two
-    //    labels are what the whole framework branches on.
+    // 3. Tier and category, the two labels the whole framework branches on.
     if (ranked) {
-      cells.push(h('div', { class: 'num-cell num-cell-chips' },
-        h('div', { class: 'num-cell-label' }, 'Tier'),
-        h('div', { class: 'num-cell-chiprow' },
-          (ourTierChip(sleeper && sleeper.id) || tierChip(ranked.tier, ranked.category))),
-        h('div', { class: 'num-cell-chiprow num-cell-sub' },
-          (ourCatChip(sleeper && sleeper.id) || pillCategory(ranked.category))),
-      ));
+      cells.push({ label:'Tier',
+        value: ourTierChip(sleeper && sleeper.id) || tierChip(ranked.tier, ranked.category),
+        sub: ourCatChip(sleeper && sleeper.id) || pillCategory(ranked.category) });
     }
 
     // 4. Projected points and their positional rank. This is the SEASON blended
@@ -15150,18 +15118,18 @@
     //    anywhere in this file, and a wrong label on a right number is still
     //    wrong.
     if (mp && mp.pts != null) {
-      cells.push(cell('Proj pts', fmt.decimal(mp.pts, 0),
-        mp.projRank ? mp.pos + mp.projRank + ' by points' : null,
-        { title: 'Blended season pts & ' + mp.pos + ' rank (compare with Value rank).' }));
+      cells.push({ label:'Season proj', value:fmt.decimal(mp.pts, 0),
+        sub: mp.projRank ? mp.pos + mp.projRank + ' by points' : null,
+        title: 'Blended season pts & ' + mp.pos + ' rank (compare with Value rank).' });
     }
 
     // 5. VOR, the only cell that answers "above what".
     const vor = vorForSleeper(sleeper);
     if (vor) {
       const lbl = leagueLabel(vor.league);
-      const color = vor.v >= 30 ? 'var(--green)' : vor.v >= 0 ? 'var(--fg-1)' : 'var(--red)';
-      cells.push(cell('VOR', (vor.v > 0 ? '+' : '') + fmt.decimal(vor.v, 0), lbl,
-        { color, title: 'Points over replacement starter in ' + lbl + '.' }));
+      cells.push({ label:'VOR', value:(vor.v > 0 ? '+' : '') + fmt.decimal(vor.v, 0), sub:lbl,
+        tone: vor.v >= 30 ? 'delta-up' : vor.v >= 0 ? '' : 'delta-down',
+        title: 'Points over replacement starter in ' + lbl + '.' });
     }
 
     // 6. Age against this position's sell age, the one cell that turns a number
@@ -15171,16 +15139,14 @@
     if (age != null) {
       const sell = curve && curve.sell_age;
       const hard = curve && curve.hard_sell_age;
-      const color = sell == null ? null
-        : age >= hard ? 'var(--red)' : age >= sell ? 'var(--amber)' : 'var(--green)';
-      cells.push(cell('Age', fmt.decimal(age, 1),
-        sell != null ? pos + ' sell ' + sell : 'no curve',
-        { color, title: sell == null ? 'No age curve'
-          : `${pos} peak ${curve.peak_avg} · sell ${sell} · hard sell ${hard}` }));
+      cells.push({ label:'Age', value:fmt.decimal(age, 1),
+        sub: sell != null ? `${pos} sell age ${sell}` : null,
+        tone: sell == null ? '' : age >= hard ? 'delta-down' : age >= sell ? 'pm-amber' : 'delta-up',
+        title: sell == null ? 'No age curve'
+          : `${pos} peak ${curve.peak_avg} · sell ${sell} · hard sell ${hard}` });
     }
 
-    if (!cells.length) return null;
-    return h('div', { class: 'num-band', role: 'group', 'aria-label': 'Key numbers' }, ...cells);
+    return pmStats(cells);
   }
 
   // Slice a KTC series to the last N months. The series carries its own raw
@@ -15289,24 +15255,8 @@
       h('div', { class: 'pm-fold-body' }, node)) : null;
   }
 
-  function modalTabs(sections, scroller) {
-    const live = (sections || [])
-      .map(sec => {
-        const items = (sec.items || (sec.nodes || []).map(n => ({ node: n })))
-          .filter(it => it && it.node);
-        if (!items.length) return null;
-        const jumpable = items.filter(it => it.jump);
-        const jumpBar = jumpable.length > 1
-          ? h('div', { class: 'pm-jump-row', role: 'navigation', 'aria-label': `${sec.label} sections` },
-              ...jumpable.map(it => h('button', {
-                type: 'button', class: 'pm-jump-chip',
-                onclick: () => it.node.scrollIntoView({ behavior: 'smooth', block: 'start' }),
-              }, it.jump)))
-          : null;
-        items.forEach(it => { if (it.jump && it.node.classList) it.node.classList.add('pm-sec-anchor'); });
-        return { key: sec.key, label: sec.label, nodes: [jumpBar, ...items.map(it => it.node)].filter(Boolean) };
-      })
-      .filter(Boolean);
+  function modalTabs(sections) {
+    const live = sections.map(sec => ({ ...sec, nodes: sec.nodes.filter(Boolean) })).filter(sec => sec.nodes.length);
     if (!live.length) return null;
     if (live.length === 1) return h('div', { class: 'pm-panel' }, ...live[0].nodes);
 
@@ -15325,7 +15275,10 @@
         btn.setAttribute('aria-selected', String(i === n));
         btn.tabIndex = i === n ? 0 : -1;
       });
-      if (scroller) scroller.scrollTop = 0;
+      // Back to the top of the panel, but a collapsed header stays collapsed.
+      const card = bar.closest('.modal');
+      if (card) card.scrollTop = Math.min(card.scrollTop,
+        card.querySelector('.pm-head').offsetHeight - card.querySelector('.pm-slim').offsetHeight);
       // A table inside a hidden panel measures zero wide, so the width classes
       // only resolve once the panel is shown. Re-wrap on every switch.
       wrapDataTables();
@@ -15353,15 +15306,11 @@
     const restoreFocus = document.activeElement;
     const titleId = `player-dialog-${norm(name).replace(/\s+/g, '-')}`;
     // A college prospect has no id, and a name match would borrow an NFL namesake's ranks.
-    const expertBadges = (college ? [] : activeExpertSources()).map(src => {
+    const experts = (college ? [] : activeExpertSources()).map(src => {
       const e = expertEntry(src, name, sleeper?.id || ranked?._sleeperId);
-      if (!e) return null;
-      const val = e.rank != null ? `#${e.rank} · ${e.pos}${e.posRank != null ? e.posRank : ''}` : `${e.pos}${e.posRank != null ? e.posRank : ''}`;
-      const label = (src.label || src.expert || src.id) + (src.dateSuffix && src.updatedAt ? ' ' + ymd(src.updatedAt) : '');
-      return h('span', {
-        class:'badge',
-        title:`${src.expert || src.label} · ${src.title || 'rankings'}${src.updatedAt ? ', updated ' + src.updatedAt : ''}${e.tier ? ', tier ' + e.tier : ''}${e.note ? ' · ' + e.note : ''}`,
-      }, `${label}: ${val}`);
+      return e && { e, label:expertColLabel(src),
+        value: `${e.pos}${e.posRank != null ? e.posRank : ''}`, sub: e.rank != null ? `#${e.rank} overall` : null,
+        title:`${src.expert || src.label} · ${src.title || 'rankings'}${src.updatedAt ? ', updated ' + src.updatedAt : ''}${e.tier ? ', tier ' + e.tier : ''}${e.note ? ' · ' + e.note : ''}` };
     }).filter(Boolean);
     let backdrop;
     let modal;
@@ -15371,17 +15320,21 @@
       document.removeEventListener('keydown', onKeydown);
       if (restoreFocus instanceof HTMLElement && restoreFocus.isConnected) restoreFocus.focus();
     };
+    // Every card in the stack, for a control that changes the page behind them.
+    const closeAll = () => $$('.modal-backdrop .close-btn').forEach(b => b.click());
     const onBackdrop = (e) => { if (e.target === e.currentTarget) close(); };
     const onKeydown = (ev) => {
+      if ($$('.modal-backdrop, .wx-popover-backdrop').at(-1) !== backdrop) return; // another card is open on top
       if (ev.key === 'Escape') {
         ev.preventDefault();
         close();
         return;
       }
       if (ev.key !== 'Tab' || !modal) return;
+      // checkVisibility also drops what sits inside a closed fold, which can still have client rects.
       const focusable = [...modal.querySelectorAll(
-        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-      )].filter(el => !el.hidden && el.getClientRects().length);
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])'
+      )].filter(el => el.tabIndex >= 0 && (el.checkVisibility ? el.checkVisibility() : el.getClientRects().length));
       if (!focusable.length) {
         ev.preventDefault();
         modal.focus();
@@ -15420,21 +15373,19 @@
       }
     }
     const myOwned = ownerRows.filter(o => o.roster.is_me).map(o => leagueLabel(o.league));
-    const ownedSummary = myOwned.length
-      ? `You own in ${myOwned.join(', ')}`
-      : `Owned in ${ownerRows.length}/${(window.LEAGUES || []).length} leagues`;
-    const ownedDrop = tableLeagueRows.length ? h('details', { class: 'pm-owned-drop' },
-      h('summary', { class: 'pm-owned-summary' },
-        h('span', { class: 'pm-owned-title' }, `Owned in your leagues (${ownerRows.length})`),
-        h('span', { class: 'pm-owned-meta' }, ownedSummary)),
-      h('div', { class: 'pm-owned-body tbl-scroll' },
+    const leagueCount = (window.LEAGUES || []).length;
+    const ownedSummary = !ownerRows.length ? 'Free agent in every league'
+      : myOwned.length ? `Yours in ${myOwned.length === 1 && myOwned[0].length <= 8 ? myOwned[0] : myOwned.length}, owned in ${ownerRows.length} of ${leagueCount}`
+      : `Owned in ${ownerRows.length} of ${leagueCount}`;
+    const ownedDrop = tableLeagueRows.length ? pmFold('Leagues', ownedSummary,
+      h('div', { class: 'tbl-scroll' },
         h('table', { class: 'data owned-table' },
           h('thead', null, h('tr', null,
             h('th', null, 'League'), h('th', null, 'Team'), h('th', { class: 'owned-owner' }, 'Owner'), h('th', null, 'Slot'), h('th', null, 'Mark'), h('th', null, 'Trade'))),
           h('tbody', null, ...tableLeagueRows.map(o => {
             const mk = sleeper?.id ? markButton(o.league.id, sleeper.id, sleeper.name) : null;
             if (o.isFa) {
-              return h('tr', { class: 'fa-row', onclick: () => { close(); navigate(`#league/${o.league.id}`); } },
+              return h('tr', { class: 'fa-row', onclick: () => { closeAll(); navigate(`#league/${o.league.id}`); } },
                 h('td', null, leagueLabel(o.league)),
                 h('td', { class: 'tip' }, 'Free Agent'),
                 h('td', { class: 'owned-owner tip' }, '-'),
@@ -15442,7 +15393,7 @@
                 h('td', null, mk),
                 h('td', { class: 'tip' }, '-'));
             }
-            return h('tr', { class: o.roster.is_me ? 'you' : '', onclick: () => { close(); navigate(`#roster/${o.league.id}/${o.roster.roster_id}`); } },
+            return h('tr', { class: o.roster.is_me ? 'you' : '', onclick: () => { closeAll(); navigate(`#roster/${o.league.id}/${o.roster.roster_id}`); } },
               h('td', null, leagueLabel(o.league)),
               h('td', null, o.roster.team_name, o.roster.is_me ? h('span', { class: 'badge you', style: { marginLeft: '6px' } }, 'YOU') : null),
               h('td', { class: 'owned-owner' }, o.roster.owner_name),
@@ -15451,87 +15402,77 @@
               h('td', null, sleeper?.id ? h('button', {
                 class: 'ghost owned-trade', 'aria-label': 'Trade',
                 title: o.roster.is_me ? 'Add to YOU SEND in the Trade Lab' : 'Add to YOU RECEIVE in the Trade Lab',
-                onclick: (e) => { e.stopPropagation(); close(); openTradeFor(sleeper.id, o.league.id, o.roster.roster_id); },
+                onclick: (e) => { e.stopPropagation(); closeAll(); openTradeFor(sleeper.id, o.league.id, o.roster.roster_id); },
               }, h('span', { class: 'owned-trade-word' }, 'Trade '), '⇄') : null));
           }))))) : null;
 
-    const expertsDrop = expertBadges.length ? h('details', { class: 'pm-owned-drop' },
-      h('summary', { class: 'pm-owned-summary' },
-        h('span', { class: 'pm-owned-title' }, `Expert ranks (${expertBadges.length})`),
-        h('span', { class: 'pm-owned-meta' }, expertBadges[0].textContent)),
-      h('div', { class: 'pm-experts-body row gap-4 wrap' }, ...expertBadges)) : null;
+    const posRanks = experts.map(x => x.e.posRank).filter(n => n != null);
+    const best = Math.min(...posRanks), worst = Math.max(...posRanks);
+    const expertsDrop = experts.length ? pmFold('Expert ranks', [
+      posRanks.length ? `${experts[0].e.pos}${best}${worst > best ? ` to ${experts[0].e.pos}${worst}` : ''}` : null,
+      `${experts.length} board${experts.length === 1 ? '' : 's'}`].filter(Boolean).join(', '), pmStats(experts)) : null;
 
-    const verdictBanner = (() => {
-      const v = playerVerdict(ranked, sleeper);
-      if (!v) return null;
-      const c = v.tone === 'buy' ? 'var(--green)' : v.tone === 'sell' ? 'var(--red)' : 'var(--fg-2)';
-      return h('div', { class: 'verdict-banner', style: { borderColor: `color-mix(in oklab, ${c} 45%, var(--border))` } },
-        h('span', { class: 'verdict-label', style: { color: c } }, v.label),
-        h('span', { class: 'verdict-why' }, v.why));
-    })();
+    const v = playerVerdict(ranked, sleeper);
+    // The ranks and age it brackets are the key numbers right below, so the line drops them.
+    const verdictLine = v ? h('p', { class:'pm-verdict', title:v.why },
+      h('strong', { class: v.tone === 'buy' ? 'delta-up' : v.tone === 'sell' ? 'delta-down' : '' }, v.label), ' ',
+      v.why.replace(/ \([^)]*\)/g, '')) : null;
 
-    backdrop = h('div', { class:'modal-backdrop', onclick: onBackdrop },
+    const size = college ? window.COLLEGE_BIO?.players?.[college.cid] : window.PROSPECT?.players?.[String(sleeper?.id)];
+    const tall = Math.round(size?.ht ?? size?.height_in ?? 0), lb = size?.wt ?? size?.weight_lb;
+    const age = sleeper ? ageOf(sleeper.id, ranked?.age ?? sleeper.age) : null;
+    const bio = [
+      age != null ? `${fmt.decimal(age, 1)} yrs` : college?.age != null ? `${fmt.decimal(college.age, 1)} at the draft` : null,
+      tall ? `${Math.floor(tall / 12)}'${tall % 12}"` : null,
+      lb ? `${lb} lb` : null,
+      college ? `${college.cls} draft class` : sleeper?.exp ? `${sleeper.exp} yr exp` : sleeper?.exp === 0 ? 'rookie' : null,
+      sleeper?.college,
+    ].filter(Boolean).join(' · ');
+    const pos = ranked?.pos || sleeper?.pos || college?.p;
+
+    backdrop = h('div', { class:'modal-backdrop pm-backdrop', onclick: onBackdrop },
       modal = h('div', {
-        class:'modal', style:{ position:'relative' }, role:'dialog', 'aria-modal':'true', 'aria-labelledby':titleId, tabindex:'-1'
+        class:'modal pm-modal', role:'dialog', 'aria-modal':'true', 'aria-labelledby':titleId, tabindex:'-1'
       },
         h('button', { class:'close-btn', onclick: close, 'aria-label':'Close' }, '×'),
         h('div', { class:'pm-head' },
           sleeper ? headshot(sleeper.id, 54) : playerShot(college, 54),
           h('div', { class:'pm-head-text' },
-            h('h2', { id:titleId, style:{ marginTop:0, marginBottom:'4px' } }, name,
-              sleeper ? injuryChip(sleeper.id) : null),
-            h('div', { class:'row gap-4 wrap', style:{ marginBottom:'4px' } },
-              ranked ? posChip(ranked.pos) : sleeper ? posChip(sleeper.pos) : college ? posChip(college.p) : null,
+            h('h2', { id:titleId }, name, sleeper ? injuryChip(sleeper.id) : null),
+            h('div', { class:'pm-chips' },
+              pos ? posChip(pos) : null,
               ranked ? teamChip(ranked.team) : sleeper ? teamChip(sleeper.team) : college ? h('span', { class:'badge' }, college.sch) : null,
               isOutOfLeague(sleeper) ? h('span', { class:'badge', title:'Sleeper lists him Inactive: retired or long unsigned' }, 'INACTIVE') : null,
               rookieBadge(ranked || {}),
               uncertainBadge(ranked || {}),
-              depBadge(ranked || {}),
-            ))),
-        // Sticky tab bar sits directly under the header so every view is 1 tap away.
+              depBadge(ranked || {})),
+            bio ? h('div', { class:'pm-bio tnum' }, bio) : null)),
+        // Sits behind the header until the header scrolls off, so nothing resizes mid-scroll.
+        h('div', { class:'pm-slim', 'aria-hidden':'true' },
+          pos ? posChip(pos) : null, h('span', { class:'pm-slim-name' }, name), sleeper ? injuryChip(sleeper.id) : null),
         modalTabs([
-          { key:'overview', label:'Overview', items: [
-            { node: verdictBanner },
-            { node: numberBand(ranked, sleeper) },
-            { node: ownedDrop },
-            { node: thisWeekBlock(sleeper) },
-            { node: alexandriaBlock(sleeper) },
-            { node: matchupLine(sleeper) },
-            { node: weatherLine(sleeper) },
-            { node: expertsDrop },
+          { key:'summary', label:'Summary', nodes: [
+            verdictLine, numberBand(ranked, sleeper), thisWeekBlock(sleeper), alexandriaBlock(sleeper),
+            matchupLine(sleeper), weatherLine(sleeper, true), ownedDrop, expertsDrop,
           ] },
-          { key:'production', label:'Production', items: [
-            { jump:'Game Log',    node: advancedBlock(sleeper) },
-            { jump:'IDP ECR',     node: idpEcrBlock(sleeper) },
-            { jump:'Ball Sec.',   node: fumbleFaultBlock(sleeper) },
-            { jump:'Usage',       node: usageWeeksBlock(sleeper) },
-            { jump:'Field Map',   node: locationBlock(sleeper) },
-            { jump:'Projections', node: projectionBlock(sleeper) },
-            { jump:'Career',      node: historyBlock(sleeper) },
+          { key:'log', label:'Game log', nodes: [
+            advancedBlock(sleeper), usageWeeksBlock(sleeper), locationBlock(sleeper),
+            fumbleFaultBlock(sleeper), idpEcrBlock(sleeper),
           ] },
-          { key:'value', label:'Value', items: [
-            { jump:'KTC Curve',   node: ktcValueChart(sleeper) },
-            { jump:'Contract',    node: contractBlock(sleeper) },
-            { node: ranked?.note ? h('div', { class:'card', style:{ background:'var(--bg-2)', marginBottom:'12px' } },
-              h('div', { class:'card-title' }, 'Source notes'),
-              h('div', null, ranked.note),
-              h('div', { class:'tip', style:{ marginTop:'6px' } }, `from ${ranked._src} / ${ranked._ranking}`)
-            ) : null },
+          { key:'value', label:'Value', nodes: [
+            ktcValueChart(sleeper), projectionBlock(sleeper), contractBlock(sleeper),
+            ranked?.note ? h('p', { class:'pm-source-note' }, ranked.note,
+              h('span', { class:'tip' }, ` From ${ranked._src} / ${ranked._ranking}`)) : null,
           ] },
-          { key:'context', label:'Context', items: [
-            { jump:'Injuries',    node: injuryHistoryBlock(sleeper) },
-            { jump:'History',     node: playerTxHistoryBlock(sleeper) },
-            { jump:'Team',        node: contextBlock(sleeper) },
-            { node: envInfoLine(sleeper) },
-            { jump:'Draft & Bio', node: prospectBlock(sleeper) },
-            { node: college ? collegeProspectBlock(college) : prospectModelBlock(sleeper) },
-            { node: college ? null : playerInfoBlock(name, sleeper) },
+          { key:'history', label:'History', nodes: [
+            historyBlock(sleeper), injuryHistoryBlock(sleeper), playerTxHistoryBlock(sleeper),
+            contextBlock(sleeper), envInfoLine(sleeper), prospectBlock(sleeper),
+            college ? collegeProspectBlock(college) : prospectModelBlock(sleeper),
+            college ? null : playerInfoBlock(name, sleeper),
           ] },
-        ], modal),
-        sleeper ? h('div', { class:'tip', style:{ marginTop:'8px' } },
-          [sleeper.college, (sleeper.exp != null ? `${sleeper.exp} yr exp` : null), `Sleeper #${sleeper.id}`].filter(Boolean).join('  ·  ')
-        ) : h('div', { class:'tip', style:{ marginTop:'8px' } },
-          college ? `College prospect at ${college.sch}, not in the NFL yet.` : 'Not matched to a Sleeper player.')
+        ]),
+        h('p', { class:'tip pm-foot' }, sleeper ? `Sleeper #${sleeper.id}`
+          : college ? `College prospect at ${college.sch}, not in the NFL yet.` : 'Not matched to a Sleeper player.')
       )
     );
     document.addEventListener('keydown', onKeydown);
@@ -17647,7 +17588,8 @@
     const gid = W && code && W.byTeam && W.byTeam[code];
     return (gid && W.games.find(x => x.game_id === gid)) || null;
   }
-  function weatherLine(sleeper) {
+  // A card on the game page, a fold on the player card.
+  function weatherLine(sleeper, fold = false) {
     const W = window.WEATHER;
     const g = sleeper ? gameWeatherFor(sleeper.team) : null;
     if (!g) return null;
@@ -17658,16 +17600,17 @@
       'aria-label': `Open stadium diorama and weather card for ${sc.code}`,
       onclick: (e) => { e.stopPropagation(); openWeatherDetailCard(g, sleeper.team, previewBtn); },
     }, renderStadiumDiorama(g, sleeper.team, { compact: true }));
+    const body = h('div', { class: 'wx-inline-layout' },
+      previewBtn,
+      h('div', { class: 'wx-inline-copy' },
+        h('div', null, `${sc.opp}, ${sc.when}, ${g.stadium}. ${sc.body}.`,
+          sc.flag ? h('strong', { style: { marginLeft: '6px' } }, `Watch: ${sc.flag}.`) : null,
+          g.note ? h('span', { class: 'tip', style: { marginLeft: '6px' } }, g.note) : null),
+        (sc.vegasText || sc.impliedText) ? h('div', { class: 'tip' },
+          [sc.vegasText, sc.impliedText ? `Implied ${sc.impliedText}` : null].filter(Boolean).join(' · ') + '.') : null));
+    if (fold) return pmFold('Weather', sc.verdict, body);
     return h('div', { class: `card weather-line${sc.flag ? ' weather-flag' : ''}` },
-      h('div', { class: 'card-title' }, `Week ${W.week} stadium & weather`),
-      h('div', { class: 'wx-inline-layout' },
-        previewBtn,
-        h('div', { class: 'wx-inline-copy' },
-          h('div', null, `${sc.opp}, ${sc.when}, ${g.stadium}. ${sc.body}.`,
-            sc.flag ? h('strong', { style: { marginLeft: '6px' } }, `Watch: ${sc.flag}.`) : null,
-            g.note ? h('span', { class: 'tip', style: { marginLeft: '6px' } }, g.note) : null),
-          (sc.vegasText || sc.impliedText) ? h('div', { class: 'tip' },
-            [sc.vegasText, sc.impliedText ? `Implied ${sc.impliedText}` : null].filter(Boolean).join(' · ') + '.') : null)));
+      h('div', { class: 'card-title' }, `Week ${W.week} stadium & weather`), body);
   }
 
   function playerInfoBlock(name, sleeper) {
@@ -21093,70 +21036,41 @@
     if (opp === 'LA') opp = 'LAR';
     const t = D.teams[opp];
     if (!t) return null;
-    const tierForRank = (rk) => {
-      if (!Number.isFinite(rk)) return { cls:'neutral', label:'Neutral' };
-      if (rk <= 10) return { cls:'smash', label:'Soft' };
-      if (rk >= 23) return { cls:'tough', label:'Tough' };
-      return { cls:'neutral', label:'Mid' };
-    };
-    const tiles = [];
-    let curTier = null;
+    const tierForRank = (rk) => !Number.isFinite(rk) ? ['Neutral', ''] : rk <= 10 ? ['Soft', 'delta-up']
+      : rk >= 23 ? ['Tough', 'delta-down'] : ['Mid', ''];
+    const rows = [];
+    let meta = null;
     // Last season only stands in while this season's sample is thin (first three weeks).
     const slices = t.cur && Number(D.throughWeek) >= 4 ? ['cur'] : ['cur', 'prior'];
     for (const slice of slices) {
       const v = t[slice];
-      if (!v) continue;
-      const tag = slice === 'cur' ? `${D.season} W1-${D.throughWeek}` : `${D.prior} Season`;
+      const b = v && v.byPos && v.byPos[sleeper.pos];
+      if (!v || (sleeper.pos !== 'QB' && !b)) continue;
+      rows.push(h('h4', null, slice === 'cur' ? `${D.season} Weeks 1 to ${D.throughWeek}` : `${D.prior} season`));
       if (sleeper.pos === 'QB') {
-        const epa = v.pass?.epa_per_dropback;
-        const press = v.pass?.pressure_rate;
-        tiles.push(h('div', { class:'mu-tile' },
-          h('div', { class:'mu-tile-top' }, h('span', { class:'mu-season' }, tag)),
-          h('div', { class:'mu-stat' }, `${statFmt(epa, 'dec2')} EPA/db`),
-          h('div', { class:'mu-sub' }, `${statFmt(press, 'pct')} pressure allowed`),
-        ));
-      } else {
-        const b = v.byPos && v.byPos[sleeper.pos];
-        if (!b) continue;
-        const rk = Number(b.rank);
-        const tr = tierForRank(rk);
-        if (slice === 'cur') curTier = tr;
-        const pct = Math.max(4, Math.min(100, Math.round(((33 - rk) / 32) * 100)));
-        tiles.push(h('div', { class:`mu-tile is-${tr.cls}` },
-          h('div', { class:'mu-tile-top' },
-            h('span', { class:'mu-season' }, tag),
-            h('span', { class:`mu-rank-pill is-${tr.cls}` }, `#${rk}/32 ${tr.label}`)
-          ),
-          h('div', { class:'mu-stat-row' },
-            h('span', { class:'mu-stat' }, `${Number(b.ppr_pg).toFixed(1)}`),
-            h('span', { class:'mu-unit' }, `PPR/G to ${sleeper.pos}s`)
-          ),
-          sleeper.pos === 'RB' && v.rushRB
-            ? h('div', { class:'mu-sub' }, `${Number(v.rushRB.ppr_pg).toFixed(1)} rushing PPR/G`)
-            : null,
-          (() => {
-            const muPct = Math.round(Math.max(0, Math.min(100, pct)));
-            const muColor = gradeColor(muPct / 10);
-            return h('div', { class:'prm-grade-bar mu-bar-track savant-bar', title:`#${rk} of 32 softest (#1 = softest, #32 = toughest)` },
-              h('i', { class:`mu-bar-fill is-${tr.cls}`, style:{ width:`${Math.max(3, muPct)}%`, background: muColor } }),
-              h('b', { class:'tnum', style:{ left:`clamp(10px, ${muPct}%, calc(100% - 10px))`, background: muColor } }, String(muPct)));
-          })()
-        ));
+        const epa = statFmt(v.pass?.epa_per_dropback, 'dec2');
+        rows.push(pmStats([{ label:'EPA per dropback', value:epa }, { label:'Pressure rate', value:statFmt(v.pass?.pressure_rate, 'pct') }]));
+        meta = meta || `${epa} EPA per dropback`;
+        continue;
       }
+      const rk = Number(b.rank), [tier, tone] = tierForRank(rk), rb = sleeper.pos === 'RB';
+      meta = meta || `#${rk} softest vs ${rb ? 'RB catches' : `${sleeper.pos}s`}`;
+      const pct = Math.max(4, Math.min(100, Math.round(((33 - rk) / 32) * 100))), color = gradeColor(pct / 10);
+      rows.push(pmStats([
+        // byPos is built from targets, so an RB's number here is his receiving work only.
+        { label:rb ? 'Receiving PPR/G' : `PPR/G to ${sleeper.pos}s`, value:Number(b.ppr_pg).toFixed(1) },
+        rb && v.rushRB ? { label:'Rushing PPR/G', value:Number(v.rushRB.ppr_pg).toFixed(1) } : null,
+        { label:'Softness rank', value:`#${rk}`, sub:`${tier}, of 32`, tone, title:'#1 = softest, #32 = toughest' },
+      ]), h('div', { class:'prm-grade-bar mu-bar-track savant-bar', title:`#${rk} of 32 softest (#1 = softest, #32 = toughest)` },
+        h('i', { class:'mu-bar-fill', style:{ width:`${pct}%`, background: color } }),
+        h('b', { class:'tnum', style:{ left:`clamp(10px, ${pct}%, calc(100% - 10px))`, background: color } }, String(pct))));
     }
-    if (!tiles.length) return null;
-    return h('div', { class:'card matchup-card' },
-      h('div', { class:'mu-head' },
-        h('div', { class:'card-title', style:{ margin:0 } }, `Matchup vs ${opp} D`),
-        h('div', { class:'mu-badges' },
-          curTier ? h('span', { class:`mu-tier-badge is-${curTier.cls}` }, curTier.label) : null,
-          t.cur && t.cur.funnel ? h('span', { class:'mu-funnel-pill' }, t.cur.funnel) : null
-        )
-      ),
-      h('div', { class:'mu-grid' }, ...tiles),
-      // The card's own close button, so its key handlers go before the page changes.
-      h('a', { href:`#game/${g.game_id}`, class:'gm-card-link mu-game-link', onclick:() => document.querySelector('.modal-backdrop .close-btn')?.click() },
-        `${gameTeam(g.away)} @ ${gameTeam(g.home)} game page →`));
+    if (!rows.length) return null;
+    return pmFold(`Matchup vs ${opp}`, meta, h('div', { class:'pm-matchup' }, ...rows,
+      t.cur && t.cur.funnel ? h('p', null, `${opp} is a ${t.cur.funnel}.`) : null,
+      // The cards' own close buttons, so their key handlers go before the page changes.
+      h('a', { href:`#game/${g.game_id}`, class:'gm-card-link mu-game-link', onclick:() => $$('.modal-backdrop .close-btn').forEach(b => b.click()) },
+        `${gameTeam(g.away)} @ ${gameTeam(g.home)} game page →`)));
   }
 
   // Usage by week on the player card, from window.USAGE_WEEKLY.
