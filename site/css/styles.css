@@ -7622,8 +7622,8 @@ table.data.history-table tr.roster-row.picked td { box-shadow: inset 0 2px 0 var
 .pm-stat :is(.badge, .pill, .tier-chip) { display: inline; width: auto; height: auto; padding: 0; border: 0; background: none !important;
   box-shadow: none; font: inherit; letter-spacing: normal; text-transform: none; }
 .pm-stat :is(.pill, .tier-chip) { color: var(--fg-0); }
-/* A defender has four key numbers: one full row instead of three and a stray. */
-@media (min-width: 360px) and (max-width: 559px) { .pm-verdict + .pm-stats:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* Four key numbers (a defender, an unranked player): one full row instead of three and a stray. */
+@media (min-width: 360px) and (max-width: 559px) { .pm-stats:has(+ .pm-week):has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .pm-week { padding-top: 10px; border-top: 2px solid var(--ink); }
 .pm-week h3 { margin: 0 0 6px; font-size: 0.88rem; font-weight: 800; color: var(--fg-0); }
 .pm-stat :is(.dvp-smash, .dvp-soft) { color: var(--green); }
@@ -7638,3 +7638,5 @@ table.data.history-table tr.roster-row.picked td { box-shadow: inset 0 2px 0 var
 .pm-modal .owned-slot { font-size: 0.72rem; font-weight: 600; opacity: .85; }
 .pm-modal :is(.wx-thumb-tag, .wx-thumb-expand), .pm-matchup .mu-bar-track b { font-size: 0.7rem; }
 .pm-modal .pm-fold-body .tip a { padding-block: 14px; }
+.modal .pm-fold table.data.owned-table > * > tr > :last-child { padding-inline-end: 6px; }
+@media (max-width: 359px) { .modal .pm-fold table.data.owned-table > * > tr > * { padding-inline: 4px; } }

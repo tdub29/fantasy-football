@@ -15394,7 +15394,7 @@
             }
             return h('tr', { class: o.roster.is_me ? 'you' : '', onclick: () => { closeAll(); navigate(`#roster/${o.league.id}/${o.roster.roster_id}`); } },
               h('td', null, leagueLabel(o.league)),
-              h('td', null, o.roster.team_name, o.roster.is_me ? h('span', { class: 'badge you', style: { marginLeft: '6px' } }, 'YOU') : null,
+              h('td', null, o.roster.team_name, ' ', o.roster.is_me ? h('span', { class: 'badge you' }, 'YOU') : null,
                 h('div', { class: 'owned-slot' }, o.isStarter ? 'Starter' : o.isTaxi ? 'Taxi' : o.isReserve ? 'IR' : 'Bench')),
               h('td', { class: 'owned-owner' }, o.roster.owner_name),
               h('td', null, mk),
