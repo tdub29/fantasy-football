@@ -512,7 +512,7 @@
     const aging = curve && age != null ? age >= (curve.sell_age ?? 99) : false;
     const nearPeak = curve && age != null ? age <= (curve.peak_avg ?? 0) : true;
     const gap = mp?.gap ?? 0;
-    const rk = mp ? `${ranked.pos}${mp.valRank} val vs ${ranked.pos}${mp.projRank} proj` : '';
+    const rk = mp ? `${ranked.pos}${mp.valRank} val vs ${ranked.pos}${mp.projRank} PRJ` : '';
     if (gap <= -6 && aging) return { label: 'SELL HIGH', tone: 'sell', why: `Priced above output (${rk}) past ${ranked.pos} sell age (${age}); sell now.` };
     if (gap <= -6) return { label: 'MARKET AHEAD', tone: 'hold', why: `Priced above projection (${rk}) for youth upside; hold unless overpaid.` };
     if (gap >= 6 && !aging) return { label: 'BUY', tone: 'buy', why: `Outproduces price (${rk}) ${nearPeak ? 'near peak' : 'in prime'}; undervalued buy.` };
@@ -663,7 +663,7 @@
     const color = v >= 30 ? 'var(--green)' : v >= 0 ? 'var(--fg-1)' : 'var(--red)';
     const pos = ros ? rosPointsByPid(lg).get(String(pid))?.pos : projByPid().get(String(pid))?.p?.pos;
     return h('span', { class: 'tnum', style: { color, fontWeight: 600 },
-      title: `VOR: ${v > 0 ? '+' : ''}${v} ${ros ? 'ROS' : 'proj'} pts above ${ros ? 'top FA' : 'replacement'} ${pos || ''} in ${leagueLabel(lg)}.` },
+      title: `VOR: ${v > 0 ? '+' : ''}${v} ${ros ? 'ROS' : 'PRJ'} pts above ${ros ? 'top FA' : 'replacement'} ${pos || ''} in ${leagueLabel(lg)}.` },
       `${v > 0 ? '+' : ''}${fmt.decimal(v, 0)}`);
   }
   // Small colored chip for the mispricing gap. +N green (produces above price),
@@ -674,7 +674,7 @@
     const g = mp.gap;
     const color = g >= 6 ? 'var(--green)' : g <= -6 ? 'var(--red)' : 'var(--fg-3)';
     return h('span', { class: 'tnum', style: { color, fontWeight: 700 },
-      title: `Proj ${mp.pos}${mp.projRank} vs Value ${mp.pos}${mp.valRank} (${g > 0 ? 'undervalued' : g < 0 ? 'overpriced' : 'fair'}).` },
+      title: `PRJ ${mp.pos}${mp.projRank} vs Value ${mp.pos}${mp.valRank} (${g > 0 ? 'undervalued' : g < 0 ? 'overpriced' : 'fair'}).` },
       `${g > 0 ? '+' : ''}${g}`);
   }
 
@@ -3006,7 +3006,7 @@
             h('th', { class:'right', title:'Simulated playoff odds' }, 'Playoff'),
             h('th', { class:'right', title:'Simulated championship odds' }, 'Champ'),
             h('th', { class:'right', title:'First-round bye odds (N/A if none)' }, 'Bye'),
-            h('th', { class:'right', title:'Projected regular-season W-L-T' }, 'Proj W-L-T'),
+            h('th', { class:'right', title:'Projected regular-season W-L-T' }, 'PRJ W-L-T'),
             h('th', { class:'right', title:'Projected remaining Pts/wk' }, 'Pts/wk'),
             h('th', { class:'right', title:'1.01 pick odds (dynasty only)' }, '1.01'),
             h('th', null, 'Stance'), h('th', null, 'Biggest Need'), h('th', null, ''))),
@@ -3707,11 +3707,11 @@
       ...(lgDynasty && lg.rosters.some(x => Number.isFinite(x.ppts)) ? [['Max PF', r => Number.isFinite(r.ppts) ? fmt.decimal(r.ppts, 0) : '-', 'maxPf']] : []),
       ...(forecast.ok ? [
         ...(ppwOf(lg.rosters[0].roster_id) != null ? [['Pts/wk', r => fmt.decimal(ppwOf(r.roster_id), 1), 'ppw']] : []),
-        ['Proj', r => [fc(r.roster_id).expW, fc(r.roster_id).expL].map(x => Number(x.toFixed(1))).join('-'), 'projected'],
+        ['PRJ', r => [fc(r.roster_id).expW, fc(r.roster_id).expL].map(x => Number(x.toFixed(1))).join('-'), 'projected'],
         ['Playoff', r => qualificationOdds(fc(r.roster_id).playoff, 'playoff'), 'playoff'],
         ...(forecast.byes ? [['Bye', r => qualificationOdds(fc(r.roster_id).bye, 'bye'), 'bye']] : []),
         ['Champ', r => forecastPct(fc(r.roster_id).title), 'title'],
-        ...(projMaxPf ? [['Proj Max', r => fmt.decimal(fc(r.roster_id).maxPf, 0), 'projMaxPf']] : []),
+        ...(projMaxPf ? [['PRJ Max', r => fmt.decimal(fc(r.roster_id).maxPf, 0), 'projMaxPf']] : []),
         ...(lgDynasty && forecast.rookie ? [['1.01', r => forecastPct(fc(r.roster_id).first), 'first']] : []),
       ] : []),
       ['PV', (r, st) => fmt.decimal(st, 1), 'pv'],
@@ -3879,12 +3879,12 @@
         ),
         lgDynasty ? h('div', { class:'str-traj' }, spark) : null,
         h('div', { class:'standings-forecast', 'aria-label':'Season forecast' },
-          ...[...(lgDynasty && forecast.ok && ppwOf(r.roster_id) != null ? [['Proj pts/wk', fmt.decimal(ppwOf(r.roster_id), 1), 'Simulated Pts/wk remaining']] : []),
+          ...[...(lgDynasty && forecast.ok && ppwOf(r.roster_id) != null ? [['PRJ pts/wk', fmt.decimal(ppwOf(r.roster_id), 1), 'Simulated Pts/wk remaining']] : []),
             ['Projected W-L-T', forecast.ok ? (() => { const f = forecast.rows.get(r.roster_id); return [f.expW, f.expL, f.expT].map(x => Number(x.toFixed(1))).join('-'); })() : 'Unavailable'],
             ['Playoff %', forecast.ok ? forecastPct(forecast.rows.get(r.roster_id).playoff) : 'Unavailable'],
             ['Bye %', forecast.ok ? (forecast.byes ? forecastPct(forecast.rows.get(r.roster_id).bye) : 'N/A') : 'Unavailable'],
             ['Champ %', forecast.ok ? forecastPct(forecast.rows.get(r.roster_id).title) : 'Unavailable', 'Simulated title odds'],
-            ...(projMaxPf ? [['Proj Max PF', fmt.decimal(forecast.rows.get(r.roster_id).maxPf, 0), 'Projected regular-season final Max PF']] : []),
+            ...(projMaxPf ? [['PRJ Max PF', fmt.decimal(forecast.rows.get(r.roster_id).maxPf, 0), 'Projected regular-season final Max PF']] : []),
             ...(lgDynasty ? [['1.01 %', !forecast.ok ? 'Unavailable' : forecast.rookie ? forecastPct(forecast.rows.get(r.roster_id).first) : 'n/a', rookieOrderNote(lg, r, forecast.ok && forecast.rookie)]] : [])].map(([label, value, title]) =>
               h('div', { title }, h('span', { class:'forecast-label' }, label), h('span', { class:'forecast-value tnum' }, value))))
       );
@@ -4483,18 +4483,18 @@
     if (hasProj && filter.view === 'stats') {
       const projBtns = h('div', { class:'toggle-group' });
       const srcOpts = lg.is_idp
-        ? [['blend','Blended'],['pp','PP'],['sleeper','Sleeper'],['clay','Clay']]
-        : [['blend','Blended'],['pp','PP'],['sleeper','Sleeper'],['clay','Clay']];
+        ? [['blend','PRJ'],['pp','PP'],['sleeper','Sleeper'],['clay','Clay']]
+        : [['blend','PRJ'],['pp','PP'],['sleeper','Sleeper'],['clay','Clay']];
       for (const [k, lbl] of srcOpts) {
         projBtns.appendChild(h('button', {
           class:`toggle ${filter.proj===k?'active':''}`,
-          title: k==='pp' ? 'PrizePicks (offense only)' : k==='clay' ? 'Clay (IDP only)' : '',
+          title: k==='blend' ? 'Our blend of the sources' : k==='pp' ? 'PrizePicks (offense only)' : k==='clay' ? 'Clay (IDP only)' : '',
           onclick:(e) => { filter.proj = k; persist();
             projBtns.querySelectorAll('.toggle').forEach(b => b.classList.toggle('active', b===e.target));
             render(); }
         }, lbl));
       }
-      filterBar.appendChild(h('div', { class:'group' }, h('label', null, 'Proj Src'), projBtns));
+      filterBar.appendChild(h('div', { class:'group' }, h('label', null, 'Source'), projBtns));
     }
     main.appendChild(filterBar);
 
@@ -5073,7 +5073,7 @@
                     fpVal == null ? emptyValue() : `#${Math.round(fpVal)}`),
                   dynastyView ? null : pointCell(weekly.sleeper?.[currentWeek - 1], `Sleeper W${currentWeek} in yuH scoring`),
                   ...(showYuhXstats ? [
-                    xCell('idp-xstats', 2, xstatsCurrent ? `xStats v7 W${currentWeek}, yuH scoring${x.inj ? ` (${x.inj})` : ''}` : `xStats v7 data unavailable for W${currentWeek}`),
+                    xCell('idp-xstats', 2, xstatsCurrent ? `PRJ W${currentWeek}, yuH scoring${x.inj ? ` (${x.inj})` : ''}` : `PRJ unavailable for W${currentWeek}`),
                     xCell('idp-xsnaps', 1, 'Expected defensive snaps in a neutral matchup'),
                     xCell('idp-xsacks', 3, 'Expected sacks in a neutral matchup'),
                     xCell('idp-matchup', 2, 'Opponent-adjusted points minus neutral-matchup points', true),
@@ -5152,7 +5152,7 @@
               h('th', null, 'Owner')]),
             ...(kickerOnly ? [
               sortHdr('weekly-sleeper', 'Sleeper', { right:true, title:'Sleeper weekly kicker projection.' }),
-              sortHdr('kicker-exp', 'K Proj', { right:true, title:`Wk ${currentWeek} kicker projection (<0.5 pts = tie)` }),
+              sortHdr('kicker-exp', 'PRJ', { right:true, title:`Our Week ${currentWeek} kicker projection (<0.5 pts = tie)` }),
               sortHdr('kicker-floor', 'Floor', { right:true, title:'P20 outcome' }),
               sortHdr('kicker-ceil', 'Ceil', { right:true, title:'P90 outcome' }),
               sortHdr('kicker-pGe15', '15+', { right:true, title:'Chance of 15+ pts' }),
@@ -5170,22 +5170,22 @@
             ] : defOnly ? [
               sortHdr('weekly-sleeper', 'Sleeper', { right:true, title:'Sleeper DEF projection' }),
               sortHdr('def-oppImplied', 'Opp impl', { right:true, title:`Wk ${currentWeek} opponent implied team pts (lower = better)` }),
-              sortHdr('def-pa', 'Proj PA', { right:true, title:'Sleeper projected points allowed (lower = better)' }),
-              sortHdr('def-sack', 'Proj Sack', { right:true, title:'Sleeper projected sacks' }),
-              sortHdr('def-int', 'Proj INT', { right:true, title:'Sleeper projected interceptions' }),
-              sortHdr('def-fr', 'Proj FR', { right:true, title:'Sleeper projected fumble recoveries' }),
-              sortHdr('def-to', 'Proj TO', { right:true, title:'Sleeper projected takeaways (INT + FR)' }),
-              sortHdr('def-td', 'Proj TD', { right:true, title:'Sleeper projected defense + ST TDs' }),
+              sortHdr('def-pa', 'Slp PA', { right:true, title:'Sleeper projected points allowed (lower = better)' }),
+              sortHdr('def-sack', 'Slp Sack', { right:true, title:'Sleeper projected sacks' }),
+              sortHdr('def-int', 'Slp INT', { right:true, title:'Sleeper projected interceptions' }),
+              sortHdr('def-fr', 'Slp FR', { right:true, title:'Sleeper projected fumble recoveries' }),
+              sortHdr('def-to', 'Slp TO', { right:true, title:'Sleeper projected takeaways (INT + FR)' }),
+              sortHdr('def-td', 'Slp TD', { right:true, title:'Sleeper projected defense + ST TDs' }),
               sortHdr('def-press', 'Press%', { right:true, title:'Season YTD defensive pressure rate' }),
             ] : idpWeeklyOnly ? [
               ...(showYuhDynastyRanks ? [sortHdr('idp-dynasty', 'Dynasty Rank', { right:true, title:`yuH ${filter.pos === 'IDP' ? 'overall' : filter.pos} dynasty rank. ${dynastyAsOf}.` })] : []),
               sortHdr('idp-fp', isRosView ? 'FP Dyn' : 'FP ECR', { right:true, title: isRosView ? 'FantasyPros Dynasty IDP ECR' : `FantasyPros W${currentWeek} IDP ECR` }),
               dynastyView ? null : sortHdr('idp-slp', 'Sleeper', { right:true, title:`Sleeper W${currentWeek} projection scored under yuH rules` }),
               ...(showYuhXstats ? [
-                sortHdr('idp-xstats', 'xStats', { right:true, title:`xStats v7, yuH scoring, Week ${currentWeek}; model estimate with matchup adjustment` }),
-                sortHdr('idp-xsnaps', 'xSnaps', { right:true, title:'Expected defensive snaps in a neutral matchup (xStats v7)' }),
-                sortHdr('idp-xsacks', 'xSacks', { right:true, title:'Expected sacks in a neutral matchup (xStats v7)' }),
-                sortHdr('idp-matchup', 'Matchup Δ', { right:true, title:'Opponent-adjusted xStats points minus neutral-matchup points; unavailable for inactive players or byes' }),
+                sortHdr('idp-xstats', 'PRJ', { right:true, title:`Our projected points, yuH scoring, Week ${currentWeek}, matchup included` }),
+                sortHdr('idp-xsnaps', 'PRJ Snaps', { right:true, title:'Our projected defensive snaps in a neutral matchup' }),
+                sortHdr('idp-xsacks', 'PRJ Sacks', { right:true, title:'Our projected sacks in a neutral matchup' }),
+                sortHdr('idp-matchup', 'Matchup Δ', { right:true, title:'PRJ minus our neutral-matchup points; unavailable for inactive players or byes' }),
               ] : []),
               sortHdr('idp-ytd', 'YTD', { right:true, title:'2026 season YTD PPG in yuH scoring' }),
               dynastyView ? h('th', null, 'Owner') : null,
@@ -5275,7 +5275,7 @@
             h('th', null, 'Category'),
             h('th', { class:'center', style:{ width:'40px' } }, 'Tier'),
             leagueDynasty && !dynastyView ? sortHdr('value','Value', { right:true, title:'KTC dynasty value' }) : null,
-            seasonCols ? sortHdr('proj', 'Proj', { right:true, title:'Season projection (Proj Src)' }) : null,
+            seasonCols ? sortHdr('proj', PROJ_SRC_LABEL[filter.proj] || 'PRJ', { right:true, title:'Season projected points from the selected Source' }) : null,
             seasonCols ? sortHdr('vor', 'VOR', { right:true, title:'Points above league replacement at position' }) : null,
             seasonCols ? sortHdr('gap', 'Gap', { right:true, title:'Value rank minus projection rank (+ buy, - sell)' }) : null,
             seasonCols ? sortHdr('ppslp', 'PP−Slp', { right:true, title:'PrizePicks minus Sleeper rank (+ = Vegas higher)' }) : null,
@@ -5353,13 +5353,13 @@
         const sourceNote = dynastyView
           ? `Dynasty IDP · ${showYuhDynastyRanks ? `ranks use ${dynastyAsOf} data` : 'yuH ranks unavailable'} · ${sorted.length} players`
           : kickerOnly
-          ? `Week ${currentWeek} kickers · ${sorted.length} players · K Proj uses the 16-input volume-aware ridge (inputs shown right of 15+); Floor/Ceil/15+ use a separate count model.`
+          ? `Week ${currentWeek} kickers · ${sorted.length} players · PRJ uses our 16-input volume-aware ridge (inputs shown right of 15+); Floor/Ceil/15+ use a separate count model.`
           : defOnly
           ? `Week ${currentWeek} D/ST · ${sorted.length} players · Sleeper component projections + Vegas opp implied pts + YTD pressure%.`
           : idpWeeklyOnly
           ? `${isRosView ? 'Dynasty' : `W${currentWeek}`} IDP · ${sorted.length} players`
             + (showYuhDynasty ? ` · ${showYuhDynastyRanks ? `Ranks use ${dynastyAsOf} data` : 'Dynasty ranks unavailable'}` : '')
-            + ' · FantasyPros IDP ECR. Sleeper uses yuH scoring.'
+            + `${showYuhXstats ? ' · PRJ is our model.' : ''} · FantasyPros IDP ECR. Sleeper uses yuH scoring.`
           : (filter.view === 'ros'
             ? `ROS PPR (${rosMeta.available ? `${coverage.rosPlayers || 0} as of ${rosMeta.updated}` : 'unavailable'}${rosStale ? ', stale' : ''}); other cols W${currentWeek}. `
             : '')
@@ -5612,7 +5612,7 @@
     const tag = (m) => !m.p ? null : winnersSide ? (m.p === 1 ? 'Championship' : `${ord(m.p)} place`) : toilet ? `${ord(nTeams - m.p)} place` : `${ord(m.p + nField)} place`;
     const game = (m) => h('div', { class:`br-game ${winnersSide && m.p > 1 ? 'placement' : ''}`,
       ...(live ? { dataset:{ matchId:String(m.m) } } : {}) }, tag(m) ? h('div', { class:'br-tag' }, tag(m)) : null,
-      live ? h('div', { class:'br-match-head' }, h('span', { class:'br-name' }), h('span', { class:'br-proj' }, 'Proj'), h('span', { class:'br-match-odds' }, 'Odds')) : null,
+      live ? h('div', { class:'br-match-head' }, h('span', { class:'br-name' }), h('span', { class:'br-proj', title:'Sleeper projected lineup' }, 'Slp'), h('span', { class:'br-match-odds' }, 'Odds')) : null,
       side(m, m.t1, m.s1, m.t1From || m.t1_from), side(m, m.t2, m.s2, m.t2From || m.t2_from));
     const bye = (rid) => {
       const t = byRid.get(rid);
@@ -7409,7 +7409,7 @@
       h('th', null, 'Slot'),
       h('th', null, 'Player'),
       h('th', null, 'Rank'),
-      h('th', { class:'right', title:'Projected ROS pts' }, 'Proj'),
+      h('th', { class:'right', title:'Projected ROS pts' }, 'ROS'),
       h('th', { class:'right' }, 'Age'),
       anyVor ? h('th', { class:'right', title:'Pts above/below best free agent' }, 'VOR') : null,
       h('th', { class:'sr-bar-head' }, h('span', { class:'prm-grade-scale' },
@@ -8729,8 +8729,8 @@
       h('td', {class:'sr-num tnum'}, `${Math.round(k.pGe15*100)}%`)
     )));
     appendTable(card, h('table', {class:'data slot-table'},
-      h('thead', null, h('tr', null, ...['#','Kicker','Team','Opp','K Proj','Market Ref','Range Mean','P20','P90','15+'].map(label => h('th',null,label)))), body));
-    card.appendChild(h('p', {class:'tip'}, 'K Proj uses the volume-aware ridge when available. Market Ref is its fallback. Range Mean, P20, P90 and 15+ use a separate count model.'));
+      h('thead', null, h('tr', null, ...['#','Kicker','Team','Opp','PRJ','Market Ref','Range Mean','P20','P90','15+'].map(label => h('th',null,label)))), body));
+    card.appendChild(h('p', {class:'tip'}, 'PRJ uses our volume-aware ridge when available. Market Ref is its fallback. Range Mean, P20, P90 and 15+ use a separate count model.'));
     return card;
   }
 
@@ -8882,6 +8882,7 @@
       ),
       h('div', { class:'card-title', style:{ marginTop:'14px' } }, 'Weekly, ROS & Position Boards'),
       h('ul', { class:'tip', style:{ margin:'6px 0 10px 18px', padding:0, display:'flex', flexDirection:'column', gap:'6px' } },
+        h('li', null, h('strong', null, 'PRJ: '), 'Our own projection: IDP, kickers and the season blend. Where one column mixes weekly sources, PRJ is our pick: Vegas where a market exists, otherwise Sleeper. Every other source goes by its own name (Vegas, Sleeper or Slp, PP, Clay).'),
         h('li', null, h('strong', null, 'Vegas & V-S: '), 'Builds full-PPR expectations from BettingPros consensus or sportsbook fallback, then Polymarket US price-adjusted props, PrizePicks lines, and Sleeper projections. Direct PPR market lines are shown separately in tooltips. An asterisk (*) marks heavy Sleeper fill.'),
         h('li', null, h('strong', null, 'Gibbs* Conversions: '), 'Adds +0.5 per projected catch to Jacob Gibbs\'s half-PPR RB, WR, and TE boards and re-sorts (QBs unchanged). FantasyPros expert columns reflect each analyst\'s latest update.'),
         h('li', null, h('strong', null, 'Freshness & Coverage: '), 'FantasyPros ROS boards dim as stale at 8+ days old and cover the top ranked players at each position.'),
@@ -8896,7 +8897,7 @@
       h('div', { class:'card-title' }, 'Season Forecast, Schedule & Market Tools'),
       h('ul', { class:'tip', style:{ margin:'6px 0 0 18px', padding:0, display:'flex', flexDirection:'column', gap:'6px' } },
         h('li', null, h('strong', null, 'Simulations: '), 'Simulates the remaining schedule keeping completed results. Expected W-L-T is the average finish; tiebreakers use record, PF, PA, then a coin flip. Odds carry about a +-2pp simulation margin.'),
-        h('li', null, h('strong', null, 'Proj Max PF & Picks: '), 'Adds season-to-date Max PF to remaining projected optimal weeks on current league pace. Projected rookie picks map simulated finish order onto KTC early, mid, and late pick values.'),
+        h('li', null, h('strong', null, 'PRJ Max PF & Picks: '), 'Adds season-to-date Max PF to remaining projected optimal weeks on current league pace. Projected rookie picks map simulated finish order onto KTC early, mid, and late pick values.'),
         h('li', null, h('strong', null, 'Schedule Difficulty & SOS: '), 'Schedule Difficulty averages remaining opponents\' best legal weekly lineups; OPP BYE counts gross starter points pre-bench. Positional SOS ranks 1 (toughest, red) to 32 (easiest, green) on opponent-adjusted PPR.'),
         h('li', null, h('strong', null, 'Trade Finder & Lab: '), 'Scans 1-for-1, 2-for-1, and 2-for-2 deals, keeping trades where you gain playoff or title odds and your partner gains contender title odds or rebuilder future value. SOLID, LIKELY, and INSIDE NOISE show how clearly a gain clears normal simulation swing.'),
         h('li', null, h('strong', null, 'Waiver FAAB & Headliner Premium: '), 'Waiver bids use the median and middle range of 30 comparable league claims since 2025 ($0 adds included). Headliner premiums credit sending the top single asset in uneven packages.'),
@@ -10761,7 +10762,7 @@
       h('th', null, 'Pos'),
       h('th', { class: 'wb-profile-head' }, 'Profile'),
       h('th', { class: 'right wb-ros-head', title: 'Projected ROS pts' }, 'ROS'),
-      h('th', { class: 'right', title: `Projected W${week} pts` }, 'Proj'),
+      h('th', { class: 'right', title: `W${week} points: Vegas where a market exists, otherwise Sleeper` }, 'PRJ'),
       h('th', { class: 'right', style: hideComparison, title: dynasty
         ? 'KTC value (0-110)'
         : 'ROS VOR vs top FA' }, dynasty ? 'Value' : 'VOR'),
@@ -10771,7 +10772,7 @@
     const season = Number(wr.season) || null;
     const compLine = b => b.comps.slice(0, 2).map(x => `${x.player} $${faabMoney(x.bid)}`).join(', ');
     const compTip = b => b.comps.map(x =>
-      `${x.player} ${x.season} wk ${x.week}: $${faabMoney(x.bid)} at ${fmt.decimal(x.proj, 1)} proj`).join('\n');
+      `${x.player} ${x.season} wk ${x.week}: $${faabMoney(x.bid)} at ${fmt.decimal(x.proj, 1)} Sleeper`).join('\n');
     // A claim the budget can no longer cover fails, so the odds controls stop at
     // what is left; with no live balance, at the whole budget.
     const maxBid = Math.max(0, Math.floor(left ?? budget ?? 0));
@@ -11963,8 +11964,8 @@
     const strength = slot <= N / 3 ? 'weak' : slot >= 2 * N / 3 ? 'strong' : 'middle';
     const earlier = slot <= (1 + N) / 2;
     return {
-      chip: `proj ${round}.${String(rounded).padStart(2, '0')}`,
-      title: `Proj ${round}.${String(rounded).padStart(2, '0')} (${team}, ${bracketSlotDist(originRosterId, league, season) ? 'expected slot from toilet bowl and playoff odds' : `${strength} roster`})`,
+      chip: `PRJ ${round}.${String(rounded).padStart(2, '0')}`,
+      title: `PRJ ${round}.${String(rounded).padStart(2, '0')} (${team}, ${bracketSlotDist(originRosterId, league, season) ? 'expected slot from toilet bowl and playoff odds' : `${strength} roster`})`,
     };
   }
   function pickValue(season, round, originRosterId, league) {
@@ -12677,7 +12678,7 @@
           strengthNote,
         ),
         h('div', { style:{ marginTop:'14px' } },
-          h('div', { class:'tip', style:{ marginBottom:'4px' }, title:`Re-optimized legal starting lineup ${dyn ? 'season' : 'ROS'} pts (next-best fills departed starter).` }, `Starting Lineup (${dyn ? 'proj' : 'ROS'} pts) · now → after`),
+          h('div', { class:'tip', style:{ marginBottom:'4px' }, title:`Re-optimized legal starting lineup ${dyn ? 'season' : 'ROS'} pts (next-best fills departed starter).` }, `Starting Lineup (${dyn ? 'PRJ' : 'ROS'} pts) · now → after`),
           h('div', { class:'trade-lineup-values' },
             h('div', { class:'trade-lineup-side' },
               h('span', { class:'trade-lineup-side-label' }, 'Side A'), lineupA),
@@ -13388,7 +13389,7 @@
         h('span', { class: 'lw-card-opp' }, `vs ${L.opp.name}`),
         h('span', { class: 'lw-card-win tnum' }, r ? lwPct(r.win) : '...',
           dl && Math.abs(dl.d) >= 0.005 ? h('span', { class: `lw-delta ${dl.d > 0 ? 'up' : 'down'}`, title: `Changed at ${lwTime(dl.at)}` }, `${dl.d > 0 ? '▲' : '▼'}${Math.round(Math.abs(dl.d) * 100)}`) : null),
-        h('span', { class: 'lw-card-proj tnum' }, r ? `Proj ${fmt.decimal(r.proj[0], 1)} - ${fmt.decimal(r.proj[1], 1)}` : ''),
+        h('span', { class: 'lw-card-proj tnum' }, r ? `PRJ ${fmt.decimal(r.proj[0], 1)} - ${fmt.decimal(r.proj[1], 1)}` : ''),
         h('span', { class: 'lw-card-left tnum' }, `To play ${left(L.mine)} vs ${left(L.opp)}`),
         h('span', { class: `lw-card-at${stale ? ' stale' : ''}`, title: LIVE.lgErr[id] ? `Last read failed: ${LIVE.lgErr[id].message || LIVE.lgErr[id]}` : '' },
           pull.build ? 'Build data' : `${stale ? 'Stale, last read' : 'Updated'} ${lwTime(at || null)}`),
@@ -13674,7 +13675,7 @@
               h('span', { class:'watch-rank' }, ''),
               h('span', { class:'watch-name' }, ''),
               h('span', { class:'watch-chips' }, ''),
-              h('span', { class:'watch-proj', title:'Projected fantasy points this week' }, 'PROJ'),
+              h('span', { class:'watch-proj', title:'This week: Vegas where a market exists, otherwise Sleeper or our kicker model' }, 'PRJ'),
               h('span', { class:'watch-index',
                 title: scaleBy === 'gross'
                   ? 'Gross dollars at stake: buy-in times projection, added across every league he appears in regardless of side'
@@ -14388,12 +14389,12 @@
       : dvpRank >= 25 ? 'smash spot' : dvpRank >= 17 ? 'soft' : dvpRank >= 9 ? 'average' : 'tough';
 
     const numbers = pmStats([
-      noProjection ? null : { label:'Projected', value:fmt.decimal(market != null ? market : model, 1),
-        sub: market != null ? (model != null ? `market, model ${fmt.decimal(model, 1)}` : 'market')
+      noProjection ? null : { label: market != null ? 'Vegas' : isK ? 'PRJ' : idpLg ? 'PRJ/G' : 'Sleeper', value:fmt.decimal(market != null ? market : model, 1),
+        sub: market != null ? (model != null ? `Sleeper ${fmt.decimal(model, 1)}` : null)
           : isK ? (kForecast.floor != null && kForecast.ceil != null
-              ? `range ${fmt.decimal(kForecast.floor, 0)} to ${fmt.decimal(kForecast.ceil, 0)}` : 'kicker model')
-          : idpLg ? `${leagueLabel(idpLg)} per game` : 'model',
-        title: isK ? 'Kicker model. The range is P20 to P90.' : '' },
+              ? `range ${fmt.decimal(kForecast.floor, 0)} to ${fmt.decimal(kForecast.ceil, 0)}` : null)
+          : idpLg ? `${leagueLabel(idpLg)} season average` : 'PPR',
+        title: isK ? 'Our kicker projection. The range is P20 to P90.' : '' },
       game ? { label:'Opponent', value:`${game.home ? 'vs ' : '@ '}${game.opp}`,
         sub: dvpRank != null ? h('span', { class:`dvp-${dvpLabel.split(' ')[0]}` }, `#${dvpRank} vs ${pos}, ${dvpLabel}`) : null,
         title: dvpRank != null ? `${game.opp} defense vs ${pos}: #${dvpRank} of 32 (1 = toughest, 32 = softest)` : '' } : null,
@@ -14980,9 +14981,9 @@
     //    anywhere in this file, and a wrong label on a right number is still
     //    wrong.
     if (mp && mp.pts != null) {
-      cells.push({ label:'Season proj', value:fmt.decimal(mp.pts, 0),
+      cells.push({ label:'Season PRJ', value:fmt.decimal(mp.pts, 0),
         sub: mp.projRank ? mp.pos + mp.projRank + ' by points' : null,
-        title: 'Blended season pts & ' + mp.pos + ' rank (compare with Value rank).' });
+        title: 'Our blended season pts & ' + mp.pos + ' rank (compare with Value rank).' });
     }
 
     // 5. VOR, the only cell that answers "above what".
@@ -16113,7 +16114,7 @@
     return h('section', { class:'pmc prm-card' },
       h('div', { class:'pmc-head' }, h('h3', null, 'Prospect profile')),
       pmCardHead(r, r.cls, peers, `${r.p} · ${r.cls} draft class`,
-        [mock ? pmHeroBox('Proj. round', mock.round, mock.sub, mock.title) : null]),
+        [mock ? pmHeroBox('PRJ round', mock.round, mock.sub, mock.title) : null]),
       pmBio([
         pmBioCell('Draft age', r.age != null ? pmAge(r, r.age) : null,
           `Age for ${r.cls} draft (${pmDobNote(r)})`),
@@ -17546,7 +17547,7 @@
       }
     }).finally(() => { oddsWarming = false; if (oddsWarmRequested) prewarmOdds(); });
   }
-  const PROJ_SRC_LABEL = { blend: 'Blended', pp: 'PrizePicks', sleeper: 'Sleeper', clay: 'Clay' };
+  const PROJ_SRC_LABEL = { blend: 'PRJ', pp: 'PrizePicks', sleeper: 'Sleeper', clay: 'Clay' };
   const STAT_LABEL = {
     pass_yd: 'Pa Yd', pass_td: 'Pa TD', pass_int: 'INT', rush_yd: 'Ru Yd', rush_td: 'Ru TD',
     rec: 'Rec', rec_yd: 'Re Yd', rec_td: 'Re TD',
@@ -17592,7 +17593,7 @@
   }
   function ourCatChip(pid) {
     const c = pid && ourCat(pid); if (!c) return null;
-    return h('span', { class: 'badge', title: `${c.category}, ${c.why} (dynasty value ${Math.round((c.value || 0) / 100)}, age ${c.age}, proj ${c.proj})`,
+    return h('span', { class: 'badge', title: `${c.category}, ${c.why} (dynasty value ${Math.round((c.value || 0) / 100)}, age ${c.age}, PRJ ${c.proj})`,
       style: { color: OURCAT_COLOR[c.category] || 'var(--fg-2)', borderColor: 'currentColor', background: 'transparent', fontWeight: 600 } }, c.category);
   }
 
@@ -19597,7 +19598,7 @@
           }, oddsOn ? 'Hide title odds' : 'Run title odds ⚄')),
         h('table', { class: 'data fill-last' },
           h('thead', null, h('tr', null, h('th', null, '#'), h('th', null, 'Team'),
-            h('th', { style: { textAlign: 'right' } }, 'Proj Pts'),
+            h('th', { style: { textAlign: 'right' } }, PROJ_SRC_LABEL[src]),
             wi.length ? h('th', { style: { textAlign: 'right' } }, 'Δ') : null,
             oddsOn ? h('th', { class: 'right', title: 'Simulated championship odds' }, 'Title%') : null,
             oddsOn ? h('th', { class: 'right', title: 'Playoff odds' }, 'Playoff%') : null,
@@ -20020,9 +20021,9 @@
         { key:'wkOpp', label:`W${curWk} Opp`, get:(r) => r._dw?.opp ? `${r._dw.home ? 'vs ' : '@ '}${r._dw.opp}` : '', fmt:'text', lowerBetter:true, desc:`Week ${curWk} opponent` },
         { key:'oppImpl', label:'Opp Impl', get:(r) => r._dw?.opp_implied ?? null, fmt:'dec1', lowerBetter:true, desc:`Week ${curWk} Vegas opponent implied points (lower = better)` },
         { key:'slpDst', label:'Slp DST', get:(r) => r._wrDef?.pts ?? null, fmt:'dec1', desc:`Sleeper Week ${curWk} DEF fantasy projection` },
-        { key:'projPa', label:'Proj PA', get:(r) => r._wrDef?.st?.pts_allow ?? null, fmt:'dec1', lowerBetter:true, desc:`Sleeper Week ${curWk} projected points allowed` },
-        { key:'projSk', label:'Proj Sack', get:(r) => r._wrDef?.st?.sack ?? null, fmt:'dec2', desc:`Sleeper Week ${curWk} projected sacks` },
-        { key:'projTo', label:'Proj TO', get:(r) => { const s = r._wrDef?.st; return s && (s.int != null || s.fum_rec != null) ? ((s.int || 0) + (s.fum_rec || 0)) : null; }, fmt:'dec2', desc:`Sleeper Week ${curWk} projected takeaways (INT + FR)` },
+        { key:'projPa', label:'Slp PA', get:(r) => r._wrDef?.st?.pts_allow ?? null, fmt:'dec1', lowerBetter:true, desc:`Sleeper Week ${curWk} projected points allowed` },
+        { key:'projSk', label:'Slp Sack', get:(r) => r._wrDef?.st?.sack ?? null, fmt:'dec2', desc:`Sleeper Week ${curWk} projected sacks` },
+        { key:'projTo', label:'Slp TO', get:(r) => { const s = r._wrDef?.st; return s && (s.int != null || s.fum_rec != null) ? ((s.int || 0) + (s.fum_rec || 0)) : null; }, fmt:'dec2', desc:`Sleeper Week ${curWk} projected takeaways (INT + FR)` },
       );
     }
     for (const P of ['WR', 'TE', 'RB']) {
@@ -23695,8 +23696,8 @@
         h('div', { class:'group' }, h('label', null, 'Search'), searchBox),
         h('div', { class:'group' }, h('label', null, 'Pos'),
           grpBtns([['ALL', 'ALL']].concat(POSGROUPS.map(g => [g, g]), lg.is_idp ? [] : [['FLEX', 'FLEX']]), 'pos')),
-        h('div', { class:'group' }, h('label', null, 'Proj Src'),
-          grpBtns([['blend', 'Blended'], ['pp', 'PP', 'PrizePicks / Vegas market, offense only'],
+        h('div', { class:'group' }, h('label', null, 'Source'),
+          grpBtns([['blend', 'PRJ', 'Our blend of the sources'], ['pp', 'PP', 'PrizePicks / Vegas market, offense only'],
             ['sleeper', 'Sleeper'], ['clay', 'Clay', 'IDP only']], 'proj')),
         h('span', { class:'spacer' }),
         h('div', { class:'group' }, h('label', null, 'My board'),
@@ -23803,7 +23804,7 @@
             h('th', null, 'Team'),
             sortHdr('bye', 'Bye', { right:true, title:'Bye week, derived from the schedule' }),
             sortHdr('age', 'Age', { right:true }),
-            sortHdr('pts', 'Proj', { right:true, title:'Season points under this draft’s scoring, from the selected Proj Src' }),
+            sortHdr('pts', PROJ_SRC_LABEL[view.proj] || 'PRJ', { right:true, title:'Season points under this draft’s scoring, from the selected Source' }),
             sortHdr('vor', 'VOR', { right:true, title:'Value over replacement in THIS lineup shape. The only cross-position comparable column, and the right default sort.' }),
             sortHdr('drop', 'Drop', { right:true, title:'Points from him to the next player still available at his position. A big Drop is a tier cliff: take him now or lose the tier.' }),
             h('th', { class:'center', style:{ width:'44px' }, title:'Fills a starting slot you have not filled yet' }, 'Need'),
