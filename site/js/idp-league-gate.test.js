@@ -116,10 +116,10 @@ const week = W.WEEKLY_RANKINGS.currentWeek;
 const cRow = W.WEEKLY_RANKINGS.players.find(p => p.id === CAMPBELL);
 assert(cRow, 'fixture: Campbell missing from the weekly feed');
 cRow.sleeper[week - 1] = 0.5;   // frozen: the offense feed's score for him, so his own IR or bye cannot blank the case
-const cWeek = Number(cellValue(T.thisWeekBlock(W.PLAYERS[CAMPBELL]), 'Projected'));
+const cWeek = Number(cellValue(T.thisWeekBlock(W.PLAYERS[CAMPBELL]), 'PRJ/G'));
 assert(cWeek > 5, `Campbell week ${week} projection ${cWeek}, expected yuH-scored LB1 points, not the offense feed`);
 const gRow = W.WEEKLY_RANKINGS.players.find(p => p.id === GIBBS);
 const gWant = gRow.vegas != null ? gRow.vegas : gRow.sleeper[week - 1];
-assert.equal(cellValue(T.thisWeekBlock(W.PLAYERS[GIBBS]), 'Projected'), fmt.decimal(gWant, 1), 'Gibbs week band changed');
+assert.equal(cellValue(T.thisWeekBlock(W.PLAYERS[GIBBS]), gRow.vegas != null ? 'Vegas' : 'Sleeper'), fmt.decimal(gWant, 1), 'Gibbs week band changed');
 
 console.log(`idp-league-gate.test.js: all assertions passed (Campbell wk${week} ${cWeek.toFixed(1)}, VOR +${vC.v} in yuH)`);

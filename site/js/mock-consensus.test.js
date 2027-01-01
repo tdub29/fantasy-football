@@ -41,7 +41,7 @@ const { collegeProspectBlock } = new Function('h', 'window', 'gradeColor', `${ap
 const card = (id) => text(collegeProspectBlock(college.get(id)));
 const all = Object.entries(MC.players);
 const [cid, c] = all.find(([, x]) => x.n > 1 && x.lo < x.hi && !x.miss && !x.held);
-assert.match(card(cid), new RegExp(`Proj\\. round +R\\d +picks ${c.lo}-${c.hi}, ${c.n} mocks`), card(cid));
+assert.match(card(cid), new RegExp(`PRJ round +R\\d +picks ${c.lo}-${c.hi}, ${c.n} mocks`), card(cid));
 assert(!card(cid).includes('Mock note'), 'no note when every deeper mock lists him');
 
 // A mock that left him out is named on the card, and a held pick says so.
@@ -50,6 +50,6 @@ for (const [id, x] of all.filter(([, x]) => x.miss || x.held)) {
   if (x.held) assert(card(id).includes(`its last pick for him (${x.held})`), card(id));
 }
 delete window.MOCK_CONSENSUS;
-assert(!card(cid).includes('Proj. round'), 'no data file: no projected round, no crash');
+assert(!card(cid).includes('PRJ round'), 'no data file: no projected round, no crash');
 
 console.log('mock-consensus.test.js: all assertions passed');
