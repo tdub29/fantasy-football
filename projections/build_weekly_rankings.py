@@ -381,8 +381,18 @@ POLYMARKET_TYPES = {
     "football_player_rushing_yards": "rush_yd",
     "football_player_receiving_yards": "rec_yd",
     "football_player_receptions": "rec",
+    "football_player_touchdowns": "any_td",
     "football_player_fantasy_points_ppr": "ppr_line",
 }
+# A wide quote on a 10% touchdown chance has no usable midpoint, so this is tighter than yardage.
+MAX_TD_SPREAD = 0.10
+
+
+def split_any_td(mean, pos, sleeper):
+    """Any-scorer touchdowns (never passing) as rushing and receiving, in Sleeper's mix."""
+    rush, rec = (max(0.0, sleeper.get(k) or 0.0) for k in ("rush_td", "rec_td"))
+    share = rush / (rush + rec) if rush + rec else float(pos in {"QB", "RB"})
+    return {k: v for k, v in (("rush_td", mean * share), ("rec_td", mean * (1 - share))) if v}
 
 
 def polymarket_weekly(players, games, week):
@@ -492,6 +502,9 @@ def polymarket_weekly(players, games, week):
                 )
                 if stat != "ppr_line":
                     valid = valid and line.is_integer() and label == f"{line:g}+"
+                # Every rung above 1+ is a longshot; the 1+ price alone sets the mean.
+                if stat == "any_td":
+                    valid = valid and line == 1 and ask - bid <= MAX_TD_SPREAD + 1e-9
             except (KeyError, TypeError, ValueError, AttributeError):
                 valid = False
             if not valid:
@@ -523,7 +536,7 @@ def polymarket_weekly(players, games, week):
                      "bid": bid, "ask": ask, "slug": line_slug}
             if stat != "ppr_line":
                 mean, _, method = devig.market_mean(
-                    stat, line - 0.5, american(midpoint), american(1 - midpoint))
+                    "rec_td" if stat == "any_td" else stat, line - 0.5, american(midpoint), american(1 - midpoint))
                 if mean is None or not math.isfinite(mean) or method == "line-only":
                     rejected += 1
                     continue
@@ -540,7 +553,11 @@ def polymarket_weekly(players, games, week):
             fantasy[pid] = quote
         else:
             stats.setdefault(pid, {})[stat] = quote["mean"]
-            provenance.setdefault(pid, {})[stat] = quote
+            if stat == "any_td":
+                quote["lineLabel"] = "1+ touchdown, rushing or receiving"
+                provenance.setdefault(pid, {}).update(rush_td=quote, rec_td=quote)
+            else:
+                provenance.setdefault(pid, {})[stat] = quote
     report = {
         "available": bool(selected), "fetchedAt": now.isoformat(timespec="seconds"),
         "requestedGames": requested_games, "successfulGames": successes, "requests": requests,
@@ -663,8 +680,10 @@ def vegas_projection(props, players, sleeper_stats, week, pp_stats=None, compone
             market_stats.setdefault(pid, {})[stat] = mean
 
     # Players with a secondary market line can also get a market estimate.
-    for pid in (pm_stats or {}):
-        market_stats.setdefault(pid, {})
+    # A touchdown price alone is not enough to call the rest of a row a market read.
+    for pid, stats in (pm_stats or {}).items():
+        if set(stats) - {"any_td"}:
+            market_stats.setdefault(pid, {})
 
     # A player PrizePicks prices and BettingPros does not still gets a market read.
     # Measured 2026-09-16, week 2: 196 projections against 187 from consensus alone,
@@ -683,7 +702,15 @@ def vegas_projection(props, players, sleeper_stats, week, pp_stats=None, compone
         filled = dict(stats)
         origins = {key: VEGAS_SOURCE for key in stats}
         fills = []
-        pm = (pm_stats or {}).get(pid) or {}
+        sleeper = sleeper_stats.get((pid, week)) or {}
+        pm = dict((pm_stats or {}).get(pid) or {})
+        # An open scorer quote can outlive a player's weekly participation projection.
+        # Only replace the touchdown fill when Sleeper still projects in-game production.
+        if (sleeper and pm.get("any_td") is not None
+                and not {"rush_td", "rec_td"} & filled.keys()):
+            # Both keys are set so a Sleeper fill cannot add touchdowns on top of the total.
+            pm.update({"rush_td": 0.0, "rec_td": 0.0},
+                      **split_any_td(pm["any_td"], (players.get(pid) or {}).get("pos"), sleeper))
         for key in SCORE_KEYS:
             if key not in filled and pm.get(key) is not None:
                 filled[key] = pm[key]
@@ -693,7 +720,6 @@ def vegas_projection(props, players, sleeper_stats, week, pp_stats=None, compone
             if key not in filled and pp.get(key) is not None:
                 filled[key] = pp[key]
                 origins[key] = "PrizePicks"
-        sleeper = sleeper_stats.get((pid, week)) or {}
         for key in SCORE_KEYS:
             if key not in filled and sleeper.get(key) is not None:
                 filled[key] = sleeper[key]
@@ -898,6 +924,15 @@ def self_check():
     assert parts2["1"]["rec_yd"] == 69.5, "consensus must win over a PrizePicks line"
     assert set(borrowed2["1"]) == {"rec"}, borrowed2["1"]
     assert share2["1"] < share["1"], (share2["1"], share["1"])
+    # An any-scorer price replaces both Sleeper touchdown fills and keeps their mix.
+    mixed = {("1", 1): {"rec": 5, "rec_td": 0.3, "rush_td": 0.1}}
+    sources = {}
+    total, borrowed3, _, parts3 = vegas_projection(
+        fake_prop, fake_players, mixed, 1, None, sources, {"1": {"any_td": 0.8}, "2": {"any_td": 0.5}})
+    assert parts3["1"]["rec_td"] == 0.6 and parts3["1"]["rush_td"] == 0.2, parts3["1"]
+    assert set(borrowed3["1"]) == {"rec"} and sources["1"]["rec_td"] == "Polymarket US"
+    assert set(total) == {"1"}, "a touchdown price alone must not create a Vegas row"
+    assert split_any_td(0.4, "WR", {}) == {"rec_td": 0.4} and split_any_td(0.4, "QB", {}) == {"rush_td": 0.4}
     # 69.5 receiving yards is the only real line, worth 7.0 of 14.3 points once
     # ppr_score rounds. The rest, 5 receptions plus 0.4 receiving TDs, is
     # borrowed, so just over half this "market" projection is actually Sleeper.
@@ -1097,7 +1132,7 @@ def main():
         "games": games,
         "sources": {
             "schedule": "nflverse current NFL schedule, kickoff converted from Eastern to UTC",
-            "vegas": "Full-PPR estimate from price-adjusted BettingPros consensus (or sportsbook fallback), then Polymarket US quotes, current-game standard PrizePicks lines, and Sleeper fills. Direct Polymarket US PPR and PrizePicks fantasy-score lines are separate market references.",
+            "vegas": "Full-PPR estimate from price-adjusted BettingPros consensus (or sportsbook fallback), then Polymarket US quotes (including each player's 1+ touchdown price), current-game standard PrizePicks lines, and Sleeper fills. Direct Polymarket US PPR and PrizePicks fantasy-score lines are separate market references.",
             "sleeper": "Sleeper weekly pts_ppr (offense/K/DEF), yuH IDP scoring (IDP), and D/ST component projections",
             "ecr": "FantasyPros weekly expert consensus rankings",
             "gibbs": f"FantasyPros weekly {tracked_scoring.get('gibbs', 'PPR')} ranking for Jacob Gibbs, expert {GIBBS_EXPERT_ID}",
