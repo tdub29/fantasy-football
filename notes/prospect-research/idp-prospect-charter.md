@@ -97,8 +97,9 @@ own correlation, all defenders ranked together, and C0.
   against 209 and 252 on the M0 curve. Putting edge LBs on the DL curve moved the all-defender within-class
   Spearman from 0.404 to 0.451 on picks 1 to 64 (100% of draws) and 0.623 to 0.624 on all picks (68%).
 - Decision: M0 stays. The all-picks result misses the 90% bar. The page marks these players and says their overall
-  rank likely runs high. "Edge LB on the DL curve" is the named challenger for the 2024 class, scored on the
-  all-defender Spearman for all picks under rule 1, with picks 1 to 64 reported beside it.
+  rank likely runs high. "Edge LB on the DL curve" is the named challenger, scored after Week 18 of 2026
+  on classes 2013 to 2024 together, all-defender Spearman, all picks, under rule 1. The 2024 class alone and picks
+  1 to 64 are reported beside it. It was picked after 2024 points were visible, so 2024 alone cannot confirm it.
 - Serving fix: position is now the draft listing, as the contract says, and ranks are set before players who left
   the league are dropped. The first build used Sleeper's current listing.
 - The 2024 class is not blind: its points to date were in the committed inputs when the orders were frozen. Its

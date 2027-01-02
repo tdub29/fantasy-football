@@ -16591,11 +16591,11 @@
     const ROLE = { EDGE:'Edge', IDL:'Interior', CB:'CB', S:'S', RUSH:'Edge', OFF:'LB' };
     const cols = [
       ['n', 'Player', { asc:true }],
+      ['rk', 'PRJ', { right:true, asc:true, title:`Our rank ${one ? `among ${pos}s` : 'across DL, LB and DB'} from ${pro
+        ? `draft pick, ${nflYears[nflYears.length - 1]}-${nflYears[0]} classes together` : 'mock pick. Accuracy before the draft is untested'}` }],
       ['role', 'Role', { asc:true, title:'Edge or interior, linebacker, corner or safety, as listed before the draft' }],
       multi ? ['cls', 'Class', { right:true, asc:true, title: pro ? 'Draft he went in' : 'First draft he is eligible for; a mocked player is in the next one' }] : null,
       ['pk', pro ? 'Pick' : 'Mock', { right:true, asc:true, title: pro ? 'Draft pick' : 'Median pick in public mock drafts, counting the ones that leave him out' }],
-      ['rk', 'PRJ', { right:true, asc:true, title:`Our rank ${one ? `among ${pos}s` : 'across DL, LB and DB'} from ${pro
-        ? `draft pick, ${nflYears[nflYears.length - 1]}-${nflYears[0]} classes together` : 'mock pick. Accuracy before the draft is untested'}` }],
       ...(pro ? [
         ['pts', 'yuH pts', { right:true, title:'yuH points since he was drafted, regular season' }],
         ['ppg', `${M.season} yuH/G`, { right:true, title:`yuH points per game in ${M.season}` }],
