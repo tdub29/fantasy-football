@@ -483,14 +483,24 @@ the card still shows the stat as posted.
   Project >= 20, Long Shot below. Percentiles are against every drafted player at the position since
   2008, on out-of-sample talent scores (development leave-one-class-out, holdout walk-forward), so the
   tier hit rates below are honest ones. Tiers stay on this full-pool percentile; the shown profile percentile (ts) is era-relative (2026-12-01).
-- **Comps** (2027-01-02, `experiments/ledger-st.md`): the three nearest historical draftees on two equal
-  halves. One is the standardized features, each weighted by its absolute coefficient (draft pick included
-  for NFL players, not for college players). The other is play style: how he was used, how he produced and
-  his size (`projections/prospect_styles.py`). On held-out classes style lowered the average gap to his NFL
-  role for drafted players at all four positions, clearly at QB and WR only. It made college TE comps worse, so
-  those use the profile half alone.
-- **Play style**: 2 to 4 groups per position with a percent in each. Display and comps only. Added to the
-  projections it failed the gates at every position, so no chance or score uses it.
+- **Comps** are examples of similar players, not a forecast. Two rules are live (`experiments/ledger-comps.md`):
+  - Drafted players, college RBs and college TEs: nearest draftees since 2008 on build (height, weight, 40), role
+    (play-style rates) and merit (talent score, age, draft pick), a third each, with a cutoff. College players have no
+    40, and only a mock pick, if they have one. On past classes these matched NFL role better than three random
+    draftees at drafted QB, RB and WR and college RB and TE. Drafted TE is unproven.
+  - College QBs and WRs: the scoring inputs weighted by coefficient plus the play-style rates. At QB that is production,
+    play style, weight, age and conference; at WR production, play style, size, recruiting stars and early entry
+    (`experiments/ledger-st.md`).
+  - Against guessing the position average for NFL role, the first rule is better only at drafted QB (+1.309) and is
+    worse at drafted TE (-0.325, -0.571 to -0.079). The second rule is not separated from the average: college QB
+    +1.02 (-0.28 to +2.33), college WR -0.23 (-0.48 to +0.02). The nearest draft picks say as much or more about points
+    at most positions.
+- **Play style**: 3 or 4 groups at QB, RB and WR with a percent in each. A rough description: the groups shift when
+  draft classes change. No label at TE, where one group fits best. Added to the projections it failed the gates at
+  every position, so no chance or score uses it.
+- **Rebuilding M7**: the college store is revised upstream, so served chances cannot be rebuilt from older commits.
+  `experiments/m7-inputs-2027-01-02.csv` freezes the inputs as of that date. Recomputed on current data, QB M7 is worse
+  than draft slot alone (0.395 against 0.363). Served chances are frozen.
 
 ## Read these before trusting a number
 

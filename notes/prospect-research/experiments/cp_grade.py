@@ -26,13 +26,16 @@ for mode in ("drafted", "college"):
     rows = []
     for c, tr, te in st.m7.fwd_folds(tp, win):
         cols = st.bpm.FEATS[pos] + (["log_pick"] if mode == "drafted" else [])
-        A = tp[cols].to_numpy(float)
+        X = tp.copy()
+        if mode == "college" and "speed_score" in X:
+            X.loc[te, "speed_score"] = np.nan   # built from the 40, which a college player has not run
+        A = X[cols].to_numpy(float)
         pipe = (st.bpm.fit_full if mode == "drafted" else st.bpm.fit_talent)(A[tr], y[tr], None)
         Zo = pipe[:-1].transform(A) * np.abs(pipe[-1].coef_[0])
         sm, ref = styles(tr), np.flatnonzero(tr)
         S = sm.transform(tot)
         mz, ms = st.pst.median_distance(Zo[ref]), st.pst.median_distance(S[ref])
-        B = tp[st.bpm.FEATS[pos]].to_numpy(float)
+        B = X[st.bpm.FEATS[pos]].to_numpy(float)
         tal = st.bpm.logit(st.bpm.fit_talent(B[tr], y[tr], None).predict_proba(B)[:, 1])
         F = pc.traits(pos, tp, tot, sm, tal, tp.log_pick)
         m = pc.Comps(pos, F.iloc[ref])

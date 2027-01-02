@@ -15771,7 +15771,7 @@
   // score). M6 (m6.players) remains the fallback row; PM_EVIDENCE states how M7 did on past classes (M7.json,
   // forward folds). A drafted player with no linked college record falls back to the draft-slot curve, labelled.
   const PM_EVIDENCE = {
-    QB: 'QB model check: an edge over draft slot alone is unproven. On past draft classes the error was 0.361 vs 0.363, better in only 57% of draft-class resamples; most of that came from 7 second-round passers, and the 2020+ classes went the other way. Calibration slope 0.90.',
+    QB: 'QB model check: an edge over draft slot alone is unproven. On past draft classes the error was 0.361 vs 0.363, better in only 57% of draft-class resamples; most of that came from 7 second-round passers, and the 2020+ classes went the other way. Rerun on college stats revised since, it was worse than draft slot alone: 0.395 vs 0.363. Calibration slope 0.90.',
     RB: 'RB model check: an edge over draft slot alone is unproven. On past draft classes the error was 0.455 vs 0.464, better in 84% of draft-class resamples, under the 90% bar and before allowing for picking the best of three versions. Calibration slope 0.88.',
     WR: 'WR model check: an edge over draft slot alone is unproven. On past draft classes the error was 0.343 vs 0.351, better in 83% of draft-class resamples, under the 90% bar and before allowing for picking the best of three versions. Calibration slope 0.85.',
     TE: 'TE model check: an edge over draft slot alone is unproven. On past draft classes the error was 0.401 vs 0.404, a small gain that does not hold up after allowing for picking the best of three versions (p = 0.12). Calibration slope 0.80. Both ran high for tight ends (24% forecast vs 19% hit).',
@@ -15900,7 +15900,7 @@
   function pmComps(cp) {
     if (!cp) return null;
     if (!cp.length) return h('div', { class:'tip prm-comps' }, 'No close comp');
-    return h('div', { class:'tip prm-comps', title:'Drafted players and college RBs are matched on size, speed, role, production, age and draft slot. College QBs and WRs are matched on production and play style, college TEs on production.' }, 'Comps: ',
+    return h('div', { class:'tip prm-comps', title:'Examples of similar players drafted since 2008, not a forecast. Drafted players are matched on size, speed, role, production, age and draft slot. College RBs and TEs are matched the same way without a 40 time, and on a mock pick only if they have one. College QBs are matched on production, play style, weight, age and conference. College WRs are matched on production, play style, size, recruiting stars and early entry.' }, 'Comps: ',
       ...cp.map(([n, y, pk, ppg, hit], i) => {
         const result = ppg == null ? 'no qualifying NFL season' : `best ${Number(ppg).toFixed(1)} PPG, ${hit ? 'hit' : 'miss'}`;
         return h('span', { class:'prm-comp' },
@@ -16025,14 +16025,16 @@
     return { hp, wp, label: { 'short heavy':'compact', 'tall light':'long' }[`${hw} ${ww}`] || [hw, ww].filter(Boolean).join(', ') || 'average size' };
   }
   // Play style from projections/prospect_styles.py: groups learned from college use, production and size.
-  // Under 70% in one group is a mix of his top two. No chance or score uses it.
+  // Under 70% in one group is a mix of his top two. No chance or score uses it. Tight ends get none: one group
+  // fit them better than two in every past-class test (ledger-st.md).
   function pmStyle(r) {
+    if (r.p === 'TE') return null;
     const defs = (((window.PROSPECT_MODEL || {}).pos || {})[r.p] || {}).styles;
     if (!defs || !r.sy) return null;
     const top = r.sy.map((v, i) => [v, defs[i]]).sort((x, y) => y[0] - x[0]);
     const name = top[0][0] >= 70 ? top[0][1].n : `${top[0][1].n} / ${top[1][1].n.toLowerCase()} mix`;
     return { label: name + (r.syl ? ' (limited data)' : ''),
-      title: `${top.filter(([v]) => v >= 5).map(([v, d]) => `${v}% ${d.n} (${d.d})`).join('; ')}. Against drafted ${r.p}s. Used for comps, not for any chance or score.` };
+      title: `${top.filter(([v]) => v >= 5).map(([v, d]) => `${v}% ${d.n} (${d.d})`).join('; ')}. Against drafted ${r.p}s. Rough description: groups shift when draft classes change. Not used for any chance or score.` };
   }
   const pmStyleCell = (r) => { const s = pmStyle(r); return s && pmBioCell('Play style', s.label, s.title); };
   // Card face after Dynasty Domain's prospect card (Trevor, 2026-10-10): a hero band with the
@@ -16469,7 +16471,7 @@
             : 'Past slot score: average score at that fantasy slot from 2014 through 2026, using actual NFL picks. Score percentiles are relative to position. A slot can change because the player at it plays a different position.',
           'Past starter %: share who reached the starter line at that slot or within one pick, 2014 through 2022. Each estimate uses at most 27 players.',
           'NFL pick comps: historical prospects at the same position with the nearest actual NFL picks among players with cards since 2014.',
-          'College profile compares a player\'s college inputs to past drafted players at his position. Comps are past draftees. Drafted players and college RBs are matched on size, speed, role, production, age and draft slot. College QBs and WRs are matched on production and play style, college TEs on production. Use Table to include players without mock picks.',
+          'College profile compares a player\'s college inputs to past drafted players at his position. Comps are examples drafted since 2008, not a forecast. Drafted players are matched on size, speed, role, production, age and draft slot. College RBs and TEs are matched the same way without a 40 time, and on a mock pick only if they have one. College QBs are matched on production, play style, weight, age and conference. College WRs are matched on production, play style, size, recruiting stars and early entry. Use Table to include players without mock picks.',
           'TEP uses KeepTradeCut\'s current half-point tight end premium. It has not been tested on past drafts.',
         ] : []),
         `Percentile of hit-line odds vs drafted peers, ${pmPoolYears()} classes (QB/TE: top-12 yrs 1-4; RB/WR: top-24 yrs 1-3, 8+ G).`,

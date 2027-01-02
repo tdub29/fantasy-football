@@ -107,8 +107,10 @@ class StyleModel:
         return pd.DataFrame(self.gm_.means_[self.order_], columns=inputs(self.pos))
 
     def describe(self) -> list[dict]:
-        """Each named group and the three inputs that set it apart most, against the average drafted player."""
-        return [{"n": n, "d": ", ".join(WORDS[c][int(v > 0)] for c, v in row.reindex(row.abs().sort_values(ascending=False).index)[:3].items())}
+        """Each named group and up to three inputs that set it apart, against the average drafted player. An input
+        under a quarter of a standard deviation from average is not a trait."""
+        top = lambda row: row.reindex(row.abs().sort_values(ascending=False).index)[:3]
+        return [{"n": n, "d": ", ".join(WORDS[c][int(v > 0)] for c, v in top(row).items() if abs(v) >= 0.25)}
                 for n, (_, row) in zip(self.names_, self.centers().iterrows())]
 
     def limited(self, tot: pd.DataFrame) -> np.ndarray:
@@ -127,9 +129,9 @@ FROZEN = Path(__file__).with_name("prospect-styles.json")
 # First matching rule names a group from its center, in standard deviations against drafted players.
 NAMES = {
     "QB": [("Run-first", lambda c: c.run_share > 1), ("Pocket", lambda c: c.run_share < -0.4), ("Mixed run-pass", lambda c: True)],
-    "RB": [("Receiving or fullback", lambda c: c.rec_share_touches > 1.5), ("Explosive", lambda c: c.explosive_rate > 0.5), ("Volume", lambda c: True)],
-    "WR": [("Gadget", lambda c: c.carry_share_touches > 1.5), ("Big outside", lambda c: c.weight > 0.3),
-           ("Small deep", lambda c: c.yds_per_rec > 0.3), ("Small short-area", lambda c: True)],
+    "RB": [("Receiving or fullback", lambda c: c.rec_share_touches > 1.5), ("Explosive", lambda c: c.explosive_rate > 0.5), ("Fewer big plays", lambda c: True)],
+    "WR": [("Gadget", lambda c: c.carry_share_touches > 1.5), ("Big", lambda c: c.weight > 0.3),
+           ("Small, longer gains", lambda c: c.yds_per_rec > 0.3), ("Small, shorter gains", lambda c: True)],
     "TE": [("Receiving", lambda c: c.team_yds_share > 0.3), ("Big-bodied", lambda c: True)],
 }
 
