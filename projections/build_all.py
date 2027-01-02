@@ -124,6 +124,8 @@ STEPS = [
     # the guard that the talent model never sees draft capital.
     ("prospect model self-check",  PROJ / "build_prospect_model.py",      True, ["--self-check"]),
     ("college prospect model",     PROJ / "build_prospect_model.py",      True, [], 1800),  # ~8 min on a full run
+    # IDP prospect ranks: refits on the committed inputs, rereads the mocks and this season's college box scores.
+    ("IDP prospect ranks",         PROJ / "serve_idp_prospects.py",      True),
     # Card production grades: the drafted-player reference behind the dominator, breakout age
     # and RB YPC grades. Reads prospect-model.js, so it runs after it.
     ("production grades",          PROJ / "build_production_grades.py",   True),
@@ -169,7 +171,7 @@ TRACKED = [
     "ktc.js", "ktc-history.js", "players.js", "leagues.js", "projections.js", "categories.js",
     "environment.js", "sos.js", "sos-grid.js", "sleeper-idp.js", "player-info.js",
     "jacob-gibbs.js", "expert-rankings.js", "fantasypros-experts.js", "alexandria.js",
-    "idp-dvp.js", "idp-xstats.js", "kickers.js", "gibbs-week.js", "gibbs-ros.js", "gibbs-ppr.js", "advanced.js", "prospect.js", "prospect-model.js", "capital-ratings.js", "mock-consensus.js", "contracts.js", "weather.js", "defense.js", "defense-weekly.js", "usage-weekly.js", "idp-advanced.js", "fumbles.js", "weekly-rankings.js", "sleeper-market.js", "faab.js", "trade-history.js", "context.js", "history.js",
+    "idp-dvp.js", "idp-xstats.js", "kickers.js", "gibbs-week.js", "gibbs-ros.js", "gibbs-ppr.js", "advanced.js", "prospect.js", "prospect-model.js", "capital-ratings.js", "mock-consensus.js", "idp-prospects.js", "contracts.js", "weather.js", "defense.js", "defense-weekly.js", "usage-weekly.js", "idp-advanced.js", "fumbles.js", "weekly-rankings.js", "sleeper-market.js", "faab.js", "trade-history.js", "context.js", "history.js",
 ]
 
 def run(label, script, timeout=600, args=()):

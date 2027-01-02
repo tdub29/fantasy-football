@@ -359,7 +359,7 @@
     'idp-xstats.js': 'IDP rankings (FP ECR)', 'idp-advanced.js': 'IDP advanced stats',
     'kickers.js': 'Kicker projections', 'advanced.js': 'Advanced stats',
     'prospect.js': 'Prospect profiles', 'prospect-model.js': 'Prospect scores',
-    'capital-ratings.js': 'Draft capital ratings', 'mock-consensus.js': 'Mock draft consensus',
+    'capital-ratings.js': 'Draft capital ratings', 'mock-consensus.js': 'Mock draft consensus', 'idp-prospects.js': 'IDP prospect ranks',
     'contracts.js': 'NFL contracts', 'weather.js': 'Game weather',
     'defense.js': 'Defense matchups', 'defense-weekly.js': 'Weekly defense stats',
     'usage-weekly.js': 'Weekly usage trends', 'fumbles.js': 'Ball security',
@@ -16323,7 +16323,8 @@
     filterBar.appendChild(h('div', { class:'group' }, h('label', null, 'Pos'),
       h('div', { class:'toggle-group rankings-pos-toggle', role:'group', 'aria-label':'Position' },
         ...['ALL', ...POSL].map(p => h('button', { class:`toggle${p === pos ? ' active' : ''}`, 'aria-pressed':String(p === pos),
-          onclick:() => go(p, cls) }, p)))));
+          onclick:() => go(p, cls) }, p)),
+        (window.LEAGUES || []).some(l => l.is_idp) ? h('button', { class:'toggle', 'aria-pressed':'false', onclick:() => navigate('#prospects/IDP') }, 'IDP') : null)));
     const clsOptions = strength ? classYears.map(y => h('option', {
       value:`strength-${y}`, selected: y === strengthYear ? '' : null,
     }, String(y))) : [
@@ -16544,6 +16545,127 @@
             return h('td', { class:`${o.right ? 'right ' : ''}${o.fit ? 'fit ' : ''}tnum${o.cls || ''}${cf ? cf.cls : ''}`, style: cf ? cf.style : null }, fmtCell(r, k)); })))));
       if (hist && rows.some(r => !r.id)) card.appendChild(h('div', { class:'prm-legend muted' }, h('span', { class:'prm-future-key', 'aria-hidden':'true' }), 'Hatched = Future class'));
       appendTable(card, tbl);
+    }
+    render();
+  }
+
+  // #prospects/<IDP|DL|LB|DB>/<future|drafted|year>: defenders. Draft pick alone ordered past classes as well as
+  // every richer model (notes/prospect-research/idp-prospect-charter.md), so the rank is a pick curve and no odds
+  // or points are shown. College rows have no card: everything on file is in the table.
+  const idpProspectSort = { key:'rk', dir:'asc', q:'' };
+  const IDP_PROSPECT_TABS = ['IDP', 'DL', 'LB', 'DB'];
+  function viewIdpProspects(posArg, clsArg) {
+    const main = $('#main'); main.innerHTML = '';
+    const M = window.IDP_PROSPECTS;
+    if (!M) { main.appendChild(noData('The IDP prospect ranking', 'projections/serve_idp_prospects.py')); return; }
+    const pos = IDP_PROSPECT_TABS.includes(posArg) ? posArg : 'IDP', one = pos !== 'IDP', POSL = IDP_PROSPECT_TABS.slice(1);
+    const nfl = Object.entries(M.nfl).map(([id, r]) => ({ ...r, id, cls:r.y }));
+    const years = (rows) => [...new Set(rows.map(r => r.cls))].sort((a, b) => a - b);
+    const colYears = years(M.college), nflYears = years(nfl).reverse();
+    const cls = clsArg === 'drafted' || [...colYears, ...nflYears].includes(Number(clsArg)) ? String(clsArg) : 'future';
+    const pro = cls === 'drafted' || nflYears.includes(Number(cls)), multi = cls === 'future' || cls === 'drafted';
+    const all = (pro ? nfl : M.college).filter(r => (!one || r.p === pos) && (multi || r.cls === Number(cls)));
+    const go = (p, c) => {
+      history.pushState(null, '', `#prospects/${p}${c === 'future' ? '' : `/${c}`}`);
+      viewIdpProspects(p, c);
+      requestAnimationFrame(() => { wrapDataTables(); collapseFiltersOnPhone();
+        const btn = document.querySelector('#main .filters-toggle');
+        if (btn && btn.getAttribute('aria-expanded') === 'false') btn.click(); });
+    };
+    main.appendChild(breadcrumbs([{ label:'Tools' }, { label:'Prospects' }]));
+    main.appendChild(pageHeader({ eyebrow:'IDP PROSPECTS', title: pro ? 'Drafted IDP prospects' : 'College IDP prospects',
+      sub: pro ? 'Draft-day rank and yuH scoring since' : 'Ranked by mock draft pick, then college production' }));
+    const chips = (label, opts, on, pick) => h('div', { class:'group' }, h('label', null, label),
+      h('div', { class:'toggle-group rankings-pos-toggle', role:'group', 'aria-label':label },
+        ...opts.map(([v, text]) => h('button', { class:`toggle${v === on ? ' active' : ''}`, 'aria-pressed':String(v === on), onclick:() => pick(v) }, text))));
+    const classes = [['future', 'Future classes'], ...colYears.map(y => [y, y]),
+      ['drafted', `Drafted ${nflYears[nflYears.length - 1]}-${nflYears[0]}`], ...nflYears.map(y => [y, `${y} drafted`])];
+    main.appendChild(h('div', { class:'filters prm-filters' },
+      h('div', { class:'group' }, h('label', null, 'Search'), h('input', { type:'search', placeholder:'Search prospects', value:idpProspectSort.q,
+        'aria-label':'Search prospects', oninput:(e) => { idpProspectSort.q = e.target.value.trim(); render(); } })),
+      chips('Side', [['ALL', 'Offense'], ['IDP', 'IDP']], 'IDP', (v) => { if (v === 'ALL') navigate('#prospects'); }),
+      chips('Pos', [['IDP', 'ALL'], ...POSL.map(p => [p, p])], pos, (v) => go(v, cls)),
+      h('div', { class:'group' }, h('label', null, 'Class'), h('select', { 'aria-label':'Filter by draft class', onchange:(e) => go(pos, e.target.value) },
+        ...classes.map(([v, text]) => h('option', { value:String(v), selected: cls === String(v) ? '' : null }, String(text)))))));
+
+    const ROLE = { EDGE:'Edge', IDL:'Interior', CB:'CB', S:'S', RUSH:'Edge', OFF:'LB' };
+    const cols = [
+      ['n', 'Player', { asc:true }],
+      ['rk', 'PRJ', { right:true, asc:true, title:`Our rank ${one ? `among ${pos}s` : 'across DL, LB and DB'} from ${pro
+        ? `draft pick, ${nflYears[nflYears.length - 1]}-${nflYears[0]} classes together` : 'mock pick. Accuracy before the draft is untested'}` }],
+      ['role', 'Role', { asc:true, title:'Edge or interior, linebacker, corner or safety, as listed before the draft' }],
+      multi ? ['cls', 'Class', { right:true, asc:true, title: pro ? 'Draft he went in' : 'First draft he is eligible for; a mocked player is in the next one' }] : null,
+      ['pk', pro ? 'Pick' : 'Mock', { right:true, asc:true, title: pro ? 'Draft pick' : 'Median pick in public mock drafts, counting the ones that leave him out' }],
+      ...(pro ? [
+        ['pts', 'yuH pts', { right:true, title:'yuH points since he was drafted, regular season' }],
+        ['ppg', `${M.season} yuH/G`, { right:true, title:`yuH points per game in ${M.season}` }],
+        ['dyn', 'PRJ dyn', { right:true, asc:true, title:'Our yuH dynasty rank among all defenders, from NFL play' }],
+        ['t', 'Team', { asc:true }],
+      ] : [
+        ['cy', 'yuH/G', { right:true, title:`${M.season} college box score in yuH scoring, per team game. No forced fumbles or QB hits on file` }],
+        ['tkl', 'Tkl', { right:true, title:`${M.season} tackles` }], ['tfl', 'TFL', { right:true, title:'Tackles for loss' }],
+        ['sk', 'Sack', { right:true, title:'Sacks' }], ['pd', 'PD', { right:true, title:'Passes defended' }], ['int', 'INT', { right:true, title:'Interceptions' }],
+        ['st', 'Stars', { right:true, title:'High school recruiting stars' }], ['wt', 'Wt', { right:true, title:'Listed weight' }],
+      ]),
+    ].filter(Boolean);
+    const get = (r, k) => k === 'role' ? ROLE[r.r] : k === 'rk' ? (one ? r.pr : r.rk)
+      : k === 'ppg' ? window.IDP_XSTATS?.players?.[r.id]?.ytd : k === 'dyn' ? window.IDP_DYNASTY?.players?.[r.id]?.rank : r[k];
+    const mockNote = (r) => r.pk == null ? 'No mock draft names him'
+      : `${r.nm} of ${M.mocks.length} mocks, picks ${r.lo} to ${r.hi}${r.thin ? '; too few list him to settle a pick' : ''}`;
+    const shaky = (r) => r.thin || r.nm === 1;
+    const edgeLb = (r) => pro && !one && r.r === 'RUSH';
+    const cell = (r, k) => {
+      const v = get(r, k);
+      if (k === 'n') return h('div', { class:'hs-cell' }, playerShot(r, 22), h('div', { class:'name-cell', title:[v, r.sch].filter(Boolean).join(', ') },
+        r.id ? tablePlayerName(v, r.p, r.id, { tag:'button', type:'button', class:'name player-name-button',
+          onclick:(e) => { e.stopPropagation(); openPlayerDetail(r.n, r.id); } }) : tablePlayerName(v, r.p),
+        h('span', { class:'muted prm-school' }, r.sch || '')));
+      const mock = !pro && (k === 'pk' || k === 'rk');
+      if (v == null) return h('span', { class:'muted', title: mock ? mockNote(r) : 'Not on file' }, '·');
+      if (mock) return h('em', { title:mockNote(r) }, (k === 'pk' ? pmDec(v) : String(v)) + (shaky(r) ? '*' : ''));
+      if (k === 'rk' && edgeLb(r)) return h('span', { title:'Edge rusher listed as LB: his overall rank likely runs high' }, `${v}†`);
+      return k === 'cy' || k === 'ppg' ? v.toFixed(1) : String(v);
+    };
+    const card = h('div', { class:'card' });
+    main.appendChild(card);
+    const each = (k) => POSL.map(p => `${p} ${M.test[p][k].toFixed(2)}`).join(', ');
+    main.appendChild(h('details', { class:'source-note' }, h('summary', null, 'How the rank works'), h('ul', { class:'source-note-list' }, ...[
+      pro && !one ? '† Edge rusher listed as LB. His overall rank likely runs high: on 2013-2023 top-64 picks, these players averaged 194 yuH points over three seasons and off-ball linebackers 304.' : null,
+      pro ? null : '* one mock only, or too few mocks list him to settle a pick.',
+      'PRJ is draft pick order inside DL, LB and DB. Across positions it uses what each pick has returned in yuH points over three seasons. Only the order inside each position was tested against other models.',
+      `On the ${POSL.reduce((a, p) => a + M.test[p].n, 0).toLocaleString()} defenders drafted 2013-2023, pick order matched three-year yuH points with rank correlations of ${each('pick')}. Adding college stats, age, size, recruiting and role did not pass the test against it at any position.`,
+      pro ? 'PRJ stays as it was on draft day, at the position he was drafted at. PRJ dyn is the one that moves with NFL play. Players on no NFL roster this season are left out, so some ranks are skipped.'
+        : `College players are ranked at their median pick in ${M.mocks.length} mock drafts, counting the ones that leave them out (${M.mocks.map(s => s.name).join(', ')}). How well a mock pick works months before the draft is untested.`,
+      pro ? null : `Players no mock names have no rank and sort by their ${M.season} college line in yuH scoring. College production alone is a weak guide: a model of it reached only ${each('line')} on the same drafted players.`,
+    ].filter(Boolean).map(s => h('li', null, s)))));
+    function render() {
+      card.innerHTML = '';
+      const q = idpProspectSort.q.toLowerCase();
+      const rows = all.filter(r => !q || `${r.n} ${r.sch || ''}`.toLowerCase().includes(q));
+      if (!rows.length) { card.appendChild(h('div', { class:'empty' }, q ? 'No prospects match that search.' : 'No prospects in this group.')); return; }
+      // A class no mock covers has no ranks, so it opens on production.
+      const ask = cols.some(c => c[0] === idpProspectSort.key) ? idpProspectSort : { key:'rk', dir:'asc' };
+      const { key, dir } = ask.key === 'rk' && !all.some(r => r.rk) ? { key:'cy', dir:'desc' } : ask;
+      const sgn = dir === 'desc' ? -1 : 1;
+      const blank = (x, y) => (x == null) - (y == null);
+      const tie = (a, b) => blank(a.rk, b.rk) || (a.rk != null ? a.rk - b.rk || b.cls - a.cls : a.cls - b.cls || b.cy - a.cy);
+      rows.sort((a, b) => {
+        const x = get(a, key), y = get(b, key);
+        if (x == null || y == null) return blank(x, y) || tie(a, b);
+        return (typeof x === 'string' ? x.localeCompare(y) : x - y) * sgn || tie(a, b);
+      });
+      const head = ([k, label, o]) => {
+        const on = k === key;
+        const act = () => { Object.assign(idpProspectSort, { key:k, dir: on ? (dir === 'desc' ? 'asc' : 'desc') : o.asc ? 'asc' : 'desc' }); render(); };
+        return h('th', { class:`clickable${on ? ' sort-active' : ''}${o.right ? ' right' : ''}`, title:o.title, tabindex:'0',
+          'aria-sort': on ? (dir === 'desc' ? 'descending' : 'ascending') : 'none', onclick:act,
+          onkeydown:(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } } }, label + (on ? (dir === 'desc' ? ' ↓' : ' ↑') : ''));
+      };
+      appendTable(card, h('table', { class:'data prm-table fit-num snug' },
+        h('thead', null, h('tr', null, h('th', { class:'right' }, '#'), ...cols.map(head))),
+        h('tbody', null, ...rows.map((r, i) => h('tr', r.id ? { class:'clickable', onclick:() => openPlayerDetail(r.n, r.id) } : null,
+          h('td', { class:'right tnum' }, String(i + 1)),
+          ...cols.map(([k, , o]) => h('td', { class:`${o.right ? 'right ' : ''}tnum` }, cell(r, k))))))));
     }
     render();
   }
@@ -24198,6 +24320,16 @@
         case 'stats':      return viewStats(rest[0], rest[1]);
         case 'draft':      return viewDraft(rest[0]);
         case 'prospects': {
+          if (IDP_PROSPECT_TABS.includes(rest[0])) {
+            if (window.IDP_PROSPECTS) return viewIdpProspects(rest[0], rest[1]);
+            $('#main').replaceChildren(h('div', { class:'empty', role:'status' }, 'Loading IDP prospects…'));
+            const renderIdp = () => {
+              if (location.hash !== hash) return;
+              viewIdpProspects(rest[0], rest[1]);
+              requestAnimationFrame(() => { wrapDataTables(); collapseFiltersOnPhone(); focusScrollRegions(); });
+            };
+            return loadSeasonScript('idp-prospects.js', () => window.IDP_PROSPECTS).then(renderIdp, renderIdp);
+          }
           if (window.COLLEGE_CLASS_GRADES) return viewProspects(rest[0], rest[1]);
           $('#main').replaceChildren(h('div', { class:'empty', role:'status' }, 'Loading prospect grades…'));
           const renderProspects = () => {

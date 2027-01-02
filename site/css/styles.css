@@ -469,7 +469,7 @@ table.data .expert-rank-col { width: 76px; white-space: nowrap; }
   .view-short { display: inline; }
   /* Six views on one row: size each button to its label and share what is left. */
   .player-viewbar .toggle-group { display: flex; flex-wrap: nowrap; gap: 3px; }
-  .player-viewbar .toggle { flex: 1 1 auto; min-width: 0; padding-inline: 3px; font-size: clamp(0.62rem, 3vw, 0.8rem); letter-spacing: 0; white-space: nowrap; }
+  .player-viewbar .toggle, .prm-viewbar .toggle { flex: 1 1 auto; min-width: 0; padding-inline: 3px; font-size: clamp(0.62rem, 3vw, 0.8rem); letter-spacing: 0; white-space: nowrap; }
 }
 .sleeper-weeks-table { min-width: 1480px; }
 .weekly-rankings-table tbody tr,
