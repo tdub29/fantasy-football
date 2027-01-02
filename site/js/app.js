@@ -16550,9 +16550,10 @@
     render();
   }
 
-  // #prospects/<IDP|DL|LB|DB>/<future|drafted|year>: defenders. Draft pick alone ordered past classes as well as
-  // every richer model (notes/prospect-research/idp-prospect-charter.md), so the rank is a pick curve and no odds
-  // or points are shown. College rows have no card: everything on file is in the table.
+  // #prospects/<IDP|DL|LB|DB>/<future|drafted|year>: defenders. No richer model passed the test against draft
+  // pick inside a position (notes/prospect-research/idp-prospect-charter.md), so the rank is a pick curve and no
+  // odds or points are shown. The order across positions is provisional: it is off by role on early picks.
+  // College rows have no card: everything on file is in the table.
   const idpProspectSort = { key:'rk', dir:'asc', q:'' };
   const IDP_PROSPECT_TABS = ['IDP', 'DL', 'LB', 'DB'];
   function viewIdpProspects(posArg, clsArg) {
@@ -16594,9 +16595,9 @@
       ['n', 'Player', { asc:true }],
       ['rk', 'PRJ', { right:true, asc:true, title:`Our rank ${one ? `among ${pos}s` : 'across DL, LB and DB'} from ${pro
         ? `draft pick, ${nflYears[nflYears.length - 1]}-${nflYears[0]} classes together` : 'mock pick. Accuracy before the draft is untested'}` }],
-      ['role', 'Role', { asc:true, title:'Edge or interior, linebacker, corner or safety, as listed before the draft' }],
+      ['role', 'Role', { asc:true, title:'From draft, combine and college listings, weight and college sack rate. A few DBs use their NFL listing' }],
       multi ? ['cls', 'Class', { right:true, asc:true, title: pro ? 'Draft he went in' : 'First draft he is eligible for; a mocked player is in the next one' }] : null,
-      ['pk', pro ? 'Pick' : 'Mock', { right:true, asc:true, title: pro ? 'Draft pick' : 'Median pick in public mock drafts, counting the ones that leave him out' }],
+      ['pk', pro ? 'Pick' : 'Mock', { right:true, asc:true, title: pro ? 'Draft pick' : 'Median pick in public mock drafts. Mocks that leave him out count when enough others list him' }],
       ...(pro ? [
         ['pts', 'yuH pts', { right:true, title:'yuH points since he was drafted, regular season' }],
         ['ppg', `${M.season} yuH/G`, { right:true, title:`yuH points per game in ${M.season}` }],
@@ -16631,12 +16632,14 @@
     main.appendChild(card);
     const each = (k) => POSL.map(p => `${p} ${M.test[p][k].toFixed(2)}`).join(', ');
     main.appendChild(h('details', { class:'source-note' }, h('summary', null, 'How the rank works'), h('ul', { class:'source-note-list' }, ...[
-      pro && !one ? '† Edge rusher listed as LB. His overall rank likely runs high: on 2013-2023 top-64 picks, these players averaged 194 yuH points over three seasons and off-ball linebackers 304.' : null,
+      one ? null : 'The order across DL, LB and DB is provisional. On 2013-2023 top-100 picks, off-ball linebackers and safeties scored more than this curve gives them. Trust the DL, LB and DB tabs more.',
+      pro && !one ? '† Edge rusher listed as LB. His overall rank likely runs high: on 2013-2023 top-64 picks, these players averaged 193 yuH points over three seasons and off-ball linebackers 304.' : null,
+      pro ? null : 'Every college linebacker is ranked as an off-ball LB. One who rushes the passer in the NFL likely ranks high here.',
       pro ? null : '* one mock only, or too few mocks list him to settle a pick.',
-      'PRJ is draft pick order inside DL, LB and DB. Across positions it uses what each pick has returned in yuH points over three seasons. Only the order inside each position was tested against other models.',
-      `On the ${POSL.reduce((a, p) => a + M.test[p].n, 0).toLocaleString()} defenders drafted 2013-2023, pick order matched three-year yuH points with rank correlations of ${each('pick')}. Adding college stats, age, size, recruiting and role did not pass the test against it at any position.`,
-      pro ? 'PRJ stays as it was on draft day, at the position he was drafted at. PRJ dyn is the one that moves with NFL play. Players on no NFL roster this season are left out, so some ranks are skipped.'
-        : `College players are ranked at their median pick in ${M.mocks.length} mock drafts, counting the ones that leave them out (${M.mocks.map(s => s.name).join(', ')}). How well a mock pick works months before the draft is untested.`,
+      'PRJ is draft pick order inside DL, LB and DB. Across positions it uses what each pick has returned in yuH points over three seasons. Only the order inside each position had a test set in advance.',
+      `On the ${POSL.reduce((a, p) => a + M.test[p].n, 0).toLocaleString()} defenders drafted 2013-2023, pick order matched three-year yuH points with rank correlations of ${each('pick')}. Adding college stats, age, size, recruiting and role did not pass the test against it at any position. The test could only detect gains of about 0.03 or more.`,
+      pro ? `PRJ uses draft pick and the position he was drafted at, and does not move with NFL play. It ranks the ${nflYears[nflYears.length - 1]}-${nflYears[0]} classes together, so adding a class can push a player down. PRJ dyn is the one that moves with NFL play. Players who moved to offense or are on no NFL roster this season are left out, so some ranks are skipped.`
+        : `College players are ranked at their median pick in ${M.mocks.length} mock drafts (${M.mocks.map(s => s.name).join(', ')}). Mocks that leave a player out count when enough others list him. How well a mock pick works months before the draft is untested.`,
       pro ? null : `Players no mock names have no rank and sort by their ${M.season} college line in yuH scoring. College production alone is a weak guide: a model of it reached only ${each('line')} on the same drafted players.`,
     ].filter(Boolean).map(s => h('li', null, s)))));
     function render() {

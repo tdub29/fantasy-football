@@ -105,3 +105,40 @@ own correlation, all defenders ranked together, and C0.
 - The 2024 class is not blind: its points to date were in the committed inputs when the orders were frozen. Its
   order was fixed before the window closed. 2025 is the first mostly unseen class.
 - The branch was pushed to the public remote, scores included, before this review. That broke the reviewer contract.
+
+## Addendum 2, 2027-01-02, after the full pipeline review. Written before any candidate below was scored
+
+Corrections to the text above:
+
+- The challenger was misnamed. "Edge LB on the DL curve" alone gives 0.426 on picks 1 to 64 and 52% of draws on all picks.
+  The 0.451 and 68% above come from a second change made with it: off-ball LBs get a curve fit without the edge LBs.
+  That two-curve order is `C2` in `projections/idp_role_curves.py`, and it is the challenger from here on.
+- Edge LBs averaged 193 yuH points on picks 1 to 64, not 194.
+- "Nothing beat pick" meant no gain of about 0.03 or more was detected inside a position. It is not evidence that pick is
+  as good. The bootstrap over 11 classes is also lenient: with no true gain it passes 12 to 20% of the time, not 10%.
+- M2r and M3 need about 930 and 960 training rows. The 2013 to 2017 folds have 377 to 890, so those two were
+  tested short of data.
+- 2024 is not an untouched test. Its points to date were in the inputs when the orders were frozen.
+- Dated public lists existed and were left out of the ladder. FantasyPros dynasty lists from late July 2021 to 2023 trailed
+  pick inside positions by 0.081 rank correlation [-0.018, 0.181], three classes, with edge rushers listed as LB missing.
+
+The gate missed the order that matters. yuH starts two IDP_FLEX, so the pick is made across positions, and M0's only
+modeling choice is how positions interleave. On held-out picks 1 to 100 M0 is too low on off-ball LBs by 2.77 on the
+square-root scale [2.01, 3.52] and on safeties by 2.43 [1.61, 3.26], and too high on edge LBs by 1.16 [-0.36, 2.68].
+M1 gains 0.026 [0.013, 0.038] and M3 0.032 [0.015, 0.049] on that order. That slice was chosen after scores were seen.
+
+Next comparison, all defenders together:
+
+- Primary: mean within-class Spearman with three-year yuH points on picks 1 to 100, against M0. Interval: t with one degree
+  of freedom fewer than the number of classes, 90% two-sided. All picks and picks 1 to 64 are reported beside it.
+- Candidates: M1, M2, M3, `C2`, and `M1p`, which shrinks each role's pick curve toward its position's curve. Five looks.
+  Partial pooling was not considered in the first charter. Edge LBs are the small group: 89 held-out, 36 in the top 64.
+- Classes 2013 to 2023 are development data for all of them. They can choose a candidate, never confirm one.
+- Forward classes cannot confirm one soon. Two can detect a gain of about 0.07 to 0.10; five or six are needed, closing after
+  the 2031 or 2032 season. A switch before then is a judgment on development data, is Trevor's call, and is registered
+  `live-unvalidated`.
+- `C2` and `M1p` orders for 2024 to 2026 are frozen in `experiments/idp-role-prospective-2024-2026.json` before the 2024
+  window closes. The other models are in `experiments/idp-prospective-2024-2026.json`.
+- Not covered: startable value. Only 13% of picks 1 to 100 ever beat the 40th-best IDP season, and most of the role-aware
+  gain is below that line. The top-24 season test is a separate charter.
+- Not verified: that each DL, LB or DB listing was visible on draft day. Sources are revised files without retrieval dates.
