@@ -216,7 +216,7 @@
    },
    "pp_stats": {
     "pass_td": 24.11,
-    "pass_yd": 4275.94,
+    "pass_yd": 4782.29,
     "pass_int": 3.0,
     "rush_yd": 6.0
    },
@@ -654,7 +654,7 @@
   {
    "sleeper_id": "3161",
    "name": "Carson Wentz",
-   "team": "MIN",
+   "team": "NYG",
    "pos": "QB",
    "sleeper_stats": {
     "pass_yd": 221.0,
@@ -1308,14 +1308,16 @@
     "fum_lost": 2.0
    },
    "pp_stats": {
-    "pass_yd": 2858.76,
-    "rush_yd": 549.5,
-    "pass_td": 14.54,
-    "rush_td": 4.1,
-    "pass_int": 9.0
+    "pass_yd": 181.5,
+    "rush_yd": 36.5,
+    "pass_td": 17.0,
+    "pass_int": 9.0,
+    "rush_td": 5.0
    },
    "pp_borrowed": [
-    "pass_int"
+    "pass_td",
+    "pass_int",
+    "rush_td"
    ]
   },
   {
@@ -2170,7 +2172,7 @@
    "pp_stats": {
     "rush_yd": 27.5,
     "rec_yd": 19.5,
-    "rush_td": 4.35,
+    "rush_td": 4.17,
     "rec": 37.0,
     "rec_td": 2.0
    },
@@ -2380,7 +2382,7 @@
    "pp_stats": {
     "rush_yd": 607.09,
     "rec_yd": 2.5,
-    "rush_td": 8.36,
+    "rush_td": 8.3,
     "rec": 19.0,
     "rec_td": 1.0
    },
@@ -2667,7 +2669,7 @@
     "fum_lost": 1.0
    },
    "pp_stats": {
-    "rush_td": 10.52,
+    "rush_td": 10.38,
     "rush_yd": 304.0,
     "rec": 10.0,
     "rec_yd": 75.0,
@@ -2752,7 +2754,7 @@
    "pp_stats": {
     "rush_yd": 39.5,
     "rec_yd": 2.5,
-    "rush_td": 3.91,
+    "rush_td": 5.89,
     "rec": 11.0
    },
    "pp_borrowed": [
@@ -2915,13 +2917,15 @@
     "fum_lost": 2.0
    },
    "pp_stats": {
-    "rush_yd": 906.33,
-    "rec_yd": 574.5,
+    "rush_yd": 59.5,
+    "rec_yd": 40.5,
     "rec": 5,
-    "rush_td": 8.67,
-    "rec_td": 4.35
+    "rush_td": 0.5,
+    "rec_td": 4.0
    },
-   "pp_borrowed": []
+   "pp_borrowed": [
+    "rec_td"
+   ]
   },
   {
    "sleeper_id": "4035",
@@ -3020,7 +3024,7 @@
     "rush_yd": 477.87,
     "rec_yd": 15.5,
     "rec": 2.5,
-    "rush_td": 5.08,
+    "rush_td": 5.19,
     "rec_td": 1.0
    },
    "pp_borrowed": [
@@ -4508,16 +4512,17 @@
     "fum_lost": 1.0
    },
    "pp_stats": {
-    "rec_yd": 649.5,
-    "rec_td": 4.2,
+    "rec_yd": 37.5,
     "rush_yd": 90.0,
     "rush_td": 1.0,
-    "rec": 55.0
+    "rec": 55.0,
+    "rec_td": 4.0
    },
    "pp_borrowed": [
     "rush_yd",
     "rush_td",
-    "rec"
+    "rec",
+    "rec_td"
    ]
   },
   {
@@ -5834,7 +5839,7 @@
   {
    "sleeper_id": "13356",
    "name": "Trebor Peña",
-   "team": "JAX",
+   "team": "KC",
    "pos": "WR",
    "sleeper_stats": {
     "rec": 3.0,
@@ -6044,7 +6049,7 @@
    },
    "pp_stats": {
     "rec_yd": 5.5,
-    "rec_td": 0.51,
+    "rec_td": 0.21,
     "rec": 10.0
    },
    "pp_borrowed": [
@@ -6441,16 +6446,8 @@
     "rec_td": 5.0,
     "fum_lost": 1.0
    },
-   "pp_stats": {
-    "rec_yd": 829.29,
-    "rec_td": 6.23,
-    "rush_yd": 29.0,
-    "rec": 63.0
-   },
-   "pp_borrowed": [
-    "rush_yd",
-    "rec"
-   ]
+   "pp_stats": null,
+   "pp_borrowed": []
   },
   {
    "sleeper_id": "4992",
@@ -6988,14 +6985,15 @@
     "rec_td": 7.0
    },
    "pp_stats": {
-    "rec_yd": 1055.32,
-    "rec_td": 5.7,
+    "rec_yd": 60.5,
     "rush_yd": 6.0,
-    "rec": 80.0
+    "rec": 80.0,
+    "rec_td": 7.0
    },
    "pp_borrowed": [
     "rush_yd",
-    "rec"
+    "rec",
+    "rec_td"
    ]
   },
   {
@@ -8543,7 +8541,7 @@
   {
    "sleeper_id": "13400",
    "name": "Justin Joly",
-   "team": "MIA",
+   "team": "TEN",
    "pos": "TE",
    "sleeper_stats": {
     "rec": 23.0,
