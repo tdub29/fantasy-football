@@ -1,0 +1,151 @@
+{
+ "pass": false,
+ "gate": {
+  "auc_share_over_live": 0.8718,
+  "logloss_share_over_pick": 0.9928,
+  "top10_gain_over_live": 0.111,
+  "calibration_slope": 1.001
+ },
+ "n": 1120,
+ "hits": 41,
+ "classes": 9,
+ "auc": {
+  "role": 0.8506,
+  "pos": 0.8288,
+  "pick": 0.7959,
+  "live": 0.8015
+ },
+ "top10_hits": {
+  "role": 2.111,
+  "pos": 2.333,
+  "pick": 1.556,
+  "live": 2.0
+ },
+ "top10_share_over_live": 0.5705,
+ "logloss": {
+  "role": 0.12542,
+  "pos": 0.12661,
+  "pick": 0.13486
+ },
+ "expected_over_observed": 1.302,
+ "by_role": {
+  "CB": {
+   "n": 159,
+   "hits": 7,
+   "expected": 6.1
+  },
+  "DB": {
+   "n": 148,
+   "hits": 1,
+   "expected": 2.4
+  },
+  "EDGE": {
+   "n": 204,
+   "hits": 7,
+   "expected": 4.4
+  },
+  "IDL": {
+   "n": 191,
+   "hits": 0,
+   "expected": 2.0
+  },
+  "OFF": {
+   "n": 218,
+   "hits": 16,
+   "expected": 24.8
+  },
+  "RUSH": {
+   "n": 67,
+   "hits": 4,
+   "expected": 4.4
+  },
+  "S": {
+   "n": 133,
+   "hits": 6,
+   "expected": 9.2
+  }
+ },
+ "by_class": {
+  "1999": {
+   "hits": 2,
+   "role": 0.826,
+   "pos": 0.785,
+   "pick": 0.773,
+   "live": 0.736,
+   "top10_role": 0,
+   "top10_live": 0
+  },
+  "2000": {
+   "hits": 4,
+   "role": 0.978,
+   "pos": 0.986,
+   "pick": 0.966,
+   "live": 0.982,
+   "top10_role": 3,
+   "top10_live": 4
+  },
+  "2001": {
+   "hits": 1,
+   "role": 0.817,
+   "pos": 0.742,
+   "pick": 0.45,
+   "live": 0.442,
+   "top10_role": 0,
+   "top10_live": 0
+  },
+  "2002": {
+   "hits": 7,
+   "role": 0.824,
+   "pos": 0.81,
+   "pick": 0.794,
+   "live": 0.794,
+   "top10_role": 3,
+   "top10_live": 3
+  },
+  "2003": {
+   "hits": 6,
+   "role": 0.835,
+   "pos": 0.82,
+   "pick": 0.906,
+   "live": 0.913,
+   "top10_role": 3,
+   "top10_live": 4
+  },
+  "2004": {
+   "hits": 4,
+   "role": 0.733,
+   "pos": 0.704,
+   "pick": 0.794,
+   "live": 0.781,
+   "top10_role": 2,
+   "top10_live": 2
+  },
+  "2005": {
+   "hits": 7,
+   "role": 0.897,
+   "pos": 0.845,
+   "pick": 0.794,
+   "live": 0.815,
+   "top10_role": 3,
+   "top10_live": 2
+  },
+  "2006": {
+   "hits": 3,
+   "role": 0.943,
+   "pos": 0.94,
+   "pick": 0.84,
+   "live": 0.878,
+   "top10_role": 2,
+   "top10_live": 0
+  },
+  "2007": {
+   "hits": 7,
+   "role": 0.801,
+   "pos": 0.827,
+   "pick": 0.846,
+   "live": 0.874,
+   "top10_role": 3,
+   "top10_live": 3
+  }
+ }
+}
