@@ -8882,7 +8882,7 @@
       ),
       h('div', { class:'card-title', style:{ marginTop:'14px' } }, 'Weekly, ROS & Position Boards'),
       h('ul', { class:'tip', style:{ margin:'6px 0 10px 18px', padding:0, display:'flex', flexDirection:'column', gap:'6px' } },
-        h('li', null, h('strong', null, 'PRJ: '), 'Our own projection: IDP, kickers and the season blend. Where one column mixes weekly sources, PRJ is our pick: Vegas where a market exists, otherwise Sleeper. Every other source goes by its own name (Vegas, Sleeper or Slp, PP, Clay).'),
+        h('li', null, h('strong', null, 'PRJ: '), 'Our own projection: IDP, kickers, the season blend and season forecasts. Every other source goes by its own name (Vegas, Sleeper or Slp, PP, Clay). The waiver and What to Look For boards name the source under each number.'),
         h('li', null, h('strong', null, 'Vegas & V-S: '), 'Builds full-PPR expectations from BettingPros consensus or sportsbook fallback, then Polymarket US price-adjusted props, PrizePicks lines, and Sleeper projections. Direct PPR market lines are shown separately in tooltips. An asterisk (*) marks heavy Sleeper fill.'),
         h('li', null, h('strong', null, 'Gibbs* Conversions: '), 'Adds +0.5 per projected catch to Jacob Gibbs\'s half-PPR RB, WR, and TE boards and re-sorts (QBs unchanged). FantasyPros expert columns reflect each analyst\'s latest update.'),
         h('li', null, h('strong', null, 'Freshness & Coverage: '), 'FantasyPros ROS boards dim as stale at 8+ days old and cover the top ranked players at each position.'),
@@ -10707,7 +10707,7 @@
       const vor = dynasty ? null : signedVor({ _sleeperId: pid, pos: row.pos }, lg);
       cands.push({
         pid, name: row.name, pos: row.pos, team: row.team,
-        ros, wk: wkProj,
+        ros, wk: wkProj, wkSource: row.vegas != null ? 'vegas' : 'sleeper',
         // Sleeper's line, not the Vegas one: the comps were priced on Sleeper's.
         proj: Number.isFinite((row.sleeper || [])[week - 1]) ? row.sleeper[week - 1] : null,
         vor, market,
@@ -10762,7 +10762,7 @@
       h('th', null, 'Pos'),
       h('th', { class: 'wb-profile-head' }, 'Profile'),
       h('th', { class: 'right wb-ros-head', title: 'Projected ROS pts' }, 'ROS'),
-      h('th', { class: 'right', title: `W${week} points: Vegas where a market exists, otherwise Sleeper` }, 'PRJ'),
+      h('th', { class: 'right', title: `Projected Week ${week} points. Each number names its source: Vegas where a market exists, otherwise Sleeper` }, `W${week}`),
       h('th', { class: 'right', style: hideComparison, title: dynasty
         ? 'KTC value (0-110)'
         : 'ROS VOR vs top FA' }, dynasty ? 'Value' : 'VOR'),
@@ -10924,7 +10924,7 @@
           b ? h('span', { class: 'wb-profile-sample' },
             b.comps ? `like ${compLine(b)}` : `${b.exact ? 'exact profile' : b.source}, n=${b.n}`) : null),
         h('td', { class: 'sr-num wb-ros-col tnum' }, fmt.decimal(c.ros, 0)),
-        h('td', { class: 'sr-num tnum' }, c.wk != null ? fmt.decimal(c.wk, 1) : '·'),
+        h('td', { class: 'sr-num tnum' }, c.wk != null ? [fmt.decimal(c.wk, 1), weekSrcTag(c.wkSource)] : '·'),
         h('td', { class: 'sr-num sr-vor tnum' + (comparison != null && comparison < 0 ? ' neg' : ''), style: hideComparison },
           comparison != null ? `${!dynasty && comparison > 0 ? '+' : ''}${fmt.decimal(comparison, 0)}` : '·'),
         hasBidHistory ? h('td', { class: 'sr-num wb-bid tnum' + (overBudget ? ' over' : ''),
@@ -12854,6 +12854,10 @@
     return kickerForecastFor(pid, week, lg, playerTeam)?.exp ?? null;
   }
 
+  // Names whoever supplied a weekly number on a board that mixes sources. PRJ is only ours.
+  const WEEK_SRC_LABEL = { vegas: 'Vegas', sleeper: 'Sleeper', 'kicker-model': 'PRJ' };
+  const weekSrcTag = src => WEEK_SRC_LABEL[src] ? h('span', { class: 'wk-src' }, WEEK_SRC_LABEL[src]) : null;
+
   function weeklyProjFor(pid, week, league) {
     if (!weeklyProjFor._map) {
       const rows = (window.WEEKLY_RANKINGS || {}).players || [];
@@ -12936,8 +12940,8 @@
         const key = String(pid);
         const proj = weeklyProjFor(key, lgWeek, lg);
         let row = byPid.get(key);
-        if (!row) { row = { pid: key, entries: [], index: 0, gross: 0, proj: proj.pts }; byPid.set(key, row); }
-        row.proj = Math.max(row.proj, proj.pts);
+        if (!row) { row = { pid: key, entries: [], index: 0, gross: 0, proj: proj.pts, projSource: proj.source }; byPid.set(key, row); }
+        if (proj.pts > row.proj) { row.proj = proj.pts; row.projSource = proj.source; }
         const weight = side * buyIn * proj.pts / 100;
         row.entries.push({
           leagueId: lg.id, league: leagueLabel(lg), color: leagueSwatch(lg.id),
@@ -13642,16 +13646,16 @@
               class: `watch-chip ${e.side > 0 ? 'for' : 'against'}${e.via ? ' via' : ''}`,
               style: { '--lg': e.color },
               title: e.via && e.slots != null
-                ? `${e.league}: starts for ${e.via}; a ${e.via} win this week moves ${e.stake} slots (net ${fmt.decimal(e.slots, 1)} ${e.pickWin ? 'up' : 'down'}), so it counts as $${fmt.num(Math.round(e.buyIn * Math.abs(e.side)))} of $${fmt.num(Math.round(e.buyIn))}, ${fmt.decimal(e.proj, 1)} projected`
+                ? `${e.league}: starts for ${e.via}; a ${e.via} win this week moves ${e.stake} slots (net ${fmt.decimal(e.slots, 1)} ${e.pickWin ? 'up' : 'down'}), so it counts as $${fmt.num(Math.round(e.buyIn * Math.abs(e.side)))} of $${fmt.num(Math.round(e.buyIn))}, ${fmt.decimal(e.proj, 1)} ${WEEK_SRC_LABEL[e.projSource] || 'projected'}`
                 : e.via
-                ? `${e.league}: starts for ${e.via}, whose win this week moves your ${e.stake || 'playoff odds'} ${e.swing > 0 ? '+' : ''}${Math.round(e.swing * 100)} pts, so it counts as $${fmt.num(Math.round(e.buyIn * Math.abs(e.side)))} of $${fmt.num(Math.round(e.buyIn))}, ${fmt.decimal(e.proj, 1)} projected`
-                : `${e.league}: ${e.side > 0 ? 'starting for you' : 'starting against you'}, $${fmt.num(Math.round(e.buyIn))} ${e.tank ? `at ${e.tank}% tank` : 'buy-in'}, ${fmt.decimal(e.proj, 1)} projected`,
+                ? `${e.league}: starts for ${e.via}, whose win this week moves your ${e.stake || 'playoff odds'} ${e.swing > 0 ? '+' : ''}${Math.round(e.swing * 100)} pts, so it counts as $${fmt.num(Math.round(e.buyIn * Math.abs(e.side)))} of $${fmt.num(Math.round(e.buyIn))}, ${fmt.decimal(e.proj, 1)} ${WEEK_SRC_LABEL[e.projSource] || 'projected'}`
+                : `${e.league}: ${e.side > 0 ? 'starting for you' : 'starting against you'}, $${fmt.num(Math.round(e.buyIn))} ${e.tank ? `at ${e.tank}% tank` : 'buy-in'}, ${fmt.decimal(e.proj, 1)} ${WEEK_SRC_LABEL[e.projSource] || 'projected'}`,
             },
               `${e.side > 0 ? '▲' : '▼'} ${e.league} `,
               e.via ? h('span', { class:'wc-via' }, `via ${e.via} `) : null,
               h('span', { class:'wc-amt' }, `$${fmt.num(Math.round(e.buyIn * Math.abs(e.side)))}`)))
         ),
-        h('span', { class:'watch-proj tnum', title:'Best weekly projection, Vegas where a market exists' }, fmt.decimal(row.proj, 1)),
+        h('span', { class:'watch-proj tnum', title:'Highest weekly projection across your leagues' }, fmt.decimal(row.proj, 1), weekSrcTag(row.projSource)),
         h('span', { class:`watch-index tnum ${tone}`,
           title: `${(row.index > 0 ? '+' : '') + fmt.decimal(row.index, 1)}: `
                + row.entries.map(e => `${e.league} $${fmt.num(Math.round(e.buyIn * Math.abs(e.side)))} x ${fmt.decimal(e.proj, 1)} ${e.via ? `via ${e.via}, ${e.side > 0 ? 'for' : 'against'}` : (e.side > 0 ? 'for' : 'against')} you`).join(', ')
@@ -13675,7 +13679,7 @@
               h('span', { class:'watch-rank' }, ''),
               h('span', { class:'watch-name' }, ''),
               h('span', { class:'watch-chips' }, ''),
-              h('span', { class:'watch-proj', title:'This week: Vegas where a market exists, otherwise Sleeper or our kicker model' }, 'PRJ'),
+              h('span', { class:'watch-proj', title:'Projected points this week. Each number names its source: Vegas where a market exists, otherwise Sleeper, or PRJ for our kicker model' }, `W${board.week}`),
               h('span', { class:'watch-index',
                 title: scaleBy === 'gross'
                   ? 'Gross dollars at stake: buy-in times projection, added across every league he appears in regardless of side'

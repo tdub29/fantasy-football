@@ -115,6 +115,7 @@ assert.deepEqual(b2.rooting.map(r => r.pid), ['smallProj', 'bigProj'],
   'half the points in a 5x league must still outrank the cheap league');
 assert.equal(b2.rooting[0].index, 150 * 12 / 100);
 assert.equal(b2.rooting[1].index, 30 * 24 / 100);
+assert.equal(b2.rooting[0].projSource, 'vegas', 'the number on a row keeps the name of its source');
 // The villain starts against me in BOTH leagues, so he is pure hate-watching
 // and his index stacks across leagues rather than resolving to one of them.
 assert.deepEqual(b2.hating.map(r => r.pid), ['villain']);
