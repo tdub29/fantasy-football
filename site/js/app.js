@@ -13722,11 +13722,7 @@
     main.appendChild(h('div', { class:'card' },
       h('div', { class:'card-title' }, 'How the index works'),
       h('p', { class:'muted', style:{ margin:'0' } },
-        'Index adds up buy-in times projected points across your leagues, divided by 100. It is positive when he starts for you and negative when he starts against you. '
-        + 'It also counts teams outside your game when their win this week moves your odds of a playoff spot, a bye or the 1 seed 3 or more points, '
-        + 'and any team whose result this week moves a first-round pick you own a quarter slot or more (full buy-in at 2 slots), ordered by that league\u2019s own draft rule. '
-        + 'Those players count at a share of the buy-in, their team\u2019s swing over your own game\u2019s swing on the same stake, capped at the full amount, and their chips have a dashed edge. '
-        + 'Projections are the Vegas prop consensus where a market exists and the Sleeper model otherwise. Only starters count, because a bench player carries no money.'),
+        'Positive means his points help you, and negative means they hurt. The index weights starters\u2019 projections by league buy-in. Dashed chips flag playoff or draft-pick impact.'),
     ));
   }
 
