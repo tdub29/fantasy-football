@@ -469,9 +469,13 @@ the card still shows the stat as posted.
   Project >= 20, Long Shot below. Percentiles are against every drafted player at the position since
   2008, on out-of-sample talent scores (development leave-one-class-out, holdout walk-forward), so the
   tier hit rates below are honest ones. Tiers stay on this full-pool percentile; the shown profile percentile (ts) is era-relative (2026-12-01).
-- **Comps**: the three nearest historical draftees on the standardized features, each weighted by
-  its absolute coefficient. NFL players are matched in the full-model space (capital included);
-  college players in the talent space.
+- **Comps** (2027-01-02, `experiments/ledger-st.md`): the three nearest historical draftees on two equal
+  halves. One is the standardized features, each weighted by its absolute coefficient (draft pick included
+  for NFL players, not for college players). The other is play style: how he was used, how he produced and
+  his size (`projections/prospect_styles.py`). On held-out classes style brought comps closer to his NFL role
+  at all four positions.
+- **Play style**: 2 to 4 groups per position with a percent in each. Display and comps only. Added to the
+  projections it failed the gates at every position, so no chance or score uses it.
 
 ## Read these before trusting a number
 

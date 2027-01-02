@@ -8,6 +8,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from prospect_styles import median_distance
+
 
 TRAITS = ("ryptpa_final", "scrim_ypg", "weight", "stars", "explosive_best")
 SPEED_KINDS = {"game_mph", "track_100m_s", "hs_game_mph", "hs_track_100m_s"}
@@ -34,7 +36,7 @@ def load_speed_observations(path: Path) -> dict:
 class CollegeRBComps:
     """Distance on actual shared college attributes, independent of NFL outcomes."""
 
-    def __init__(self, training, model_cols, coefficients):
+    def __init__(self, training, model_cols, coefficients, styles):
         self.training = training.reset_index(drop=True)
         self.values = self.training[list(TRAITS)].to_numpy(float)
         self.years = self.training.draft_year.to_numpy(int)
@@ -51,6 +53,9 @@ class CollegeRBComps:
         observed = np.asarray(nearest)
         observed = observed[np.isfinite(observed)]
         self.cutoff = float(np.quantile(observed, 0.9)) if observed.size else 0.0
+        pairs = np.array([self.distances(values) for values in self.values])[np.triu_indices(len(self.values), 1)]
+        self.scale = float(np.median(pairs[np.isfinite(pairs)]))
+        self.styles, self.style_scale = styles, median_distance(styles)
 
     def distances(self, candidate):
         present = np.isfinite(self.values) & np.isfinite(candidate)
@@ -63,13 +68,16 @@ class CollegeRBComps:
                                    / evidence[active])
         return distance
 
-    def neighbors(self, candidate):
+    def neighbors(self, candidate, style):
+        """Backs inside the profile cutoff, ordered by profile distance and play-style distance in equal halves."""
         distance = self.distances(candidate)
-        return [i for i in np.argsort(distance, kind="stable")[:3] if distance[i] <= self.cutoff]
+        order = np.hypot(distance / self.scale, np.linalg.norm(self.styles - style, axis=1) / self.style_scale)
+        close = np.flatnonzero(distance <= self.cutoff)
+        return close[np.argsort(order[close], kind="stable")[:3]].tolist()
 
-    def card_data(self, player, speed):
+    def card_data(self, player, speed, style):
         candidate = np.asarray([np.nan if pd.isna(player[col]) else player[col] for col in TRAITS], dtype=float)
-        neighbors = self.neighbors(candidate)
+        neighbors = self.neighbors(candidate, style)
         data = {
             "rb_comp": True,
             "cp": [

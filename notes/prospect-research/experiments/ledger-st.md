@@ -47,3 +47,42 @@ equal weight, not tuned. Graded on the forward folds, comps drawn only from trai
 - points error: the same for best fantasy points a game;
 - share of comps in his own top group.
 Style-aware comps ship at a position unless role error is higher than today's rule. They change no projection.
+
+## Result (2027-01-02, `ST.json`, `ST-oof.csv`, `ST-comps.csv`; one run after the lock commit 8e658f3)
+
+**Projections: no candidate passes at any position. The served projections do not change.** Forward log loss, same
+players, lower is better; win = share of class resamples where the candidate beats recomputed M7.
+
+| Position (n / hits) | M7 | S1 groups | S2 groups x talent | S3 style axes |
+|---|---|---|---|---|
+| QB (105 / 20) | 0.3949 | 0.3915 (98%) | 0.4153 (19%) | 0.3720 (100%) |
+| RB (223 / 64) | 0.4580 | 0.4613 (30%) | 0.4558 (93%) | 0.4888 (3%) |
+| WR (323 / 54) | 0.3448 | 0.3426 (90%) | 0.3436 (69%) | 0.3497 (7%) |
+| TE (130 / 25) | 0.3983 | 0.3870 (70%) | 0.3949 (79%) | 0.3957 (86%) |
+
+Every one that reached 90% failed another gate: QB S1 and S3, RB S2 and WR S1 were all worse leave-one-class-out on
+2008 to 2019; QB S1 and WR S1 were also worse on 2020 and later classes.
+
+**The M7 baseline did not reproduce.** Recomputed on today's store it moves from the saved file by up to 0.15 in one
+probability (QB log loss 0.3949 against 0.3610 saved). K0 is unchanged at QB and TE, so the draft-only part is the
+same. The store has changed since (college links were corrected on 2026-12-26; which QB input moved was not traced), and
+the inner search now picks different ridge strengths (QB 2014: 0.3 before, 100 now). So the QB gains above are against a weakened baseline: against the saved M7 file all
+three QB candidates are worse (`ST-saved-baseline.json`). Against that file TE S1, S2 and S3 win 91%, 100% and 94%,
+with no worse 2020+; on the locked baseline they win 70% to 86% and are slightly worse on 2020+. TE style is the one
+idea worth a fresh test when the 2023 TE class matures. This also shows M7's QB chance depends on which classes the
+ridge search sees, a weakness older than this work.
+
+**Comps: style-aware comps are closer on NFL role at every position, so they ship.**
+
+| Position | NFL role measured | Players | Error today | Error with style | Win | Points error today / with style | Comps in his own group |
+|---|---|---|---|---|---|---|---|
+| QB | rush yards a game | 40 | 10.5 | 8.9 | 96% | 4.59 / 4.26 | 67% to 87% |
+| RB | catches per touch | 135 | 0.087 | 0.081 | 85% | 4.41 / 4.61 | 72% to 87% |
+| WR | yards per catch | 186 | 2.47 | 2.14 | 100% | 4.22 / 4.43 | 46% to 82% |
+| TE | yards per catch | 66 | 1.73 | 1.60 | 83% | 3.48 / 3.22 | 63% to 77% |
+
+At RB and WR the comps' average fantasy points are about 5% further from his own: style comps say what kind of
+player he is, a little less about how good. They are not a projection.
+
+Served groups are frozen in `projections/prospect-styles.json` (fit on every drafted player with a college link), so
+a data refresh cannot rename them. Refit with `python projections/prospect_styles.py --freeze`.

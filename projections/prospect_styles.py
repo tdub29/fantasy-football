@@ -6,6 +6,9 @@ scale and group is learned from the rows passed to fit(), so a backtest fits the
 """
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 from sklearn.mixture import GaussianMixture
@@ -103,6 +106,11 @@ class StyleModel:
         """Group means in standard-deviation units against the training players."""
         return pd.DataFrame(self.gm_.means_[self.order_], columns=inputs(self.pos))
 
+    def describe(self) -> list[dict]:
+        """Each named group and the three inputs that set it apart most, against the average drafted player."""
+        return [{"n": n, "d": ", ".join(WORDS[c][int(v > 0)] for c, v in row.reindex(row.abs().sort_values(ascending=False).index)[:3].items())}
+                for n, (_, row) in zip(self.names_, self.centers().iterrows())]
+
     def limited(self, tot: pd.DataFrame) -> np.ndarray:
         col, need = MIN_PLAYS[self.pos]
         return (tot[col].fillna(0).to_numpy(float) < need) | tot[SIZE[self.pos]].isna().any(axis=1).to_numpy()
@@ -111,3 +119,77 @@ class StyleModel:
 def median_distance(M: np.ndarray) -> float:
     """Median distance between two players, the scale that puts two different distances on equal terms."""
     return float(np.median(np.linalg.norm(M[:, None] - M[None], axis=2)[np.triu_indices(len(M), 1)]))
+
+
+# ------------------------------------------------------------------ served groups (frozen so a data refresh cannot rename them)
+
+FROZEN = Path(__file__).with_name("prospect-styles.json")
+# First matching rule names a group from its center, in standard deviations against drafted players.
+NAMES = {
+    "QB": [("Run-first", lambda c: c.run_share > 1), ("Pocket", lambda c: c.run_share < -0.4), ("Mixed run-pass", lambda c: True)],
+    "RB": [("Receiving", lambda c: c.rec_share_touches > 1.5), ("Explosive", lambda c: c.explosive_rate > 0.5), ("Volume", lambda c: True)],
+    "WR": [("Gadget", lambda c: c.carry_share_touches > 1.5), ("Big outside", lambda c: c.weight > 0.3),
+           ("Small deep", lambda c: c.yds_per_rec > 0.3), ("Small short-area", lambda c: True)],
+    "TE": [("Receiving", lambda c: c.team_yds_share > 0.3), ("Big-bodied", lambda c: True)],
+}
+
+WORDS = {"run_share": ("fewer runs", "more runs"), "rush_ypg": ("fewer rush yards", "more rush yards"),
+         "yds_per_comp": ("shorter completions", "longer completions"), "comp_pct": ("lower completion rate", "higher completion rate"),
+         "pass_att_pg": ("fewer passes", "more passes"), "weight": ("lighter", "heavier"), "height": ("shorter", "taller"),
+         "carries_pg": ("fewer carries", "more carries"), "rec_share_touches": ("fewer catches per touch", "more catches per touch"),
+         "yds_per_carry": ("fewer yards per carry", "more yards per carry"), "explosive_rate": ("fewer big plays", "more big plays"),
+         "yds_per_rec": ("fewer yards per catch", "more yards per catch"),
+         "team_yds_share": ("smaller share of team receiving", "bigger share of team receiving"),
+         "td_per_rec": ("fewer TDs per catch", "more TDs per catch"), "carry_share_touches": ("fewer carries per touch", "more carries per touch")}
+
+
+def freeze(models: dict) -> dict:
+    """Serve these fitted groups until someone deliberately freezes new ones."""
+    out = {}
+    for pos, m in models.items():
+        names = [next(n for n, rule in NAMES[pos] if rule(c)) for c in m.centers().itertuples()]
+        if len(set(names)) != len(names):
+            raise ValueError(f"{pos}: two style groups earned the same name {names}")
+        g, o = m.gm_, m.order_
+        out[pos] = {"names": names, "inputs": inputs(pos), "mean": m.mean_, "lo": m.lo_.tolist(), "hi": m.hi_.tolist(),
+                    "mu": m.mu_.tolist(), "sd": m.sd_.tolist(), "weights": g.weights_[o].tolist(),
+                    "centers": g.means_[o].tolist(), "variances": g.covariances_[o].tolist(), "bic": m.bic_}
+    return out
+
+
+def load_frozen() -> dict:
+    """{pos: StyleModel} rebuilt from the frozen file, each with .names_."""
+    out = {}
+    for pos, d in json.loads(FROZEN.read_text(encoding="utf-8")).items():
+        m = StyleModel(pos)
+        if d["inputs"] != inputs(pos):
+            raise ValueError(f"{pos}: prospect-styles.json was frozen on other inputs; freeze again")
+        m.names_, m.mean_ = d["names"], d["mean"]
+        m.lo_, m.hi_, m.mu_, m.sd_ = (np.array(d[k]) for k in ("lo", "hi", "mu", "sd"))
+        g = GaussianMixture(len(m.names_), covariance_type="diag")
+        g.weights_, g.means_, g.covariances_ = (np.array(d[k]) for k in ("weights", "centers", "variances"))
+        g.precisions_cholesky_ = 1 / np.sqrt(g.covariances_)
+        m.gm_, m.order_, m.k_ = g, np.arange(len(m.names_)), len(m.names_)
+        out[pos] = m
+    return out
+
+
+def main():
+    """python prospect_styles.py --freeze  fits the served groups on every drafted player with a college link."""
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--freeze", action="store_true", required=True)
+    ap.parse_args()
+    import build_prospect_model as bpm
+    ps, bio, _, t, _ = bpm.prepare(say=lambda *a: None)
+    fits = {}
+    for pos in RATES:
+        rows = t[(t.pos == pos) & t.player_id.notna()].reset_index(drop=True)
+        fits[pos] = StyleModel(pos).fit(career_totals(rows, ps, bio, bpm._CON))
+    FROZEN.write_text(json.dumps(freeze(fits), indent=1), encoding="utf-8")
+    for pos, m in load_frozen().items():
+        print(pos, m.describe())
+
+
+if __name__ == "__main__":
+    main()
