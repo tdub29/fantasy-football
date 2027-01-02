@@ -1,0 +1,32 @@
+{
+ "drafted": {
+  "players": 130,
+  "role_n": 66,
+  "role_win": 0.114,
+  "role_live": 1.646,
+  "role_new": 1.814,
+  "ppg_live": 3.22,
+  "ppg_new": 3.191,
+  "ht_live": 1.005,
+  "ht_new": 0.787,
+  "wt_live": 6.379,
+  "wt_new": 5.128,
+  "pick_live": 0.166,
+  "pick_new": 0.332
+ },
+ "college": {
+  "players": 130,
+  "role_n": 64,
+  "role_win": 0.042,
+  "role_live": 1.525,
+  "role_new": 1.841,
+  "ppg_live": 3.91,
+  "ppg_new": 3.411,
+  "ht_live": 1.551,
+  "ht_new": 0.69,
+  "wt_live": 10.39,
+  "wt_new": 4.444,
+  "pick_live": 0.641,
+  "pick_new": 0.686
+ }
+}

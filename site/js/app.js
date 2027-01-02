@@ -15897,9 +15897,10 @@
   // Weight and speed score live in prospect.js and college-bio.js, the rest on the model row.
   const pmInputVal = (r, k) => k === 'wt' ? (r.id ? window.PROSPECT?.players?.[r.id]?.weight_lb : window.COLLEGE_BIO?.players?.[r.cid]?.wt)
     : k === 'ss' ? (r.id ? window.PROSPECT?.players?.[r.id]?.speed_score : null) : (r.st || {})[k];
-  function pmComps(cp, rb = false, styled = true) {
-    if (!cp || !cp.length) return rb ? h('div', { class:'tip prm-comps' }, 'No close profile comp') : null;
-    return h('div', { class:'tip prm-comps', title:`Nearest past draftees on college profile${styled ? ' and play style' : ''}` }, styled ? 'Profile and style comps: ' : 'Profile comps: ',
+  function pmComps(cp) {
+    if (!cp) return null;
+    if (!cp.length) return h('div', { class:'tip prm-comps' }, 'No close comp');
+    return h('div', { class:'tip prm-comps', title:'Drafted players and college RBs are matched on size, speed, role, production, age and draft slot. College QBs and WRs are matched on production and play style, college TEs on production.' }, 'Comps: ',
       ...cp.map(([n, y, pk, ppg, hit], i) => {
         const result = ppg == null ? 'no qualifying NFL season' : `best ${Number(ppg).toFixed(1)} PPG, ${hit ? 'hit' : 'miss'}`;
         return h('span', { class:'prm-comp' },
@@ -16147,7 +16148,7 @@
       h('div', { class:'tip prm-line' }, PM_NO_PREDRAFT),
       r.ln ? h('div', { class:'tip prm-line' }, r.ln) : null,
       ...pmRbSpeed(r),
-      pmComps(r.cp, r.rb_comp, r.p !== 'TE'));
+      pmComps(r.cp));
   }
 
   function prospectModelBlock(sleeper) {
@@ -16431,7 +16432,7 @@
           one ? null : h('span', { class:'prm-pos-inline', 'aria-hidden':'true' }, `${r.p} `),
           hist && !r.id ? h('span', { class:'prm-future-tag' }, 'Future') : null, r.sch || '') : null));
       if (draft && k === 'ts' && r.cp?.length) return [String(v ?? '·'),
-        compDetails('Profile comps', r.cp.map(([name, year]) => `${name} (${year})`))];
+        compDetails('Comps', r.cp.map(([name, year]) => `${name} (${year})`))];
       if (gradeSlots && k === 'sc') return v == null
         ? h('span', { class:'muted', title:'College grade unavailable for this player' }, '·') : pmNum(2)(v);
       if (gradeSlots && k === 'us') return v == null
@@ -16468,7 +16469,7 @@
             : 'Past slot score: average score at that fantasy slot from 2014 through 2026, using actual NFL picks. Score percentiles are relative to position. A slot can change because the player at it plays a different position.',
           'Past starter %: share who reached the starter line at that slot or within one pick, 2014 through 2022. Each estimate uses at most 27 players.',
           'NFL pick comps: historical prospects at the same position with the nearest actual NFL picks among players with cards since 2014.',
-          'College profile compares a player\'s college inputs to past drafted players at his position. Profile comps match similar college inputs and, except at TE, play style. Use Table to include players without mock picks.',
+          'College profile compares a player\'s college inputs to past drafted players at his position. Comps are past draftees. Drafted players and college RBs are matched on size, speed, role, production, age and draft slot. College QBs and WRs are matched on production and play style, college TEs on production. Use Table to include players without mock picks.',
           'TEP uses KeepTradeCut\'s current half-point tight end premium. It has not been tested on past drafts.',
         ] : []),
         `Percentile of hit-line odds vs drafted peers, ${pmPoolYears()} classes (QB/TE: top-12 yrs 1-4; RB/WR: top-24 yrs 1-3, 8+ G).`,
