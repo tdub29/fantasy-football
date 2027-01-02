@@ -127,7 +127,7 @@ FROZEN = Path(__file__).with_name("prospect-styles.json")
 # First matching rule names a group from its center, in standard deviations against drafted players.
 NAMES = {
     "QB": [("Run-first", lambda c: c.run_share > 1), ("Pocket", lambda c: c.run_share < -0.4), ("Mixed run-pass", lambda c: True)],
-    "RB": [("Receiving", lambda c: c.rec_share_touches > 1.5), ("Explosive", lambda c: c.explosive_rate > 0.5), ("Volume", lambda c: True)],
+    "RB": [("Receiving or fullback", lambda c: c.rec_share_touches > 1.5), ("Explosive", lambda c: c.explosive_rate > 0.5), ("Volume", lambda c: True)],
     "WR": [("Gadget", lambda c: c.carry_share_touches > 1.5), ("Big outside", lambda c: c.weight > 0.3),
            ("Small deep", lambda c: c.yds_per_rec > 0.3), ("Small short-area", lambda c: True)],
     "TE": [("Receiving", lambda c: c.team_yds_share > 0.3), ("Big-bodied", lambda c: True)],

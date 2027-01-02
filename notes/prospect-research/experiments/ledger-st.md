@@ -68,11 +68,13 @@ probability (QB log loss 0.3949 against 0.3610 saved). K0 is unchanged at QB and
 same. The store has changed since (college links were corrected on 2026-12-26; which QB input moved was not traced), and
 the inner search now picks different ridge strengths (QB 2014: 0.3 before, 100 now). So the QB gains above are against a weakened baseline: against the saved M7 file all
 three QB candidates are worse (`ST-saved-baseline.json`). Against that file TE S1, S2 and S3 win 91%, 100% and 94%,
-with no worse 2020+; on the locked baseline they win 70% to 86% and are slightly worse on 2020+. TE style is the one
+are no worse on 2020+ and pass every gate that file allows (leave-one-class-out exists only for recomputed M7, where
+all three are no worse). On the locked baseline they win 70% to 86% and are slightly worse on 2020+, so they fail. TE style is the one
 idea worth a fresh test when the 2023 TE class matures. This also shows M7's QB chance depends on which classes the
 ridge search sees, a weakness older than this work.
 
-**Comps: style-aware comps are closer on NFL role at every position, so they ship.**
+**Comps on drafted players' cards: style brings the average role error down at every position, so they ship there.**
+The gain is clear at QB and WR. At RB and TE the 90% interval includes no change.
 
 | Position | NFL role measured | Players | Error today | Error with style | Win | Points error today / with style | Comps in his own group |
 |---|---|---|---|---|---|---|---|
@@ -82,7 +84,28 @@ ridge search sees, a weakness older than this work.
 | TE | yards per catch | 66 | 1.73 | 1.60 | 83% | 3.48 / 3.22 | 63% to 77% |
 
 At RB and WR the comps' average fantasy points are about 5% further from his own: style comps say what kind of
-player he is, a little less about how good. They are not a projection.
+player he is, a little less about how good (the points error rises in about 86% of resamples). They are not a
+projection. The QB gain comes from the two rushing inputs, which measure in college what the role measure counts
+in the NFL; without them the QB error rises from 10.5 to 11.3.
+
+**Comps on college cards** have no draft pick in the match. The first run did not grade that version; the independent
+review did, and `st_college_comps.py` repeats it (`ST-college-comps.json`):
+
+| Position | Players | Error before | Error with style | Win |
+|---|---|---|---|---|
+| QB | 40 | 8.57 | 7.49 | 96% |
+| RB | 144 | 0.082 | 0.077 | 80% |
+| WR | 193 | 2.47 | 2.13 | 100% |
+| TE | 63 | 1.61 | 1.98 | 2% |
+
+Style makes college TE comps worse, so under the locked rule college TE cards keep the old comps. The RB row grades
+the general rule; the college RB cards' own rule (`college_rb_comps.py`) improved in 93% of resamples in the review.
+
+**Independent review, 2027-01-02:** projections unchanged, accepted. Comps accepted with fixes, all made: college TE
+comps, this wording, the RB group renamed "Receiving or fullback" (half of it is fullbacks).
+
+The first published file adds comps and styles to the 2026-12-29 card data, so no score moves with this change. A
+fresh build on newer stats moves 44 college profile scores and 7 tiers; that is new data, not style.
 
 Served groups are frozen in `projections/prospect-styles.json` (fit on every drafted player with a college link), so
 a data refresh cannot rename them. Refit with `python projections/prospect_styles.py --freeze`.

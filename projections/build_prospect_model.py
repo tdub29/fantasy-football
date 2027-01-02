@@ -1253,10 +1253,15 @@ def coverage(d, t):
                        for e, a, b in (("2008-2016", 2008, 2016), ("2017-2026", 2017, 2026))}}
 
 
+# With no draft pick in the match, style moved tight end comps further from his NFL role (ST-college-comps.json).
+NO_STYLE_COLLEGE = {"TE"}
+
+
 def comps_for(fin, X_row, model, style):
     """Nearest historical draftees on two equal halves: the model's standardized inputs weighted by |coef|,
     and the play-style inputs (prospect_styles.py), each divided by its median distance between draftees
-    (ledger-st.md). model="full" includes log(pick) (draftees), "talent" does not (college players have no pick)."""
+    (ledger-st.md). model="full" includes log(pick) (draftees), "talent" does not (college players have no pick).
+    style=None matches on the model's inputs alone."""
     tr = fin["train"]
     pipe = fin[model]
     cols = fin["cols"] + (["log_pick"] if model == "full" else [])
@@ -1266,7 +1271,9 @@ def comps_for(fin, X_row, model, style):
     S, ms = fin["style_ref"]
     mz = fin.setdefault("comp_scale", {}).get(model) or pst_style.median_distance(Z)
     fin["comp_scale"][model] = mz
-    dist = np.hypot(np.linalg.norm(Z - z, axis=1) / mz, np.linalg.norm(S - style, axis=1) / ms)
+    dist = np.linalg.norm(Z - z, axis=1) / mz
+    if style is not None:
+        dist = np.hypot(dist, np.linalg.norm(S - style, axis=1) / ms)
     return tr.iloc[np.argsort(dist, kind="stable")[:4]]
 
 
@@ -1498,7 +1505,7 @@ def score_college(ps, bio, final, age0, top_n=60):
                          "age": None if pd.isna(r.draft_age) else round(float(r.draft_age), 1),
                          "st": st, "ln": line, "r": scen,
                          **(rb_comps.card_data(r, rb_speed, S[i]) if pos == "RB"
-                            else {"cp": comp_rows(fin, X[i], "talent", S[i])}), **sy[i],
+                            else {"cp": comp_rows(fin, X[i], "talent", None if pos in NO_STYLE_COLLEGE else S[i])}), **sy[i],
                          "pd": None if pd.isna(r._pd) else round(float(r._pd), 3),
                          "pdx": None if pd.isna(r._pdx) else int(r._pdx),
                          **({"dob": r.dob.strftime("%Y-%m-%d"), "dsrc": dobs.source[int(r.player_id)]} if pd.notna(r.dob) else {})})
@@ -1609,7 +1616,7 @@ FIELDS = {
           "RB final; the model skips seasons on teams under 15 passes a game), share = best rec yds share, "
           "sypg = career scrimmage yds/game, aya/comp = final passing season, rypg = best QB rush yds/game, starts = 150-att seasons",
     "ln": "Final counted college season line",
-    "cp": "Comps: [name, draft year, pick, best PPR PPG in window or null, hit 0/1]; nearest on profile and play style, equal halves",
+    "cp": "Comps: [name, draft year, pick, best PPR PPG in window or null, hit 0/1]; nearest on profile and play style, equal halves (college TE: profile only)",
     "sy": "Play style: percent in each of pos[].styles, from college use, production and size. Not an input to any chance or score",
     "syl": "1 = few college plays or a missing size, so the play style is uncertain",
     "rb_comp": "College RB comps use observed pre-draft traits and an empirical distance cutoff",
