@@ -86,7 +86,8 @@ own correlation, all defenders ranked together, and C0.
 - College players: the same model at the mock-consensus pick when mocks name him, labelled unvalidated before
   the draft. Players no mock names get a college production order in yuH scoring, never a projection.
 - The 2024 to 2026 orders are frozen with a hash in `experiments/idp-prospective-2024-2026.json` before those
-  windows close. The 2024 class closes after Week 18 of 2026 and is the first untouched test.
+  windows close. The 2024 class closes after Week 18 of 2026 and is the first untouched test. (Superseded: see
+  addendum 2, its points to date were already in the inputs.)
 
 ## Addendum, 2027-01-02, after independent review. Exploratory
 
@@ -106,7 +107,7 @@ own correlation, all defenders ranked together, and C0.
   order was fixed before the window closed. 2025 is the first mostly unseen class.
 - The branch was pushed to the public remote, scores included, before this review. That broke the reviewer contract.
 
-## Addendum 2, 2027-01-02, after the full pipeline review. Written before any candidate below was scored
+## Addendum 2, 2027-01-02, after the full pipeline review. Written before `M1p` was scored
 
 Corrections to the text above:
 
@@ -127,7 +128,11 @@ modeling choice is how positions interleave. On held-out picks 1 to 100 M0 is to
 square-root scale [2.01, 3.52] and on safeties by 2.43 [1.61, 3.26], and too high on edge LBs by 1.16 [-0.36, 2.68].
 M1 gains 0.026 [0.013, 0.038] and M3 0.032 [0.015, 0.049] on that order. That slice was chosen after scores were seen.
 
-Next comparison, all defenders together:
+Of the five candidates below only `M1p` was new. M1, M2 and M3 had been scored on this slice by the pipeline review, and
+`C2` on picks 1 to 64 and all picks by the first reviewer.
+
+Next comparison, all defenders together. Descriptive: the primary moved from all picks to picks 1 to 100 after results
+were seen, so there is no pass rule and no candidate can pass.
 
 - Primary: mean within-class Spearman with three-year yuH points on picks 1 to 100, against M0. Interval: t with one degree
   of freedom fewer than the number of classes, 90% two-sided. All picks and picks 1 to 64 are reported beside it.
@@ -142,3 +147,26 @@ Next comparison, all defenders together:
 - Not covered: startable value. Only 13% of picks 1 to 100 ever beat the 40th-best IDP season, and most of the role-aware
   gain is below that line. The top-24 season test is a separate charter.
 - Not verified: that each DL, LB or DB listing was visible on draft day. Sources are revised files without retrieval dates.
+
+## Addendum 3, 2027-01-02: role-aware orders scored, independent review accepted as development evidence only
+
+`experiments/IDP3.json`, held-out rows in `experiments/idp-role-heldout.csv`. Gain over M0 in mean within-class Spearman,
+all defenders together, classes 2013 to 2023, 90% t interval:
+
+| Order | Picks 1-100 | Classes ahead | Picks 1-64 | All picks |
+|---|---|---|---|---|
+| `C2` | +0.022 [0.011, 0.033] | 8 of 11 | +0.047 | +0.002 |
+| `M1p` | +0.025 [0.016, 0.035] | 11 of 11 | +0.048 | -0.003 |
+| M1 | +0.026 [0.013, 0.038] | 9 of 11 | +0.048 | -0.008 |
+| M3 | +0.032 [0.015, 0.049] | 10 of 11 | +0.066 | +0.002 |
+
+- All four hold after correcting for five looks. M2 (+0.027) does not. None is separated from another.
+- The gain is the linebacker split. With every LB treated as off-ball it is gone (`C2` -0.005, `M1p` 0.000). The college page
+  treats them all that way today, so a role-aware order there needs a rusher rule first. Weight, listing and career
+  college sack rate keep it (+0.026, +0.028).
+- Startable value moves little. AUC for ever posting a top-24 season on picks 1 to 100 goes from 0.749 to 0.775 (`C2`) and
+  0.773 (`M1p`). Points above the 24th-best defender in each class's top 5, 10 or 20 show no reliable gain.
+- Past pick 100 the gain is gone. Safeties stay too low under every order (2.2 to 2.4). Edge LBs go from too high (1.2)
+  to too low (1.1 `M1p`, 1.5 `C2`).
+- M0 stays live. Any switch is Trevor's call and is registered `live-unvalidated`.
+- The definitions, frozen orders and slice numbers reached the public remote in PR #108 before this review. The scores did not.
