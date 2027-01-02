@@ -15923,7 +15923,7 @@
       }),
       row.rb_explosive != null ? h('div', { class:'tip prm-line',
         title:'Best qualifying college season with at least 30 opportunities. Measures explosive plays per opportunity.' },
-        h('b', null, `Explosive play rate ${(row.rb_explosive * 100).toFixed(1)}%`)) : null,
+        h('b', null, `Explosive play rate ${row.rb_explosive.toFixed(1)}%`)) : null,
     ];
   }
 

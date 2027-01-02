@@ -1593,7 +1593,7 @@ FIELDS = {
     "ln": "Final counted college season line",
     "cp": "Comps: [name, draft year, pick, best PPR PPG in window or null, hit 0/1]",
     "rb_comp": "College RB comps use observed pre-draft traits and an empirical distance cutoff",
-    "rb_explosive": "Best qualifying college explosive-play rate with 30+ opportunities",
+    "rb_explosive": "Explosive plays per opportunity, as a percent, best college season with 30+ opportunities",
     "rb_speed": "Source-attributed reported speed observations, with units implied by kind",
     "oos": "1 = hp/tp are out of sample (the model never saw his class; holdout classes scored walk-forward)",
     "out": "Observed: [hit 0/1, best PPR PPG, best rank among that season's players at his draft position]",

@@ -79,7 +79,7 @@ class CollegeRBComps:
             ],
         }
         if np.isfinite(candidate[-1]):
-            data["rb_explosive"] = round(float(candidate[-1]), 4)
+            data["rb_explosive"] = round(float(candidate[-1]) * 100, 1)
         if int(player.player_id) in speed:
             data["rb_speed"] = speed[int(player.player_id)]
         return data
