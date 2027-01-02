@@ -189,18 +189,18 @@ window.LEAGUES = [
         "owner_name": "connorw23",
         "team_name": "Scrote Squad",
         "is_me": false,
-        "opponent_roster_id": null,
+        "opponent_roster_id": 6,
         "starters": [
           "8183",
           "8151",
           "6813",
-          "7525",
+          "8144",
           "6801",
-          "12506",
-          "3198",
+          "1466",
+          "9753",
           "8228",
-          "6786",
-          "8144"
+          "8112",
+          "12506"
         ],
         "players": [
           "11557",
@@ -261,11 +261,11 @@ window.LEAGUES = [
         "owner_name": "NatePackard12",
         "team_name": "Mahomies ",
         "is_me": false,
-        "opponent_roster_id": null,
+        "opponent_roster_id": 5,
         "starters": [
           "4046",
           "9221",
-          "4034",
+          "12512",
           "12718",
           "9488",
           "7002",
@@ -281,11 +281,10 @@ window.LEAGUES = [
           "11631",
           "11729",
           "12481",
+          "12482",
           "12483",
           "12487",
-          "12503",
           "12510",
-          "12511",
           "12512",
           "12514",
           "12527",
@@ -321,8 +320,8 @@ window.LEAGUES = [
         "fpts": 2223.56,
         "fpts_against": 1832.64,
         "ppts": 2576.24,
-        "waiver_budget_used": 135,
-        "waiver_position": 9,
+        "waiver_budget_used": 155,
+        "waiver_position": 10,
         "division": null
       },
       {
@@ -470,11 +469,11 @@ window.LEAGUES = [
         "owner_name": "ShroomBrainMeatHead",
         "team_name": "Wood Grain Grippers",
         "is_me": false,
-        "opponent_roster_id": null,
+        "opponent_roster_id": 2,
         "starters": [
           "3294",
           "7594",
-          "11435",
+          "9509",
           "7547",
           "8146",
           "5844",
@@ -529,7 +528,7 @@ window.LEAGUES = [
         "fpts_against": 1941.22,
         "ppts": 2437.46,
         "waiver_budget_used": 200,
-        "waiver_position": 10,
+        "waiver_position": 9,
         "division": null
       },
       {
@@ -538,17 +537,17 @@ window.LEAGUES = [
         "owner_name": "JCon4",
         "team_name": "Karl Havoc ",
         "is_me": false,
-        "opponent_roster_id": null,
+        "opponent_roster_id": 1,
         "starters": [
           "13269",
-          "5850",
+          "12490",
           "8138",
           "7564",
           "9997",
           "11604",
           "11632",
-          "12490",
-          "13345",
+          "5850",
+          "12519",
           "7611"
         ],
         "players": [
@@ -613,7 +612,7 @@ window.LEAGUES = [
         "opponent_roster_id": null,
         "starters": [
           "6770",
-          "12534",
+          "11655",
           "8132",
           "12526",
           "11620",
@@ -894,18 +893,6 @@ window.LEAGUES = [
     "live_week": {
       "week": 17,
       "games": {
-        "CIN": [
-          "pre",
-          0,
-          0,
-          false
-        ],
-        "BAL": [
-          "pre",
-          0,
-          0,
-          false
-        ],
         "JAX": [
           "pre",
           0,
@@ -929,6 +916,18 @@ window.LEAGUES = [
           0,
           0,
           false
+        ],
+        "CIN": [
+          "post",
+          5,
+          0,
+          true
+        ],
+        "BAL": [
+          "post",
+          5,
+          0,
+          true
         ],
         "ATL": [
           "pre",
@@ -1093,13 +1092,13 @@ window.LEAGUES = [
             "8183",
             "8151",
             "6813",
-            "7525",
+            "8144",
             "6801",
-            "12506",
-            "3198",
+            "1466",
+            "9753",
             "8228",
-            "6786",
-            "8144"
+            "8112",
+            "12506"
           ],
           "pts": {
             "11557": 0.0,
@@ -1115,13 +1114,13 @@ window.LEAGUES = [
             "13319": 0.0,
             "1466": 0.0,
             "2449": 0.0,
-            "3198": 0.0,
+            "3198": 24.7,
             "4881": 0.0,
-            "5012": 0.0,
+            "5012": 3.2,
             "5846": 0.0,
             "5892": 0.0,
             "6786": 0.0,
-            "6801": 0.0,
+            "6801": 17.6,
             "6813": 0.0,
             "6819": 0.0,
             "6904": 0.0,
@@ -1133,13 +1132,14 @@ window.LEAGUES = [
             "8210": 0.0,
             "8228": 0.0,
             "9753": 0.0
-          }
+          },
+          "points": 17.6
         },
         "2": {
           "starters": [
             "4046",
             "9221",
-            "4034",
+            "12512",
             "12718",
             "9488",
             "7002",
@@ -1155,11 +1155,10 @@ window.LEAGUES = [
             "11631": 0.0,
             "11729": 0.0,
             "12481": 0.0,
+            "12482": 0.0,
             "12483": 0.0,
             "12487": 0.0,
-            "12503": 0.0,
             "12510": 0.0,
-            "12511": 0.0,
             "12512": 0.0,
             "12514": 0.0,
             "12527": 0.0,
@@ -1179,7 +1178,8 @@ window.LEAGUES = [
             "9221": 0.0,
             "9488": 0.0,
             "9493": 0.0
-          }
+          },
+          "points": 0.0
         },
         "3": {
           "starters": [
@@ -1216,13 +1216,14 @@ window.LEAGUES = [
             "13380": 0.0,
             "13402": 0.0,
             "3163": 0.0,
-            "5995": 0.0,
+            "5995": 15.0,
             "7528": 0.0,
             "7562": 0.0,
             "8125": 0.0,
             "8917": 0.0,
             "9502": 0.0
-          }
+          },
+          "points": 0.0
         },
         "4": {
           "starters": [
@@ -1249,7 +1250,7 @@ window.LEAGUES = [
             "12508": 0.0,
             "12533": 0.0,
             "12547": 0.0,
-            "13264": 0.0,
+            "13264": 2.0,
             "13274": 0.0,
             "13285": 0.0,
             "13294": 0.0,
@@ -1266,17 +1267,18 @@ window.LEAGUES = [
             "8148": 0.0,
             "8154": 0.0,
             "8207": 0.0,
-            "9224": 0.0,
+            "9224": 9.2,
             "9487": 0.0,
             "9756": 0.0,
             "9758": 0.0
-          }
+          },
+          "points": 0.0
         },
         "5": {
           "starters": [
             "3294",
             "7594",
-            "11435",
+            "9509",
             "7547",
             "8146",
             "5844",
@@ -1298,7 +1300,7 @@ window.LEAGUES = [
             "4037": 0.0,
             "4866": 0.0,
             "4892": 0.0,
-            "4993": 0.0,
+            "4993": 5.5,
             "5844": 0.0,
             "5872": 0.0,
             "5967": 0.0,
@@ -1315,19 +1317,20 @@ window.LEAGUES = [
             "9506": 0.0,
             "9508": 0.0,
             "9509": 0.0
-          }
+          },
+          "points": 0.0
         },
         "6": {
           "starters": [
             "13269",
-            "5850",
+            "12490",
             "8138",
             "7564",
             "9997",
             "11604",
             "11632",
-            "12490",
-            "13345",
+            "5850",
+            "12519",
             "7611"
           ],
           "pts": {
@@ -1352,7 +1355,7 @@ window.LEAGUES = [
             "5850": 0.0,
             "5859": 0.0,
             "7543": 0.0,
-            "7564": 0.0,
+            "7564": 48.5,
             "7567": 0.0,
             "7611": 0.0,
             "8138": 0.0,
@@ -1361,13 +1364,14 @@ window.LEAGUES = [
             "9225": 0.0,
             "9482": 0.0,
             "9484": 0.0,
-            "9997": 0.0
-          }
+            "9997": 22.9
+          },
+          "points": 71.4
         },
         "7": {
           "starters": [
             "6770",
-            "12534",
+            "11655",
             "8132",
             "12526",
             "11620",
@@ -1394,13 +1398,13 @@ window.LEAGUES = [
             "12526": 0.0,
             "12534": 0.0,
             "13281": 0.0,
-            "13293": 0.0,
+            "13293": 4.6,
             "13296": 0.0,
             "13311": 0.0,
             "13405": 0.0,
             "13423": 0.0,
             "13670": 0.0,
-            "6770": 0.0,
+            "6770": 32.6,
             "6806": 0.0,
             "8111": 0.0,
             "8121": 0.0,
@@ -1409,7 +1413,8 @@ window.LEAGUES = [
             "8676": 0.0,
             "9480": 0.0,
             "9486": 0.0
-          }
+          },
+          "points": 32.6
         },
         "8": {
           "starters": [
@@ -1455,7 +1460,8 @@ window.LEAGUES = [
             "8188": 0.0,
             "9229": 0.0,
             "9504": 0.0
-          }
+          },
+          "points": 0.0
         },
         "9": {
           "starters": [
@@ -1501,7 +1507,8 @@ window.LEAGUES = [
             "9228": 0.0,
             "9479": 0.0,
             "96": 0.0
-          }
+          },
+          "points": 0.0
         },
         "10": {
           "starters": [
@@ -1537,7 +1544,7 @@ window.LEAGUES = [
             "2359": 0.0,
             "3271": 0.0,
             "4039": 0.0,
-            "4147": 0.0,
+            "4147": 6.5,
             "4984": 0.0,
             "6804": 0.0,
             "7526": 0.0,
@@ -1549,60 +1556,246 @@ window.LEAGUES = [
             "9500": 0.0,
             "9511": 0.0,
             "9754": 0.0
-          }
+          },
+          "points": 6.5
         }
       }
     },
+    "winners_bracket": [
+      {
+        "m": 1,
+        "r": 1,
+        "l": 9,
+        "w": 5,
+        "t1": 5,
+        "t2": 9
+      },
+      {
+        "m": 2,
+        "r": 1,
+        "l": 7,
+        "w": 2,
+        "t1": 7,
+        "t2": 2
+      },
+      {
+        "m": 3,
+        "r": 2,
+        "l": 1,
+        "w": 5,
+        "t1": 1,
+        "t2": 5,
+        "t2_from": {
+          "w": 1
+        }
+      },
+      {
+        "m": 4,
+        "r": 2,
+        "l": 6,
+        "w": 2,
+        "t1": 6,
+        "t2": 2,
+        "t2_from": {
+          "w": 2
+        }
+      },
+      {
+        "p": 5,
+        "m": 5,
+        "r": 2,
+        "l": 9,
+        "w": 7,
+        "t1": 9,
+        "t2": 7,
+        "t2_from": {
+          "l": 2
+        },
+        "t1_from": {
+          "l": 1
+        }
+      },
+      {
+        "p": 1,
+        "m": 6,
+        "r": 3,
+        "l": null,
+        "w": null,
+        "t1": 5,
+        "t2": 2,
+        "t2_from": {
+          "w": 4
+        },
+        "t1_from": {
+          "w": 3
+        }
+      },
+      {
+        "p": 3,
+        "m": 7,
+        "r": 3,
+        "l": null,
+        "w": null,
+        "t1": 1,
+        "t2": 6,
+        "t2_from": {
+          "l": 4
+        },
+        "t1_from": {
+          "l": 3
+        }
+      }
+    ],
+    "losers_bracket": [
+      {
+        "m": 1,
+        "r": 1,
+        "l": 8,
+        "w": 10,
+        "t1": 10,
+        "t2": 8
+      },
+      {
+        "m": 2,
+        "r": 1,
+        "l": 3,
+        "w": 4,
+        "t1": 4,
+        "t2": 3
+      },
+      {
+        "m": 3,
+        "p": 1,
+        "r": 2,
+        "l": 10,
+        "w": 4,
+        "t1": 10,
+        "t2": 4,
+        "t2_from": {
+          "w": 2
+        },
+        "t1_from": {
+          "w": 1
+        }
+      },
+      {
+        "m": 4,
+        "p": 3,
+        "r": 2,
+        "l": 3,
+        "w": 8,
+        "t1": 8,
+        "t2": 3,
+        "t2_from": {
+          "l": 2
+        },
+        "t1_from": {
+          "l": 1
+        }
+      }
+    ],
+    "playoff_matchups": {
+      "15": {
+        "1": 125.28,
+        "2": 172.56,
+        "3": 68.08,
+        "4": 86.1,
+        "5": 163.24,
+        "6": 195.38,
+        "7": 131.78,
+        "8": 108.8,
+        "9": 115.76,
+        "10": 142.94
+      },
+      "16": {
+        "1": 91.44,
+        "2": 174.74,
+        "3": 67.5,
+        "4": 142.16,
+        "5": 162.88,
+        "6": 109.04,
+        "7": 164.48,
+        "8": 70.02,
+        "9": 122.4,
+        "10": 118.8
+      },
+      "17": {
+        "1": 17.6,
+        "2": 0.0,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 71.4,
+        "7": 32.6,
+        "8": 0.0,
+        "9": 0.0,
+        "10": 6.5
+      }
+    },
+    "playoff_final_weeks": [
+      15,
+      16
+    ],
     "users": [
       {
         "user_id": "604168016833351680",
         "display_name": "djcomstock",
-        "team_name": "What Pieces"
+        "team_name": "What Pieces",
+        "avatar": "db780845820808ef24d8766eae8fffdf"
       },
       {
         "user_id": "726629031964975104",
         "display_name": "tdub1329",
-        "team_name": "Boutte Hunter"
+        "team_name": "Boutte Hunter",
+        "avatar": "b319fdf8b7b5b0359d3c78622ba4d70c"
       },
       {
         "user_id": "730166912843091968",
         "display_name": "JCon4",
-        "team_name": "Karl Havoc "
+        "team_name": "Karl Havoc ",
+        "avatar": "acfbb2553f1f42dde46ff435b6fe8fa2"
       },
       {
         "user_id": "758858074722263040",
         "display_name": "connorw23",
-        "team_name": "Scrote Squad"
+        "team_name": "Scrote Squad",
+        "avatar": "c0b5aa8fa62cf45507d024476040904e"
       },
       {
         "user_id": "759876632923197440",
         "display_name": "DasCoopa",
-        "team_name": "Captain Insano"
+        "team_name": "Captain Insano",
+        "avatar": "f0edbf4278f53f9425db175073df6584"
       },
       {
         "user_id": "857839651556282368",
         "display_name": "NatePackard12",
-        "team_name": "Mahomies "
+        "team_name": "Mahomies ",
+        "avatar": "8eb8f8bf999945d523f2c4033f70473e"
       },
       {
         "user_id": "857852069871218688",
         "display_name": "JoeysYIDS",
-        "team_name": "Pre bobby Mud Dogs"
+        "team_name": "Pre bobby Mud Dogs",
+        "avatar": "8eb8f8bf999945d523f2c4033f70473e"
       },
       {
         "user_id": "858193693599965184",
         "display_name": "ShroomBrainMeatHead",
-        "team_name": "Wood Grain Grippers"
+        "team_name": "Wood Grain Grippers",
+        "avatar": "e554e64a07c96f84636d87b76893893c"
       },
       {
         "user_id": "858364549793959936",
         "display_name": "mhickie24",
-        "team_name": "Give Rome Dome"
+        "team_name": "Give Rome Dome",
+        "avatar": "dbce72460a83a9f9a7d155670a4197ed"
       },
       {
         "user_id": "858446084786196480",
         "display_name": "settles34",
-        "team_name": "Santa Cruz Brockies"
+        "team_name": "Santa Cruz Brockies",
+        "avatar": "82aec8e811b839b8ec25d7b458afd57b"
       }
     ],
     "drafts": [
@@ -2117,15 +2310,15 @@ window.LEAGUES = [
         "owner_name": "BeachBoy69",
         "team_name": "Runnin A-Love-chane",
         "is_me": false,
-        "opponent_roster_id": null,
+        "opponent_roster_id": 6,
         "starters": [
           "4046",
-          "8155",
+          "12495",
           "13287",
           "12501",
           "12718",
           "12518",
-          "12495",
+          "8155",
           "6794",
           "5119",
           "CLE"
@@ -2157,7 +2350,7 @@ window.LEAGUES = [
         "fpts_against": 1943.82,
         "ppts": 1749.96,
         "waiver_budget_used": 100,
-        "waiver_position": 8,
+        "waiver_position": 6,
         "division": 1
       },
       {
@@ -2168,7 +2361,7 @@ window.LEAGUES = [
         "is_me": false,
         "opponent_roster_id": null,
         "starters": [
-          "4984",
+          "4943",
           "13345",
           "12533",
           "7564",
@@ -2188,7 +2381,6 @@ window.LEAGUES = [
           "13345",
           "13424",
           "4943",
-          "4984",
           "4993",
           "5022",
           "5846",
@@ -2210,7 +2402,7 @@ window.LEAGUES = [
         "fpts_against": 1877.74,
         "ppts": 1872.62,
         "waiver_budget_used": 98,
-        "waiver_position": 9,
+        "waiver_position": 7,
         "division": 2
       },
       {
@@ -2219,27 +2411,27 @@ window.LEAGUES = [
         "owner_name": "mrimmortal",
         "team_name": "Mr immortals sex lords",
         "is_me": false,
-        "opponent_roster_id": null,
+        "opponent_roster_id": 11,
         "starters": [
-          "9228",
+          "2306",
           "12527",
-          "8132",
+          "12512",
           "9488",
           "8148",
           "8130",
           "11646",
-          "11435",
+          "13301",
           "2747",
-          "MIN"
+          "SF"
         ],
         "players": [
           "11435",
           "11583",
-          "11637",
           "11646",
           "12512",
           "12527",
-          "12787",
+          "13301",
+          "2306",
           "2747",
           "7600",
           "8130",
@@ -2269,9 +2461,9 @@ window.LEAGUES = [
         "owner_name": "MMMcDermott",
         "team_name": "MayeISeeUrWorthyKupps",
         "is_me": false,
-        "opponent_roster_id": null,
+        "opponent_roster_id": 10,
         "starters": [
-          "11565",
+          "4984",
           "5967",
           "9224",
           "11635",
@@ -2280,12 +2472,11 @@ window.LEAGUES = [
           "12514",
           "7002",
           "3451",
-          "CHI"
+          "SEA"
         ],
         "players": [
           "10236",
           "11564",
-          "11565",
           "11624",
           "11635",
           "12514",
@@ -2293,6 +2484,7 @@ window.LEAGUES = [
           "3451",
           "4039",
           "4866",
+          "4984",
           "5872",
           "5967",
           "7002",
@@ -2312,8 +2504,8 @@ window.LEAGUES = [
         "fpts": 1660.0,
         "fpts_against": 1745.42,
         "ppts": 1926.8,
-        "waiver_budget_used": 0,
-        "waiver_position": 1,
+        "waiver_budget_used": 100,
+        "waiver_position": 12,
         "division": 2
       },
       {
@@ -2363,7 +2555,7 @@ window.LEAGUES = [
         "fpts_against": 1842.16,
         "ppts": 1863.14,
         "waiver_budget_used": 100,
-        "waiver_position": 7,
+        "waiver_position": 5,
         "division": 1
       },
       {
@@ -2372,13 +2564,13 @@ window.LEAGUES = [
         "owner_name": "UncWill",
         "team_name": "UncWill",
         "is_me": false,
-        "opponent_roster_id": null,
+        "opponent_roster_id": 1,
         "starters": [
-          "11566",
+          "3294",
           "8150",
           "12489",
-          "8135",
           "13298",
+          "8137",
           "10859",
           "4199",
           "13346",
@@ -2413,7 +2605,7 @@ window.LEAGUES = [
         "fpts_against": 1766.9,
         "ppts": 1913.04,
         "waiver_budget_used": 60,
-        "waiver_position": 6,
+        "waiver_position": 4,
         "division": 2
       },
       {
@@ -2466,7 +2658,7 @@ window.LEAGUES = [
         "fpts_against": 1809.34,
         "ppts": 1995.56,
         "waiver_budget_used": 96,
-        "waiver_position": 10,
+        "waiver_position": 8,
         "division": 1
       },
       {
@@ -2475,7 +2667,7 @@ window.LEAGUES = [
         "owner_name": "hughjanus66",
         "team_name": "Golden Dicker",
         "is_me": false,
-        "opponent_roster_id": null,
+        "opponent_roster_id": 9,
         "starters": [
           "13269",
           "8151",
@@ -2496,7 +2688,6 @@ window.LEAGUES = [
           "1466",
           "2216",
           "4147",
-          "4892",
           "5850",
           "6786",
           "6801",
@@ -2505,6 +2696,7 @@ window.LEAGUES = [
           "8151",
           "8259",
           "9502",
+          "9758",
           "TB"
         ],
         "taxi": [],
@@ -2515,8 +2707,8 @@ window.LEAGUES = [
         "fpts": 1718.58,
         "fpts_against": 1663.6,
         "ppts": 1913.16,
-        "waiver_budget_used": 33,
-        "waiver_position": 5,
+        "waiver_budget_used": 43,
+        "waiver_position": 10,
         "division": 2
       },
       {
@@ -2525,7 +2717,7 @@ window.LEAGUES = [
         "owner_name": "SantiTena",
         "team_name": "Fire Staley ",
         "is_me": false,
-        "opponent_roster_id": null,
+        "opponent_roster_id": 8,
         "starters": [
           "8183",
           "7594",
@@ -2569,7 +2761,7 @@ window.LEAGUES = [
         "fpts_against": 1729.14,
         "ppts": 2185.84,
         "waiver_budget_used": 79,
-        "waiver_position": 12,
+        "waiver_position": 9,
         "division": 1
       },
       {
@@ -2578,18 +2770,18 @@ window.LEAGUES = [
         "owner_name": "hmvarela",
         "team_name": "Los Pollos Hermanos",
         "is_me": false,
-        "opponent_roster_id": null,
+        "opponent_roster_id": 4,
         "starters": [
           "6804",
           "6813",
-          "11588",
-          "11783",
-          "12520",
+          "11655",
+          "8112",
+          "13279",
           "12506",
           "8111",
-          "11655",
+          "11783",
           "6083",
-          "BAL"
+          "LAR"
         ],
         "players": [
           "11533",
@@ -2622,7 +2814,7 @@ window.LEAGUES = [
         "fpts_against": 1912.18,
         "ppts": 2053.76,
         "waiver_budget_used": 15,
-        "waiver_position": 3,
+        "waiver_position": 2,
         "division": 2
       },
       {
@@ -2631,18 +2823,18 @@ window.LEAGUES = [
         "owner_name": "Swaggysealseth",
         "team_name": "Swaggysealseth",
         "is_me": false,
-        "opponent_roster_id": null,
+        "opponent_roster_id": 3,
         "starters": [
           "6770",
           "6790",
-          "7611",
+          "9509",
           "8146",
           "11632",
           "8131",
-          "12499",
+          "7611",
           "7525",
           "11792",
-          "DET"
+          "NO"
         ],
         "players": [
           "11632",
@@ -2658,10 +2850,10 @@ window.LEAGUES = [
           "7611",
           "8131",
           "8146",
-          "8676",
           "9225",
           "9509",
-          "DET"
+          "DET",
+          "NO"
         ],
         "taxi": [],
         "reserve": [],
@@ -2672,7 +2864,7 @@ window.LEAGUES = [
         "fpts_against": 1676.3,
         "ppts": 2135.78,
         "waiver_budget_used": 0,
-        "waiver_position": 2,
+        "waiver_position": 1,
         "division": 1
       },
       {
@@ -2725,25 +2917,13 @@ window.LEAGUES = [
         "fpts_against": 1693.38,
         "ppts": 2042.3,
         "waiver_budget_used": 43,
-        "waiver_position": 4,
+        "waiver_position": 3,
         "division": 2
       }
     ],
     "live_week": {
       "week": 17,
       "games": {
-        "CIN": [
-          "pre",
-          0,
-          0,
-          false
-        ],
-        "BAL": [
-          "pre",
-          0,
-          0,
-          false
-        ],
         "JAX": [
           "pre",
           0,
@@ -2767,6 +2947,18 @@ window.LEAGUES = [
           0,
           0,
           false
+        ],
+        "CIN": [
+          "post",
+          5,
+          0,
+          true
+        ],
+        "BAL": [
+          "post",
+          5,
+          0,
+          true
         ],
         "ATL": [
           "pre",
@@ -2929,12 +3121,12 @@ window.LEAGUES = [
         "1": {
           "starters": [
             "4046",
-            "8155",
+            "12495",
             "13287",
             "12501",
             "12718",
             "12518",
-            "12495",
+            "8155",
             "6794",
             "5119",
             "CLE"
@@ -2949,18 +3141,19 @@ window.LEAGUES = [
             "13287": 0.0,
             "3271": 0.0,
             "4046": 0.0,
-            "5012": 0.0,
+            "5012": 3.2,
             "5119": 0.0,
             "6794": 0.0,
             "8136": 0.0,
             "8155": 0.0,
             "9482": 0.0,
             "CLE": 0.0
-          }
+          },
+          "points": 0.0
         },
         "2": {
           "starters": [
-            "4984",
+            "4943",
             "13345",
             "12533",
             "7564",
@@ -2980,39 +3173,39 @@ window.LEAGUES = [
             "13345": 0.0,
             "13424": 0.0,
             "4943": 0.0,
-            "4984": 0.0,
-            "4993": 0.0,
+            "4993": 5.5,
             "5022": 0.0,
             "5846": 0.0,
             "6130": 0.0,
             "7543": 0.0,
-            "7564": 0.0,
+            "7564": 48.5,
             "7569": 0.0,
             "JAX": 0.0,
             "PIT": 0.0
-          }
+          },
+          "points": 54.0
         },
         "3": {
           "starters": [
-            "9228",
+            "2306",
             "12527",
-            "8132",
+            "12512",
             "9488",
             "8148",
             "8130",
             "11646",
-            "11435",
+            "13301",
             "2747",
-            "MIN"
+            "SF"
           ],
           "pts": {
             "11435": 0.0,
             "11583": 0.0,
-            "11637": 0.0,
             "11646": 0.0,
             "12512": 0.0,
             "12527": 0.0,
-            "12787": 0.0,
+            "13301": 0.0,
+            "2306": 0.0,
             "2747": 0.0,
             "7600": 0.0,
             "8130": 0.0,
@@ -3023,11 +3216,12 @@ window.LEAGUES = [
             "9756": 0.0,
             "MIN": 0.0,
             "SF": 0.0
-          }
+          },
+          "points": 0.0
         },
         "4": {
           "starters": [
-            "11565",
+            "4984",
             "5967",
             "9224",
             "11635",
@@ -3036,12 +3230,11 @@ window.LEAGUES = [
             "12514",
             "7002",
             "3451",
-            "CHI"
+            "SEA"
           ],
           "pts": {
             "10236": 0.0,
             "11564": 0.0,
-            "11565": 0.0,
             "11624": 0.0,
             "11635": 0.0,
             "12514": 0.0,
@@ -3049,15 +3242,17 @@ window.LEAGUES = [
             "3451": 0.0,
             "4039": 0.0,
             "4866": 0.0,
+            "4984": 0.0,
             "5872": 0.0,
             "5967": 0.0,
             "7002": 0.0,
             "8167": 0.0,
-            "9224": 0.0,
+            "9224": 9.2,
             "9754": 0.0,
             "CHI": 0.0,
             "SEA": 0.0
-          }
+          },
+          "points": 9.2
         },
         "5": {
           "starters": [
@@ -3090,15 +3285,16 @@ window.LEAGUES = [
             "9221": 0.0,
             "9753": 0.0,
             "LV": 0.0
-          }
+          },
+          "points": 0.0
         },
         "6": {
           "starters": [
-            "11566",
+            "3294",
             "8150",
             "12489",
-            "8135",
             "13298",
+            "8137",
             "10859",
             "4199",
             "13346",
@@ -3123,7 +3319,8 @@ window.LEAGUES = [
             "9480": 0.0,
             "9493": 0.0,
             "BUF": 0.0
-          }
+          },
+          "points": 0.0
         },
         "7": {
           "starters": [
@@ -3155,9 +3352,10 @@ window.LEAGUES = [
             "9229": 0.0,
             "9484": 0.0,
             "9500": 0.0,
-            "CIN": 0.0,
+            "CIN": 5.0,
             "GB": 0.0
-          }
+          },
+          "points": 0.0
         },
         "8": {
           "starters": [
@@ -3179,18 +3377,19 @@ window.LEAGUES = [
             "13545": 0.0,
             "1466": 0.0,
             "2216": 0.0,
-            "4147": 0.0,
-            "4892": 0.0,
+            "4147": 6.5,
             "5850": 0.0,
             "6786": 0.0,
-            "6801": 0.0,
+            "6801": 17.6,
             "6806": 0.0,
             "8134": 0.0,
             "8151": 0.0,
             "8259": 0.0,
             "9502": 0.0,
+            "9758": 0.0,
             "TB": 0.0
-          }
+          },
+          "points": 24.1
         },
         "9": {
           "starters": [
@@ -3224,20 +3423,21 @@ window.LEAGUES = [
             "9506": 0.0,
             "HOU": 0.0,
             "KC": 0.0
-          }
+          },
+          "points": 0.0
         },
         "10": {
           "starters": [
             "6804",
             "6813",
-            "11588",
-            "11783",
-            "12520",
+            "11655",
+            "8112",
+            "13279",
             "12506",
             "8111",
-            "11655",
+            "11783",
             "6083",
-            "BAL"
+            "LAR"
           ],
           "pts": {
             "11533": 0.0,
@@ -3256,22 +3456,23 @@ window.LEAGUES = [
             "6813": 0.0,
             "8111": 0.0,
             "8112": 0.0,
-            "BAL": 0.0,
+            "BAL": -1.0,
             "LAR": 0.0
-          }
+          },
+          "points": 0.0
         },
         "11": {
           "starters": [
             "6770",
             "6790",
-            "7611",
+            "9509",
             "8146",
             "11632",
             "8131",
-            "12499",
+            "7611",
             "7525",
             "11792",
-            "DET"
+            "NO"
           ],
           "pts": {
             "11632": 0.0,
@@ -3280,18 +3481,19 @@ window.LEAGUES = [
             "12499": 0.0,
             "13330": 0.0,
             "2449": 0.0,
-            "5995": 0.0,
-            "6770": 0.0,
+            "5995": 15.0,
+            "6770": 32.6,
             "6790": 0.0,
             "7525": 0.0,
             "7611": 0.0,
             "8131": 0.0,
             "8146": 0.0,
-            "8676": 0.0,
             "9225": 0.0,
             "9509": 0.0,
-            "DET": 0.0
-          }
+            "DET": 0.0,
+            "NO": 0.0
+          },
+          "points": 32.6
         },
         "12": {
           "starters": [
@@ -3313,7 +3515,7 @@ window.LEAGUES = [
             "12469": 0.0,
             "12492": 0.0,
             "2133": 0.0,
-            "3198": 0.0,
+            "3198": 24.7,
             "4037": 0.0,
             "421": 0.0,
             "5045": 0.0,
@@ -3321,84 +3523,293 @@ window.LEAGUES = [
             "7021": 0.0,
             "7547": 0.0,
             "7588": 0.0,
-            "7839": 0.0,
+            "7839": 17.0,
             "8228": 0.0,
-            "9997": 0.0,
+            "9997": 22.9,
             "DEN": 0.0
-          }
+          },
+          "points": 64.6
         }
       }
     },
+    "winners_bracket": [
+      {
+        "m": 1,
+        "r": 1,
+        "l": 7,
+        "w": 3,
+        "t1": 3,
+        "t2": 7
+      },
+      {
+        "m": 2,
+        "r": 1,
+        "l": 12,
+        "w": 11,
+        "t1": 11,
+        "t2": 12
+      },
+      {
+        "m": 3,
+        "r": 2,
+        "l": 9,
+        "w": 11,
+        "t1": 9,
+        "t2": 11
+      },
+      {
+        "m": 4,
+        "r": 2,
+        "l": 8,
+        "w": 3,
+        "t1": 8,
+        "t2": 3
+      },
+      {
+        "m": 5,
+        "p": 5,
+        "r": 2,
+        "l": 7,
+        "w": 12,
+        "t1": 12,
+        "t2": 7
+      },
+      {
+        "m": 6,
+        "p": 1,
+        "r": 3,
+        "l": null,
+        "w": null,
+        "t1": 11,
+        "t2": 3,
+        "t2_from": {
+          "w": 4
+        },
+        "t1_from": {
+          "w": 3
+        }
+      },
+      {
+        "m": 7,
+        "p": 3,
+        "r": 3,
+        "l": null,
+        "w": null,
+        "t1": 9,
+        "t2": 8,
+        "t2_from": {
+          "l": 4
+        },
+        "t1_from": {
+          "l": 3
+        }
+      }
+    ],
+    "losers_bracket": [
+      {
+        "m": 1,
+        "r": 1,
+        "l": 5,
+        "w": 4,
+        "t1": 5,
+        "t2": 4
+      },
+      {
+        "m": 2,
+        "r": 1,
+        "l": 2,
+        "w": 10,
+        "t1": 10,
+        "t2": 2
+      },
+      {
+        "m": 3,
+        "r": 2,
+        "l": 1,
+        "w": 10,
+        "t1": 1,
+        "t2": 10
+      },
+      {
+        "m": 4,
+        "r": 2,
+        "l": 6,
+        "w": 4,
+        "t1": 6,
+        "t2": 4
+      },
+      {
+        "m": 5,
+        "p": 5,
+        "r": 2,
+        "l": 2,
+        "w": 5,
+        "t1": 2,
+        "t2": 5
+      },
+      {
+        "m": 6,
+        "p": 1,
+        "r": 3,
+        "l": null,
+        "w": null,
+        "t1": 10,
+        "t2": 4,
+        "t2_from": {
+          "w": 4
+        },
+        "t1_from": {
+          "w": 3
+        }
+      },
+      {
+        "m": 7,
+        "p": 3,
+        "r": 3,
+        "l": null,
+        "w": null,
+        "t1": 1,
+        "t2": 6,
+        "t2_from": {
+          "l": 4
+        },
+        "t1_from": {
+          "l": 3
+        }
+      }
+    ],
+    "playoff_matchups": {
+      "15": {
+        "1": 93.76,
+        "2": 136.04,
+        "3": 157.2,
+        "4": 82.62,
+        "5": 157.24,
+        "6": 91.58,
+        "7": 151.6,
+        "8": 128.68,
+        "9": 160.78,
+        "10": 98.7,
+        "11": 147.58,
+        "12": 118.54
+      },
+      "16": {
+        "1": 143.44,
+        "2": 128.34,
+        "3": 147.58,
+        "4": 115.74,
+        "5": 126.9,
+        "6": 116.48,
+        "7": 91.72,
+        "8": 138.34,
+        "9": 106.24,
+        "10": 78.0,
+        "11": 135.28,
+        "12": 114.64
+      },
+      "17": {
+        "1": 0.0,
+        "2": 54.0,
+        "3": 0.0,
+        "4": 9.2,
+        "5": 0.0,
+        "6": 0.0,
+        "7": 0.0,
+        "8": 24.1,
+        "9": 0.0,
+        "10": 0.0,
+        "11": 32.6,
+        "12": 64.6
+      }
+    },
+    "playoff_final_weeks": [
+      15,
+      16
+    ],
     "users": [
       {
         "user_id": "683995985894010880",
         "display_name": "BeachBoy69",
-        "team_name": "Runnin A-Love-chane"
+        "team_name": "Runnin A-Love-chane",
+        "avatar": "b495b990add01240c31a7f19433236e6"
       },
       {
         "user_id": "726629031964975104",
         "display_name": "tdub1329",
-        "team_name": "The burden of aj brown\ud83c\udfc6"
+        "team_name": "The burden of aj brown\ud83c\udfc6",
+        "avatar": "b319fdf8b7b5b0359d3c78622ba4d70c"
       },
       {
         "user_id": "1015040901544095744",
         "display_name": "eesch",
-        "team_name": "The Infirmary"
+        "team_name": "The Infirmary",
+        "avatar": "b319fdf8b7b5b0359d3c78622ba4d70c"
       },
       {
         "user_id": "1131305935969992704",
         "display_name": "mrimmortal",
-        "team_name": "Mr immortals sex lords"
+        "team_name": "Mr immortals sex lords",
+        "avatar": "9c84aead3cee73eabc3a785f96450f25"
       },
       {
         "user_id": "1131307059292614656",
         "display_name": "MMMcDermott",
-        "team_name": "MayeISeeUrWorthyKupps"
+        "team_name": "MayeISeeUrWorthyKupps",
+        "avatar": "3d717419349303b60b57d060123f5c5f"
       },
       {
         "user_id": "1131330253495881728",
         "display_name": "UncWill",
-        "team_name": null
+        "team_name": null,
+        "avatar": "f0edbf4278f53f9425db175073df6584"
       },
       {
         "user_id": "1131351578633445376",
         "display_name": "hughjanus66",
-        "team_name": "Golden Dicker"
+        "team_name": "Golden Dicker",
+        "avatar": "82aec8e811b839b8ec25d7b458afd57b"
       },
       {
         "user_id": "1131459213579980800",
         "display_name": "SantiTena",
-        "team_name": "Fire Staley "
+        "team_name": "Fire Staley ",
+        "avatar": "dafaa44756151fee609e53731c326851"
       },
       {
         "user_id": "1131724057357107200",
         "display_name": "hmvarela",
-        "team_name": "Los Pollos Hermanos"
+        "team_name": "Los Pollos Hermanos",
+        "avatar": "e007958c4f9d1188a35a29c45c8e25a8"
       },
       {
         "user_id": "1131735514400309248",
         "display_name": "Lilmoop",
-        "team_name": null
+        "team_name": null,
+        "avatar": "82aec8e811b839b8ec25d7b458afd57b"
       },
       {
         "user_id": "1131743196087812096",
         "display_name": "mditommaso",
-        "team_name": null
+        "team_name": null,
+        "avatar": "8eb8f8bf999945d523f2c4033f70473e"
       },
       {
         "user_id": "1131786995719802880",
         "display_name": "Hybl",
-        "team_name": "King Henry"
+        "team_name": "King Henry",
+        "avatar": "15d7cf259bc30eab8f6120f45f652fb6"
       },
       {
         "user_id": "1131805744367767552",
         "display_name": "Swaggysealseth",
-        "team_name": "Swaggysealseth"
+        "team_name": "Swaggysealseth",
+        "avatar": "b319fdf8b7b5b0359d3c78622ba4d70c"
       },
       {
         "user_id": "1262533975000236032",
         "display_name": "kadryden777",
-        "team_name": "PriceIsRight"
+        "team_name": "PriceIsRight",
+        "avatar": "7572250c2fb084c434fed0e82229e183"
       }
     ],
     "drafts": [
@@ -3556,17 +3967,17 @@ window.LEAGUES = [
         "owner_name": "Lpack23",
         "team_name": "CeeDeez TDs",
         "is_me": false,
-        "opponent_roster_id": null,
+        "opponent_roster_id": 2,
         "starters": [
           "7523",
           "11586",
           "6790",
           "7547",
-          "6786",
+          "12499",
           "8130",
           "12490",
           "5967",
-          "13279",
+          "13414",
           "9506",
           "11566"
         ],
@@ -3627,18 +4038,18 @@ window.LEAGUES = [
         "owner_name": "connorw23",
         "team_name": "The San Francisco 49ers",
         "is_me": false,
-        "opponent_roster_id": null,
+        "opponent_roster_id": 1,
         "starters": [
           "11562",
           "12507",
-          "4034",
+          "9224",
           "6801",
           "12519",
           "4217",
-          "7611",
+          "8112",
           "8146",
           "6794",
-          "13670",
+          "7611",
           "8183"
         ],
         "players": [
@@ -3703,13 +4114,13 @@ window.LEAGUES = [
         "starters": [
           "9758",
           "8155",
-          "12534",
-          "11628",
-          "11620",
+          "11579",
+          "13281",
+          "9487",
           "8131",
           "12492",
-          "9487",
-          "13296",
+          "11620",
+          "11628",
           "8167",
           "13269"
         ],
@@ -3764,7 +4175,7 @@ window.LEAGUES = [
         "fpts_against": 2079.5,
         "ppts": 2337.06,
         "waiver_budget_used": 82,
-        "waiver_position": 10,
+        "waiver_position": 9,
         "division": null
       },
       {
@@ -3846,15 +4257,15 @@ window.LEAGUES = [
         "owner_name": "ganderson09",
         "team_name": "ganderson09",
         "is_me": false,
-        "opponent_roster_id": null,
+        "opponent_roster_id": 6,
         "starters": [
           "4984",
           "12527",
           "13345",
           "8137",
-          "4983",
+          "10229",
           "12506",
-          "7543",
+          "5947",
           "9997",
           "13298",
           "8134",
@@ -3916,7 +4327,7 @@ window.LEAGUES = [
         "owner_name": "CollinWolf23",
         "team_name": "6am Tarp Pull",
         "is_me": false,
-        "opponent_roster_id": null,
+        "opponent_roster_id": 5,
         "starters": [
           "4046",
           "8151",
@@ -3927,8 +4338,8 @@ window.LEAGUES = [
           "6813",
           "8148",
           "5850",
-          "2216",
-          "8228"
+          "12495",
+          "2306"
         ],
         "players": [
           "10219",
@@ -3945,6 +4356,7 @@ window.LEAGUES = [
           "1373",
           "1466",
           "2216",
+          "2306",
           "4037",
           "4046",
           "4199",
@@ -3974,7 +4386,7 @@ window.LEAGUES = [
         "fpts_against": 1974.99,
         "ppts": 2662.2,
         "waiver_budget_used": 200,
-        "waiver_position": 9,
+        "waiver_position": 10,
         "division": null
       },
       {
@@ -4239,18 +4651,6 @@ window.LEAGUES = [
     "live_week": {
       "week": 17,
       "games": {
-        "CIN": [
-          "pre",
-          0,
-          0,
-          false
-        ],
-        "BAL": [
-          "pre",
-          0,
-          0,
-          false
-        ],
         "JAX": [
           "pre",
           0,
@@ -4274,6 +4674,18 @@ window.LEAGUES = [
           0,
           0,
           false
+        ],
+        "CIN": [
+          "post",
+          5,
+          0,
+          true
+        ],
+        "BAL": [
+          "post",
+          5,
+          0,
+          true
         ],
         "ATL": [
           "pre",
@@ -4439,11 +4851,11 @@ window.LEAGUES = [
             "11586",
             "6790",
             "7547",
-            "6786",
+            "12499",
             "8130",
             "12490",
             "5967",
-            "13279",
+            "13414",
             "9506",
             "11566"
           ],
@@ -4479,20 +4891,21 @@ window.LEAGUES = [
             "8129": 0.0,
             "8130": 0.0,
             "9506": 0.0
-          }
+          },
+          "points": 0.0
         },
         "2": {
           "starters": [
             "11562",
             "12507",
-            "4034",
+            "9224",
             "6801",
             "12519",
             "4217",
-            "7611",
+            "8112",
             "8146",
             "6794",
-            "13670",
+            "7611",
             "8183"
           ],
           "pts": {
@@ -4509,7 +4922,7 @@ window.LEAGUES = [
             "13405": 0.0,
             "13670": 0.0,
             "2133": 0.0,
-            "3257": 0.0,
+            "3257": 15.12,
             "4034": 0.0,
             "4217": 0.0,
             "5022": 0.0,
@@ -4517,7 +4930,7 @@ window.LEAGUES = [
             "5872": 0.0,
             "5892": 0.0,
             "6794": 0.0,
-            "6801": 0.0,
+            "6801": 17.6,
             "6803": 0.0,
             "7527": 0.0,
             "7569": 0.0,
@@ -4527,20 +4940,21 @@ window.LEAGUES = [
             "8183": 0.0,
             "8210": 0.0,
             "8408": 0.0,
-            "9224": 0.0
-          }
+            "9224": 9.2
+          },
+          "points": 26.8
         },
         "3": {
           "starters": [
             "9758",
             "8155",
-            "12534",
-            "11628",
-            "11620",
+            "11579",
+            "13281",
+            "9487",
             "8131",
             "12492",
-            "9487",
-            "13296",
+            "11620",
+            "11628",
             "8167",
             "13269"
           ],
@@ -4548,7 +4962,7 @@ window.LEAGUES = [
             "9487": 0.0,
             "13302": 0.0,
             "11579": 0.0,
-            "5995": 0.0,
+            "5995": 15.0,
             "11571": 0.0,
             "5870": 0.0,
             "11620": 0.0,
@@ -4573,12 +4987,13 @@ window.LEAGUES = [
             "12502": 0.0,
             "8161": 0.0,
             "13288": 0.0,
-            "13293": 0.0,
+            "13293": 4.6,
             "9482": 0.0,
             "9758": 0.0,
             "13289": 0.0,
             "8155": 0.0
-          }
+          },
+          "points": 0.0
         },
         "4": {
           "starters": [
@@ -4627,7 +5042,8 @@ window.LEAGUES = [
             "9500": 0.0,
             "9502": 0.0,
             "9756": 0.0
-          }
+          },
+          "points": 0.0
         },
         "5": {
           "starters": [
@@ -4635,9 +5051,9 @@ window.LEAGUES = [
             "12527",
             "13345",
             "8137",
-            "4983",
+            "10229",
             "12506",
-            "7543",
+            "5947",
             "9997",
             "13298",
             "8134",
@@ -4674,8 +5090,9 @@ window.LEAGUES = [
             "8134": 0.0,
             "8137": 0.0,
             "9508": 0.0,
-            "9997": 0.0
-          }
+            "9997": 22.9
+          },
+          "points": 22.9
         },
         "6": {
           "starters": [
@@ -4688,8 +5105,8 @@ window.LEAGUES = [
             "6813",
             "8148",
             "5850",
-            "2216",
-            "8228"
+            "12495",
+            "2306"
           ],
           "pts": {
             "10219": 0.0,
@@ -4706,6 +5123,7 @@ window.LEAGUES = [
             "1373": 0.0,
             "1466": 0.0,
             "2216": 0.0,
+            "2306": 0.0,
             "4037": 0.0,
             "4046": 0.0,
             "4199": 0.0,
@@ -4721,7 +5139,8 @@ window.LEAGUES = [
             "8228": 0.0,
             "9501": 0.0,
             "96": 0.0
-          }
+          },
+          "points": 0.0
         },
         "7": {
           "starters": [
@@ -4766,7 +5185,8 @@ window.LEAGUES = [
             "9229": 0.0,
             "9230": 0.0,
             "9509": 0.0
-          }
+          },
+          "points": 0.0
         },
         "8": {
           "starters": [
@@ -4808,7 +5228,8 @@ window.LEAGUES = [
             "8121": 0.0,
             "9488": 0.0,
             "9754": 0.0
-          }
+          },
+          "points": 0.0
         },
         "9": {
           "starters": [
@@ -4838,7 +5259,7 @@ window.LEAGUES = [
             "13319": 0.0,
             "13330": 0.0,
             "13394": 0.0,
-            "4147": 0.0,
+            "4147": 6.5,
             "421": 0.0,
             "4866": 0.0,
             "5844": 0.0,
@@ -4851,7 +5272,8 @@ window.LEAGUES = [
             "9221": 0.0,
             "9493": 0.0,
             "9494": 0.0
-          }
+          },
+          "points": 6.5
         },
         "10": {
           "starters": [
@@ -4886,78 +5308,265 @@ window.LEAGUES = [
             "13349": 0.0,
             "1479": 0.0,
             "2449": 0.0,
-            "3198": 0.0,
+            "3198": 24.7,
             "3294": 0.0,
             "4881": 0.0,
             "4892": 0.0,
             "5927": 0.0,
-            "6770": 0.0,
-            "7564": 0.0,
+            "6770": 32.6,
+            "7564": 48.5,
             "7600": 0.0,
             "8136": 0.0,
             "8205": 0.0,
             "9479": 0.0,
             "9753": 0.0,
             "9757": 0.0
-          }
+          },
+          "points": 105.8
         }
       }
     },
+    "winners_bracket": [
+      {
+        "m": 1,
+        "r": 1,
+        "l": 9,
+        "w": 5,
+        "t1": 9,
+        "t2": 5
+      },
+      {
+        "m": 2,
+        "r": 1,
+        "l": 7,
+        "w": 6,
+        "t1": 7,
+        "t2": 6
+      },
+      {
+        "m": 3,
+        "r": 2,
+        "l": 1,
+        "w": 5,
+        "t1": 1,
+        "t2": 5,
+        "t2_from": {
+          "w": 1
+        }
+      },
+      {
+        "m": 4,
+        "r": 2,
+        "l": 2,
+        "w": 6,
+        "t1": 2,
+        "t2": 6,
+        "t2_from": {
+          "w": 2
+        }
+      },
+      {
+        "p": 5,
+        "m": 5,
+        "r": 2,
+        "l": 7,
+        "w": 9,
+        "t1": 9,
+        "t2": 7,
+        "t2_from": {
+          "l": 2
+        },
+        "t1_from": {
+          "l": 1
+        }
+      },
+      {
+        "p": 1,
+        "m": 6,
+        "r": 3,
+        "l": null,
+        "w": null,
+        "t1": 5,
+        "t2": 6,
+        "t2_from": {
+          "w": 4
+        },
+        "t1_from": {
+          "w": 3
+        }
+      },
+      {
+        "p": 3,
+        "m": 7,
+        "r": 3,
+        "l": null,
+        "w": null,
+        "t1": 1,
+        "t2": 2,
+        "t2_from": {
+          "l": 4
+        },
+        "t1_from": {
+          "l": 3
+        }
+      }
+    ],
+    "losers_bracket": [
+      {
+        "m": 1,
+        "r": 1,
+        "l": 4,
+        "w": 10,
+        "t1": 4,
+        "t2": 10
+      },
+      {
+        "m": 2,
+        "r": 1,
+        "l": 3,
+        "w": 8,
+        "t1": 8,
+        "t2": 3
+      },
+      {
+        "p": 1,
+        "m": 3,
+        "r": 2,
+        "l": 8,
+        "w": 10,
+        "t1": 10,
+        "t2": 8,
+        "t2_from": {
+          "w": 2
+        },
+        "t1_from": {
+          "w": 1
+        }
+      },
+      {
+        "p": 3,
+        "m": 4,
+        "r": 2,
+        "l": 3,
+        "w": 4,
+        "t1": 4,
+        "t2": 3,
+        "t2_from": {
+          "l": 2
+        },
+        "t1_from": {
+          "l": 1
+        }
+      }
+    ],
+    "playoff_matchups": {
+      "15": {
+        "1": 138.58,
+        "2": 182.26,
+        "3": 144.56,
+        "4": 184.74,
+        "5": 206.94,
+        "6": 166.3,
+        "7": 84.18,
+        "8": 127.06,
+        "9": 136.66,
+        "10": 145.52
+      },
+      "16": {
+        "1": 162.06,
+        "2": 121.76,
+        "3": 156.96,
+        "4": 93.28,
+        "5": 179.84,
+        "6": 150.14,
+        "7": 106.72,
+        "8": 137.1,
+        "9": 138.34,
+        "10": 103.02
+      },
+      "17": {
+        "1": 0.0,
+        "2": 26.8,
+        "3": 0.0,
+        "4": 0.0,
+        "5": 22.9,
+        "6": 0.0,
+        "7": 0.0,
+        "8": 0.0,
+        "9": 6.5,
+        "10": 105.8
+      }
+    },
+    "playoff_final_weeks": [
+      15,
+      16
+    ],
     "users": [
       {
         "user_id": "726629031964975104",
         "display_name": "tdub1329",
-        "team_name": "World of Tanks"
+        "team_name": "World of Tanks",
+        "avatar": "b319fdf8b7b5b0359d3c78622ba4d70c"
       },
       {
         "user_id": "758858074722263040",
         "display_name": "connorw23",
-        "team_name": "The San Francisco 49ers"
+        "team_name": "The San Francisco 49ers",
+        "avatar": "c0b5aa8fa62cf45507d024476040904e"
       },
       {
         "user_id": "857839651556282368",
         "display_name": "NatePackard12",
-        "team_name": null
+        "team_name": null,
+        "avatar": "8eb8f8bf999945d523f2c4033f70473e"
       },
       {
         "user_id": "857852069871218688",
         "display_name": "JoeysYIDS",
-        "team_name": null
+        "team_name": null,
+        "avatar": "8eb8f8bf999945d523f2c4033f70473e"
       },
       {
         "user_id": "905941801968590848",
         "display_name": "CollinWolf23",
-        "team_name": "6am Tarp Pull"
+        "team_name": "6am Tarp Pull",
+        "avatar": "8eb8f8bf999945d523f2c4033f70473e"
       },
       {
         "user_id": "958217955559481344",
         "display_name": "ganderson09",
-        "team_name": null
+        "team_name": null,
+        "avatar": "82aec8e811b839b8ec25d7b458afd57b"
       },
       {
         "user_id": "990854405937311744",
         "display_name": "Lpack23",
-        "team_name": "CeeDeez TDs"
+        "team_name": "CeeDeez TDs",
+        "avatar": "b3338675f635c2c1f42b469621d38ec6"
       },
       {
         "user_id": "999197164704350208",
         "display_name": "GPaduke11",
-        "team_name": "Mother Shough\u2019ers"
+        "team_name": "Mother Shough\u2019ers",
+        "avatar": "63b205dbfde2bdbff95199b8fb841235"
       },
       {
         "user_id": "999414407622897664",
         "display_name": "StonePiece7",
-        "team_name": "My Chubb is Limp"
+        "team_name": "My Chubb is Limp",
+        "avatar": "8eb8f8bf999945d523f2c4033f70473e"
       },
       {
         "user_id": "1002041377003401216",
         "display_name": "CNelly007",
-        "team_name": "Man, I Love Football "
+        "team_name": "Man, I Love Football ",
+        "avatar": "f0edbf4278f53f9425db175073df6584"
       },
       {
         "user_id": "1137096801469112320",
         "display_name": "curtiskoltermann",
-        "team_name": null
+        "team_name": null,
+        "avatar": "4f4090e5e9c3941414db40a871e3e909"
       }
     ],
     "drafts": [
@@ -5566,11 +6175,11 @@ window.LEAGUES = [
         "owner_name": "noahstifle",
         "team_name": "Wyd step Burrow?",
         "is_me": false,
-        "opponent_roster_id": null,
+        "opponent_roster_id": 5,
         "starters": [
           "6770",
           "8138",
-          "5850",
+          "12489",
           "9488",
           "7547",
           "8130",
@@ -5734,15 +6343,15 @@ window.LEAGUES = [
         "owner_name": "MaryLynnfrolfs",
         "team_name": "Dr.F",
         "is_me": false,
-        "opponent_roster_id": null,
+        "opponent_roster_id": 4,
         "starters": [
           "7523",
           "7594",
-          "6813",
+          "11586",
           "11620",
           "8144",
           "9480",
-          "4983",
+          "5995",
           "8148",
           "5944",
           "4070"
@@ -5811,16 +6420,16 @@ window.LEAGUES = [
         "owner_name": "JDillman5",
         "team_name": "PapaZoot0",
         "is_me": false,
-        "opponent_roster_id": null,
+        "opponent_roster_id": 3,
         "starters": [
-          "12522",
-          "5967",
-          "8154",
+          "4046",
+          "8151",
+          "9509",
           "10229",
           "11637",
           "12518",
           "5947",
-          "8151",
+          "5967",
           "6214",
           "8329"
         ],
@@ -5843,7 +6452,6 @@ window.LEAGUES = [
           "3973",
           "4037",
           "4046",
-          "4993",
           "5012",
           "5816",
           "5947",
@@ -5865,9 +6473,7 @@ window.LEAGUES = [
           "13384",
           "13388"
         ],
-        "reserve": [
-          "9509"
-        ],
+        "reserve": [],
         "wins": 8,
         "losses": 6,
         "ties": 0,
@@ -5884,31 +6490,32 @@ window.LEAGUES = [
         "owner_name": "tdub1329",
         "team_name": "Team WHITE",
         "is_me": true,
-        "opponent_roster_id": null,
+        "opponent_roster_id": 1,
         "starters": [
-          "9229",
+          "11562",
           "9221",
-          "8228",
+          "9506",
           "7564",
           "9487",
           "8131",
-          "13670",
+          "12517",
           "12506",
-          "8330",
+          "6119",
           "6217"
         ],
         "players": [
           "11564",
           "8155",
           "13298",
+          "10891",
           "12510",
+          "11783",
           "13278",
           "12506",
           "9500",
-          "8330",
           "13288",
           "6217",
-          "12520",
+          "11562",
           "8228",
           "11583",
           "12534",
@@ -5916,10 +6523,8 @@ window.LEAGUES = [
           "13413",
           "9221",
           "9229",
-          "11565",
           "13670",
           "8142",
-          "2617",
           "11663",
           "13417",
           "9493",
@@ -5929,6 +6534,7 @@ window.LEAGUES = [
           "7564",
           "8131",
           "12535",
+          "6119",
           "7526",
           "10222",
           "12517",
@@ -6253,12 +6859,12 @@ window.LEAGUES = [
           "11566",
           "9224",
           "13287",
-          "11618",
-          "12530",
+          "11632",
+          "10213",
+          "10859",
+          "3198",
           "0",
-          "6783",
-          "5892",
-          "13376",
+          "6125",
           "7648"
         ],
         "players": [
@@ -6295,7 +6901,10 @@ window.LEAGUES = [
           "13320"
         ],
         "reserve": [
-          "5862"
+          "11577",
+          "12530",
+          "5862",
+          "5892"
         ],
         "wins": 2,
         "losses": 12,
@@ -6311,18 +6920,6 @@ window.LEAGUES = [
     "live_week": {
       "week": 17,
       "games": {
-        "CIN": [
-          "pre",
-          0,
-          0,
-          false
-        ],
-        "BAL": [
-          "pre",
-          0,
-          0,
-          false
-        ],
         "JAX": [
           "pre",
           0,
@@ -6346,6 +6943,18 @@ window.LEAGUES = [
           0,
           0,
           false
+        ],
+        "CIN": [
+          "post",
+          5,
+          0,
+          true
+        ],
+        "BAL": [
+          "post",
+          5,
+          0,
+          true
         ],
         "ATL": [
           "pre",
@@ -6509,7 +7118,7 @@ window.LEAGUES = [
           "starters": [
             "6770",
             "8138",
-            "5850",
+            "12489",
             "9488",
             "7547",
             "8130",
@@ -6541,7 +7150,7 @@ window.LEAGUES = [
             "8130": 0.0,
             "13286": 0.0,
             "13453": 0.0,
-            "6770": 0.0,
+            "6770": 32.6,
             "8183": 0.0,
             "7547": 0.0,
             "12492": 0.0,
@@ -6556,7 +7165,8 @@ window.LEAGUES = [
             "11727": 0.0,
             "11687": 0.0,
             "5850": 0.0
-          }
+          },
+          "points": 32.6
         },
         "2": {
           "starters": [
@@ -6589,7 +7199,7 @@ window.LEAGUES = [
             "9226": 0.0,
             "8207": 0.0,
             "12457": 0.0,
-            "4960": 0.0,
+            "4960": 6.5,
             "8112": 0.0,
             "13452": 0.0,
             "11631": 0.0,
@@ -6597,8 +7207,8 @@ window.LEAGUES = [
             "12547": 0.0,
             "11625": 0.0,
             "6803": 0.0,
-            "9997": 0.0,
-            "13293": 0.0,
+            "9997": 22.9,
+            "13293": 4.6,
             "11470": 0.0,
             "13365": 0.0,
             "8800": 0.0,
@@ -6608,23 +7218,24 @@ window.LEAGUES = [
             "11643": 0.0,
             "7002": 0.0,
             "7588": 0.0
-          }
+          },
+          "points": 29.4
         },
         "3": {
           "starters": [
             "7523",
             "7594",
-            "6813",
+            "11586",
             "11620",
             "8144",
             "9480",
-            "4983",
+            "5995",
             "8148",
             "5944",
             "4070"
           ],
           "pts": {
-            "5995": 0.0,
+            "5995": 15.0,
             "11647": 0.0,
             "11620": 0.0,
             "8659": 0.0,
@@ -6647,7 +7258,7 @@ window.LEAGUES = [
             "12469": 0.0,
             "11603": 0.0,
             "8150": 0.0,
-            "13477": 0.0,
+            "13477": 4.2,
             "12521": 0.0,
             "13274": 0.0,
             "12471": 0.0,
@@ -6657,18 +7268,19 @@ window.LEAGUES = [
             "6813": 0.0,
             "13294": 0.0,
             "12505": 0.0
-          }
+          },
+          "points": 15.0
         },
         "4": {
           "starters": [
-            "12522",
-            "5967",
-            "8154",
+            "4046",
+            "8151",
+            "9509",
             "10229",
             "11637",
             "12518",
             "5947",
-            "8151",
+            "5967",
             "6214",
             "8329"
           ],
@@ -6691,8 +7303,8 @@ window.LEAGUES = [
             "3973": 0.0,
             "4037": 0.0,
             "4046": 0.0,
-            "4993": 0.0,
-            "5012": 0.0,
+            "4993": 5.5,
+            "5012": 3.2,
             "5816": 0.0,
             "5947": 0.0,
             "5967": 0.0,
@@ -6704,19 +7316,20 @@ window.LEAGUES = [
             "8329": 0.0,
             "9509": 0.0,
             "9753": 0.0
-          }
+          },
+          "points": 0.0
         },
         "5": {
           "starters": [
-            "9229",
+            "11562",
             "9221",
-            "8228",
+            "9506",
             "7564",
             "9487",
             "8131",
-            "13670",
+            "12517",
             "12506",
-            "8330",
+            "6119",
             "6217"
           ],
           "pts": {
@@ -6727,38 +7340,39 @@ window.LEAGUES = [
             "12517": 0.0,
             "10222": 0.0,
             "7526": 0.0,
+            "6119": 0.0,
             "12535": 0.0,
             "8131": 0.0,
-            "7564": 0.0,
+            "7564": 48.5,
             "9506": 0.0,
             "11638": 0.0,
             "11576": 0.0,
             "9493": 0.0,
             "13417": 0.0,
             "11663": 0.0,
-            "2617": 0.0,
             "8142": 0.0,
             "13670": 0.0,
-            "11565": 0.0,
             "9229": 0.0,
             "9221": 0.0,
             "13413": 0.0,
-            "4147": 0.0,
+            "4147": 6.5,
             "12534": 0.0,
             "11583": 0.0,
             "8228": 0.0,
-            "12520": 0.0,
+            "11562": 0.0,
             "6217": 0.0,
             "13288": 0.0,
-            "8330": 0.0,
             "9500": 0.0,
             "12506": 0.0,
             "13278": 0.0,
+            "11783": 0.0,
             "12510": 0.0,
+            "10891": 0.0,
             "13298": 0.0,
             "8155": 0.0,
             "11564": 0.0
-          }
+          },
+          "points": 48.5
         },
         "6": {
           "starters": [
@@ -6805,7 +7419,8 @@ window.LEAGUES = [
             "9504": 0.0,
             "9511": 0.0,
             "9756": 0.0
-          }
+          },
+          "points": 0.0
         },
         "7": {
           "starters": [
@@ -6829,7 +7444,7 @@ window.LEAGUES = [
             "1166": 0.0,
             "9501": 0.0,
             "2133": 0.0,
-            "13264": 0.0,
+            "13264": 2.0,
             "8408": 0.0,
             "13296": 0.0,
             "12504": 0.0,
@@ -6854,7 +7469,8 @@ window.LEAGUES = [
             "5846": 0.0,
             "6806": 0.0,
             "12501": 0.0
-          }
+          },
+          "points": 0.0
         },
         "8": {
           "starters": [
@@ -6894,7 +7510,8 @@ window.LEAGUES = [
             "7553": 0.0,
             "8266": 0.0,
             "8280": 0.0
-          }
+          },
+          "points": 0.0
         },
         "9": {
           "starters": [
@@ -6928,7 +7545,7 @@ window.LEAGUES = [
             "4943": 0.0,
             "5859": 0.0,
             "6786": 0.0,
-            "6801": 0.0,
+            "6801": 17.6,
             "7543": 0.0,
             "7567": 0.0,
             "8132": 0.0,
@@ -6938,19 +7555,20 @@ window.LEAGUES = [
             "8339": 0.0,
             "9508": 0.0,
             "9758": 0.0
-          }
+          },
+          "points": 17.6
         },
         "10": {
           "starters": [
             "11566",
             "9224",
             "13287",
-            "11618",
-            "12530",
+            "11632",
+            "10213",
+            "10859",
+            "3198",
             "0",
-            "6783",
-            "5892",
-            "13376",
+            "6125",
             "7648"
           ],
           "pts": {
@@ -6968,7 +7586,7 @@ window.LEAGUES = [
             "13376": 0.0,
             "2393": 0.0,
             "3163": 0.0,
-            "3198": 0.0,
+            "3198": 24.7,
             "3271": 0.0,
             "4081": 0.0,
             "421": 0.0,
@@ -6980,61 +7598,247 @@ window.LEAGUES = [
             "7640": 0.0,
             "7648": 0.0,
             "8676": 0.0,
-            "9224": 0.0
-          }
+            "9224": 9.2
+          },
+          "points": 33.9
         }
       }
     },
+    "winners_bracket": [
+      {
+        "m": 1,
+        "r": 1,
+        "l": 2,
+        "w": 4,
+        "t1": 4,
+        "t2": 2
+      },
+      {
+        "m": 2,
+        "r": 1,
+        "l": 9,
+        "w": 5,
+        "t1": 9,
+        "t2": 5
+      },
+      {
+        "m": 3,
+        "r": 2,
+        "l": 4,
+        "w": 1,
+        "t1": 1,
+        "t2": 4,
+        "t2_from": {
+          "w": 1
+        }
+      },
+      {
+        "m": 4,
+        "r": 2,
+        "l": 3,
+        "w": 5,
+        "t1": 3,
+        "t2": 5,
+        "t2_from": {
+          "w": 2
+        }
+      },
+      {
+        "p": 5,
+        "m": 5,
+        "r": 2,
+        "l": 2,
+        "w": 9,
+        "t1": 2,
+        "t2": 9,
+        "t2_from": {
+          "l": 2
+        },
+        "t1_from": {
+          "l": 1
+        }
+      },
+      {
+        "p": 1,
+        "m": 6,
+        "r": 3,
+        "l": null,
+        "w": null,
+        "t1": 1,
+        "t2": 5,
+        "t2_from": {
+          "w": 4
+        },
+        "t1_from": {
+          "w": 3
+        }
+      },
+      {
+        "p": 3,
+        "m": 7,
+        "r": 3,
+        "l": null,
+        "w": null,
+        "t1": 4,
+        "t2": 3,
+        "t2_from": {
+          "l": 4
+        },
+        "t1_from": {
+          "l": 3
+        }
+      }
+    ],
+    "losers_bracket": [
+      {
+        "m": 1,
+        "r": 1,
+        "l": 8,
+        "w": 7,
+        "t1": 7,
+        "t2": 8
+      },
+      {
+        "m": 2,
+        "r": 1,
+        "l": 10,
+        "w": 6,
+        "t1": 6,
+        "t2": 10
+      },
+      {
+        "p": 1,
+        "m": 3,
+        "r": 2,
+        "l": 7,
+        "w": 6,
+        "t1": 7,
+        "t2": 6,
+        "t2_from": {
+          "w": 2
+        },
+        "t1_from": {
+          "w": 1
+        }
+      },
+      {
+        "p": 3,
+        "m": 4,
+        "r": 2,
+        "l": 10,
+        "w": 8,
+        "t1": 8,
+        "t2": 10,
+        "t2_from": {
+          "l": 2
+        },
+        "t1_from": {
+          "l": 1
+        }
+      }
+    ],
+    "playoff_matchups": {
+      "15": {
+        "1": 129.48,
+        "2": 95.64,
+        "3": 147.6,
+        "4": 110.56,
+        "5": 160.2,
+        "6": 167.74,
+        "7": 140.0,
+        "8": 106.04,
+        "9": 139.4,
+        "10": 115.58
+      },
+      "16": {
+        "1": 149.08,
+        "2": 89.6,
+        "3": 141.94,
+        "4": 142.5,
+        "5": 164.72,
+        "6": 149.34,
+        "7": 116.4,
+        "8": 73.92,
+        "9": 100.22,
+        "10": 53.92
+      },
+      "17": {
+        "1": 32.6,
+        "2": 29.4,
+        "3": 15.0,
+        "4": 0.0,
+        "5": 48.5,
+        "6": 0.0,
+        "7": 0.0,
+        "8": 0.0,
+        "9": 17.6,
+        "10": 33.9
+      }
+    },
+    "playoff_final_weeks": [
+      15,
+      16
+    ],
     "users": [
       {
         "user_id": "465257670274707456",
         "display_name": "noahstifle",
-        "team_name": "Wyd step Burrow?"
+        "team_name": "Wyd step Burrow?",
+        "avatar": "460495047bc86feb161bf6bcae09eb34"
       },
       {
         "user_id": "696120266320842752",
         "display_name": "MaryLynnfrolfs",
-        "team_name": "Dr.F"
+        "team_name": "Dr.F",
+        "avatar": "ed283099a6d7fa4f2d5b3f4adbe1dca9"
       },
       {
         "user_id": "696997492335656960",
         "display_name": "matthewarmstrong02",
-        "team_name": "Wake N Baker"
+        "team_name": "Wake N Baker",
+        "avatar": "95c1a12697898e61c9a8c624da172ce9"
       },
       {
         "user_id": "726629031964975104",
         "display_name": "tdub1329",
-        "team_name": "Team WHITE"
+        "team_name": "Team WHITE",
+        "avatar": "b319fdf8b7b5b0359d3c78622ba4d70c"
       },
       {
         "user_id": "922069180747218944",
         "display_name": "Nathanmetz",
-        "team_name": "MT EVEREST"
+        "team_name": "MT EVEREST",
+        "avatar": "4f4090e5e9c3941414db40a871e3e909"
       },
       {
         "user_id": "965875938040848384",
         "display_name": "JamesJessen",
-        "team_name": "Jenny"
+        "team_name": "Jenny",
+        "avatar": "e7af4deab0289b4f5505646424895246"
       },
       {
         "user_id": "966474139148034048",
         "display_name": "JDillman5",
-        "team_name": "PapaZoot0"
+        "team_name": "PapaZoot0",
+        "avatar": "8eb8f8bf999945d523f2c4033f70473e"
       },
       {
         "user_id": "1079677713377554432",
         "display_name": "jonahlarson",
-        "team_name": "Larsswag10"
+        "team_name": "Larsswag10",
+        "avatar": "82aec8e811b839b8ec25d7b458afd57b"
       },
       {
         "user_id": "1080434570715144192",
         "display_name": "Dydelldaddy",
-        "team_name": "Noah Stifle"
+        "team_name": "Noah Stifle",
+        "avatar": "f0edbf4278f53f9425db175073df6584"
       },
       {
         "user_id": "1373342519949025280",
         "display_name": "tbonerito",
-        "team_name": "CeeDeez Nutz Tuten"
+        "team_name": "CeeDeez Nutz Tuten",
+        "avatar": "621f5db9710b4ae3244558d1f5c4efa6"
       }
     ],
     "drafts": [
@@ -7721,8 +8525,8 @@ window.LEAGUES = [
           "6770",
           "8131",
           "11786",
-          "DET",
-          "12492"
+          "12492",
+          "LV"
         ],
         "players": [
           "9493",
@@ -7737,11 +8541,11 @@ window.LEAGUES = [
           "13274",
           "CIN",
           "11786",
-          "DET",
           "12492",
           "13670",
-          "12472",
-          "13269"
+          "13301",
+          "LAR",
+          "LV"
         ],
         "taxi": [],
         "reserve": [
@@ -7764,10 +8568,10 @@ window.LEAGUES = [
         "starters": [
           "8138",
           "12507",
+          "10229",
           "11635",
           "8134",
           "SEA",
-          "11628",
           "9758",
           "11539",
           "11603"
@@ -7899,12 +8703,12 @@ window.LEAGUES = [
         "is_me": false,
         "opponent_roster_id": 1,
         "starters": [
-          "8155",
           "7569",
           "5947",
+          "4046",
           "10236",
           "PIT",
-          "12522",
+          "5995",
           "6794",
           "5967",
           "12185"
@@ -7947,11 +8751,11 @@ window.LEAGUES = [
           "6786",
           "4984",
           "7611",
+          "5846",
           "7594",
+          "9756",
           "5844",
-          "BAL",
-          "9225",
-          "12499",
+          "BUF",
           "6083"
         ],
         "players": [
@@ -7995,11 +8799,12 @@ window.LEAGUES = [
           "9509",
           "8151",
           "8137",
+          "12517",
           "12519",
           "11560",
-          "TB",
+          "9506",
           "7839",
-          "13337"
+          "JAX"
         ],
         "players": [
           "9509",
@@ -8011,14 +8816,14 @@ window.LEAGUES = [
           "9753",
           "HOU",
           "12490",
-          "TB",
           "9506",
           "12502",
           "12520",
           "8154",
           "7839",
           "JAX",
-          "13337"
+          "13337",
+          "13414"
         ],
         "taxi": [],
         "reserve": [
@@ -8133,20 +8938,19 @@ window.LEAGUES = [
         "opponent_roster_id": 4,
         "starters": [
           "9488",
+          "13287",
           "11632",
           "7523",
-          "10213",
           "11576",
-          "12534",
           "3451",
           "7553",
+          "12718",
           "NO"
         ],
         "players": [
           "9488",
           "13287",
           "11632",
-          "11584",
           "7523",
           "10213",
           "11576",
@@ -8162,9 +8966,7 @@ window.LEAGUES = [
           "NO"
         ],
         "taxi": [],
-        "reserve": [
-          "13287"
-        ],
+        "reserve": [],
         "wins": 5,
         "losses": 9,
         "ties": 0,
@@ -8181,14 +8983,14 @@ window.LEAGUES = [
         "opponent_roster_id": 3,
         "starters": [
           "11604",
-          "7543",
+          "2216",
           "4199",
           "6804",
           "13345",
+          "13296",
           "11620",
-          "5119",
-          "LAC",
-          "9754"
+          "KC",
+          "5119"
         ],
         "players": [
           "11604",

@@ -13,7 +13,7 @@
       "id": "sleeper-idp-2026",
       "title": "Sleeper IDP Usage Rankings (2026)",
       "url": "https://sleeper.com/research",
-      "publishedAt": "2026-12-29",
+      "publishedAt": "2027-01-02",
       "format": "idp",
       "defaultEnabled": true,
       "players": [
@@ -142,7 +142,7 @@
           "name": "Zack Baun",
           "pos": "LB",
           "team": "PHI",
-          "age": 29,
+          "age": 30,
           "category": "cornerstone",
           "tier": "B",
           "ktcValue": 5288,
@@ -417,7 +417,7 @@
           "name": "Abdul Carter",
           "pos": "DL",
           "team": "NYG",
-          "age": 22,
+          "age": 23,
           "category": "foundational",
           "tier": "S",
           "ktcValue": 2544,
@@ -736,7 +736,7 @@
           "name": "Laiatu Latu",
           "pos": "DL",
           "team": "IND",
-          "age": 25,
+          "age": 26,
           "category": "foundational",
           "tier": "C",
           "ktcValue": 1072,
@@ -1470,17 +1470,6 @@
           "note": "Sleeper: started 0.8%, owned 2.5%. DT55 by usage."
         },
         {
-          "name": "James Pearce Jr.",
-          "pos": "DL",
-          "team": "ATL",
-          "age": 23,
-          "category": "mainstay",
-          "tier": "S",
-          "ktcValue": 56,
-          "ktcAdp": null,
-          "note": "Sleeper: started 0.7%, owned 3.4%. DL56 by usage."
-        },
-        {
           "name": "Calijah Kancey",
           "pos": "DL",
           "team": "TB",
@@ -1489,7 +1478,7 @@
           "tier": "S",
           "ktcValue": 56,
           "ktcAdp": null,
-          "note": "Sleeper: started 0.7%, owned 2.8%. DL57 by usage."
+          "note": "Sleeper: started 0.7%, owned 2.8%. DL56 by usage."
         },
         {
           "name": "Mike Green",
@@ -1500,7 +1489,7 @@
           "tier": "S",
           "ktcValue": 56,
           "ktcAdp": null,
-          "note": "Sleeper: started 0.7%, owned 2.7%. DL58 by usage."
+          "note": "Sleeper: started 0.7%, owned 2.7%. DL57 by usage."
         },
         {
           "name": "DeMarcus Lawrence",
@@ -1511,7 +1500,7 @@
           "tier": "S",
           "ktcValue": 48,
           "ktcAdp": null,
-          "note": "Sleeper: started 0.6%, owned 2.8%. DE59 by usage."
+          "note": "Sleeper: started 0.6%, owned 2.8%. DE58 by usage."
         },
         {
           "name": "Devonte Wyatt",
@@ -1522,7 +1511,18 @@
           "tier": "S",
           "ktcValue": 48,
           "ktcAdp": null,
-          "note": "Sleeper: started 0.6%, owned 1.2%. DL60 by usage."
+          "note": "Sleeper: started 0.6%, owned 1.2%. DL59 by usage."
+        },
+        {
+          "name": "Walter Nolen III",
+          "pos": "DL",
+          "team": "ARI",
+          "age": 23,
+          "category": "mainstay",
+          "tier": "S",
+          "ktcValue": 48,
+          "ktcAdp": null,
+          "note": "Sleeper: started 0.6%, owned 1.1%. DL60 by usage."
         },
         {
           "name": "A.J. Haulcy",
@@ -1924,7 +1924,7 @@
           "name": "Chop Robinson",
           "pos": "DL",
           "team": "MIA",
-          "age": 23,
+          "age": 24,
           "category": "upside_premier",
           "tier": "B",
           "ktcValue": 200,
