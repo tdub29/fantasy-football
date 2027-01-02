@@ -33,6 +33,7 @@ SEASON, NEXT = 2026, 2027
 OPEN = range(idp.LAST_MATURE + 1, idp.LAST_DRAFT + 1)
 # Mock spelling -> ESPN roster spelling, each checked against one same-school defender.
 ALIAS = {"samuel omosigho": "sammy omosigho", "oj frederique": "romanas frederique", "tae johnson": "brauntae johnson"}
+MIN_MOCKS = 4               # below this a median is one site's opinion; the last good file stays
 PER_CLASS = 30              # college players without a mock, per position and class
 GROUP = {**dict.fromkeys(["DL", "DE", "DT", "NT", "EDGE", "IDL", "DI"], "DL"),
          **dict.fromkeys(["LB", "OLB", "ILB", "MLB"], "LB"), **dict.fromkeys(["DB", "CB", "S", "SAF", "FS", "SS"], "DB")}
@@ -151,8 +152,8 @@ def mock_picks(pool: pd.DataFrame):
             if len(ids) == 1:
                 found.setdefault(str(ids[0]), []).append((sid, pick, date))
         sources.append({"id": sid, "name": name, "date": date, "picks": len(rows), "depth": depth})
-    if not sources:
-        raise SystemExit("no mock draft loaded; the last file is kept")
+    if len(sources) < MIN_MOCKS:
+        raise SystemExit(f"only {len(sources)} mock drafts loaded, {MIN_MOCKS} needed; the last file is kept")
     listed = {}   # the two long mocks also print a position
     if "tankathon" in parsed:
         t = mocks.get("https://www.tankathon.com/nfl/mock_draft")
@@ -207,9 +208,26 @@ def college():
     return out, sources, failed
 
 
+def load() -> dict:
+    raw = OUT.read_text(encoding="utf-8")
+    return json.loads(raw[raw.index("{"):raw.rindex("}") + 1])
+
+
+def moves(old: list[dict], new: list[dict]) -> None:
+    """Log what a refresh did to the college order: a mock that drops a player can move ranks with no other sign."""
+    was, now = ({r["cid"]: r for r in rows if "rk" in r} for rows in (old, new))
+    far = sorted((k for k in was.keys() & now.keys()), key=lambda k: -abs(now[k]["rk"] - was[k]["rk"]))[:5]
+    print(f"college ranks: {len(was)} before, {len(now)} now; lost a rank: {[was[k]['n'] for k in was.keys() - now.keys()]}; "
+          f"largest moves: {[(now[k]['n'], was[k]['rk'], now[k]['rk']) for k in far]}")
+    if len(was.keys() - now.keys()) > len(was) / 3:
+        raise SystemExit("over a third of ranked college defenders lost their rank; the last file is kept")
+
+
 def serve() -> None:
     nfl = drafted()
     col, sources, failed = college()
+    if OUT.exists():
+        moves(load()["college"], col)
     t = training()
     res = json.loads(idp.RESULT.read_text(encoding="utf-8"))
     doc = {"generated": dt.date.today().isoformat(), "modelId": res["model"], "league": "yuH", "season": SEASON, "next": NEXT,
@@ -238,8 +256,7 @@ def freeze() -> None:
 
 
 def self_check() -> None:
-    raw = OUT.read_text(encoding="utf-8")
-    d = json.loads(raw[raw.index("{"):raw.rindex("}") + 1])
+    d = load()
     for rows in (list(d["nfl"].values()), d["college"]):
         for p in idp.POS:
             g = sorted((r for r in rows if r["p"] == p and "rk" in r), key=lambda r: r["pk"])
@@ -248,7 +265,7 @@ def self_check() -> None:
     ids = [r["cid"] for r in d["college"]]
     assert len(set(ids)) == len(ids) and all(r["cls"] >= d["next"] for r in d["college"])
     assert all("rk" in r or "cy" in r for r in d["college"])
-    print(f"self-check ok: {len(d['nfl'])} drafted, {len(ids)} college, {len(raw) // 1024} KB")
+    print(f"self-check ok: {len(d['nfl'])} drafted, {len(ids)} college, {OUT.stat().st_size // 1024} KB")
 
 
 if __name__ == "__main__":

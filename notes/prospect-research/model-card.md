@@ -406,6 +406,20 @@ Limits this cannot fix:
 - **Historical cards show the final fit,** which saw those players' outcomes; for a one-feature spline
   the effect is small, and the held-out numbers are in `M4-oof.csv`.
 
+## IDP prospect rank (M0), live 2027-01-02
+
+- Shows an order only. Inside DL, LB and DB it is draft pick (mock pick for college players). Across them it is one fitted
+  curve per position of three-year yuH points on draft pick, classes 2008 to 2023.
+- Inside a position, on 1,412 defenders drafted 2013 to 2023, pick order matched three-year yuH points at 0.615 DL, 0.641 LB
+  and 0.592 DB. No richer model passed; gains under about 0.03 could not be detected.
+- The order across positions is provisional. On picks 1 to 100 it puts off-ball LBs and safeties too low. Role-aware orders
+  did better there on data already seen.
+- Uses one information source, draft pick. Families tried and missing are in `experiments/ledger-idp.md`.
+- Answers total points over three years, not who starts in a league with two IDP spots. It uses nothing after the NFL pick,
+  so landing spot and camp news are missing.
+- A mock pick months before the draft has never been tested. 44 of 115 ranked college players were in one mock on 2027-01-02.
+- The refresh keeps the last file if fewer than four mocks load or a third of ranked college players lose their rank.
+
 ## What it predicts
 
 | Position | Hit | Window | Base rate | Training classes |
