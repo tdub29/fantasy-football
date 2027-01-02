@@ -1,0 +1,3690 @@
+{
+"frozen": "2027-01-02",
+"served": "none",
+"alpha_M1p": 30.0,
+"target": "sqrt of yuH points in NFL seasons 1-3",
+"other_models": "idp-prospective-2024-2026.json",
+"rows_sha256": "10e88b9140efe4b39ba219fce0d1464b0c6a51536f488812b864d006d0d550cf",
+"rows": [
+{
+"season": 2024,
+"pick": 15,
+"name": "Laiatu Latu",
+"gsis_id": "00-0039340",
+"pos": "DL",
+"role": "EDGE",
+"C2": 13.6954,
+"M1p": 13.78497
+},
+{
+"season": 2024,
+"pick": 16,
+"name": "Byron Murphy",
+"gsis_id": "00-0039309",
+"pos": "DL",
+"role": "IDL",
+"C2": 13.491,
+"M1p": 13.37041
+},
+{
+"season": 2024,
+"pick": 17,
+"name": "Dallas Turner",
+"gsis_id": "00-0039924",
+"pos": "LB",
+"role": "RUSH",
+"C2": 13.299,
+"M1p": 14.33676
+},
+{
+"season": 2024,
+"pick": 19,
+"name": "Jared Verse",
+"gsis_id": "00-0039852",
+"pos": "DL",
+"role": "EDGE",
+"C2": 12.94675,
+"M1p": 13.0333
+},
+{
+"season": 2024,
+"pick": 21,
+"name": "Chop Robinson",
+"gsis_id": "00-0039911",
+"pos": "DL",
+"role": "EDGE",
+"C2": 12.62978,
+"M1p": 12.71506
+},
+{
+"season": 2024,
+"pick": 22,
+"name": "Quinyon Mitchell",
+"gsis_id": "00-0039888",
+"pos": "DB",
+"role": "CB",
+"C2": 15.56878,
+"M1p": 15.02147
+},
+{
+"season": 2024,
+"pick": 24,
+"name": "Terrion Arnold",
+"gsis_id": "00-0039903",
+"pos": "DB",
+"role": "CB",
+"C2": 15.21292,
+"M1p": 14.67907
+},
+{
+"season": 2024,
+"pick": 27,
+"name": "Darius Robinson",
+"gsis_id": "00-0039854",
+"pos": "DL",
+"role": "EDGE",
+"C2": 11.83386,
+"M1p": 11.91593
+},
+{
+"season": 2024,
+"pick": 30,
+"name": "Nate Wiggins",
+"gsis_id": "00-0039232",
+"pos": "DB",
+"role": "CB",
+"C2": 14.3003,
+"M1p": 13.80097
+},
+{
+"season": 2024,
+"pick": 35,
+"name": "Ruke Orhorhoro",
+"gsis_id": "00-0039733",
+"pos": "DL",
+"role": "IDL",
+"C2": 11.01198,
+"M1p": 10.91166
+},
+{
+"season": 2024,
+"pick": 36,
+"name": "Jer'Zhan Newton",
+"gsis_id": "00-0039906",
+"pos": "DL",
+"role": "IDL",
+"C2": 10.92276,
+"M1p": 10.82317
+},
+{
+"season": 2024,
+"pick": 38,
+"name": "T'Vondre Sweat",
+"gsis_id": "00-0039886",
+"pos": "DL",
+"role": "IDL",
+"C2": 10.75153,
+"M1p": 10.65334
+},
+{
+"season": 2024,
+"pick": 39,
+"name": "Braden Fiske",
+"gsis_id": "00-0039734",
+"pos": "DL",
+"role": "IDL",
+"C2": 10.66927,
+"M1p": 10.57174
+},
+{
+"season": 2024,
+"pick": 40,
+"name": "Cooper DeJean",
+"gsis_id": "00-0039841",
+"pos": "DB",
+"role": "CB",
+"C2": 13.12373,
+"M1p": 12.66889
+},
+{
+"season": 2024,
+"pick": 41,
+"name": "Kool-Aid McKinstry",
+"gsis_id": "00-0039860",
+"pos": "DB",
+"role": "CB",
+"C2": 13.02274,
+"M1p": 12.57172
+},
+{
+"season": 2024,
+"pick": 42,
+"name": "Kamari Lassiter",
+"gsis_id": "00-0039343",
+"pos": "DB",
+"role": "CB",
+"C2": 12.92418,
+"M1p": 12.4769
+},
+{
+"season": 2024,
+"pick": 43,
+"name": "Max Melton",
+"gsis_id": "00-0039807",
+"pos": "DB",
+"role": "CB",
+"C2": 12.82795,
+"M1p": 12.3843
+},
+{
+"season": 2024,
+"pick": 45,
+"name": "Edgerrin Cooper",
+"gsis_id": "00-0039850",
+"pos": "LB",
+"role": "OFF",
+"C2": 14.11402,
+"M1p": 13.91978
+},
+{
+"season": 2024,
+"pick": 47,
+"name": "Tyler Nubin",
+"gsis_id": "00-0039861",
+"pos": "DB",
+"role": "S",
+"C2": 12.46417,
+"M1p": 13.4262
+},
+{
+"season": 2024,
+"pick": 48,
+"name": "Maason Smith",
+"gsis_id": "00-0039889",
+"pos": "DL",
+"role": "IDL",
+"C2": 10.01167,
+"M1p": 9.91952
+},
+{
+"season": 2024,
+"pick": 49,
+"name": "Kris Jenkins",
+"gsis_id": "00-0039908",
+"pos": "DL",
+"role": "IDL",
+"C2": 9.94636,
+"M1p": 9.85475
+},
+{
+"season": 2024,
+"pick": 50,
+"name": "Mike Sainristil",
+"gsis_id": "00-0039898",
+"pos": "DB",
+"role": "CB",
+"C2": 12.21111,
+"M1p": 11.79079
+},
+{
+"season": 2024,
+"pick": 54,
+"name": "Michael Hall",
+"gsis_id": "00-0039895",
+"pos": "DL",
+"role": "IDL",
+"C2": 9.63864,
+"M1p": 9.54955
+},
+{
+"season": 2024,
+"pick": 56,
+"name": "Marshawn Kneeland",
+"gsis_id": "00-0039900",
+"pos": "DL",
+"role": "EDGE",
+"C2": 9.52347,
+"M1p": 9.59623
+},
+{
+"season": 2024,
+"pick": 57,
+"name": "Chris Braswell",
+"gsis_id": "00-0039902",
+"pos": "LB",
+"role": "RUSH",
+"C2": 9.46741,
+"M1p": 9.84134
+},
+{
+"season": 2024,
+"pick": 58,
+"name": "Javon Bullard",
+"gsis_id": "00-0039867",
+"pos": "DB",
+"role": "S",
+"C2": 11.6041,
+"M1p": 12.46711
+},
+{
+"season": 2024,
+"pick": 60,
+"name": "Cole Bishop",
+"gsis_id": "00-0039872",
+"pos": "DB",
+"role": "S",
+"C2": 11.46545,
+"M1p": 12.31249
+},
+{
+"season": 2024,
+"pick": 61,
+"name": "Ennis Rakestraw",
+"gsis_id": "00-0039862",
+"pos": "DB",
+"role": "CB",
+"C2": 11.39784,
+"M1p": 11.00828
+},
+{
+"season": 2024,
+"pick": 64,
+"name": "Renardo Green",
+"gsis_id": "00-0039345",
+"pos": "DB",
+"role": "CB",
+"C2": 11.20149,
+"M1p": 10.81935
+},
+{
+"season": 2024,
+"pick": 69,
+"name": "Junior Colson",
+"gsis_id": "00-0039346",
+"pos": "LB",
+"role": "OFF",
+"C2": 11.65872,
+"M1p": 11.52343
+},
+{
+"season": 2024,
+"pick": 70,
+"name": "Andru Phillips",
+"gsis_id": "00-0039821",
+"pos": "DB",
+"role": "CB",
+"C2": 10.835,
+"M1p": 10.46672
+},
+{
+"season": 2024,
+"pick": 72,
+"name": "Trevin Wallace",
+"gsis_id": "00-0039347",
+"pos": "LB",
+"role": "OFF",
+"C2": 11.41426,
+"M1p": 11.28483
+},
+{
+"season": 2024,
+"pick": 74,
+"name": "Bralen Trice",
+"gsis_id": "00-0039837",
+"pos": "DL",
+"role": "EDGE",
+"C2": 8.64077,
+"M1p": 8.70998
+},
+{
+"season": 2024,
+"pick": 76,
+"name": "Jonah Elliss",
+"gsis_id": "00-0039809",
+"pos": "DL",
+"role": "EDGE",
+"C2": 8.55631,
+"M1p": 8.62518
+},
+{
+"season": 2024,
+"pick": 78,
+"name": "Calen Bullock",
+"gsis_id": "00-0039838",
+"pos": "DB",
+"role": "S",
+"C2": 10.39242,
+"M1p": 11.11593
+},
+{
+"season": 2024,
+"pick": 87,
+"name": "Marist Liufau",
+"gsis_id": "00-0039352",
+"pos": "LB",
+"role": "OFF",
+"C2": 10.32722,
+"M1p": 10.2239
+},
+{
+"season": 2024,
+"pick": 89,
+"name": "Tykee Smith",
+"gsis_id": "00-0039846",
+"pos": "DB",
+"role": "S",
+"C2": 9.85286,
+"M1p": 10.51425
+},
+{
+"season": 2024,
+"pick": 90,
+"name": "Elijah Jones",
+"gsis_id": "00-0039823",
+"pos": "DB",
+"role": "CB",
+"C2": 9.80716,
+"M1p": 9.47776
+},
+{
+"season": 2024,
+"pick": 91,
+"name": "Ty'Ron Hopper",
+"gsis_id": "00-0039812",
+"pos": "LB",
+"role": "OFF",
+"C2": 10.06901,
+"M1p": 9.97189
+},
+{
+"season": 2024,
+"pick": 93,
+"name": "Adisa Isaac",
+"gsis_id": "00-0039791",
+"pos": "DL",
+"role": "EDGE",
+"C2": 7.917,
+"M1p": 7.98329
+},
+{
+"season": 2024,
+"pick": 94,
+"name": "Jalyx Hunt",
+"gsis_id": "00-0039740",
+"pos": "DL",
+"role": "EDGE",
+"C2": 7.88313,
+"M1p": 7.94928
+},
+{
+"season": 2024,
+"pick": 95,
+"name": "DeWayne Carter",
+"gsis_id": "00-0039873",
+"pos": "DL",
+"role": "IDL",
+"C2": 7.84961,
+"M1p": 7.77514
+},
+{
+"season": 2024,
+"pick": 96,
+"name": "Jarrian Jones",
+"gsis_id": "00-0039353",
+"pos": "DB",
+"role": "CB",
+"C2": 9.54321,
+"M1p": 9.22379
+},
+{
+"season": 2024,
+"pick": 97,
+"name": "McKinnley Jackson",
+"gsis_id": "00-0039354",
+"pos": "DL",
+"role": "IDL",
+"C2": 7.78363,
+"M1p": 7.7097
+},
+{
+"season": 2024,
+"pick": 98,
+"name": "Payton Wilson",
+"gsis_id": "00-0039741",
+"pos": "LB",
+"role": "OFF",
+"C2": 9.64333,
+"M1p": 9.55643
+},
+{
+"season": 2024,
+"pick": 99,
+"name": "Kamren Kinchens",
+"gsis_id": "00-0039834",
+"pos": "DB",
+"role": "S",
+"C2": 9.41736,
+"M1p": 10.02861
+},
+{
+"season": 2024,
+"pick": 104,
+"name": "Dadrion Taylor-Demerson",
+"gsis_id": "00-0039864",
+"pos": "DB",
+"role": "S",
+"C2": 9.21585,
+"M1p": 9.8039
+},
+{
+"season": 2024,
+"pick": 105,
+"name": "Justin Eboigbe",
+"gsis_id": "00-0039835",
+"pos": "DL",
+"role": "IDL",
+"C2": 7.53264,
+"M1p": 7.46076
+},
+{
+"season": 2024,
+"pick": 106,
+"name": "Cedric Gray",
+"gsis_id": "00-0039858",
+"pos": "LB",
+"role": "OFF",
+"C2": 9.19258,
+"M1p": 9.1165
+},
+{
+"season": 2024,
+"pick": 108,
+"name": "Khyree Jackson",
+"gsis_id": "00-0039856",
+"pos": "DB",
+"role": "CB",
+"C2": 9.0615,
+"M1p": 8.76029
+},
+{
+"season": 2024,
+"pick": 109,
+"name": "Brandon Dorlus",
+"gsis_id": "00-0039859",
+"pos": "DL",
+"role": "EDGE",
+"C2": 7.41424,
+"M1p": 7.47851
+},
+{
+"season": 2024,
+"pick": 111,
+"name": "Evan Williams",
+"gsis_id": "00-0039813",
+"pos": "DB",
+"role": "S",
+"C2": 8.94944,
+"M1p": 9.50682
+},
+{
+"season": 2024,
+"pick": 112,
+"name": "Decamerion Richardson",
+"gsis_id": "00-0039357",
+"pos": "DB",
+"role": "CB",
+"C2": 8.91276,
+"M1p": 8.61718
+},
+{
+"season": 2024,
+"pick": 116,
+"name": "Jordan Jefferson",
+"gsis_id": "00-0039743",
+"pos": "DL",
+"role": "IDL",
+"C2": 7.21711,
+"M1p": 7.14781
+},
+{
+"season": 2024,
+"pick": 118,
+"name": "Tyrice Knight",
+"gsis_id": "00-0039815",
+"pos": "LB",
+"role": "OFF",
+"C2": 8.57654,
+"M1p": 8.51525
+},
+{
+"season": 2024,
+"pick": 124,
+"name": "Malik Mustapha",
+"gsis_id": "00-0039360",
+"pos": "DB",
+"role": "S",
+"C2": 8.49649,
+"M1p": 9.00172
+},
+{
+"season": 2024,
+"pick": 130,
+"name": "T.J. Tampa",
+"gsis_id": "00-0039234",
+"pos": "DB",
+"role": "CB",
+"C2": 8.30323,
+"M1p": 8.0307
+},
+{
+"season": 2024,
+"pick": 132,
+"name": "Sione Vaki",
+"gsis_id": "00-0039364",
+"pos": "DB",
+"role": "S",
+"C2": 8.24079,
+"M1p": 8.71658
+},
+{
+"season": 2024,
+"pick": 133,
+"name": "Jaden Hicks",
+"gsis_id": "00-0039825",
+"pos": "DB",
+"role": "S",
+"C2": 8.20992,
+"M1p": 8.68216
+},
+{
+"season": 2024,
+"pick": 136,
+"name": "Nehemiah Pritchett",
+"gsis_id": "00-0039795",
+"pos": "DB",
+"role": "CB",
+"C2": 8.1187,
+"M1p": 7.85315
+},
+{
+"season": 2024,
+"pick": 137,
+"name": "Tarheeb Still",
+"gsis_id": "00-0039366",
+"pos": "DB",
+"role": "CB",
+"C2": 8.08873,
+"M1p": 7.82432
+},
+{
+"season": 2024,
+"pick": 138,
+"name": "Xavier Thomas",
+"gsis_id": "00-0039367",
+"pos": "DL",
+"role": "EDGE",
+"C2": 6.66712,
+"M1p": 6.72838
+},
+{
+"season": 2024,
+"pick": 139,
+"name": "Jordan Magee",
+"gsis_id": "00-0039368",
+"pos": "LB",
+"role": "OFF",
+"C2": 7.63571,
+"M1p": 7.59701
+},
+{
+"season": 2024,
+"pick": 140,
+"name": "Cam Hart",
+"gsis_id": "00-0039369",
+"pos": "DB",
+"role": "CB",
+"C2": 8.00014,
+"M1p": 7.73908
+},
+{
+"season": 2024,
+"pick": 143,
+"name": "JD Bertrand",
+"gsis_id": "00-0039370",
+"pos": "LB",
+"role": "OFF",
+"C2": 7.47275,
+"M1p": 7.43796
+},
+{
+"season": 2024,
+"pick": 144,
+"name": "Austin Booker",
+"gsis_id": "00-0039840",
+"pos": "DL",
+"role": "EDGE",
+"C2": 6.53233,
+"M1p": 6.59305
+},
+{
+"season": 2024,
+"pick": 145,
+"name": "Kris Abrams-Draine",
+"gsis_id": "00-0039371",
+"pos": "DB",
+"role": "CB",
+"C2": 7.85662,
+"M1p": 7.60099
+},
+{
+"season": 2024,
+"pick": 146,
+"name": "Jarvis Brownlee",
+"gsis_id": "00-0039372",
+"pos": "DB",
+"role": "CB",
+"C2": 7.82852,
+"M1p": 7.57394
+},
+{
+"season": 2024,
+"pick": 148,
+"name": "Tommy Eichenberg",
+"gsis_id": "00-0039374",
+"pos": "LB",
+"role": "OFF",
+"C2": 7.27533,
+"M1p": 7.24529
+},
+{
+"season": 2024,
+"pick": 149,
+"name": "Josh Newton",
+"gsis_id": "00-0039375",
+"pos": "DB",
+"role": "CB",
+"C2": 7.74533,
+"M1p": 7.4939
+},
+{
+"season": 2024,
+"pick": 151,
+"name": "Jaylon Carlies",
+"gsis_id": "00-0039377",
+"pos": "DB",
+"role": "S",
+"C2": 7.6908,
+"M1p": 8.10327
+},
+{
+"season": 2024,
+"pick": 153,
+"name": "Deantre Prince",
+"gsis_id": "00-0039378",
+"pos": "DB",
+"role": "CB",
+"C2": 7.63698,
+"M1p": 7.38965
+},
+{
+"season": 2024,
+"pick": 154,
+"name": "Brennan Jackson",
+"gsis_id": "00-0039836",
+"pos": "DL",
+"role": "EDGE",
+"C2": 6.3197,
+"M1p": 6.37956
+},
+{
+"season": 2024,
+"pick": 155,
+"name": "Jeremiah Trotter Jr.",
+"gsis_id": "00-0039826",
+"pos": "LB",
+"role": "OFF",
+"C2": 7.00988,
+"M1p": 6.98621
+},
+{
+"season": 2024,
+"pick": 157,
+"name": "Chau Smith-Wade",
+"gsis_id": "00-0039380",
+"pos": "DB",
+"role": "CB",
+"C2": 7.53143,
+"M1p": 7.28809
+},
+{
+"season": 2024,
+"pick": 158,
+"name": "Mohamed Kamara",
+"gsis_id": "00-0039877",
+"pos": "DL",
+"role": "EDGE",
+"C2": 6.23849,
+"M1p": 6.29802
+},
+{
+"season": 2024,
+"pick": 160,
+"name": "Edefuan Ulofoshio",
+"gsis_id": "00-0039878",
+"pos": "LB",
+"role": "OFF",
+"C2": 6.82751,
+"M1p": 6.80822
+},
+{
+"season": 2024,
+"pick": 161,
+"name": "Dominique Hampton",
+"gsis_id": "00-0039381",
+"pos": "DB",
+"role": "S",
+"C2": 7.42854,
+"M1p": 7.81082
+},
+{
+"season": 2024,
+"pick": 164,
+"name": "Jaylin Simpson",
+"gsis_id": "00-0039383",
+"pos": "DB",
+"role": "S",
+"C2": 7.35303,
+"M1p": 7.72662
+},
+{
+"season": 2024,
+"pick": 168,
+"name": "Javon Solomon",
+"gsis_id": "00-0039879",
+"pos": "DL",
+"role": "EDGE",
+"C2": 6.04413,
+"M1p": 6.10288
+},
+{
+"season": 2024,
+"pick": 169,
+"name": "Kitan Oladapo",
+"gsis_id": "00-0039818",
+"pos": "DB",
+"role": "S",
+"C2": 7.23021,
+"M1p": 7.58965
+},
+{
+"season": 2024,
+"pick": 174,
+"name": "Caelen Carson",
+"gsis_id": "00-0039387",
+"pos": "DB",
+"role": "CB",
+"C2": 7.11096,
+"M1p": 6.88352
+},
+{
+"season": 2024,
+"pick": 175,
+"name": "Jaylan Ford",
+"gsis_id": "00-0039388",
+"pos": "LB",
+"role": "OFF",
+"C2": 6.31277,
+"M1p": 6.30583
+},
+{
+"season": 2024,
+"pick": 176,
+"name": "Qwan'tez Stiggers",
+"gsis_id": "00-0039789",
+"pos": "DB",
+"role": "CB",
+"C2": 7.06422,
+"M1p": 6.83855
+},
+{
+"season": 2024,
+"pick": 178,
+"name": "Logan Lee",
+"gsis_id": "00-0039389",
+"pos": "DL",
+"role": "IDL",
+"C2": 5.86101,
+"M1p": 5.8028
+},
+{
+"season": 2024,
+"pick": 180,
+"name": "Marcellas Dial",
+"gsis_id": "00-0039390",
+"pos": "DB",
+"role": "CB",
+"C2": 6.97231,
+"M1p": 6.75011
+},
+{
+"season": 2024,
+"pick": 183,
+"name": "Darius Muasau",
+"gsis_id": "00-0039829",
+"pos": "LB",
+"role": "OFF",
+"C2": 6.056,
+"M1p": 6.05523
+},
+{
+"season": 2024,
+"pick": 188,
+"name": "Jamal Hill",
+"gsis_id": "00-0039395",
+"pos": "LB",
+"role": "OFF",
+"C2": 5.90116,
+"M1p": 5.90411
+},
+{
+"season": 2024,
+"pick": 189,
+"name": "Mekhi Wingo",
+"gsis_id": "00-0039396",
+"pos": "DL",
+"role": "IDL",
+"C2": 5.67111,
+"M1p": 5.61444
+},
+{
+"season": 2024,
+"pick": 192,
+"name": "D.J. James",
+"gsis_id": "00-0039800",
+"pos": "DB",
+"role": "CB",
+"C2": 6.70836,
+"M1p": 6.49615
+},
+{
+"season": 2024,
+"pick": 195,
+"name": "Ryan Watts",
+"gsis_id": "00-0039748",
+"pos": "DB",
+"role": "CB",
+"C2": 6.64495,
+"M1p": 6.43513
+},
+{
+"season": 2024,
+"pick": 196,
+"name": "Tyler Davis",
+"gsis_id": "00-0039749",
+"pos": "DL",
+"role": "IDL",
+"C2": 5.55593,
+"M1p": 5.50021
+},
+{
+"season": 2024,
+"pick": 197,
+"name": "Zion Logue",
+"gsis_id": "00-0039400",
+"pos": "DL",
+"role": "IDL",
+"C2": 5.53981,
+"M1p": 5.48422
+},
+{
+"season": 2024,
+"pick": 198,
+"name": "Patrick McMorris",
+"gsis_id": "00-0039881",
+"pos": "DB",
+"role": "S",
+"C2": 6.58251,
+"M1p": 6.86738
+},
+{
+"season": 2024,
+"pick": 199,
+"name": "Khristian Boyd",
+"gsis_id": "00-0039401",
+"pos": "DL",
+"role": "IDL",
+"C2": 5.50782,
+"M1p": 5.45249
+},
+{
+"season": 2024,
+"pick": 200,
+"name": "Jaden Crumedy",
+"gsis_id": "00-0039402",
+"pos": "DL",
+"role": "IDL",
+"C2": 5.49195,
+"M1p": 5.43675
+},
+{
+"season": 2024,
+"pick": 201,
+"name": "Micah Abraham",
+"gsis_id": "00-0039403",
+"pos": "DB",
+"role": "CB",
+"C2": 6.521,
+"M1p": 6.31588
+},
+{
+"season": 2024,
+"pick": 206,
+"name": "Nathaniel Watson",
+"gsis_id": "00-0039406",
+"pos": "LB",
+"role": "OFF",
+"C2": 5.37595,
+"M1p": 5.39151
+},
+{
+"season": 2024,
+"pick": 211,
+"name": "Kamal Hadden",
+"gsis_id": "00-0039831",
+"pos": "DB",
+"role": "CB",
+"C2": 6.32243,
+"M1p": 6.12481
+},
+{
+"season": 2024,
+"pick": 214,
+"name": "Cedric Johnson",
+"gsis_id": "00-0039752",
+"pos": "DL",
+"role": "EDGE",
+"C2": 5.27767,
+"M1p": 5.33333
+},
+{
+"season": 2024,
+"pick": 219,
+"name": "Daequan Hardy",
+"gsis_id": "00-0039883",
+"pos": "DB",
+"role": "CB",
+"C2": 6.17023,
+"M1p": 5.97837
+},
+{
+"season": 2024,
+"pick": 222,
+"name": "Javontae Jean-Baptiste",
+"gsis_id": "00-0039412",
+"pos": "DL",
+"role": "EDGE",
+"C2": 5.16144,
+"M1p": 5.21663
+},
+{
+"season": 2024,
+"pick": 224,
+"name": "Daijahn Anthony",
+"gsis_id": "00-0039414",
+"pos": "DB",
+"role": "S",
+"C2": 6.07791,
+"M1p": 6.30469
+},
+{
+"season": 2024,
+"pick": 226,
+"name": "Jaden Davis",
+"gsis_id": "00-0039416",
+"pos": "DB",
+"role": "CB",
+"C2": 6.04155,
+"M1p": 5.85456
+},
+{
+"season": 2024,
+"pick": 227,
+"name": "Myles Harden",
+"gsis_id": "00-0039417",
+"pos": "DB",
+"role": "CB",
+"C2": 6.0235,
+"M1p": 5.83719
+},
+{
+"season": 2024,
+"pick": 229,
+"name": "M.J. Devonshire",
+"gsis_id": "00-0039418",
+"pos": "DB",
+"role": "CB",
+"C2": 5.98762,
+"M1p": 5.80267
+},
+{
+"season": 2024,
+"pick": 232,
+"name": "Levi Drake Rodriguez",
+"gsis_id": "00-0039421",
+"pos": "DL",
+"role": "IDL",
+"C2": 5.0219,
+"M1p": 4.97054
+},
+{
+"season": 2024,
+"pick": 234,
+"name": "Jonah Laulu",
+"gsis_id": "00-0039423",
+"pos": "DL",
+"role": "IDL",
+"C2": 4.99471,
+"M1p": 4.94358
+},
+{
+"season": 2024,
+"pick": 236,
+"name": "Myles Cole",
+"gsis_id": "00-0039425",
+"pos": "LB",
+"role": "RUSH",
+"C2": 4.96776,
+"M1p": 4.56212
+},
+{
+"season": 2024,
+"pick": 238,
+"name": "Solomon Byrd",
+"gsis_id": "00-0039427",
+"pos": "DL",
+"role": "EDGE",
+"C2": 4.94103,
+"M1p": 4.99534
+},
+{
+"season": 2024,
+"pick": 240,
+"name": "Michael Barrett",
+"gsis_id": "00-0039429",
+"pos": "LB",
+"role": "OFF",
+"C2": 4.49846,
+"M1p": 4.53509
+},
+{
+"season": 2024,
+"pick": 242,
+"name": "James Williams",
+"gsis_id": "00-0039430",
+"pos": "DB",
+"role": "S",
+"C2": 5.7618,
+"M1p": 5.95218
+},
+{
+"season": 2024,
+"pick": 243,
+"name": "Jowon Briggs",
+"gsis_id": "00-0039431",
+"pos": "DL",
+"role": "EDGE",
+"C2": 4.87519,
+"M1p": 4.92923
+},
+{
+"season": 2024,
+"pick": 244,
+"name": "Justin Rogers",
+"gsis_id": "00-0039432",
+"pos": "DL",
+"role": "IDL",
+"C2": 4.86218,
+"M1p": 4.81213
+},
+{
+"season": 2024,
+"pick": 247,
+"name": "Marcus Harris",
+"gsis_id": "00-0039433",
+"pos": "DL",
+"role": "IDL",
+"C2": 4.82348,
+"M1p": 4.77374
+},
+{
+"season": 2024,
+"pick": 250,
+"name": "Sanoussi Kane",
+"gsis_id": "00-0039235",
+"pos": "DB",
+"role": "S",
+"C2": 5.62878,
+"M1p": 5.80385
+},
+{
+"season": 2024,
+"pick": 251,
+"name": "Tatum Bethune",
+"gsis_id": "00-0039435",
+"pos": "LB",
+"role": "OFF",
+"C2": 4.24104,
+"M1p": 4.28385
+},
+{
+"season": 2024,
+"pick": 252,
+"name": "Jaylen Harrell",
+"gsis_id": "00-0039436",
+"pos": "DL",
+"role": "EDGE",
+"C2": 4.76001,
+"M1p": 4.81359
+},
+{
+"season": 2024,
+"pick": 255,
+"name": "Kalen King",
+"gsis_id": "00-0039239",
+"pos": "DB",
+"role": "CB",
+"C2": 5.54779,
+"M1p": 5.37947
+},
+{
+"season": 2024,
+"pick": 257,
+"name": "Jaylen Key",
+"gsis_id": "00-0039802",
+"pos": "DB",
+"role": "S",
+"C2": 5.51584,
+"M1p": 5.67791
+},
+{
+"season": 2025,
+"pick": 3,
+"name": "Abdul Carter",
+"gsis_id": "00-0040677",
+"pos": "DL",
+"role": "EDGE",
+"C2": 18.79253,
+"M1p": 18.90263
+},
+{
+"season": 2025,
+"pick": 5,
+"name": "Mason Graham",
+"gsis_id": "00-0040685",
+"pos": "DL",
+"role": "IDL",
+"C2": 17.17473,
+"M1p": 17.02403
+},
+{
+"season": 2025,
+"pick": 11,
+"name": "Mykel Williams",
+"gsis_id": "00-0040660",
+"pos": "DL",
+"role": "EDGE",
+"C2": 14.67767,
+"M1p": 14.77119
+},
+{
+"season": 2025,
+"pick": 13,
+"name": "Kenneth Grant",
+"gsis_id": "00-0040127",
+"pos": "DL",
+"role": "IDL",
+"C2": 14.1486,
+"M1p": 14.02264
+},
+{
+"season": 2025,
+"pick": 15,
+"name": "Jalon Walker",
+"gsis_id": "00-0040577",
+"pos": "DL",
+"role": "EDGE",
+"C2": 13.6954,
+"M1p": 13.78497
+},
+{
+"season": 2025,
+"pick": 16,
+"name": "Walter Nolen",
+"gsis_id": "00-0040706",
+"pos": "DL",
+"role": "IDL",
+"C2": 13.491,
+"M1p": 13.37041
+},
+{
+"season": 2025,
+"pick": 17,
+"name": "Shemar Stewart",
+"gsis_id": "00-0040756",
+"pos": "DL",
+"role": "EDGE",
+"C2": 13.299,
+"M1p": 13.38697
+},
+{
+"season": 2025,
+"pick": 20,
+"name": "Jahdae Barron",
+"gsis_id": "00-0040720",
+"pos": "DB",
+"role": "CB",
+"C2": 15.95858,
+"M1p": 15.39653
+},
+{
+"season": 2025,
+"pick": 21,
+"name": "Derrick Harmon",
+"gsis_id": "00-0040678",
+"pos": "DL",
+"role": "IDL",
+"C2": 12.62978,
+"M1p": 12.51623
+},
+{
+"season": 2025,
+"pick": 26,
+"name": "James Pearce",
+"gsis_id": "00-0040578",
+"pos": "DL",
+"role": "EDGE",
+"C2": 11.95338,
+"M1p": 12.03594
+},
+{
+"season": 2025,
+"pick": 27,
+"name": "Malaki Starks",
+"gsis_id": "00-0040688",
+"pos": "DB",
+"role": "S",
+"C2": 14.73121,
+"M1p": 15.95424
+},
+{
+"season": 2025,
+"pick": 28,
+"name": "Tyleik Williams",
+"gsis_id": "00-0040672",
+"pos": "DL",
+"role": "IDL",
+"C2": 11.71868,
+"M1p": 11.61258
+},
+{
+"season": 2025,
+"pick": 30,
+"name": "Maxwell Hairston",
+"gsis_id": "00-0040709",
+"pos": "DB",
+"role": "CB",
+"C2": 14.3003,
+"M1p": 13.80097
+},
+{
+"season": 2025,
+"pick": 31,
+"name": "Jihaad Campbell",
+"gsis_id": "00-0040708",
+"pos": "LB",
+"role": "OFF",
+"C2": 16.25472,
+"M1p": 16.00909
+},
+{
+"season": 2025,
+"pick": 33,
+"name": "Carson Schwesinger",
+"gsis_id": "00-0040579",
+"pos": "LB",
+"role": "OFF",
+"C2": 15.8956,
+"M1p": 15.65858
+},
+{
+"season": 2025,
+"pick": 35,
+"name": "Nick Emmanwori",
+"gsis_id": "00-0040733",
+"pos": "DB",
+"role": "S",
+"C2": 13.66985,
+"M1p": 14.77069
+},
+{
+"season": 2025,
+"pick": 41,
+"name": "T.J. Sanders",
+"gsis_id": "00-0040724",
+"pos": "DL",
+"role": "IDL",
+"C2": 10.51088,
+"M1p": 10.41465
+},
+{
+"season": 2025,
+"pick": 43,
+"name": "Alfred Collins",
+"gsis_id": "00-0040721",
+"pos": "DL",
+"role": "IDL",
+"C2": 10.36004,
+"M1p": 10.26505
+},
+{
+"season": 2025,
+"pick": 44,
+"name": "Donovan Ezeiruaku",
+"gsis_id": "00-0040725",
+"pos": "DL",
+"role": "EDGE",
+"C2": 10.28723,
+"M1p": 10.36307
+},
+{
+"season": 2025,
+"pick": 45,
+"name": "JT Tuimoloau",
+"gsis_id": "00-0040744",
+"pos": "DL",
+"role": "EDGE",
+"C2": 10.21606,
+"M1p": 10.29162
+},
+{
+"season": 2025,
+"pick": 47,
+"name": "Will Johnson",
+"gsis_id": "00-0040751",
+"pos": "DB",
+"role": "CB",
+"C2": 12.46417,
+"M1p": 12.03428
+},
+{
+"season": 2025,
+"pick": 49,
+"name": "Demetrius Knight",
+"gsis_id": "00-0040738",
+"pos": "LB",
+"role": "OFF",
+"C2": 13.62486,
+"M1p": 13.44237
+},
+{
+"season": 2025,
+"pick": 51,
+"name": "Nic Scourton",
+"gsis_id": "00-0040746",
+"pos": "DL",
+"role": "EDGE",
+"C2": 9.81967,
+"M1p": 9.89362
+},
+{
+"season": 2025,
+"pick": 52,
+"name": "Oluwafemi Oladejo",
+"gsis_id": "00-0040752",
+"pos": "DL",
+"role": "EDGE",
+"C2": 9.75817,
+"M1p": 9.83188
+},
+{
+"season": 2025,
+"pick": 53,
+"name": "Benjamin Morrison",
+"gsis_id": "00-0040747",
+"pos": "DB",
+"role": "CB",
+"C2": 11.9728,
+"M1p": 11.56149
+},
+{
+"season": 2025,
+"pick": 59,
+"name": "Mike Green",
+"gsis_id": "00-0040722",
+"pos": "DL",
+"role": "EDGE",
+"C2": 9.35819,
+"M1p": 9.43029
+},
+{
+"season": 2025,
+"pick": 61,
+"name": "Trey Amos",
+"gsis_id": "00-0040731",
+"pos": "DB",
+"role": "CB",
+"C2": 11.39784,
+"M1p": 11.00828
+},
+{
+"season": 2025,
+"pick": 62,
+"name": "Shemar Turner",
+"gsis_id": "00-0040741",
+"pos": "DL",
+"role": "IDL",
+"C2": 9.20112,
+"M1p": 9.1156
+},
+{
+"season": 2025,
+"pick": 63,
+"name": "Omarr Norman-Lott",
+"gsis_id": "00-0040748",
+"pos": "DL",
+"role": "IDL",
+"C2": 9.15044,
+"M1p": 9.06534
+},
+{
+"season": 2025,
+"pick": 64,
+"name": "Andrew Mukuba",
+"gsis_id": "00-0040749",
+"pos": "DB",
+"role": "S",
+"C2": 11.20149,
+"M1p": 12.01815
+},
+{
+"season": 2025,
+"pick": 65,
+"name": "Darius Alexander",
+"gsis_id": "00-0040694",
+"pos": "DL",
+"role": "IDL",
+"C2": 9.05147,
+"M1p": 8.96717
+},
+{
+"season": 2025,
+"pick": 66,
+"name": "Ashton Gillotte",
+"gsis_id": "00-0040640",
+"pos": "DL",
+"role": "EDGE",
+"C2": 9.00311,
+"M1p": 9.07378
+},
+{
+"season": 2025,
+"pick": 68,
+"name": "Darien Porter",
+"gsis_id": "00-0040641",
+"pos": "DB",
+"role": "CB",
+"C2": 10.95355,
+"M1p": 10.58079
+},
+{
+"season": 2025,
+"pick": 71,
+"name": "Vernon Broughton",
+"gsis_id": "00-0040642",
+"pos": "DL",
+"role": "IDL",
+"C2": 8.77184,
+"M1p": 8.68983
+},
+{
+"season": 2025,
+"pick": 72,
+"name": "Landon Jackson",
+"gsis_id": "00-0040132",
+"pos": "DL",
+"role": "EDGE",
+"C2": 8.72755,
+"M1p": 8.79711
+},
+{
+"season": 2025,
+"pick": 73,
+"name": "Azareye'h Thomas",
+"gsis_id": "00-0040133",
+"pos": "DB",
+"role": "CB",
+"C2": 10.66337,
+"M1p": 10.30158
+},
+{
+"season": 2025,
+"pick": 75,
+"name": "Nick Martin",
+"gsis_id": "00-0040135",
+"pos": "LB",
+"role": "OFF",
+"C2": 11.17977,
+"M1p": 11.05598
+},
+{
+"season": 2025,
+"pick": 76,
+"name": "Shavon Revel",
+"gsis_id": "00-0040008",
+"pos": "DB",
+"role": "CB",
+"C2": 10.49866,
+"M1p": 10.1431
+},
+{
+"season": 2025,
+"pick": 77,
+"name": "Princely Umanmielen",
+"gsis_id": "00-0040136",
+"pos": "DL",
+"role": "EDGE",
+"C2": 8.51491,
+"M1p": 8.58362
+},
+{
+"season": 2025,
+"pick": 78,
+"name": "Jordan Burch",
+"gsis_id": "00-0040137",
+"pos": "DL",
+"role": "EDGE",
+"C2": 8.47405,
+"M1p": 8.54259
+},
+{
+"season": 2025,
+"pick": 80,
+"name": "Justin Walley",
+"gsis_id": "00-0040139",
+"pos": "DB",
+"role": "CB",
+"C2": 10.28887,
+"M1p": 9.94125
+},
+{
+"season": 2025,
+"pick": 82,
+"name": "Kevin Winston",
+"gsis_id": "00-0040141",
+"pos": "DB",
+"role": "S",
+"C2": 10.18789,
+"M1p": 10.88785
+},
+{
+"season": 2025,
+"pick": 84,
+"name": "Jacob Parrish",
+"gsis_id": "00-0040143",
+"pos": "DB",
+"role": "CB",
+"C2": 10.08933,
+"M1p": 9.74925
+},
+{
+"season": 2025,
+"pick": 85,
+"name": "Nohl Williams",
+"gsis_id": "00-0040670",
+"pos": "DB",
+"role": "CB",
+"C2": 10.04093,
+"M1p": 9.70268
+},
+{
+"season": 2025,
+"pick": 86,
+"name": "Jamaree Caldwell",
+"gsis_id": "00-0040144",
+"pos": "DL",
+"role": "IDL",
+"C2": 8.16482,
+"M1p": 8.08778
+},
+{
+"season": 2025,
+"pick": 88,
+"name": "Caleb Ransaw",
+"gsis_id": "00-0040145",
+"pos": "DB",
+"role": "CB",
+"C2": 9.89907,
+"M1p": 9.56619
+},
+{
+"season": 2025,
+"pick": 90,
+"name": "Josaiah Stewart",
+"gsis_id": "00-0040580",
+"pos": "DL",
+"role": "EDGE",
+"C2": 8.02084,
+"M1p": 8.08756
+},
+{
+"season": 2025,
+"pick": 93,
+"name": "Jonas Sanker",
+"gsis_id": "00-0040643",
+"pos": "DB",
+"role": "S",
+"C2": 9.67306,
+"M1p": 10.31375
+},
+{
+"season": 2025,
+"pick": 96,
+"name": "Xavier Watts",
+"gsis_id": "00-0040148",
+"pos": "DB",
+"role": "S",
+"C2": 9.54321,
+"M1p": 10.16895
+},
+{
+"season": 2025,
+"pick": 97,
+"name": "Jaylin Smith",
+"gsis_id": "00-0040149",
+"pos": "DB",
+"role": "CB",
+"C2": 9.50083,
+"M1p": 9.18301
+},
+{
+"season": 2025,
+"pick": 100,
+"name": "Upton Stout",
+"gsis_id": "00-0040152",
+"pos": "DB",
+"role": "CB",
+"C2": 9.37626,
+"M1p": 9.06315
+},
+{
+"season": 2025,
+"pick": 101,
+"name": "Sai'vion Jones",
+"gsis_id": "00-0040153",
+"pos": "DL",
+"role": "EDGE",
+"C2": 7.65565,
+"M1p": 7.72089
+},
+{
+"season": 2025,
+"pick": 106,
+"name": "Craig Woodson",
+"gsis_id": "00-0040716",
+"pos": "DB",
+"role": "S",
+"C2": 9.13795,
+"M1p": 9.71703
+},
+{
+"season": 2025,
+"pick": 107,
+"name": "Jack Kiser",
+"gsis_id": "00-0040723",
+"pos": "LB",
+"role": "OFF",
+"C2": 9.13864,
+"M1p": 9.06386
+},
+{
+"season": 2025,
+"pick": 109,
+"name": "Deone Walker",
+"gsis_id": "00-0040710",
+"pos": "DL",
+"role": "IDL",
+"C2": 7.41424,
+"M1p": 7.34332
+},
+{
+"season": 2025,
+"pick": 111,
+"name": "Ty Robinson",
+"gsis_id": "00-0040662",
+"pos": "DL",
+"role": "IDL",
+"C2": 7.35665,
+"M1p": 7.28621
+},
+{
+"season": 2025,
+"pick": 112,
+"name": "Danny Stutsman",
+"gsis_id": "00-0040155",
+"pos": "LB",
+"role": "OFF",
+"C2": 8.8763,
+"M1p": 8.80782
+},
+{
+"season": 2025,
+"pick": 113,
+"name": "CJ West",
+"gsis_id": "00-0040711",
+"pos": "DL",
+"role": "IDL",
+"C2": 7.3001,
+"M1p": 7.23012
+},
+{
+"season": 2025,
+"pick": 115,
+"name": "Cody Simon",
+"gsis_id": "00-0040645",
+"pos": "LB",
+"role": "OFF",
+"C2": 8.72447,
+"M1p": 8.65963
+},
+{
+"season": 2025,
+"pick": 118,
+"name": "Billy Bowman",
+"gsis_id": "00-0040156",
+"pos": "DB",
+"role": "S",
+"C2": 8.69933,
+"M1p": 9.22791
+},
+{
+"season": 2025,
+"pick": 119,
+"name": "Barrett Carter",
+"gsis_id": "00-0040157",
+"pos": "LB",
+"role": "OFF",
+"C2": 8.52807,
+"M1p": 8.46794
+},
+{
+"season": 2025,
+"pick": 121,
+"name": "David Walker",
+"gsis_id": "00-0040158",
+"pos": "LB",
+"role": "OFF",
+"C2": 8.43233,
+"M1p": 8.3745
+},
+{
+"season": 2025,
+"pick": 122,
+"name": "Lathan Ransom",
+"gsis_id": "00-0040159",
+"pos": "DB",
+"role": "S",
+"C2": 8.56299,
+"M1p": 9.07588
+},
+{
+"season": 2025,
+"pick": 123,
+"name": "Jack Sawyer",
+"gsis_id": "00-0040160",
+"pos": "DL",
+"role": "EDGE",
+"C2": 7.03154,
+"M1p": 7.09427
+},
+{
+"season": 2025,
+"pick": 124,
+"name": "Barryn Sorrell",
+"gsis_id": "00-0040010",
+"pos": "DL",
+"role": "EDGE",
+"C2": 7.0059,
+"M1p": 7.06853
+},
+{
+"season": 2025,
+"pick": 125,
+"name": "Kyle Kennard",
+"gsis_id": "00-0040161",
+"pos": "DL",
+"role": "EDGE",
+"C2": 6.98046,
+"M1p": 7.04298
+},
+{
+"season": 2025,
+"pick": 129,
+"name": "Teddye Buchanan",
+"gsis_id": "00-0040069",
+"pos": "LB",
+"role": "OFF",
+"C2": 8.06458,
+"M1p": 8.01558
+},
+{
+"season": 2025,
+"pick": 130,
+"name": "Malachi Moore",
+"gsis_id": "00-0040165",
+"pos": "DB",
+"role": "S",
+"C2": 8.30323,
+"M1p": 8.78621
+},
+{
+"season": 2025,
+"pick": 131,
+"name": "Quincy Riley",
+"gsis_id": "00-0040166",
+"pos": "DB",
+"role": "CB",
+"C2": 8.27189,
+"M1p": 8.00055
+},
+{
+"season": 2025,
+"pick": 132,
+"name": "Ruben Hyppolite",
+"gsis_id": "00-0040167",
+"pos": "LB",
+"role": "OFF",
+"C2": 7.93252,
+"M1p": 7.8867
+},
+{
+"season": 2025,
+"pick": 134,
+"name": "Quandarrius Robinson",
+"gsis_id": "00-0040168",
+"pos": "LB",
+"role": "RUSH",
+"C2": 6.76027,
+"M1p": 6.66518
+},
+{
+"season": 2025,
+"pick": 135,
+"name": "Tonka Hemingway",
+"gsis_id": "00-0040169",
+"pos": "DL",
+"role": "IDL",
+"C2": 6.73672,
+"M1p": 6.67135
+},
+{
+"season": 2025,
+"pick": 137,
+"name": "Joshua Farmer",
+"gsis_id": "00-0040171",
+"pos": "DL",
+"role": "IDL",
+"C2": 6.69015,
+"M1p": 6.62516
+},
+{
+"season": 2025,
+"pick": 139,
+"name": "Tyrion Ingram-Dawkins",
+"gsis_id": "00-0040173",
+"pos": "DL",
+"role": "IDL",
+"C2": 6.64425,
+"M1p": 6.57963
+},
+{
+"season": 2025,
+"pick": 140,
+"name": "Cam Jackson",
+"gsis_id": "00-0040174",
+"pos": "DL",
+"role": "IDL",
+"C2": 6.62155,
+"M1p": 6.55711
+},
+{
+"season": 2025,
+"pick": 142,
+"name": "Rylie Mills",
+"gsis_id": "00-0040647",
+"pos": "DL",
+"role": "IDL",
+"C2": 6.57662,
+"M1p": 6.51256
+},
+{
+"season": 2025,
+"pick": 143,
+"name": "Jordan Phillips",
+"gsis_id": "00-0040175",
+"pos": "DL",
+"role": "IDL",
+"C2": 6.5544,
+"M1p": 6.49051
+},
+{
+"season": 2025,
+"pick": 145,
+"name": "Mac McWilliams",
+"gsis_id": "00-0040071",
+"pos": "DB",
+"role": "CB",
+"C2": 7.85662,
+"M1p": 7.60099
+},
+{
+"season": 2025,
+"pick": 146,
+"name": "Bradyn Swinson",
+"gsis_id": "00-0040176",
+"pos": "DL",
+"role": "EDGE",
+"C2": 6.48865,
+"M1p": 6.54919
+},
+{
+"season": 2025,
+"pick": 148,
+"name": "Ty Hamilton",
+"gsis_id": "00-0040585",
+"pos": "DL",
+"role": "IDL",
+"C2": 6.44556,
+"M1p": 6.38256
+},
+{
+"season": 2025,
+"pick": 150,
+"name": "Jason Marshall",
+"gsis_id": "00-0040178",
+"pos": "DB",
+"role": "CB",
+"C2": 7.71797,
+"M1p": 7.46758
+},
+{
+"season": 2025,
+"pick": 152,
+"name": "Shemar James",
+"gsis_id": "00-0040011",
+"pos": "LB",
+"role": "OFF",
+"C2": 7.12215,
+"M1p": 7.09578
+},
+{
+"season": 2025,
+"pick": 155,
+"name": "Dante Trader",
+"gsis_id": "00-0040182",
+"pos": "DB",
+"role": "S",
+"C2": 7.58387,
+"M1p": 7.98403
+},
+{
+"season": 2025,
+"pick": 156,
+"name": "Jeffrey Bassa",
+"gsis_id": "00-0040072",
+"pos": "LB",
+"role": "OFF",
+"C2": 6.97294,
+"M1p": 6.95016
+},
+{
+"season": 2025,
+"pick": 157,
+"name": "Elijah Roberts",
+"gsis_id": "00-0040183",
+"pos": "DL",
+"role": "EDGE",
+"C2": 6.25859,
+"M1p": 6.31821
+},
+{
+"season": 2025,
+"pick": 159,
+"name": "Collin Oliver",
+"gsis_id": "00-0040012",
+"pos": "DL",
+"role": "EDGE",
+"C2": 6.21851,
+"M1p": 6.27796
+},
+{
+"season": 2025,
+"pick": 160,
+"name": "Marques Sigle",
+"gsis_id": "00-0040185",
+"pos": "DB",
+"role": "S",
+"C2": 7.45402,
+"M1p": 7.83923
+},
+{
+"season": 2025,
+"pick": 161,
+"name": "Smael Mondon",
+"gsis_id": "00-0040013",
+"pos": "LB",
+"role": "OFF",
+"C2": 6.79172,
+"M1p": 6.77329
+},
+{
+"season": 2025,
+"pick": 162,
+"name": "Francisco Mauigoa",
+"gsis_id": "00-0040186",
+"pos": "LB",
+"role": "OFF",
+"C2": 6.75616,
+"M1p": 6.73857
+},
+{
+"season": 2025,
+"pick": 164,
+"name": "Yahya Black",
+"gsis_id": "00-0040188",
+"pos": "DL",
+"role": "IDL",
+"C2": 6.12045,
+"M1p": 6.06011
+},
+{
+"season": 2025,
+"pick": 169,
+"name": "Zah Frazier",
+"gsis_id": "00-0040191",
+"pos": "DB",
+"role": "CB",
+"C2": 7.23021,
+"M1p": 6.99826
+},
+{
+"season": 2025,
+"pick": 170,
+"name": "Jordan Hancock",
+"gsis_id": "00-0040192",
+"pos": "DB",
+"role": "CB",
+"C2": 7.20608,
+"M1p": 6.97504
+},
+{
+"season": 2025,
+"pick": 172,
+"name": "Chris Paul",
+"gsis_id": "00-0040588",
+"pos": "LB",
+"role": "OFF",
+"C2": 6.41209,
+"M1p": 6.40277
+},
+{
+"season": 2025,
+"pick": 174,
+"name": "Denzel Burke",
+"gsis_id": "00-0040195",
+"pos": "DB",
+"role": "CB",
+"C2": 7.11096,
+"M1p": 6.88352
+},
+{
+"season": 2025,
+"pick": 176,
+"name": "Tyler Baron",
+"gsis_id": "00-0040196",
+"pos": "DL",
+"role": "EDGE",
+"C2": 5.8968,
+"M1p": 5.95496
+},
+{
+"season": 2025,
+"pick": 177,
+"name": "Dorian Strong",
+"gsis_id": "00-0040197",
+"pos": "DB",
+"role": "CB",
+"C2": 7.04105,
+"M1p": 6.81625
+},
+{
+"season": 2025,
+"pick": 178,
+"name": "Bilhal Kone",
+"gsis_id": "00-0040073",
+"pos": "DB",
+"role": "CB",
+"C2": 7.01801,
+"M1p": 6.79408
+},
+{
+"season": 2025,
+"pick": 180,
+"name": "JJ Pegues",
+"gsis_id": "00-0040199",
+"pos": "DL",
+"role": "IDL",
+"C2": 5.82563,
+"M1p": 5.7677
+},
+{
+"season": 2025,
+"pick": 183,
+"name": "Marcus Harris",
+"gsis_id": "00-0040201",
+"pos": "DB",
+"role": "CB",
+"C2": 6.90471,
+"M1p": 6.68507
+},
+{
+"season": 2025,
+"pick": 187,
+"name": "Jaylen Reed",
+"gsis_id": "00-0040204",
+"pos": "DB",
+"role": "S",
+"C2": 6.81627,
+"M1p": 7.12806
+},
+{
+"season": 2025,
+"pick": 190,
+"name": "Tim Smith",
+"gsis_id": "00-0040207",
+"pos": "DL",
+"role": "IDL",
+"C2": 5.65439,
+"M1p": 5.59787
+},
+{
+"season": 2025,
+"pick": 194,
+"name": "Jalen McLeod",
+"gsis_id": "00-0040209",
+"pos": "DL",
+"role": "EDGE",
+"C2": 5.58841,
+"M1p": 5.64533
+},
+{
+"season": 2025,
+"pick": 196,
+"name": "Ahmed Hassanein",
+"gsis_id": "00-0040761",
+"pos": "DL",
+"role": "EDGE",
+"C2": 5.55593,
+"M1p": 5.61271
+},
+{
+"season": 2025,
+"pick": 198,
+"name": "Warren Brinson",
+"gsis_id": "00-0040016",
+"pos": "DL",
+"role": "IDL",
+"C2": 5.52378,
+"M1p": 5.46832
+},
+{
+"season": 2025,
+"pick": 201,
+"name": "Kobe King",
+"gsis_id": "00-0040214",
+"pos": "LB",
+"role": "OFF",
+"C2": 5.51709,
+"M1p": 5.52926
+},
+{
+"season": 2025,
+"pick": 205,
+"name": "Kain Medrano",
+"gsis_id": "00-0040216",
+"pos": "LB",
+"role": "OFF",
+"C2": 5.40391,
+"M1p": 5.41879
+},
+{
+"season": 2025,
+"pick": 209,
+"name": "Antwaun Powell-Ryland",
+"gsis_id": "00-0040018",
+"pos": "DL",
+"role": "EDGE",
+"C2": 5.35254,
+"M1p": 5.40851
+},
+{
+"season": 2025,
+"pick": 210,
+"name": "Aeneas Peebles",
+"gsis_id": "00-0040076",
+"pos": "DL",
+"role": "IDL",
+"C2": 5.33743,
+"M1p": 5.28349
+},
+{
+"season": 2025,
+"pick": 212,
+"name": "Robert Longerbeam",
+"gsis_id": "00-0040077",
+"pos": "DB",
+"role": "CB",
+"C2": 6.30309,
+"M1p": 6.10621
+},
+{
+"season": 2025,
+"pick": 214,
+"name": "R.J. Mickens",
+"gsis_id": "00-0040221",
+"pos": "DB",
+"role": "S",
+"C2": 6.26469,
+"M1p": 6.51297
+},
+{
+"season": 2025,
+"pick": 217,
+"name": "Jay Toia",
+"gsis_id": "00-0040019",
+"pos": "DL",
+"role": "IDL",
+"C2": 5.23358,
+"M1p": 5.18049
+},
+{
+"season": 2025,
+"pick": 222,
+"name": "Cody Lindenberg",
+"gsis_id": "00-0040228",
+"pos": "LB",
+"role": "OFF",
+"C2": 4.94628,
+"M1p": 4.97216
+},
+{
+"season": 2025,
+"pick": 224,
+"name": "Kyonte Hamilton",
+"gsis_id": "00-0040229",
+"pos": "DL",
+"role": "IDL",
+"C2": 5.13303,
+"M1p": 5.08077
+},
+{
+"season": 2025,
+"pick": 225,
+"name": "Kitan Crawford",
+"gsis_id": "00-0040230",
+"pos": "DB",
+"role": "S",
+"C2": 6.05969,
+"M1p": 6.28437
+},
+{
+"season": 2025,
+"pick": 226,
+"name": "Carson Bruener",
+"gsis_id": "00-0040231",
+"pos": "LB",
+"role": "OFF",
+"C2": 4.84371,
+"M1p": 4.87204
+},
+{
+"season": 2025,
+"pick": 229,
+"name": "Donte Kent",
+"gsis_id": "00-0040232",
+"pos": "DB",
+"role": "CB",
+"C2": 5.98762,
+"M1p": 5.80267
+},
+{
+"season": 2025,
+"pick": 230,
+"name": "Dan Jackson",
+"gsis_id": "00-0040233",
+"pos": "DB",
+"role": "S",
+"C2": 5.9698,
+"M1p": 6.18413
+},
+{
+"season": 2025,
+"pick": 232,
+"name": "Hunter Wohler",
+"gsis_id": "00-0040235",
+"pos": "DB",
+"role": "S",
+"C2": 5.93439,
+"M1p": 6.14464
+},
+{
+"season": 2025,
+"pick": 237,
+"name": "Micah Robinson",
+"gsis_id": "00-0040020",
+"pos": "DB",
+"role": "CB",
+"C2": 5.84718,
+"M1p": 5.66754
+},
+{
+"season": 2025,
+"pick": 246,
+"name": "Korie Black",
+"gsis_id": "00-0040243",
+"pos": "DB",
+"role": "CB",
+"C2": 5.69475,
+"M1p": 5.52087
+},
+{
+"season": 2025,
+"pick": 247,
+"name": "Tommy Akingbesote",
+"gsis_id": "00-0040022",
+"pos": "DL",
+"role": "IDL",
+"C2": 4.82348,
+"M1p": 4.77374
+},
+{
+"season": 2025,
+"pick": 253,
+"name": "Zeek Biggers",
+"gsis_id": "00-0040248",
+"pos": "DL",
+"role": "IDL",
+"C2": 4.74747,
+"M1p": 4.69835
+},
+{
+"season": 2025,
+"pick": 254,
+"name": "Fadil Diggs",
+"gsis_id": "00-0040249",
+"pos": "DL",
+"role": "EDGE",
+"C2": 4.73497,
+"M1p": 4.78845
+},
+{
+"season": 2025,
+"pick": 256,
+"name": "Trikweze Bridges",
+"gsis_id": "00-0040251",
+"pos": "DB",
+"role": "S",
+"C2": 5.53179,
+"M1p": 5.69569
+},
+{
+"season": 2025,
+"pick": 257,
+"name": "Kobee Minor",
+"gsis_id": "00-0040252",
+"pos": "DB",
+"role": "CB",
+"C2": 5.51584,
+"M1p": 5.34873
+},
+{
+"season": 2026,
+"pick": 2,
+"name": "David Bailey",
+"gsis_id": "00-0041026",
+"pos": "LB",
+"role": "RUSH",
+"C2": 20.07665,
+"M1p": 22.28864
+},
+{
+"season": 2026,
+"pick": 5,
+"name": "Arvell Reese",
+"gsis_id": "00-0041509",
+"pos": "LB",
+"role": "RUSH",
+"C2": 17.17473,
+"M1p": 18.88396
+},
+{
+"season": 2026,
+"pick": 6,
+"name": "Mansoor Delane",
+"gsis_id": "00-0041543",
+"pos": "DB",
+"role": "CB",
+"C2": 20.88262,
+"M1p": 20.13435
+},
+{
+"season": 2026,
+"pick": 7,
+"name": "Sonny Styles",
+"gsis_id": "00-0041028",
+"pos": "LB",
+"role": "OFF",
+"C2": 24.80245,
+"M1p": 24.35159
+},
+{
+"season": 2026,
+"pick": 11,
+"name": "Caleb Downs",
+"gsis_id": "00-0040865",
+"pos": "DB",
+"role": "S",
+"C2": 18.40363,
+"M1p": 20.04948
+},
+{
+"season": 2026,
+"pick": 15,
+"name": "Rueben Bain",
+"gsis_id": "00-0041031",
+"pos": "DL",
+"role": "EDGE",
+"C2": 13.6954,
+"M1p": 13.78497
+},
+{
+"season": 2026,
+"pick": 18,
+"name": "Caleb Banks",
+"gsis_id": "00-0041033",
+"pos": "DL",
+"role": "IDL",
+"C2": 13.11798,
+"M1p": 13.00044
+},
+{
+"season": 2026,
+"pick": 22,
+"name": "Akheem Mesidor",
+"gsis_id": "00-0041544",
+"pos": "DL",
+"role": "EDGE",
+"C2": 12.48245,
+"M1p": 12.56713
+},
+{
+"season": 2026,
+"pick": 23,
+"name": "Malachi Lawrence",
+"gsis_id": "00-0041537",
+"pos": "DL",
+"role": "EDGE",
+"C2": 12.34167,
+"M1p": 12.42579
+},
+{
+"season": 2026,
+"pick": 25,
+"name": "Dillon Thieneman",
+"gsis_id": "00-0041538",
+"pos": "DB",
+"role": "S",
+"C2": 15.04596,
+"M1p": 16.30524
+},
+{
+"season": 2026,
+"pick": 27,
+"name": "Chris Johnson",
+"gsis_id": "00-0041533",
+"pos": "DB",
+"role": "CB",
+"C2": 14.73121,
+"M1p": 14.21558
+},
+{
+"season": 2026,
+"pick": 29,
+"name": "Peter Woods",
+"gsis_id": "00-0041545",
+"pos": "DL",
+"role": "IDL",
+"C2": 11.60755,
+"M1p": 11.50236
+},
+{
+"season": 2026,
+"pick": 31,
+"name": "Keldric Faulk",
+"gsis_id": "00-0041508",
+"pos": "DL",
+"role": "EDGE",
+"C2": 11.39633,
+"M1p": 11.47664
+},
+{
+"season": 2026,
+"pick": 35,
+"name": "T.J. Parker",
+"gsis_id": "00-0041036",
+"pos": "DL",
+"role": "EDGE",
+"C2": 11.01198,
+"M1p": 11.09074
+},
+{
+"season": 2026,
+"pick": 36,
+"name": "Kayden McDonald",
+"gsis_id": "00-0041440",
+"pos": "DL",
+"role": "IDL",
+"C2": 10.92276,
+"M1p": 10.82317
+},
+{
+"season": 2026,
+"pick": 37,
+"name": "Colton Hood",
+"gsis_id": "00-0041462",
+"pos": "DB",
+"role": "CB",
+"C2": 13.44258,
+"M1p": 12.97568
+},
+{
+"season": 2026,
+"pick": 38,
+"name": "Treydan Stukes",
+"gsis_id": "00-0040868",
+"pos": "DB",
+"role": "S",
+"C2": 13.33351,
+"M1p": 14.39563
+},
+{
+"season": 2026,
+"pick": 40,
+"name": "R Mason Thomas",
+"gsis_id": "00-0041501",
+"pos": "DL",
+"role": "EDGE",
+"C2": 10.58908,
+"M1p": 10.66614
+},
+{
+"season": 2026,
+"pick": 41,
+"name": "Cashius Howell",
+"gsis_id": "00-0041546",
+"pos": "DL",
+"role": "EDGE",
+"C2": 10.51088,
+"M1p": 10.58762
+},
+{
+"season": 2026,
+"pick": 42,
+"name": "Christen Miller",
+"gsis_id": "00-0041390",
+"pos": "DL",
+"role": "IDL",
+"C2": 10.43456,
+"M1p": 10.33896
+},
+{
+"season": 2026,
+"pick": 43,
+"name": "Jacob Rodriguez",
+"gsis_id": "00-0041522",
+"pos": "LB",
+"role": "OFF",
+"C2": 14.37517,
+"M1p": 14.17466
+},
+{
+"season": 2026,
+"pick": 44,
+"name": "Derrick Moore",
+"gsis_id": "00-0041441",
+"pos": "DL",
+"role": "EDGE",
+"C2": 10.28723,
+"M1p": 10.36307
+},
+{
+"season": 2026,
+"pick": 45,
+"name": "Zion Young",
+"gsis_id": "00-0041494",
+"pos": "DL",
+"role": "EDGE",
+"C2": 10.21606,
+"M1p": 10.29162
+},
+{
+"season": 2026,
+"pick": 46,
+"name": "Josiah Trotter",
+"gsis_id": "00-0041502",
+"pos": "LB",
+"role": "OFF",
+"C2": 13.98777,
+"M1p": 13.79656
+},
+{
+"season": 2026,
+"pick": 48,
+"name": "Avieon Terrell",
+"gsis_id": "00-0041469",
+"pos": "DB",
+"role": "CB",
+"C2": 12.37806,
+"M1p": 11.95143
+},
+{
+"season": 2026,
+"pick": 49,
+"name": "Lee Hunter",
+"gsis_id": "00-0041478",
+"pos": "DL",
+"role": "IDL",
+"C2": 9.94636,
+"M1p": 9.85475
+},
+{
+"season": 2026,
+"pick": 50,
+"name": "D'Angelo Ponds",
+"gsis_id": "00-0041038",
+"pos": "DB",
+"role": "CB",
+"C2": 12.21111,
+"M1p": 11.79079
+},
+{
+"season": 2026,
+"pick": 51,
+"name": "Jake Golday",
+"gsis_id": "00-0041495",
+"pos": "LB",
+"role": "OFF",
+"C2": 13.39507,
+"M1p": 13.21809
+},
+{
+"season": 2026,
+"pick": 52,
+"name": "Brandon Cisse",
+"gsis_id": "00-0041470",
+"pos": "DB",
+"role": "CB",
+"C2": 12.0507,
+"M1p": 11.63645
+},
+{
+"season": 2026,
+"pick": 53,
+"name": "CJ Allen",
+"gsis_id": "00-0041039",
+"pos": "LB",
+"role": "OFF",
+"C2": 13.17411,
+"M1p": 13.00244
+},
+{
+"season": 2026,
+"pick": 55,
+"name": "Gabe Jacas",
+"gsis_id": "00-0041569",
+"pos": "DL",
+"role": "EDGE",
+"C2": 9.58053,
+"M1p": 9.65353
+},
+{
+"season": 2026,
+"pick": 58,
+"name": "Emmanuel McNeil-Warren",
+"gsis_id": "00-0041471",
+"pos": "DB",
+"role": "S",
+"C2": 11.6041,
+"M1p": 12.46711
+},
+{
+"season": 2026,
+"pick": 60,
+"name": "Anthony Hill",
+"gsis_id": "00-0041479",
+"pos": "LB",
+"role": "OFF",
+"C2": 12.46154,
+"M1p": 12.30697
+},
+{
+"season": 2026,
+"pick": 62,
+"name": "Davison Igbinosun",
+"gsis_id": "00-0041391",
+"pos": "DB",
+"role": "CB",
+"C2": 11.33134,
+"M1p": 10.94429
+},
+{
+"season": 2026,
+"pick": 64,
+"name": "Bud Clark",
+"gsis_id": "00-0041463",
+"pos": "DB",
+"role": "S",
+"C2": 11.20149,
+"M1p": 12.01815
+},
+{
+"season": 2026,
+"pick": 66,
+"name": "Tyler Onyedim",
+"gsis_id": "00-0041552",
+"pos": "DL",
+"role": "IDL",
+"C2": 9.00311,
+"M1p": 8.91921
+},
+{
+"season": 2026,
+"pick": 67,
+"name": "Keyron Crawford",
+"gsis_id": "00-0041553",
+"pos": "DL",
+"role": "EDGE",
+"C2": 8.95549,
+"M1p": 9.02597
+},
+{
+"season": 2026,
+"pick": 70,
+"name": "Romello Height",
+"gsis_id": "00-0041556",
+"pos": "DL",
+"role": "EDGE",
+"C2": 8.81676,
+"M1p": 8.88668
+},
+{
+"season": 2026,
+"pick": 72,
+"name": "Tacario Davis",
+"gsis_id": "00-0041464",
+"pos": "DB",
+"role": "CB",
+"C2": 10.71978,
+"M1p": 10.35586
+},
+{
+"season": 2026,
+"pick": 77,
+"name": "Chris McClellan",
+"gsis_id": "00-0040869",
+"pos": "DL",
+"role": "IDL",
+"C2": 8.51491,
+"M1p": 8.435
+},
+{
+"season": 2026,
+"pick": 78,
+"name": "A.J. Haulcy",
+"gsis_id": "00-0041043",
+"pos": "DB",
+"role": "S",
+"C2": 10.39242,
+"M1p": 11.11593
+},
+{
+"season": 2026,
+"pick": 81,
+"name": "Albert Regis",
+"gsis_id": "00-0041045",
+"pos": "DL",
+"role": "IDL",
+"C2": 8.35452,
+"M1p": 8.27592
+},
+{
+"season": 2026,
+"pick": 82,
+"name": "Domonique Orange",
+"gsis_id": "00-0041046",
+"pos": "DL",
+"role": "IDL",
+"C2": 8.31566,
+"M1p": 8.23738
+},
+{
+"season": 2026,
+"pick": 85,
+"name": "Daylen Everette",
+"gsis_id": "00-0041393",
+"pos": "DB",
+"role": "CB",
+"C2": 10.04093,
+"M1p": 9.70268
+},
+{
+"season": 2026,
+"pick": 92,
+"name": "Jaishawn Barham",
+"gsis_id": "00-0040872",
+"pos": "DL",
+"role": "EDGE",
+"C2": 7.95124,
+"M1p": 8.01767
+},
+{
+"season": 2026,
+"pick": 98,
+"name": "Jakobe Thomas",
+"gsis_id": "00-0041054",
+"pos": "DB",
+"role": "S",
+"C2": 9.45888,
+"M1p": 10.07491
+},
+{
+"season": 2026,
+"pick": 99,
+"name": "Julian Neal",
+"gsis_id": "00-0040873",
+"pos": "DB",
+"role": "CB",
+"C2": 9.41736,
+"M1p": 9.1027
+},
+{
+"season": 2026,
+"pick": 100,
+"name": "Jalen Huskey",
+"gsis_id": "00-0041055",
+"pos": "DB",
+"role": "S",
+"C2": 9.37626,
+"M1p": 9.98277
+},
+{
+"season": 2026,
+"pick": 101,
+"name": "Jermod McCoy",
+"gsis_id": "00-0041563",
+"pos": "DB",
+"role": "CB",
+"C2": 9.33556,
+"M1p": 9.02399
+},
+{
+"season": 2026,
+"pick": 103,
+"name": "Darrell Jackson Jr.",
+"gsis_id": "00-0041549",
+"pos": "DL",
+"role": "IDL",
+"C2": 7.59355,
+"M1p": 7.52117
+},
+{
+"season": 2026,
+"pick": 104,
+"name": "Kaleb Proctor",
+"gsis_id": "00-0041555",
+"pos": "DL",
+"role": "IDL",
+"C2": 7.56295,
+"M1p": 7.49082
+},
+{
+"season": 2026,
+"pick": 107,
+"name": "Gracen Halton",
+"gsis_id": "00-0041557",
+"pos": "DL",
+"role": "IDL",
+"C2": 7.47289,
+"M1p": 7.40149
+},
+{
+"season": 2026,
+"pick": 109,
+"name": "Jadon Canady",
+"gsis_id": "00-0041497",
+"pos": "DB",
+"role": "CB",
+"C2": 9.0238,
+"M1p": 8.72402
+},
+{
+"season": 2026,
+"pick": 114,
+"name": "Devin Moore",
+"gsis_id": "00-0040875",
+"pos": "DB",
+"role": "CB",
+"C2": 8.84037,
+"M1p": 8.54753
+},
+{
+"season": 2026,
+"pick": 116,
+"name": "Keionte Scott",
+"gsis_id": "00-0041057",
+"pos": "DB",
+"role": "CB",
+"C2": 8.76924,
+"M1p": 8.47909
+},
+{
+"season": 2026,
+"pick": 118,
+"name": "Jimmy Rolder",
+"gsis_id": "00-0041442",
+"pos": "LB",
+"role": "OFF",
+"C2": 8.57654,
+"M1p": 8.51525
+},
+{
+"season": 2026,
+"pick": 119,
+"name": "Wesley Williams",
+"gsis_id": "00-0041059",
+"pos": "DL",
+"role": "EDGE",
+"C2": 7.13625,
+"M1p": 7.1994
+},
+{
+"season": 2026,
+"pick": 120,
+"name": "Dani Dennis-Sutton",
+"gsis_id": "00-0040877",
+"pos": "DL",
+"role": "EDGE",
+"C2": 7.10975,
+"M1p": 7.17279
+},
+{
+"season": 2026,
+"pick": 123,
+"name": "Wade Woodaz",
+"gsis_id": "00-0041465",
+"pos": "LB",
+"role": "OFF",
+"C2": 8.33816,
+"M1p": 8.2826
+},
+{
+"season": 2026,
+"pick": 124,
+"name": "Malik Muhammad",
+"gsis_id": "00-0041060",
+"pos": "DB",
+"role": "CB",
+"C2": 8.49649,
+"M1p": 8.21665
+},
+{
+"season": 2026,
+"pick": 126,
+"name": "Kaleb Elarms-Orr",
+"gsis_id": "00-0041444",
+"pos": "LB",
+"role": "OFF",
+"C2": 8.19974,
+"M1p": 8.1475
+},
+{
+"season": 2026,
+"pick": 129,
+"name": "Will Lee",
+"gsis_id": "00-0041063",
+"pos": "DB",
+"role": "CB",
+"C2": 8.33481,
+"M1p": 8.06109
+},
+{
+"season": 2026,
+"pick": 130,
+"name": "Trey Moore",
+"gsis_id": "00-0041526",
+"pos": "LB",
+"role": "RUSH",
+"C2": 6.85625,
+"M1p": 6.77779
+},
+{
+"season": 2026,
+"pick": 131,
+"name": "Genesis Smith",
+"gsis_id": "00-0041064",
+"pos": "DB",
+"role": "S",
+"C2": 8.27189,
+"M1p": 8.75126
+},
+{
+"season": 2026,
+"pick": 134,
+"name": "Kendal Daniels",
+"gsis_id": "00-0041066",
+"pos": "LB",
+"role": "OFF",
+"C2": 7.84614,
+"M1p": 7.80239
+},
+{
+"season": 2026,
+"pick": 135,
+"name": "Bryce Boettcher",
+"gsis_id": "00-0041518",
+"pos": "LB",
+"role": "OFF",
+"C2": 7.80344,
+"M1p": 7.76071
+},
+{
+"season": 2026,
+"pick": 137,
+"name": "LT Overton",
+"gsis_id": "00-0040880",
+"pos": "DL",
+"role": "EDGE",
+"C2": 6.69015,
+"M1p": 6.7515
+},
+{
+"season": 2026,
+"pick": 138,
+"name": "Kyle Louis",
+"gsis_id": "00-0041527",
+"pos": "LB",
+"role": "OFF",
+"C2": 7.67719,
+"M1p": 7.63749
+},
+{
+"season": 2026,
+"pick": 139,
+"name": "Ephesians Prysock",
+"gsis_id": "00-0041068",
+"pos": "DB",
+"role": "CB",
+"C2": 8.02946,
+"M1p": 7.76728
+},
+{
+"season": 2026,
+"pick": 141,
+"name": "Kamari Ramsey",
+"gsis_id": "00-0041466",
+"pos": "DB",
+"role": "S",
+"C2": 7.97103,
+"M1p": 8.41577
+},
+{
+"season": 2026,
+"pick": 145,
+"name": "Nick Barrett",
+"gsis_id": "00-0041072",
+"pos": "DL",
+"role": "IDL",
+"C2": 6.51041,
+"M1p": 6.44689
+},
+{
+"season": 2026,
+"pick": 147,
+"name": "Joshua Josephs",
+"gsis_id": "00-0041074",
+"pos": "DL",
+"role": "EDGE",
+"C2": 6.46703,
+"M1p": 6.52748
+},
+{
+"season": 2026,
+"pick": 149,
+"name": "Justin Jefferson",
+"gsis_id": "00-0041075",
+"pos": "LB",
+"role": "OFF",
+"C2": 7.23665,
+"M1p": 7.20754
+},
+{
+"season": 2026,
+"pick": 150,
+"name": "Dalton Johnson",
+"gsis_id": "00-0040883",
+"pos": "DB",
+"role": "S",
+"C2": 7.71797,
+"M1p": 8.13357
+},
+{
+"season": 2026,
+"pick": 151,
+"name": "Zakee Wheatley",
+"gsis_id": "00-0041076",
+"pos": "DB",
+"role": "S",
+"C2": 7.6908,
+"M1p": 8.10327
+},
+{
+"season": 2026,
+"pick": 154,
+"name": "Jaden Dugger",
+"gsis_id": "00-0041078",
+"pos": "LB",
+"role": "OFF",
+"C2": 7.04706,
+"M1p": 7.02249
+},
+{
+"season": 2026,
+"pick": 155,
+"name": "DeMonte Capehart",
+"gsis_id": "00-0041079",
+"pos": "DL",
+"role": "IDL",
+"C2": 6.2992,
+"M1p": 6.2374
+},
+{
+"season": 2026,
+"pick": 156,
+"name": "George Gumbs",
+"gsis_id": "00-0041080",
+"pos": "DL",
+"role": "EDGE",
+"C2": 6.27883,
+"M1p": 6.33853
+},
+{
+"season": 2026,
+"pick": 157,
+"name": "Keith Abney",
+"gsis_id": "00-0041445",
+"pos": "DB",
+"role": "CB",
+"C2": 7.53143,
+"M1p": 7.28809
+},
+{
+"season": 2026,
+"pick": 158,
+"name": "Michael Taaffe",
+"gsis_id": "00-0041528",
+"pos": "DB",
+"role": "S",
+"C2": 7.50547,
+"M1p": 7.8966
+},
+{
+"season": 2026,
+"pick": 162,
+"name": "Chandler Rivers",
+"gsis_id": "00-0040885",
+"pos": "DB",
+"role": "CB",
+"C2": 7.40322,
+"M1p": 7.16472
+},
+{
+"season": 2026,
+"pick": 163,
+"name": "Charles Demmings",
+"gsis_id": "00-0041083",
+"pos": "DB",
+"role": "CB",
+"C2": 7.37805,
+"M1p": 7.14051
+},
+{
+"season": 2026,
+"pick": 166,
+"name": "Keyshaun Elliott",
+"gsis_id": "00-0041085",
+"pos": "LB",
+"role": "OFF",
+"C2": 6.61605,
+"M1p": 6.60183
+},
+{
+"season": 2026,
+"pick": 167,
+"name": "Jalon Kilgore",
+"gsis_id": "00-0041086",
+"pos": "DB",
+"role": "S",
+"C2": 7.27889,
+"M1p": 7.64394
+},
+{
+"season": 2026,
+"pick": 171,
+"name": "Karon Prunty",
+"gsis_id": "00-0041088",
+"pos": "DB",
+"role": "CB",
+"C2": 7.18209,
+"M1p": 6.95196
+},
+{
+"season": 2026,
+"pick": 172,
+"name": "Lorenzo Styles Jr.",
+"gsis_id": "00-0041089",
+"pos": "DB",
+"role": "S",
+"C2": 7.15824,
+"M1p": 7.5094
+},
+{
+"season": 2026,
+"pick": 175,
+"name": "Hezekiah Masses",
+"gsis_id": "00-0040889",
+"pos": "DB",
+"role": "CB",
+"C2": 7.08752,
+"M1p": 6.86097
+},
+{
+"season": 2026,
+"pick": 181,
+"name": "Zane Durant",
+"gsis_id": "00-0041091",
+"pos": "DL",
+"role": "IDL",
+"C2": 5.80808,
+"M1p": 5.7503
+},
+{
+"season": 2026,
+"pick": 183,
+"name": "Karson Sharar",
+"gsis_id": "00-0041093",
+"pos": "LB",
+"role": "OFF",
+"C2": 6.056,
+"M1p": 6.05523
+},
+{
+"season": 2026,
+"pick": 184,
+"name": "Jackie Marshall",
+"gsis_id": "00-0040892",
+"pos": "DL",
+"role": "IDL",
+"C2": 5.75602,
+"M1p": 5.69866
+},
+{
+"season": 2026,
+"pick": 186,
+"name": "Bobby Jamison-Travis",
+"gsis_id": "00-0041095",
+"pos": "DL",
+"role": "IDL",
+"C2": 5.72178,
+"M1p": 5.6647
+},
+{
+"season": 2026,
+"pick": 193,
+"name": "Jack Kelly",
+"gsis_id": "00-0041102",
+"pos": "LB",
+"role": "RUSH",
+"C2": 5.60478,
+"M1p": 5.3095
+},
+{
+"season": 2026,
+"pick": 201,
+"name": "Domani Jackson",
+"gsis_id": "00-0040896",
+"pos": "DB",
+"role": "CB",
+"C2": 6.521,
+"M1p": 6.31588
+},
+{
+"season": 2026,
+"pick": 205,
+"name": "Skyler Gill-Howard",
+"gsis_id": "00-0041447",
+"pos": "DL",
+"role": "IDL",
+"C2": 5.41375,
+"M1p": 5.35918
+},
+{
+"season": 2026,
+"pick": 208,
+"name": "Anterio Thompson",
+"gsis_id": "00-0041484",
+"pos": "DL",
+"role": "IDL",
+"C2": 5.36773,
+"M1p": 5.31355
+},
+{
+"season": 2026,
+"pick": 210,
+"name": "Gabriel Rubio",
+"gsis_id": "00-0041400",
+"pos": "DL",
+"role": "IDL",
+"C2": 5.33743,
+"M1p": 5.28349
+},
+{
+"season": 2026,
+"pick": 212,
+"name": "Namdi Obiazor",
+"gsis_id": "00-0041109",
+"pos": "LB",
+"role": "OFF",
+"C2": 5.21104,
+"M1p": 5.23055
+},
+{
+"season": 2026,
+"pick": 213,
+"name": "Jordan van den Berg",
+"gsis_id": "00-0041110",
+"pos": "DL",
+"role": "IDL",
+"C2": 5.2925,
+"M1p": 5.23894
+},
+{
+"season": 2026,
+"pick": 214,
+"name": "Caden Curry",
+"gsis_id": "00-0041111",
+"pos": "DL",
+"role": "EDGE",
+"C2": 5.27767,
+"M1p": 5.33333
+},
+{
+"season": 2026,
+"pick": 215,
+"name": "Harold Perkins",
+"gsis_id": "00-0041112",
+"pos": "LB",
+"role": "OFF",
+"C2": 5.13032,
+"M1p": 5.15178
+},
+{
+"season": 2026,
+"pick": 219,
+"name": "TJ Hall",
+"gsis_id": "00-0041114",
+"pos": "DB",
+"role": "CB",
+"C2": 6.17023,
+"M1p": 5.97837
+},
+{
+"season": 2026,
+"pick": 220,
+"name": "Toriano Pride",
+"gsis_id": "00-0041115",
+"pos": "DB",
+"role": "CB",
+"C2": 6.1516,
+"M1p": 5.96044
+},
+{
+"season": 2026,
+"pick": 222,
+"name": "Tyre West",
+"gsis_id": "00-0041448",
+"pos": "DL",
+"role": "IDL",
+"C2": 5.16144,
+"M1p": 5.10894
+},
+{
+"season": 2026,
+"pick": 224,
+"name": "Robert Spears-Jennings",
+"gsis_id": "00-0041401",
+"pos": "DB",
+"role": "S",
+"C2": 6.07791,
+"M1p": 6.30469
+},
+{
+"season": 2026,
+"pick": 226,
+"name": "Landon Robinson",
+"gsis_id": "00-0041118",
+"pos": "DL",
+"role": "IDL",
+"C2": 5.10488,
+"M1p": 5.05285
+},
+{
+"season": 2026,
+"pick": 227,
+"name": "Jackson Kuwatch",
+"gsis_id": "00-0041119",
+"pos": "LB",
+"role": "OFF",
+"C2": 4.81835,
+"M1p": 4.84729
+},
+{
+"season": 2026,
+"pick": 228,
+"name": "VJ Payne",
+"gsis_id": "00-0041120",
+"pos": "DB",
+"role": "S",
+"C2": 6.00552,
+"M1p": 6.22396
+},
+{
+"season": 2026,
+"pick": 229,
+"name": "Brandon Cleveland",
+"gsis_id": "00-0040902",
+"pos": "DL",
+"role": "IDL",
+"C2": 5.06312,
+"M1p": 5.01142
+},
+{
+"season": 2026,
+"pick": 232,
+"name": "Tim Keenan",
+"gsis_id": "00-0041534",
+"pos": "DL",
+"role": "IDL",
+"C2": 5.0219,
+"M1p": 4.97054
+},
+{
+"season": 2026,
+"pick": 233,
+"name": "Zach Durfee",
+"gsis_id": "00-0041122",
+"pos": "DL",
+"role": "EDGE",
+"C2": 5.00828,
+"M1p": 5.06285
+},
+{
+"season": 2026,
+"pick": 236,
+"name": "Andre Fuller",
+"gsis_id": "00-0040903",
+"pos": "DB",
+"role": "CB",
+"C2": 5.86448,
+"M1p": 5.68418
+},
+{
+"season": 2026,
+"pick": 238,
+"name": "Max Llewellyn",
+"gsis_id": "00-0041531",
+"pos": "DL",
+"role": "EDGE",
+"C2": 4.94103,
+"M1p": 4.99534
+},
+{
+"season": 2026,
+"pick": 240,
+"name": "Parker Hughes",
+"gsis_id": "00-0041127",
+"pos": "LB",
+"role": "OFF",
+"C2": 4.49846,
+"M1p": 4.53509
+},
+{
+"season": 2026,
+"pick": 242,
+"name": "Deven Eastern",
+"gsis_id": "00-0040904",
+"pos": "DL",
+"role": "IDL",
+"C2": 4.88825,
+"M1p": 4.83798
+},
+{
+"season": 2026,
+"pick": 243,
+"name": "Aiden Fisher",
+"gsis_id": "00-0041449",
+"pos": "LB",
+"role": "OFF",
+"C2": 4.42711,
+"M1p": 4.46544
+},
+{
+"season": 2026,
+"pick": 244,
+"name": "Cole Wisniewski",
+"gsis_id": "00-0040905",
+"pos": "DB",
+"role": "S",
+"C2": 5.72814,
+"M1p": 5.91465
+},
+{
+"season": 2026,
+"pick": 246,
+"name": "Miles Scott",
+"gsis_id": "00-0041130",
+"pos": "DB",
+"role": "S",
+"C2": 5.69475,
+"M1p": 5.87741
+},
+{
+"season": 2026,
+"pick": 247,
+"name": "Quintayvious Hutchins",
+"gsis_id": "00-0041402",
+"pos": "DL",
+"role": "EDGE",
+"C2": 4.82348,
+"M1p": 4.87731
+},
+{
+"season": 2026,
+"pick": 250,
+"name": "Rayshaun Benny",
+"gsis_id": "00-0040907",
+"pos": "DL",
+"role": "IDL",
+"C2": 4.78525,
+"M1p": 4.73582
+},
+{
+"season": 2026,
+"pick": 251,
+"name": "Uar Bernard",
+"gsis_id": "00-0041580",
+"pos": "DL",
+"role": "IDL",
+"C2": 4.7726,
+"M1p": 4.72328
+},
+{
+"season": 2026,
+"pick": 252,
+"name": "Keyshawn James-Newby",
+"gsis_id": "00-0040908",
+"pos": "DL",
+"role": "EDGE",
+"C2": 4.76001,
+"M1p": 4.81359
+},
+{
+"season": 2026,
+"pick": 255,
+"name": "Michael Dansby",
+"gsis_id": "00-0040910",
+"pos": "DB",
+"role": "CB",
+"C2": 5.54779,
+"M1p": 5.37947
+},
+{
+"season": 2026,
+"pick": 257,
+"name": "Red Murdock",
+"gsis_id": "00-0041134",
+"pos": "LB",
+"role": "OFF",
+"C2": 4.10535,
+"M1p": 4.15141
+}
+]
+}
