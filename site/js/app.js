@@ -15897,14 +15897,35 @@
   // Weight and speed score live in prospect.js and college-bio.js, the rest on the model row.
   const pmInputVal = (r, k) => k === 'wt' ? (r.id ? window.PROSPECT?.players?.[r.id]?.weight_lb : window.COLLEGE_BIO?.players?.[r.cid]?.wt)
     : k === 'ss' ? (r.id ? window.PROSPECT?.players?.[r.id]?.speed_score : null) : (r.st || {})[k];
-  function pmComps(cp) {
-    if (!cp || !cp.length) return null;
+  function pmComps(cp, rb = false) {
+    if (!cp || !cp.length) return rb ? h('div', { class:'tip prm-comps' }, 'No close profile comp') : null;
     return h('div', { class:'tip prm-comps' }, 'Profile comps: ',
-      ...cp.map(([n, y, pk, ppg, hit], i) => h('span', { class:'prm-comp' },
-        `${n} (${y}, pick ${pk}, best ${Number(ppg).toFixed(1)} PPG, ${hit ? 'hit' : 'no hit'})${i < cp.length - 1 ? '; ' : ''}`)));
+      ...cp.map(([n, y, pk, ppg, hit], i) => {
+        const result = ppg == null ? 'no qualifying NFL season' : `best ${Number(ppg).toFixed(1)} PPG, ${hit ? 'hit' : 'miss'}`;
+        return h('span', { class:'prm-comp' },
+          `${n} (${y}, pick ${pk}, ${result})${i < cp.length - 1 ? '; ' : ''}`);
+      }));
   }
 
-
+  function pmRbSpeed(row) {
+    const labels = {
+      game_mph: ['College game speed', 'mph'],
+      track_100m_s: ['College 100m', 's'],
+      hs_game_mph: ['High school game speed', 'mph'],
+      hs_track_100m_s: ['High school 100m', 's'],
+    };
+    return [
+      ...(row.rb_speed || []).map(speed => {
+        const [label, unit] = labels[speed.kind];
+        return h('div', { class:'tip prm-line' }, h('b', null, `${label} ${speed.value} ${unit}`),
+          ' ', h('a', { href:speed.url, target:'_blank', rel:'noopener noreferrer',
+            title:`${speed.context} · reported ${speed.reported}` }, 'Source'));
+      }),
+      row.rb_explosive != null ? h('div', { class:'tip prm-line',
+        title:'Best qualifying college season with at least 30 opportunities. Measures explosive plays per opportunity.' },
+        h('b', null, `Explosive play rate ${row.rb_explosive.toFixed(1)}%`)) : null,
+    ];
+  }
 
   // Card for a current college player (window.PROSPECT_MODEL.college). No Sleeper id and no
   // draft slot exist yet, so the individual read is the college-only model and its track record.
@@ -16131,7 +16152,8 @@
       pmMockGap(r) ? h('div', { class:'tip prm-line' }, h('b', null, 'Mock note: '), pmMockGap(r)) : null,
       h('div', { class:'tip prm-line' }, PM_NO_PREDRAFT),
       r.ln ? h('div', { class:'tip prm-line' }, r.ln) : null,
-      pmComps(r.cp));
+      ...pmRbSpeed(r),
+      pmComps(r.cp, r.rb_comp));
   }
 
   function prospectModelBlock(sleeper) {

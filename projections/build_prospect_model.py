@@ -51,6 +51,7 @@ import pandas as pd
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import build_prospect_profile as bpp  # noqa: E402  (shared fetch, name/speed-score helpers)
 import prospect_db as pdb  # noqa: E402  (the local SQLite store every input is read from)
+from college_rb_comps import CollegeRBComps, load_speed_observations  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CACHE = pathlib.Path(os.environ.get("NFLVERSE_CACHE") or ROOT / "projections" / "nflverse-cache")
@@ -59,6 +60,7 @@ SDV = "https://github.com/sportsdataverse/sportsdataverse-data/releases/download
 OUT = ROOT / "site" / "data" / "prospect-model.js"
 MOCK = ROOT / "site" / "data" / "mock-consensus.js"   # the site scores college rows at this pick
 DOB_CSV = ROOT / "projections" / "college-dob.csv"   # fetch_college_dob.py
+RB_SPEED_CSV = ROOT / "projections" / "college-rb-speed.csv"
 CARD = ROOT / "notes" / "prospect-research" / "model-card.md"
 SLEEPER_DUMP = ROOT / "players-nfl.json"
 
@@ -1372,12 +1374,9 @@ def mocked_ids() -> set:
     return {int(c) for c in m.get("players", {})} if m.get("class") == SEASON + 1 else set()
 
 
-def score_college(ps, bio, final, age0, top_n=60):
-    """Every current college QB/RB/WR/TE, profiled as of now and scored at his first eligible
-    draft (`cls`, after year 3 or the next draft if already 3+ years out of high school). `ex`
-    says how many college years that exit spans."""
+def current_college_profiles(ps, bio, age0):
+    """Current college athletes and their pre-draft career features."""
     cur = ps[ps.season == SEASON].drop_duplicates("player_id").set_index("player_id")
-    dobs = load_college_dob()
     cand = bio.loc[bio.index.isin(cur.index)].copy()
     cand = cand[cand.ros_pos.isin(POS)]
     subj = cand.reset_index().rename(columns={"index": "player_id", "ros_pos": "pos"})
@@ -1388,9 +1387,31 @@ def score_college(ps, bio, final, age0, top_n=60):
     subj["sid"] = "c" + subj.player_id.astype(str)
     feats = career_features(subj, ps, age0)
     subj = subj.merge(feats, on="sid", how="left").rename(columns={"ros_weight": "weight"})
+    return cur, subj
+
+
+def college_rb_comp_reference(fin, ps):
+    from prospect_experiments import usage_quality
+    reference = fin["train"].drop(columns=["explosive_best"], errors="ignore")
+    reference = reference.join(usage_quality(reference, ps, _CON)[["explosive_best"]], on="sid")
+    return CollegeRBComps(reference, fin["cols"], fin["talent"][-1].coef_[0])
+
+
+def score_college(ps, bio, final, age0, top_n=60):
+    """Every current college QB/RB/WR/TE, profiled as of now and scored at his first eligible
+    draft (`cls`, after year 3 or the next draft if already 3+ years out of high school). `ex`
+    says how many college years that exit spans."""
+    cur, subj = current_college_profiles(ps, bio, age0)
+    dobs = load_college_dob()
+    rb_comps = college_rb_comp_reference(final["RB"], ps)
+    rb_speed = load_speed_observations(RB_SPEED_CSV)
     if PREDRAFT or STAGE or NEXT_STAGE:
         subj = subj.join(context_features(subj, ps), on="sid")
         done = predraft_profile(subj, ps, age0)
+    else:
+        from prospect_experiments import usage_quality
+        rb = subj[subj.pos == "RB"]
+        subj = subj.join(usage_quality(rb, ps, _CON)[["explosive_best"]], on="sid")
     subj["speed_score"] = np.nan
     subj["cls"] = subj.draft_year
     rows = []
@@ -1457,7 +1478,9 @@ def score_college(ps, bio, final, age0, top_n=60):
                          "ts": round(ts), "tr": tier_of(pctile(prof["ref"], float(logit(r._tp)))), "tp": round(float(r._tp), 3),
                          "ba": None if pd.isna(r.ba_show) else round(float(r.ba_show), 1),
                          "age": None if pd.isna(r.draft_age) else round(float(r.draft_age), 1),
-                         "st": st, "ln": line, "r": scen, "cp": comp_rows(fin, X[i], "talent"),
+                         "st": st, "ln": line, "r": scen,
+                         **(rb_comps.card_data(r, rb_speed) if pos == "RB"
+                            else {"cp": comp_rows(fin, X[i], "talent")}),
                          "pd": None if pd.isna(r._pd) else round(float(r._pd), 3),
                          "pdx": None if pd.isna(r._pdx) else int(r._pdx),
                          **({"dob": r.dob.strftime("%Y-%m-%d"), "dsrc": dobs.source[int(r.player_id)]} if pd.notna(r.dob) else {})})
@@ -1568,7 +1591,10 @@ FIELDS = {
           "RB final; the model skips seasons on teams under 15 passes a game), share = best rec yds share, "
           "sypg = career scrimmage yds/game, aya/comp = final passing season, rypg = best QB rush yds/game, starts = 150-att seasons",
     "ln": "Final counted college season line",
-    "cp": "Comps: [name, draft year, pick, best PPR PPG in window, hit 0/1]",
+    "cp": "Comps: [name, draft year, pick, best PPR PPG in window or null, hit 0/1]",
+    "rb_comp": "College RB comps use observed pre-draft traits and an empirical distance cutoff",
+    "rb_explosive": "Explosive plays per opportunity, as a percent, best college season with 30+ opportunities",
+    "rb_speed": "Source-attributed reported speed observations, with units implied by kind",
     "oos": "1 = hp/tp are out of sample (the model never saw his class; holdout classes scored walk-forward)",
     "out": "Observed: [hit 0/1, best PPR PPG, best rank among that season's players at his draft position]",
     "cb": "Career best so far, any NFL season (8+ games): [best PPR PPG, best rank at his draft position]. Display only",
