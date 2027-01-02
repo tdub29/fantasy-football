@@ -16,6 +16,8 @@ async function token(payload, kid = 'k1') {
 const req = (t, viaCookie) => new Request('https://x/ff/api/profile', { headers: viaCookie ? { cookie: `a=1; CF_Authorization=${t}` } : { 'cf-access-jwt-assertion': t } });
 const now = Date.now(), good = { iss: TEAM, aud: ['523ac8bb413c7b6afea53c172776babeb24183f245144278f9b7cc17f4a883a3'], email: 'Me@Example.com', exp: now / 1000 + 60 };
 
+const both = await token(good), slow = async () => { await new Promise(r => setTimeout(r, 20)); return certs(); };
+assert.deepEqual(await Promise.all([identity(req(both), slow, now), identity(req(both), slow, now)]), ['me@example.com', 'me@example.com'], 'two requests on a cold start');
 assert.equal(await identity(req(await token(good)), certs, now), 'me@example.com');
 assert.equal(await identity(req(await token(good), true), certs, now), 'me@example.com', 'cookie works');
 assert.equal(await identity(req(await token({ ...good, iss: 'https://evil.cloudflareaccess.com' })), certs, now), null, 'other team');

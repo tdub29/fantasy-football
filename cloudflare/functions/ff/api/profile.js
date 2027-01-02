@@ -37,9 +37,9 @@ export async function identity(request, fetchFn = fetch, now = Date.now(), aud =
     if (![].concat(payload.aud).includes(aud)) return null;
     let jwk = certs.find(k => k.kid === header.kid);
     if (!jwk && now - certsAt > 60000) {   // keys rotate; refetch at most once a minute
-      certsAt = now;
       const keys = (await (await fetchFn(`${TEAM}/cdn-cgi/access/certs`)).json()).keys;
-      if (Array.isArray(keys) && keys.length) certs = keys;
+      // Start the wait only once the keys are here: requests that arrive together each fetch, instead of the second being signed out.
+      if (Array.isArray(keys) && keys.length) { certs = keys; certsAt = now; }
       jwk = certs.find(k => k.kid === header.kid);
     }
     if (!jwk) return null;
