@@ -52,6 +52,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import build_prospect_profile as bpp  # noqa: E402  (shared fetch, name/speed-score helpers)
 import prospect_db as pdb  # noqa: E402  (the local SQLite store every input is read from)
 from college_rb_comps import CollegeRBComps, load_speed_observations  # noqa: E402
+import prospect_styles as pst_style  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CACHE = pathlib.Path(os.environ.get("NFLVERSE_CACHE") or ROOT / "projections" / "nflverse-cache")
@@ -962,7 +963,7 @@ def low_volume_ceiling(fin, pos, age0, ps):
 def build(verbose=True):
     say = print if verbose else (lambda *a, **k: None)
     ps, bio, d, t, age0 = prepare(say)
-    results, final = {}, {}
+    results, final, styles = {}, {}, pst_style.load_frozen()
     for pos in POS:
         tp = t[(t.pos == pos) & t.draft_year.between(FIRST_CLASS, LAST_CLASS[pos]) & t.hit.notna()
                & t.gsis_id.notna()].copy()
@@ -1040,6 +1041,9 @@ def build(verbose=True):
         final[pos] = {"cols": cols, "talent": m_t, "full": m_f, "draft": m_b, "gbm": m_g, "blend": Blend(m_b, m_f), "shipped": shipped,
                       "ref": ref, "train": tp, "oos": dict(zip(tp.sid, zip(oos["talent"], oos[shipped])))}
         final[pos]["era"] = era_ref(t, final[pos], pos)
+        final[pos]["style"] = styles[pos]
+        S, _ = style_rows(tp, ps, bio, styles[pos])
+        final[pos]["style_ref"] = (S, pst_style.median_distance(S))
         if set(cols) & SHARE_FEATS:
             res["ceiling"] = low_volume_ceiling(final[pos], pos, age0, ps)
             assert res["ceiling"] < TIERS[0][1], (
@@ -1050,7 +1054,7 @@ def build(verbose=True):
             f"| hold draft {res['hold']['draft']['logloss']:.4f} full {res['hold']['full']['logloss']:.4f} "
             f"gbm {res['hold']['gbm']['logloss']:.4f} -> {shipped}")
 
-    nfl = score_nfl(t, d, final)
+    nfl = score_nfl(t, d, final, ps, bio)
     import prospect_population as pp
     prof_m, prof_r = fit_profile(pp.build(ps, bio, d, t, age0, _CON, say=say), t, say)
     for pos in POS:
@@ -1077,7 +1081,8 @@ def build(verbose=True):
     for pos in set(PREDRAFT) | NEXT_STAGE:
         nxt = [r for r in college if r["p"] == pos and r["cls"] == SEASON + 1]
         assert sum(r["pd"] is not None for r in nxt) >= 0.8 * len(nxt), f"{pos}: most next-class players lack pd"
-    return {"results": results, "nfl": nfl, "college": college, "coverage": coverage(d, t), "t": t, "d": d, "ps": ps}
+    return {"results": results, "nfl": nfl, "college": college, "coverage": coverage(d, t), "t": t, "d": d, "ps": ps,
+            "styles": {pos: styles[pos].describe() for pos in POS}}
 
 
 def fit_predraft(ps, bio, d, t, age0) -> dict:
@@ -1248,27 +1253,45 @@ def coverage(d, t):
                        for e, a, b in (("2008-2016", 2008, 2016), ("2017-2026", 2017, 2026))}}
 
 
-def comps_for(fin, X_row, model):
-    """Nearest historical draftees, each standardized feature weighted by |coef| so comps match
-    on what the model thinks matters. model="full" includes log(pick) (draftees), "talent"
-    does not (college players have no pick)."""
+# With no draft pick in the match, style moved tight end comps further from his NFL role (ST-college-comps.json).
+NO_STYLE_COLLEGE = {"TE"}
+
+
+def comps_for(fin, X_row, model, style):
+    """Nearest historical draftees on two equal halves: the model's standardized inputs weighted by |coef|,
+    and the play-style inputs (prospect_styles.py), each divided by its median distance between draftees
+    (ledger-st.md). model="full" includes log(pick) (draftees), "talent" does not (college players have no pick).
+    style=None matches on the model's inputs alone."""
     tr = fin["train"]
     pipe = fin[model]
     cols = fin["cols"] + (["log_pick"] if model == "full" else [])
-    Z = pipe[:-1].transform(tr[cols].to_numpy(float))
     w = np.abs(pipe[-1].coef_[0])
-    z = pipe[:-1].transform(X_row.reshape(1, -1))[0]
-    dist = np.sqrt((((Z - z) * w) ** 2).sum(axis=1))
-    return tr.iloc[np.argsort(dist)[:4]]
+    Z = pipe[:-1].transform(tr[cols].to_numpy(float)) * w
+    z = pipe[:-1].transform(X_row.reshape(1, -1))[0] * w
+    S, ms = fin["style_ref"]
+    mz = fin.setdefault("comp_scale", {}).get(model) or pst_style.median_distance(Z)
+    fin["comp_scale"][model] = mz
+    dist = np.linalg.norm(Z - z, axis=1) / mz
+    if style is not None:
+        dist = np.hypot(dist, np.linalg.norm(S - style, axis=1) / ms)
+    return tr.iloc[np.argsort(dist, kind="stable")[:4]]
 
 
-def comp_rows(fin, X_row, model, skip_sid=None):
+def comp_rows(fin, X_row, model, style, skip_sid=None):
     out = []
-    for r in comps_for(fin, X_row, model).itertuples():
+    for r in comps_for(fin, X_row, model, style).itertuples():
         if r.sid == skip_sid or len(out) == 3:
             continue
         out.append([r.pfr_player_name, int(r.draft_year), int(r.pick), round(float(r.best_ppg), 1), int(r.hit)])
     return out
+
+
+def style_rows(subj, ps, bio, model):
+    """(style inputs, card fields) per row of subj: percent in each of the position's groups, and a flag when
+    his college plays are few or a size is missing."""
+    tot = pst_style.career_totals(subj, ps, bio, _CON)
+    P, lim = model.proba(tot), model.limited(tot)
+    return model.transform(tot), [{"sy": [round(100 * float(v)) for v in p], **({"syl": 1} if x else {})} for p, x in zip(P, lim)]
 
 
 def key_stats(r):
@@ -1299,7 +1322,7 @@ def key_stats(r):
     return st, line
 
 
-def score_nfl(t, d, final):
+def score_nfl(t, d, final, ps, bio):
     gsis_map, espn_map = sleeper_maps()
     out = {}
     for pos in POS:
@@ -1309,6 +1332,7 @@ def score_nfl(t, d, final):
             continue
         X = rows[fin["cols"]].to_numpy(float)
         Xf = rows[fin["cols"] + ["log_pick"]].to_numpy(float)
+        S, sy = style_rows(rows, ps, bio, fin["style"])
         tal = fin["talent"].predict_proba(X)[:, 1]
         Xs = rows[fin["cols"] + ["log_pick"]].to_numpy(float) if fin["shipped"] != "draft" else rows[["log_pick"]].to_numpy(float)
         hp = fin[fin["shipped"]].predict_proba(Xs)[:, 1]
@@ -1324,7 +1348,7 @@ def score_nfl(t, d, final):
                    "ts": round(ts), "tr": tier_of(pctile(fin["ref"], float(logit(t_p)))), "hp": round(float(h_p), 3), "tp": round(float(t_p), 3),
                    "ba": None if pd.isna(r.ba_disp) else round(float(r.ba_disp), 1),
                    "sch": r.pos_team_final if isinstance(r.pos_team_final, str) else r.college,
-                   "st": st, "ln": line, "cp": comp_rows(fin, Xf[i], "full", r.sid), "oos": int(oos is not None)}
+                   "st": st, "ln": line, "cp": comp_rows(fin, Xf[i], "full", S[i], r.sid), **sy[i], "oos": int(oos is not None)}
             if pd.notna(r.dob):
                 row["dob"] = r.dob.strftime("%Y-%m-%d")
             if pd.notna(r.hit):
@@ -1394,7 +1418,7 @@ def college_rb_comp_reference(fin, ps):
     from prospect_experiments import usage_quality
     reference = fin["train"].drop(columns=["explosive_best"], errors="ignore")
     reference = reference.join(usage_quality(reference, ps, _CON)[["explosive_best"]], on="sid")
-    return CollegeRBComps(reference, fin["cols"], fin["talent"][-1].coef_[0])
+    return CollegeRBComps(reference, fin["cols"], fin["talent"][-1].coef_[0], fin["style_ref"][0])
 
 
 def score_college(ps, bio, final, age0, top_n=60):
@@ -1458,6 +1482,7 @@ def score_college(ps, bio, final, age0, top_n=60):
         mk = mocked_ids()
         s = pd.concat([nxt.head(top_n), nxt.iloc[top_n:][nxt.iloc[top_n:].player_id.isin(mk)], lat])
         X = s[fin["cols"]].to_numpy(float)
+        S, sy = style_rows(s, ps, bio, fin["style"])
         # Display only, after every score is in: real ages where college-dob.csv has his birth date.
         s["dob"] = pd.to_datetime(s.player_id.astype(int).map(dobs.dob))
         s["ba_show"] = real_breakout_age(s).where(s.ba_show.notna()).fillna(s.ba_show)
@@ -1479,8 +1504,8 @@ def score_college(ps, bio, final, age0, top_n=60):
                          "ba": None if pd.isna(r.ba_show) else round(float(r.ba_show), 1),
                          "age": None if pd.isna(r.draft_age) else round(float(r.draft_age), 1),
                          "st": st, "ln": line, "r": scen,
-                         **(rb_comps.card_data(r, rb_speed) if pos == "RB"
-                            else {"cp": comp_rows(fin, X[i], "talent")}),
+                         **(rb_comps.card_data(r, rb_speed, S[i]) if pos == "RB"
+                            else {"cp": comp_rows(fin, X[i], "talent", None if pos in NO_STYLE_COLLEGE else S[i])}), **sy[i],
                          "pd": None if pd.isna(r._pd) else round(float(r._pd), 3),
                          "pdx": None if pd.isna(r._pdx) else int(r._pdx),
                          **({"dob": r.dob.strftime("%Y-%m-%d"), "dsrc": dobs.source[int(r.player_id)]} if pd.notna(r.dob) else {})})
@@ -1591,7 +1616,9 @@ FIELDS = {
           "RB final; the model skips seasons on teams under 15 passes a game), share = best rec yds share, "
           "sypg = career scrimmage yds/game, aya/comp = final passing season, rypg = best QB rush yds/game, starts = 150-att seasons",
     "ln": "Final counted college season line",
-    "cp": "Comps: [name, draft year, pick, best PPR PPG in window or null, hit 0/1]",
+    "cp": "Comps: [name, draft year, pick, best PPR PPG in window or null, hit 0/1]; nearest on profile and play style, equal halves (college TE: profile only)",
+    "sy": "Play style: percent in each of pos[].styles, from college use, production and size. Not an input to any chance or score",
+    "syl": "1 = few college plays or a missing size, so the play style is uncertain",
     "rb_comp": "College RB comps use observed pre-draft traits and an empirical distance cutoff",
     "rb_explosive": "Explosive plays per opportunity, as a percent, best college season with 30+ opportunities",
     "rb_speed": "Source-attributed reported speed observations, with units implied by kind",
@@ -1682,7 +1709,7 @@ def write_payload(res, run_id=None):
                          "base_rate": round(r["base_rate"]["rate"], 3), "n": r["n_linked"], "shipped": r["shipped"],
                          "tier_hit": [[x["n"], round(h, 3), [round(v, 3) for v in lad]]
                                       for x, h, lad in zip(r["tier_hit"], r["tier_hit_pooled"], r["tier_ladder"])],
-                         "ladder": list(LADDER),
+                         "ladder": list(LADDER), "styles": res["styles"][pos],
                          "holdout": f"{r['hold_classes'][0]}-{r['hold_classes'][1]}",
                          "auc": {k: round(r["hold"][k]["auc"], 3) for k in ("draft", "talent", "full")},
                          "logloss": {k: round(r["hold"][k]["logloss"], 4) for k in ("draft", "talent", "full")},

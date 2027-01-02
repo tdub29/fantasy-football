@@ -15897,9 +15897,9 @@
   // Weight and speed score live in prospect.js and college-bio.js, the rest on the model row.
   const pmInputVal = (r, k) => k === 'wt' ? (r.id ? window.PROSPECT?.players?.[r.id]?.weight_lb : window.COLLEGE_BIO?.players?.[r.cid]?.wt)
     : k === 'ss' ? (r.id ? window.PROSPECT?.players?.[r.id]?.speed_score : null) : (r.st || {})[k];
-  function pmComps(cp, rb = false) {
+  function pmComps(cp, rb = false, styled = true) {
     if (!cp || !cp.length) return rb ? h('div', { class:'tip prm-comps' }, 'No close profile comp') : null;
-    return h('div', { class:'tip prm-comps' }, 'Profile comps: ',
+    return h('div', { class:'tip prm-comps', title:`Nearest past draftees on college profile${styled ? ' and play style' : ''}` }, styled ? 'Profile and style comps: ' : 'Profile comps: ',
       ...cp.map(([n, y, pk, ppg, hit], i) => {
         const result = ppg == null ? 'no qualifying NFL season' : `best ${Number(ppg).toFixed(1)} PPG, ${hit ? 'hit' : 'miss'}`;
         return h('span', { class:'prm-comp' },
@@ -16023,23 +16023,17 @@
     const hw = word(hp, 'short', 'tall'), ww = word(wp, 'light', 'heavy');
     return { hp, wp, label: { 'short heavy':'compact', 'tall light':'long' }[`${hw} ${ww}`] || [hw, ww].filter(Boolean).join(', ') || 'average size' };
   }
-  // First matching rule wins; 67 = top third, 33 = bottom third of drafted players at the position.
-  // No match, or no size outside QB, no label.
-  const PM_ARCH = {
-    QB: [[s => s.rypg >= 67, 'dual-threat'], [s => s.rypg <= 33, 'pocket passer']],
-    RB: [[(s, b) => s.yptpa >= 67 && b.wp >= 67, 'three-down back'], [s => s.yptpa >= 67, 'receiving back'], [(s, b) => b.wp >= 67, 'power back']],
-    WR: [[(s, b) => b.hp >= 67 && b.wp >= 67, 'big-bodied X'], [(s, b) => b.hp <= 33, 'slot build'], [s => s.share >= 67, 'target earner']],
-    TE: [[(s, b) => s.yptpa >= 67 && !(b.wp >= 67), 'move TE'], [(s, b) => b.wp >= 67, 'in-line TE']],
-  };
-  function pmArchetype(r, b) {
-    if (!b && r.p !== 'QB') return null;
-    const M = window.PROSPECT_MODEL;
-    const drafted = Object.values(M.nfl || {}).filter(x => x.p === r.p && x.st);
-    const s = {};
-    for (const k of ['rypg', 'yptpa', 'share']) s[k] = pmPctile(drafted.map(x => x.st[k]).filter(Number.isFinite), r.st && r.st[k]);
-    const hit = (PM_ARCH[r.p] || []).find(([f]) => f(s, b || {}));
-    return hit ? hit[1] : null;
+  // Play style from projections/prospect_styles.py: groups learned from college use, production and size.
+  // Under 70% in one group is a mix of his top two. No chance or score uses it.
+  function pmStyle(r) {
+    const defs = (((window.PROSPECT_MODEL || {}).pos || {})[r.p] || {}).styles;
+    if (!defs || !r.sy) return null;
+    const top = r.sy.map((v, i) => [v, defs[i]]).sort((x, y) => y[0] - x[0]);
+    const name = top[0][0] >= 70 ? top[0][1].n : `${top[0][1].n} / ${top[1][1].n.toLowerCase()} mix`;
+    return { label: name + (r.syl ? ' (limited data)' : ''),
+      title: `${top.filter(([v]) => v >= 5).map(([v, d]) => `${v}% ${d.n} (${d.d})`).join('; ')}. Against drafted ${r.p}s. Used for comps, not for any chance or score.` };
   }
+  const pmStyleCell = (r) => { const s = pmStyle(r); return s && pmBioCell('Play style', s.label, s.title); };
   // Card face after Dynasty Domain's prospect card (Trevor, 2026-10-10): a hero band with the
   // headline numbers, bio cells, grades, then the profile tier's hit ladder. No PFF-charted
   // metric and no z-score. Profile percentile is the headline: it is the number every player has.
@@ -16142,7 +16136,7 @@
         sz ? pmBioCell('Height', `${Math.floor(sz.ht / 12)}'${sz.ht % 12}"`, sizeTitle) : null,
         sz ? pmBioCell('Weight', `${sz.wt} lb`, sizeTitle) : null,
         b ? pmBioCell('Build', b.label, sizeTitle) : null,
-        pmBioCell('Archetype', pmArchetype(r, b), `Percentile label vs drafted ${r.p}s`),
+        pmStyleCell(r),
         mock ? pmBioCell('Mock pick', pmDec(mock.pick), mock.title) : null,
         r.st && r.st.stars != null ? pmBioCell('Recruit', `${r.st.stars}-star`, 'HS recruiting stars') : null,
       ]),
@@ -16153,7 +16147,7 @@
       h('div', { class:'tip prm-line' }, PM_NO_PREDRAFT),
       r.ln ? h('div', { class:'tip prm-line' }, r.ln) : null,
       ...pmRbSpeed(r),
-      pmComps(r.cp, r.rb_comp));
+      pmComps(r.cp, r.rb_comp, r.p !== 'TE'));
   }
 
   function prospectModelBlock(sleeper) {
@@ -16175,7 +16169,7 @@
       pmSfQb(me) ? h('div', { class:'tip prm-line' }, h('b', null, `Superflex: ${pmSfQb(me)} chance of a top-24 QB season `),
         `(PPR/G, 8+ G, yrs ${years}). Draft slot only. Tested on 105 past QBs, 29 of whom did it.`) : null,
       pmBio([
-        pmBioCell('Archetype', pmArchetype(me, null), `Percentile label vs drafted ${me.p}s`),
+        pmStyleCell(me),
         me.st && me.st.stars != null ? pmBioCell('Recruit', `${me.st.stars}-star`, 'HS recruiting stars') : null,
       ]),
       pmTwoWay(me),
@@ -16474,7 +16468,7 @@
             : 'Past slot score: average score at that fantasy slot from 2014 through 2026, using actual NFL picks. Score percentiles are relative to position. A slot can change because the player at it plays a different position.',
           'Past starter %: share who reached the starter line at that slot or within one pick, 2014 through 2022. Each estimate uses at most 27 players.',
           'NFL pick comps: historical prospects at the same position with the nearest actual NFL picks among players with cards since 2014.',
-          'College profile compares a player\'s college inputs to past drafted players at his position. Profile comps match similar college inputs. Use Table to include players without mock picks.',
+          'College profile compares a player\'s college inputs to past drafted players at his position. Profile comps match similar college inputs and, except at TE, play style. Use Table to include players without mock picks.',
           'TEP uses KeepTradeCut\'s current half-point tight end premium. It has not been tested on past drafts.',
         ] : []),
         `Percentile of hit-line odds vs drafted peers, ${pmPoolYears()} classes (QB/TE: top-12 yrs 1-4; RB/WR: top-24 yrs 1-3, 8+ G).`,
