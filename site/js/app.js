@@ -16593,7 +16593,7 @@
       ['n', 'Player', { asc:true }],
       ['role', 'Role', { asc:true, title:'Edge or interior, linebacker, corner or safety, as listed before the draft' }],
       multi ? ['cls', 'Class', { right:true, asc:true, title: pro ? 'Draft he went in' : 'First draft he is eligible for; a mocked player is in the next one' }] : null,
-      ['pk', pro ? 'Pick' : 'Mock', { right:true, asc:true, title: pro ? 'Draft pick' : 'Median pick in public mock drafts' }],
+      ['pk', pro ? 'Pick' : 'Mock', { right:true, asc:true, title: pro ? 'Draft pick' : 'Median pick in public mock drafts, counting the ones that leave him out' }],
       ['rk', 'PRJ', { right:true, asc:true, title:`Our rank ${one ? `among ${pos}s` : 'across DL, LB and DB'} from ${pro
         ? `draft pick, ${nflYears[nflYears.length - 1]}-${nflYears[0]} classes together` : 'mock pick. Accuracy before the draft is untested'}` }],
       ...(pro ? [
@@ -16612,6 +16612,8 @@
       : k === 'ppg' ? window.IDP_XSTATS?.players?.[r.id]?.ytd : k === 'dyn' ? window.IDP_DYNASTY?.players?.[r.id]?.rank : r[k];
     const mockNote = (r) => r.pk == null ? 'No mock draft names him'
       : `${r.nm} of ${M.mocks.length} mocks, picks ${r.lo} to ${r.hi}${r.thin ? '; too few list him to settle a pick' : ''}`;
+    const shaky = (r) => r.thin || r.nm === 1;
+    const edgeLb = (r) => pro && !one && r.r === 'RUSH';
     const cell = (r, k) => {
       const v = get(r, k);
       if (k === 'n') return h('div', { class:'hs-cell' }, playerShot(r, 22), h('div', { class:'name-cell', title:[v, r.sch].filter(Boolean).join(', ') },
@@ -16620,19 +16622,21 @@
         h('span', { class:'muted prm-school' }, r.sch || '')));
       const mock = !pro && (k === 'pk' || k === 'rk');
       if (v == null) return h('span', { class:'muted', title: mock ? mockNote(r) : 'Not on file' }, '·');
-      if (mock) return h('em', { title:mockNote(r) }, k === 'pk' ? pmDec(v) + (r.thin ? '*' : '') : String(v));
+      if (mock) return h('em', { title:mockNote(r) }, (k === 'pk' ? pmDec(v) : String(v)) + (shaky(r) ? '*' : ''));
+      if (k === 'rk' && edgeLb(r)) return h('span', { title:'Edge rusher listed as LB: his overall rank likely runs high' }, `${v}†`);
       return k === 'cy' || k === 'ppg' ? v.toFixed(1) : String(v);
     };
     const card = h('div', { class:'card' });
     main.appendChild(card);
     const each = (k) => POSL.map(p => `${p} ${M.test[p][k].toFixed(2)}`).join(', ');
     main.appendChild(h('details', { class:'source-note' }, h('summary', null, 'How the rank works'), h('ul', { class:'source-note-list' }, ...[
-      'PRJ is draft pick order inside DL, LB and DB. Across positions it uses what each pick has returned in yuH points over three seasons.',
+      pro && !one ? '† Edge rusher listed as LB. His overall rank likely runs high: on 2013-2023 top-64 picks, these players averaged 194 yuH points over three seasons and off-ball linebackers 304.' : null,
+      pro ? null : '* one mock only, or too few mocks list him to settle a pick.',
+      'PRJ is draft pick order inside DL, LB and DB. Across positions it uses what each pick has returned in yuH points over three seasons. Only the order inside each position was tested against other models.',
       `On the ${POSL.reduce((a, p) => a + M.test[p].n, 0).toLocaleString()} defenders drafted 2013-2023, pick order matched three-year yuH points with rank correlations of ${each('pick')}. Adding college stats, age, size, recruiting and role did not pass the test against it at any position.`,
-      pro ? 'PRJ stays as it was on draft day. PRJ dyn is the one that moves with NFL play. Players on no NFL roster this season are left out.'
-        : `College players are ranked at their median pick in ${M.mocks.length} mock drafts (${M.mocks.map(s => s.name).join(', ')}). How well a mock pick works months before the draft is untested.`,
+      pro ? 'PRJ stays as it was on draft day, at the position he was drafted at. PRJ dyn is the one that moves with NFL play. Players on no NFL roster this season are left out, so some ranks are skipped.'
+        : `College players are ranked at their median pick in ${M.mocks.length} mock drafts, counting the ones that leave them out (${M.mocks.map(s => s.name).join(', ')}). How well a mock pick works months before the draft is untested.`,
       pro ? null : `Players no mock names have no rank and sort by their ${M.season} college line in yuH scoring. College production alone is a weak guide: a model of it reached only ${each('line')} on the same drafted players.`,
-      pro ? null : '* too few mocks list him to settle a pick.',
     ].filter(Boolean).map(s => h('li', null, s)))));
     function render() {
       card.innerHTML = '';

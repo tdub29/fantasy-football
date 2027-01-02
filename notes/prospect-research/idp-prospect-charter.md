@@ -87,3 +87,20 @@ own correlation, all defenders ranked together, and C0.
   the draft. Players no mock names get a college production order in yuH scoring, never a projection.
 - The 2024 to 2026 orders are frozen with a hash in `experiments/idp-prospective-2024-2026.json` before those
   windows close. The 2024 class closes after Week 18 of 2026 and is the first untouched test.
+
+## Addendum, 2027-01-02, after independent review. Exploratory
+
+- The pass rule covered the order inside each position. The order across positions was never gated, and yuH
+  has only IDP_FLEX slots, so it matters.
+- The reviewer's check, made after the scores were seen with cutoffs they chose: on held-out picks 1 to 64,
+  off-ball linebackers averaged 304 yuH points over three seasons (n 47) and edge rushers listed as LB 194 (n 36),
+  against 209 and 252 on the M0 curve. Putting edge LBs on the DL curve moved the all-defender within-class
+  Spearman from 0.404 to 0.451 on picks 1 to 64 (100% of draws) and 0.623 to 0.624 on all picks (68%).
+- Decision: M0 stays. The all-picks result misses the 90% bar. The page marks these players and says their overall
+  rank likely runs high. "Edge LB on the DL curve" is the named challenger for the 2024 class, scored on the
+  all-defender Spearman for all picks under rule 1, with picks 1 to 64 reported beside it.
+- Serving fix: position is now the draft listing, as the contract says, and ranks are set before players who left
+  the league are dropped. The first build used Sleeper's current listing.
+- The 2024 class is not blind: its points to date were in the committed inputs when the orders were frozen. Its
+  order was fixed before the window closed. 2025 is the first mostly unseen class.
+- The branch was pushed to the public remote, scores included, before this review. That broke the reviewer contract.

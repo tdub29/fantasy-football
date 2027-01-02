@@ -70,8 +70,11 @@ def drafted() -> dict:
     pts = n.merge(d[["gsis_id", "season"]].rename(columns={"gsis_id": "player_id", "season": "dy"}), on="player_id")
     pts = pts[pts.season >= pts.dy].groupby("player_id").pts.sum()
     last = pd.read_parquet(idp.CACHE / "players.parquet").dropna(subset=["gsis_id"]).drop_duplicates("gsis_id").set_index("gsis_id").last_season
+    # Ranked as listed at the draft and before anyone is dropped, so a Sleeper relabel or a cut never moves a rank.
+    every = [{"p": r.pos, "pk": int(r.pick)} for r in d.itertuples()]
+    rank(every)
     out, lost, gone = [], [], []
-    for r in d.itertuples():
+    for r, k in zip(d.itertuples(), every):
         i = sid.get(r.gsis_id) or by_gsis.get(r.gsis_id)
         if not i or str(i) not in dump:
             same = [k for k in by_name.get((mocks.norm_name(r.name), SEASON - r.season), []) if GROUP.get(dump[k].get("position"))]
@@ -80,14 +83,14 @@ def drafted() -> dict:
             lost.append(f"{r.name} {r.season} #{r.pick}")
             continue
         s = dump[str(i)]
-        pos = GROUP.get(s.get("position"))   # Sleeper's listing, as the yuH dynasty rank uses
+        pos = GROUP.get(s.get("position"))   # only to drop a player who moved to offense
         if not pos or (not s.get("team") and last.get(r.gsis_id, 0) < SEASON):
             gone.append(f"{r.name} {r.season} #{r.pick}" + ("" if pos else f" ({s.get('position')})"))
             continue
-        out.append({"id": str(i), "n": s.get("full_name") or r.name, "p": pos, "r": r.role, "y": int(r.season), "rd": int(r.round),
-                    "pk": int(r.pick), "sch": r.college, "t": s.get("team") or "FA", "pts": round(float(pts.get(r.gsis_id, 0.0)), 1)})
+        out.append({"id": str(i), "n": s.get("full_name") or r.name, "p": r.pos, "r": r.role, "y": int(r.season), "rd": int(r.round),
+                    "pk": int(r.pick), "sch": r.college, "t": s.get("team") or "FA", "pts": round(float(pts.get(r.gsis_id, 0.0)), 1),
+                    "rk": k["rk"], "pr": k["pr"]})
     assert len({r["id"] for r in out}) == len(out), "one Sleeper id on two picks"
-    rank(out)
     print(f"drafted {OPEN[0]}-{OPEN[-1]}: {len(out)} of {len(d)}; no Sleeper id: {lost}; "
           f"left out, moved to offense or on no NFL roster this season: {gone}")
     return {r.pop("id"): r for r in out}
@@ -188,7 +191,8 @@ def college():
     for r in pool.itertuples():
         m = picks.get(str(r.cid)) if pd.notna(r.pk) else None
         num = lambda v, k=1: None if pd.isna(v) else round(float(v), k)
-        out.append({"cid": str(r.cid), "n": r.full_name, "p": r.p, "sch": r.sch, "lvl": r.lvl, "cls": int(r.cls),
+        out.append({"cid": str(r.cid), "n": r.full_name.replace(" ESPN ", " "),   # the 2026 roster file has one name with the word in it
+                    "p": r.p, "sch": r.sch, "lvl": r.lvl, "cls": int(r.cls),
                     # One season of sacks is too little to call a college linebacker a rusher.
                     "r": "OFF" if r.p == "LB" else idp.role_of(r.p, first(r.mpos) if pd.notna(r.mpos) else None, None, r.position_abbreviation, None, nz(r.weight) or 250, 0, 0),
                     "pk": m and m["pick"], "lo": m and m["lo"], "hi": m and m["hi"], "nm": m and m["n"], "thin": bool(m and m.get("thin")) or None,
@@ -240,7 +244,7 @@ def self_check() -> None:
         for p in idp.POS:
             g = sorted((r for r in rows if r["p"] == p and "rk" in r), key=lambda r: r["pk"])
             assert len(g) > 10 and all(a["pr"] <= b["pr"] and a["rk"] <= b["rk"] for a, b in zip(g, g[1:])), f"{p} is not in pick order"
-            assert all(r["r"] in idp.ROLES[p] for r in rows if r["p"] == p and "cid" in r)
+            assert all(r["r"] in idp.ROLES[p] for r in rows if r["p"] == p)
     ids = [r["cid"] for r in d["college"]]
     assert len(set(ids)) == len(ids) and all(r["cls"] >= d["next"] for r in d["college"])
     assert all("rk" in r or "cy" in r for r in d["college"])
