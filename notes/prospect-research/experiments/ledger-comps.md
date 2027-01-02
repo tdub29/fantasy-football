@@ -73,3 +73,27 @@ without them that list is 3 to 0. Drafted WR is close to even.
 
 Still missing, per the reviewers: slot, in-line and wide alignment, designed runs against scrambles, yards after contact,
 and route skill. None is in the store for past classes.
+
+## Against simple references, 2027-01-02, after the play-style review
+
+Scored with `cp_refs.py` once the rule was live, on every player the new comps can grade. It chose nothing. Cells are the
+new rule's gain in error, with a 90% class-level t interval; above zero is better.
+
+| List | n | Role vs three random draftees | Role vs position average | Role vs earlier rule | Points vs three nearest picks |
+|---|---|---|---|---|---|
+| Drafted QB | 47 | +4.027 (+3.202 to +4.852) | +1.309 (+0.201 to +2.418) | +0.594 (-0.640 to +1.828) | -0.540 (-1.547 to +0.467) |
+| Drafted RB | 143 | +0.012 (+0.002 to +0.023) | -0.008 (-0.021 to +0.005) | +0.007 (-0.004 to +0.017) | -0.285 (-0.701 to +0.131) |
+| Drafted WR | 200 | +0.403 (+0.307 to +0.498) | -0.111 (-0.256 to +0.034) | +0.064 (-0.119 to +0.246) | -0.332 (-0.582 to -0.081) |
+| Drafted TE | 77 | +0.123 (-0.135 to +0.380) | -0.325 (-0.571 to -0.079) | -0.054 (-0.326 to +0.218) | +0.160 (-0.185 to +0.505) |
+| College RB | 147 | +0.014 (+0.008 to +0.021) | -0.006 (-0.014 to +0.002) | +0.003 (-0.004 to +0.010) | -0.682 (-1.323 to -0.042) |
+| College QB | 51 | +3.620 (+2.695 to +4.545) | +0.668 (-0.535 to +1.871) | -0.941 (-1.863 to -0.020) | -2.502 (-3.444 to -1.560) |
+| College WR | 202 | +0.220 (+0.011 to +0.430) | -0.312 (-0.551 to -0.073) | -0.128 (-0.279 to +0.022) | -1.096 (-1.513 to -0.679) |
+| College TE | 78 | +0.199 (-0.089 to +0.488) | -0.236 (-0.517 to +0.045) | -0.261 (-0.599 to +0.077) | -0.334 (-0.878 to +0.210) |
+
+- Better than random on NFL role: drafted QB, RB and WR, and college QB, RB and WR. Tight ends are unproven either way.
+- Better than simply guessing the position average: drafted QB only. Worse at drafted TE and college WR.
+- The earlier rule is separated from the new one only at college QB, where the earlier rule is better.
+- On points, the three nearest draft picks are closer at drafted WR and at college QB, RB and WR. Comps are examples, not
+  a forecast, and the page says so.
+- The ship rule asked only for "at least as good in 20% of draws" against the earlier rule. That shows no clear harm, not
+  a gain. The case for the new rule is the football review.

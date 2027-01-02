@@ -14,7 +14,7 @@ import sys
 import tempfile
 
 REF = "origin/main"
-PATHS = ["projections/*.py", "site/data/*.py"]
+PATHS = ["projections/*.py", "site/data/*.py", "projections/prospect-styles.json"]   # the last is frozen by hand, not built
 
 
 def git(root, *args):

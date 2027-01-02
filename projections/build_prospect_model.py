@@ -1262,7 +1262,9 @@ def comp_traits(fin, rows, ps, bio, log_pick):
 
 
 def comp_cells(rows):
-    return [[r.pfr_player_name, int(r.draft_year), int(r.pick), round(float(r.best_ppg), 1), int(r.hit)] for r in rows.itertuples()]
+    """Points are None when he never had a qualifying season; attach_outcomes stores 0 there."""
+    return [[r.pfr_player_name, int(r.draft_year), int(r.pick), None if pd.isna(r.best_rank) else round(float(r.best_ppg), 1), int(r.hit)]
+            for r in rows.itertuples()]
 
 
 def comp_rows(fin, traits, skip_sid=None):
