@@ -122,3 +122,9 @@ projections/prospect-db/
 *.bak
 *.err
 tmp_*
+
+# IDP prospect model: raw ESPN responses, refetched by projections/fetch_idp_college.py
+projections/idp-prospect-cache/
+
+# IDP prospect model: raw ESPN responses, refetched by projections/fetch_idp_college.py
+projections/idp-prospect-cache/
