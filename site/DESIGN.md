@@ -416,8 +416,9 @@ The signature surface, modeled on the reference's Game Summary panel.
   separators are what make the table read as stitched plates rather than a spreadsheet.
 - **"You" row:** a full gold gradient fill with ink text at weight 700.
 - **Numeric columns:** tabular-nums, right-aligned where natively numeric.
-- **Projection names:** PRJ is our own projection (IDP, kickers, the season blend, season forecasts), or our
-  pick when one column mixes weekly sources. Every other number carries its source: Vegas, Sleeper
+- **Projection names:** PRJ is only our own projection (IDP, kickers, the season blend, season forecasts). A
+  column that mixes sources is headed by its week and names the source under each number
+  (`weekSrcTag`). Every other number carries its source: Vegas, Sleeper
   (Slp where space is tight), PP, Clay. Never label one "Proj", "Model" or a model's internal name.
 
 ### Strength Bar (signature component)

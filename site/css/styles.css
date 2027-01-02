@@ -5539,6 +5539,7 @@ table.data tbody td.tnum { font-weight: 600; }
 .faab-rival-val { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
 /* Waiver board reuses the slot table, plus a bid column that goes red when the
    low end of the range is already more than you have left. */
+.wk-src { display: block; color: var(--fg-3); font-size: 0.62rem; font-weight: 600; line-height: 1.2; }
 .waiver-card { margin-bottom: 12px; }
 .waiver-card .faab-note { margin-bottom: 4px; }
 .wb-how { margin: 0 0 10px; }
@@ -5640,8 +5641,9 @@ table.data.waiver-table td.wb-sub { padding-top: 4px; }
   .waiver-table th:nth-child(5), .waiver-table td:nth-child(5),
   .waiver-table th:nth-child(7), .waiver-table td:nth-child(7) { display: none; }
   .waiver-table th:nth-child(1), .waiver-table td:nth-child(1) { width: 24px; }
-  .waiver-table th:nth-child(3), .waiver-table td:nth-child(3) { width: 42px; }
-  .waiver-table th:nth-child(6), .waiver-table td:nth-child(6) { width: 42px; }
+  table.data.waiver-table tr > :nth-child(2) { padding-right: 2px; }
+  table.data.waiver-table tr > :nth-child(3) { width: 50px; padding-left: 2px; padding-right: 2px; }
+  table.data.waiver-table tr > :nth-child(6) { width: 44px; padding-left: 2px; padding-right: 2px; }
   .waiver-table th:nth-child(8), .waiver-table td:nth-child(8) { width: 52px; }
   .waiver-table th:nth-child(9), .waiver-table td:nth-child(9) { width: 52px; }
   .wb-win-toggle { padding: 3px 6px; font-size: 0.72rem; }
