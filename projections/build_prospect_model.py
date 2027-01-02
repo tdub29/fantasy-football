@@ -1274,19 +1274,18 @@ def comp_rows(fin, traits, skip_sid=None):
 
 
 # College lists where comp_rows matched NFL role worse than this older rule (ledger-comps.md), so they keep it.
-OLD_COLLEGE_COMPS = {"QB", "WR", "TE"}
+OLD_COLLEGE_COMPS = {"QB", "WR"}
 
 
 def old_college_comps(fin, X, tot):
-    """Three nearest draftees per row on the talent model's inputs weighted by |coef| and, except at TE, the
-    play-style inputs, each divided by its median distance between draftees."""
+    """Three nearest draftees per row on the talent model's inputs weighted by |coef| and the play-style inputs,
+    each divided by its median distance between draftees."""
     tr, pipe = fin["train"], fin["talent"]
     w = np.abs(pipe[-1].coef_[0])
     Z, z = (pipe[:-1].transform(a) * w for a in (tr[fin["cols"]].to_numpy(float), X))
     D = np.linalg.norm(Z[None] - z[:, None], axis=2) / pst_style.median_distance(Z)
-    if tr.pos.iloc[0] != "TE":
-        S, v = fin["style_ref"], fin["style"].transform(tot)
-        D = np.hypot(D, np.linalg.norm(S[None] - v[:, None], axis=2) / pst_style.median_distance(S))
+    S, v = fin["style_ref"], fin["style"].transform(tot)
+    D = np.hypot(D, np.linalg.norm(S[None] - v[:, None], axis=2) / pst_style.median_distance(S))
     return [comp_cells(tr.iloc[np.argsort(d, kind="stable")[:3]]) for d in D]
 
 
@@ -1615,7 +1614,7 @@ FIELDS = {
           "RB final; the model skips seasons on teams under 15 passes a game), share = best rec yds share, "
           "sypg = career scrimmage yds/game, aya/comp = final passing season, rypg = best QB rush yds/game, starts = 150-att seasons",
     "ln": "Final counted college season line",
-    "cp": "Comps: [name, draft year, pick, best PPR PPG in window, hit 0/1]. Drafted players and college RBs: nearest past draftees on size, 40 time, role, production, age and draft slot (median mock pick before the draft), fewer than three when nobody is close. College QB and WR: production profile and play style. College TE: production profile. Not an input to any chance or score",
+    "cp": "Comps: [name, draft year, pick, best PPR PPG in window, hit 0/1]. Drafted players, college RBs and college TEs: nearest past draftees on size, 40 time (drafted only), role, production, age and draft slot (median mock pick before the draft, if any), fewer than three when nobody is close. College QB and WR: production profile and play style. Not an input to any chance or score",
     "sy": "Play style: percent in each of pos[].styles, from college use, production and size. Not an input to any chance or score",
     "syl": "1 = few college plays or a missing size, so the play style is uncertain",
     "rb_comp": "College RB comps use observed pre-draft traits and an empirical distance cutoff",

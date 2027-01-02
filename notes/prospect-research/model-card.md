@@ -484,13 +484,17 @@ the card still shows the stat as posted.
   2008, on out-of-sample talent scores (development leave-one-class-out, holdout walk-forward), so the
   tier hit rates below are honest ones. Tiers stay on this full-pool percentile; the shown profile percentile (ts) is era-relative (2026-12-01).
 - **Comps** are examples of similar players, not a forecast. Two rules are live (`experiments/ledger-comps.md`):
-  - Drafted players and college RBs: nearest draftees since 2008 on build (height, weight, 40), role (play-style
-    rates) and merit (talent score, age, draft or mock pick), a third each, with a cutoff. On past classes they matched
-    NFL role better than three random draftees at QB, RB and WR. TE is unproven.
-  - College QBs, WRs and TEs: the scoring inputs weighted by coefficient plus, except at TE, the play-style rates
+  - Drafted players, college RBs and college TEs: nearest draftees since 2008 on build (height, weight, 40), role
+    (play-style rates) and merit (talent score, age, draft pick), a third each, with a cutoff. College players have no
+    40, and only a mock pick, if they have one. On past classes these matched NFL role better than three random
+    draftees at drafted QB, RB and WR and college RB and TE. Drafted TE is unproven.
+  - College QBs and WRs: the scoring inputs weighted by coefficient plus the play-style rates. At QB that is production,
+    play style, weight, age and conference; at WR production, play style, size, recruiting stars and early entry
     (`experiments/ledger-st.md`).
-  - Only drafted QB comps beat guessing the position average for NFL role, and the nearest draft picks say as much or
-    more about points at most positions.
+  - Against guessing the position average for NFL role, the first rule is better only at drafted QB (+1.309) and is
+    worse at drafted TE (-0.325, -0.571 to -0.079). The second rule is not separated from the average: college QB
+    +1.02 (-0.28 to +2.33), college WR -0.23 (-0.48 to +0.02). The nearest draft picks say as much or more about points
+    at most positions.
 - **Play style**: 3 or 4 groups at QB, RB and WR with a percent in each. A rough description: the groups shift when
   draft classes change. No label at TE, where one group fits best. Added to the projections it failed the gates at
   every position, so no chance or score uses it.

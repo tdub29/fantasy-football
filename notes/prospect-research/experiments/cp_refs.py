@@ -28,13 +28,16 @@ def rows_for(pos):
     for mode in ("drafted", "college"):
         for c, tr, te in st.m7.fwd_folds(tp, win):
             cols = st.bpm.FEATS[pos] + (["log_pick"] if mode == "drafted" else [])
-            A = tp[cols].to_numpy(float)
+            X = tp.copy()
+            if mode == "college" and "speed_score" in X:
+                X.loc[te, "speed_score"] = np.nan   # built from the 40, which a college player has not run
+            A = X[cols].to_numpy(float)
             pipe = (st.bpm.fit_full if mode == "drafted" else st.bpm.fit_talent)(A[tr], y[tr], None)
             Zo = pipe[:-1].transform(A) * np.abs(pipe[-1].coef_[0])
             sm, ref = styles(tr), np.flatnonzero(tr)
             S = sm.transform(tot)
             mz, ms = st.pst.median_distance(Zo[ref]), st.pst.median_distance(S[ref])
-            B = tp[st.bpm.FEATS[pos]].to_numpy(float)
+            B = X[st.bpm.FEATS[pos]].to_numpy(float)
             tal = st.bpm.logit(st.bpm.fit_talent(B[tr], y[tr], None).predict_proba(B)[:, 1])
             F = pc.traits(pos, tp, tot, sm, tal, tp.log_pick)
             m = pc.Comps(pos, F.iloc[ref])
@@ -76,6 +79,11 @@ def table():
                     se = np.sqrt(G / (G - 1) * ((a[:, 0] - mean * a[:, 1]) ** 2).sum()) / a[:, 1].sum()
                     r[what][k] = {"n": len(e), "error": round(e[f"{what}_{k}"].mean(), 4), "gain": round(mean, 4),
                                   "lo": round(mean - T90[G] * se, 4), "hi": round(mean + T90[G] * se, 4)}
+            b = g[g.role_old.notna()]
+            v = (b.role_avg - b.role_old).groupby(b["class"]).agg(["sum", "size"]).to_numpy(float)
+            G, mean = len(v), v[:, 0].sum() / v[:, 1].sum()
+            se = np.sqrt(G / (G - 1) * ((v[:, 0] - mean * v[:, 1]) ** 2).sum()) / v[:, 1].sum()
+            r["old_role_vs_avg"] = {"n": len(b), "gain": round(mean, 4), "lo": round(mean - T90[G] * se, 4), "hi": round(mean + T90[G] * se, 4)}
             res[f"{mode} {pos}"] = r
     with open("CP-refs.json", "w", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(res, indent=1) + "\n")

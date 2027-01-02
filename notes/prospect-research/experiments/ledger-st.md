@@ -100,7 +100,8 @@ review did, and `st_college_comps.py` repeats it (`ST-college-comps.json`):
 | WR | 193 | 2.47 | 2.13 | 100% |
 | TE | 63 | 1.61 | 1.98 | 2% |
 
-Style makes college TE comps worse, so under the locked rule college TE cards keep the old comps. The RB row grades
+Style makes college TE comps worse, so under the locked rule college TE cards keep the old comps. (Since 2027-01-02
+they use the build, role and merit rule in `ledger-comps.md`.) The RB row grades
 the general rule; the college RB cards' own rule (`college_rb_comps.py`) improved in 93% of resamples in the review.
 
 **First review, 2027-01-02** (superseded by the full review below)**:** projections unchanged, accepted. Comps accepted with fixes, all made: college TE

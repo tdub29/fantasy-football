@@ -15900,7 +15900,7 @@
   function pmComps(cp) {
     if (!cp) return null;
     if (!cp.length) return h('div', { class:'tip prm-comps' }, 'No close comp');
-    return h('div', { class:'tip prm-comps', title:'Examples of similar players drafted since 2008, not a forecast. Drafted players and college RBs are matched on size, speed, role, production, age and draft slot. College QBs and WRs are matched on production and play style, college TEs on production.' }, 'Comps: ',
+    return h('div', { class:'tip prm-comps', title:'Examples of similar players drafted since 2008, not a forecast. Drafted players are matched on size, speed, role, production, age and draft slot. College RBs and TEs are matched the same way without a 40 time, and on a mock pick only if they have one. College QBs are matched on production, play style, weight, age and conference. College WRs are matched on production, play style, size, recruiting stars and early entry.' }, 'Comps: ',
       ...cp.map(([n, y, pk, ppg, hit], i) => {
         const result = ppg == null ? 'no qualifying NFL season' : `best ${Number(ppg).toFixed(1)} PPG, ${hit ? 'hit' : 'miss'}`;
         return h('span', { class:'prm-comp' },
@@ -16471,7 +16471,7 @@
             : 'Past slot score: average score at that fantasy slot from 2014 through 2026, using actual NFL picks. Score percentiles are relative to position. A slot can change because the player at it plays a different position.',
           'Past starter %: share who reached the starter line at that slot or within one pick, 2014 through 2022. Each estimate uses at most 27 players.',
           'NFL pick comps: historical prospects at the same position with the nearest actual NFL picks among players with cards since 2014.',
-          'College profile compares a player\'s college inputs to past drafted players at his position. Comps are examples drafted since 2008, not a forecast. Drafted players and college RBs are matched on size, speed, role, production, age and draft slot. College QBs and WRs are matched on production and play style, college TEs on production. Use Table to include players without mock picks.',
+          'College profile compares a player\'s college inputs to past drafted players at his position. Comps are examples drafted since 2008, not a forecast. Drafted players are matched on size, speed, role, production, age and draft slot. College RBs and TEs are matched the same way without a 40 time, and on a mock pick only if they have one. College QBs are matched on production, play style, weight, age and conference. College WRs are matched on production, play style, size, recruiting stars and early entry. Use Table to include players without mock picks.',
           'TEP uses KeepTradeCut\'s current half-point tight end premium. It has not been tested on past drafts.',
         ] : []),
         `Percentile of hit-line odds vs drafted peers, ${pmPoolYears()} classes (QB/TE: top-12 yrs 1-4; RB/WR: top-24 yrs 1-3, 8+ G).`,

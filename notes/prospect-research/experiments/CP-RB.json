@@ -16,17 +16,17 @@
  },
  "college": {
   "players": 223,
-  "role_n": 144,
-  "role_win": 0.802,
+  "role_n": 143,
+  "role_win": 0.724,
   "role_live": 0.081,
   "role_new": 0.078,
-  "ppg_live": 5.549,
-  "ppg_new": 5.295,
-  "ht_live": 1.65,
-  "ht_new": 0.828,
-  "wt_live": 7.631,
-  "wt_new": 5.65,
-  "pick_live": 0.685,
-  "pick_new": 0.666
+  "ppg_live": 5.535,
+  "ppg_new": 5.428,
+  "ht_live": 1.626,
+  "ht_new": 0.831,
+  "wt_live": 7.54,
+  "wt_new": 5.659,
+  "pick_live": 0.674,
+  "pick_new": 0.693
  }
 }
